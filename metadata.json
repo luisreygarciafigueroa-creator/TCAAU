@@ -1,0 +1,8 @@
+{
+  "name": "IOM Studio — TCAAU",
+  "description": "Construcción formal de la unidad informativa y Teoría Completa de la Creación Autónoma Absoluta del Universo (TCAAU) de Luis Rey García Figueroa. Edición canónica actualizada.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
