@@ -72,6 +72,7 @@ export function TesseractDiagramSection() {
   const [verSide, setVerSide] = useState<'polo-actual' | 'polo-opuesto'>('polo-actual');
   const [hipercuboError, setHipercuboError] = useState(false);
   const [figura2Error, setFigura2Error] = useState(false);
+  const [figura3Error, setFigura3Error] = useState(false);
 
   const invariants = useMemo(() => verifyDiagram2x4Invariants(), []);
 
@@ -464,33 +465,58 @@ export function TesseractDiagramSection() {
               </figure>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-[#FBF9F5] border border-stone-200 rounded p-4 text-xs">
-              <div className="space-y-1">
-                <p className="font-semibold text-[#163832]">
-                  Figura 2 vigente · 28 nov 2026 (16:57)
-                </p>
-                <p className="text-stone-600 leading-relaxed">
-                  Juegos en damero (arriba: directo, inverso, inverso, directo; abajo: inverso,
-                  directo, directo, inverso). Inversión vertical exacta columna a columna y 4
-                  apariciones fijas por flecha con una sola identidad.
-                </p>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start bg-[#FBF9F5] border border-stone-200 rounded p-4 sm:p-5 text-xs">
+              <div className="lg:col-span-5 space-y-4">
+                <div className="space-y-1.5 bg-white border border-stone-200 rounded p-4">
+                  <p className="font-semibold text-[#163832]">
+                    Figura 2 vigente · 28 nov 2026 (16:57)
+                  </p>
+                  <p className="text-stone-600 leading-relaxed">
+                    Juegos en damero (arriba: directo, inverso, inverso, directo; abajo: inverso,
+                    directo, directo, inverso). Inversión vertical exacta columna a columna y 4
+                    apariciones fijas por flecha con una sola identidad.
+                  </p>
+                </div>
+                <div className="space-y-1.5 bg-white border border-stone-200 rounded p-4">
+                  <p className="font-semibold text-stone-800">
+                    Figura 3 archivada · 28 nov 2026 (21:17, p. 15)
+                  </p>
+                  <p className="text-stone-600 leading-relaxed">
+                    Fue Figura 2 brevemente: usaba damero completo por columnas (5, 3, 4 y 4
+                    apariciones por flecha) e identidad fijada por la leyenda de cada celda.
+                  </p>
+                </div>
               </div>
-              <div className="space-y-1">
-                <p className="font-semibold text-stone-800">
-                  Figura 3 archivada · 28 nov 2026 (21:17, p. 15)
-                </p>
-                <p className="text-stone-600 leading-relaxed">
-                  Fue Figura 2 brevemente: usaba damero completo por columnas (5, 3, 4 y 4
-                  apariciones por flecha) e identidad fijada por la leyenda de cada celda.
-                </p>
-              </div>
+
+              <figure className="lg:col-span-7 space-y-2.5">
+                <div className="bg-[#F7F4EE] border border-stone-200 rounded p-3">
+                  {!figura3Error ? (
+                    <img
+                      src={DOCUMENT_META.figura3ImageUrl}
+                      alt="Figura 3 archivada del diagrama del teseracto en retícula 2×4 del 28 de noviembre de 2026 (21:17, p. 15)"
+                      referrerPolicy="no-referrer"
+                      onError={() => setFigura3Error(true)}
+                      className="w-full rounded border border-stone-200 block"
+                    />
+                  ) : (
+                    <div className="py-16 text-center text-sm text-stone-600">
+                      Figura 3 archivada (21:17, p. 15) — utilice la tabla comparativa para revisar
+                      la versión archivada.
+                    </div>
+                  )}
+                </div>
+                <figcaption className="text-xs font-serif italic text-stone-600 leading-relaxed">
+                  Figura 3 archivada — 28 de noviembre de 2026 (21:17, p. 15 del PDF). Reproducida
+                  como referencia histórica frente a la geometría restituida de las 16:57.
+                </figcaption>
+              </figure>
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-stone-200">
               <p className="text-xs text-stone-600 leading-relaxed max-w-3xl">
-                Ambas láminas corresponden a la geometría canónica de las 16:57: 16 transiciones sin
-                etiquetas T ni de individualidad/totalidad, que permanecen implícitas en el
-                anidamiento (§7.6.5).
+                La lámina estructural y la Figura 2 corresponden a la geometría canónica de las
+                16:57: 16 transiciones sin etiquetas T ni de individualidad/totalidad, que
+                permanecen implícitas en el anidamiento (§7.6.5).
               </p>
               <a
                 href={DOCUMENT_META.pdfUrl}
