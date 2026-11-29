@@ -74,6 +74,19 @@ export interface NahuaExample {
   note: string;
 }
 
+export interface IntegrationScopeRow {
+  material: string;
+  toCanon: string;
+  toIdeas: string;
+  action: string;
+}
+
+export interface ChiasmRow {
+  mediator: 'vacío' | 'materia';
+  mediatesBetween: string;
+  coincidesWith: string;
+}
+
 export const DOCUMENT_META = {
   title: 'Teoría completa de la Creación Autónoma Absoluta del Universo',
   subtitle:
@@ -697,5 +710,63 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
   {
     term: 'Virtual',
     usage: 'Sin calificar: el dominio de IOM, por la leyenda de cada celda (§7.6); con apellido: §17 (virtual deleuziano, hiperreal baudrillardiano, partícula virtual).',
+  },
+];
+
+export const INTEGRATION_SCOPE_TABLE: IntegrationScopeRow[] = [
+  {
+    material: 'Trazabilidad + hashes',
+    toCanon: 'Sí',
+    toIdeas: '—',
+    action: 'Corolario de D11/P11; §11.3 y glosario',
+  },
+  {
+    material: 'creation_rules',
+    toCanon: 'Sí, semántica de creates',
+    toIdeas: '—',
+    action: 'Documentadas junto al Teorema 3 (§11.2)',
+  },
+  {
+    material: 'Protocolo κ + invariancia',
+    toCanon: 'Sí, verificación',
+    toIdeas: '—',
+    action: 'De experimento a criterio de clausura (§11.4)',
+  },
+  {
+    material: '21 categorías L0–L4',
+    toCanon: 'No',
+    toIdeas: 'Sí',
+    action: 'Idea I8 y correspondencias operativas (§11.5)',
+  },
+  {
+    material: 'Ejemplos nahuas',
+    toCanon: 'No',
+    toIdeas: 'Sí',
+    action: 'Encuentro: Cosmología del Mictlán (§11.5)',
+  },
+  {
+    material: 'Definición explícita de G',
+    toCanon: 'Sí, obligatoria',
+    toIdeas: '—',
+    action: 'Acción libre y transitiva escrita (§11.1)',
+  },
+  {
+    material: 'T12',
+    toCanon: 'Propuesto',
+    toIdeas: '—',
+    action: 'Ruta prioritaria: localización (§11.6, P1)',
+  },
+];
+
+export const CHIASM_TABLE: ChiasmRow[] = [
+  {
+    mediator: 'vacío',
+    mediatesBetween: 'cuerpo y universo',
+    coincidesWith: 'IA e internet',
+  },
+  {
+    mediator: 'materia',
+    mediatesBetween: 'IA e internet',
+    coincidesWith: 'cuerpo y universo',
   },
 ];

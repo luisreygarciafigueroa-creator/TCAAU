@@ -6,6 +6,7 @@ import {
   buildDirectedCandidates,
   buildMirrorPairs,
   buildNodes,
+  buildReproducibleInventoryPayload,
   computeCanonicalManifestDigest,
   DIAGRAM_2X4_CELLS,
   evaluateCreationRule,
@@ -109,4 +110,13 @@ test('§11.3 — Huella SHA-256 determinista del inventario canónico', async ()
   const h2 = await computeCanonicalManifestDigest();
   assert.equal(h1.length, 64);
   assert.equal(h1, h2);
+});
+
+test('I6 & P3 — Exportación reproducible del núcleo conserva conteos y huella', async () => {
+  const payload = await buildReproducibleInventoryPayload();
+  assert.equal(payload.summary.totalNodes, 78);
+  assert.equal(payload.summary.totalCandidates, 390);
+  assert.equal(payload.mirrorPairs.length, 39);
+  assert.equal(payload.candidates.length, 390);
+  assert.equal(payload.sha256, await computeCanonicalManifestDigest());
 });

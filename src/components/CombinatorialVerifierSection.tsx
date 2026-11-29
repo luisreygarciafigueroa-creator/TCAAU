@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
-import { CheckCircle2, ShieldAlert } from 'lucide-react';
+import { CheckCircle2, Download, ShieldAlert } from 'lucide-react';
 import {
   buildDirectedCandidates,
   buildMirrorPairs,
   buildNodes,
+  buildReproducibleInventoryPayload,
   computeCanonicalManifestDigest,
   evaluateCreationRule,
   runInvarianceAudit,
@@ -66,7 +67,7 @@ export function CombinatorialVerifierSection({
     <section id="nucleo" className="border-b border-stone-200 bg-[#FBF9F5]">
       <div className="max-w-[1200px] mx-auto px-6 py-16 space-y-12">
         <div className="space-y-2 max-w-2xl">
-          <p className="text-xs font-medium tracking-wider uppercase text-[#8C6A1C]">
+          <p className="text-xs font-medium tracking-wide text-[#8C6A1C]">
             Sección 3 · §11.2 a §11.4 · Núcleo combinatorio y criterio de clausura
           </p>
           <h2 className="font-serif text-3xl font-semibold text-[#163832]">
@@ -248,10 +249,33 @@ export function CombinatorialVerifierSection({
             </div>
 
             <div className="space-y-3 text-xs">
-              <div className="bg-[#FBF9F5] border border-stone-200 rounded p-3.5 space-y-1">
-                <p className="font-semibold text-stone-900">
-                  (i) Trazabilidad verificable (MANIFEST.sha256)
-                </p>
+              <div className="bg-[#FBF9F5] border border-stone-200 rounded p-3.5 space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="font-semibold text-stone-900">
+                    (i) Trazabilidad verificable (MANIFEST.sha256)
+                  </p>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      const payload = await buildReproducibleInventoryPayload();
+                      const blob = new Blob([JSON.stringify(payload, null, 2)], {
+                        type: 'application/json',
+                      });
+                      const url = URL.createObjectURL(blob);
+                      const a = document.createElement('a');
+                      a.href = url;
+                      a.download = 'tcaau_core_enumeracion_v1.10.0.json';
+                      document.body.appendChild(a);
+                      a.click();
+                      a.remove();
+                      URL.revokeObjectURL(url);
+                    }}
+                    className="inline-flex items-center gap-1 text-[11px] font-medium text-[#163832] underline underline-offset-4 hover:text-[#1E4A42] cursor-pointer whitespace-nowrap"
+                  >
+                    <Download className="w-3 h-3 shrink-0" />
+                    Exportar JSON (I6 · P3)
+                  </button>
+                </div>
                 <p className="font-mono text-[11px] text-[#163832] break-all">
                   {manifestDigest}
                 </p>

@@ -1,10 +1,12 @@
 import { useMemo, useState } from 'react';
 import { Download, RotateCcw } from 'lucide-react';
 import {
+  actVerOnConfig,
   applyGroupAction,
   CONFIG_COORDS,
   DIAGRAM_2X4_CELLS,
   verifyDiagram2x4Invariants,
+  verifyVerEquivariance,
   type ConfigId,
   type GeneratorName,
   type TesseractCell,
@@ -67,7 +69,9 @@ export function TesseractDiagramSection() {
   const [view, setView] = useState<DiagramView>('interactivo');
   const [selectedCellId, setSelectedCellId] = useState<string>('arriba-1');
   const [activeGenerator, setActiveGenerator] = useState<GeneratorName>('e');
-  const [imageError, setImageError] = useState(false);
+  const [verSide, setVerSide] = useState<'polo-actual' | 'polo-opuesto'>('polo-actual');
+  const [hipercuboError, setHipercuboError] = useState(false);
+  const [figura2Error, setFigura2Error] = useState(false);
 
   const invariants = useMemo(() => verifyDiagram2x4Invariants(), []);
 
@@ -84,6 +88,15 @@ export function TesseractDiagramSection() {
   const antipodalConfig: ConfigId = useMemo(
     () => applyGroupAction(currentConfig, 'στρ'),
     [currentConfig]
+  );
+
+  const verResult = useMemo(
+    () => actVerOnConfig(currentConfig, verSide),
+    [currentConfig, verSide]
+  );
+  const verEquivariant = useMemo(
+    () => verifyVerEquivariance(activeGenerator),
+    [activeGenerator]
   );
 
   const coords = CONFIG_COORDS[currentConfig];
@@ -130,7 +143,7 @@ export function TesseractDiagramSection() {
       <div className="max-w-[1200px] mx-auto px-6 py-16 space-y-10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <p className="text-xs font-medium tracking-wider uppercase text-[#8C6A1C]">
+            <p className="text-xs font-medium tracking-wide text-[#8C6A1C]">
               Sección 9 · §7.6.5 · Restitución del 28 de noviembre de 2026 (16:57 · Figura 2)
             </p>
             <h2 className="font-serif text-3xl font-semibold text-[#163832]">
@@ -282,6 +295,48 @@ export function TesseractDiagramSection() {
                   </div>
                 </div>
 
+                <div className="bg-[#FBF9F5] border border-stone-200 rounded p-4 space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-[#163832]">
+                      Acto Ver (D12) sobre {currentConfig}
+                    </span>
+                    <div className="inline-flex items-center gap-1 p-0.5 bg-stone-100 rounded border border-stone-200">
+                      <button
+                        type="button"
+                        onClick={() => setVerSide('polo-actual')}
+                        className={`px-2.5 py-1 text-[11px] font-medium rounded cursor-pointer whitespace-nowrap ${
+                          verSide === 'polo-actual'
+                            ? 'bg-white text-[#163832] shadow-sm'
+                            : 'text-stone-600'
+                        }`}
+                      >
+                        Polo actual
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setVerSide('polo-opuesto')}
+                        className={`px-2.5 py-1 text-[11px] font-medium rounded cursor-pointer whitespace-nowrap ${
+                          verSide === 'polo-opuesto'
+                            ? 'bg-white text-[#163832] shadow-sm'
+                            : 'text-stone-600'
+                        }`}
+                      >
+                        Polo opuesto (σ)
+                      </button>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                    <span className="text-stone-800">
+                      Ver({currentConfig}) = {verResult.hexLabel} · polo: {verResult.pole}
+                    </span>
+                    <span className="text-[#163832] font-semibold">
+                      {verEquivariant
+                        ? `Conmuta con ${activeGenerator}`
+                        : 'Falla equivariancia'}
+                    </span>
+                  </div>
+                </div>
+
                 <p className="text-xs leading-relaxed text-stone-600">
                   La celda de la fila opuesta ({selectedCell.mirrorCellId.replace('-', ' ')}) es
                   el inverso exacto columna a columna. El bucle se registra solo como forma del
@@ -362,12 +417,12 @@ export function TesseractDiagramSection() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <figure className="space-y-3">
                 <div className="bg-[#F7F4EE] border border-stone-200 rounded p-3">
-                  {!imageError ? (
+                  {!hipercuboError ? (
                     <img
                       src={DOCUMENT_META.hipercuboImageUrl}
                       alt="Lámina del hipercubo en retícula 2×4 sin etiquetas de mediador"
                       referrerPolicy="no-referrer"
-                      onError={() => setImageError(true)}
+                      onError={() => setHipercuboError(true)}
                       className="w-full rounded border border-stone-200 block"
                     />
                   ) : (
@@ -386,12 +441,12 @@ export function TesseractDiagramSection() {
 
               <figure className="space-y-3">
                 <div className="bg-[#F7F4EE] border border-stone-200 rounded p-3">
-                  {!imageError ? (
+                  {!figura2Error ? (
                     <img
                       src={DOCUMENT_META.figura2ImageUrl}
                       alt="Figura 2 restituida del diagrama del teseracto en retícula 2×4 del 28 de noviembre de 2026 (16:57)"
                       referrerPolicy="no-referrer"
-                      onError={() => setImageError(true)}
+                      onError={() => setFigura2Error(true)}
                       className="w-full rounded border border-stone-200 block"
                     />
                   ) : (
@@ -409,11 +464,33 @@ export function TesseractDiagramSection() {
               </figure>
             </div>
 
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-[#FBF9F5] border border-stone-200 rounded p-4 text-xs">
+              <div className="space-y-1">
+                <p className="font-semibold text-[#163832]">
+                  Figura 2 vigente · 28 nov 2026 (16:57)
+                </p>
+                <p className="text-stone-600 leading-relaxed">
+                  Juegos en damero (arriba: directo, inverso, inverso, directo; abajo: inverso,
+                  directo, directo, inverso). Inversión vertical exacta columna a columna y 4
+                  apariciones fijas por flecha con una sola identidad.
+                </p>
+              </div>
+              <div className="space-y-1">
+                <p className="font-semibold text-stone-800">
+                  Figura 3 archivada · 28 nov 2026 (21:17, p. 15)
+                </p>
+                <p className="text-stone-600 leading-relaxed">
+                  Fue Figura 2 brevemente: usaba damero completo por columnas (5, 3, 4 y 4
+                  apariciones por flecha) e identidad fijada por la leyenda de cada celda.
+                </p>
+              </div>
+            </div>
+
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-stone-200">
               <p className="text-xs text-stone-600 leading-relaxed max-w-3xl">
-                Ambas láminas corresponden a la geometría canónica de las 16:57: arriba, directo,
-                inverso, inverso, directo; abajo, inverso, directo, directo, inverso, con una única
-                identidad fija por flecha.
+                Ambas láminas corresponden a la geometría canónica de las 16:57: 16 transiciones sin
+                etiquetas T ni de individualidad/totalidad, que permanecen implícitas en el
+                anidamiento (§7.6.5).
               </p>
               <a
                 href={DOCUMENT_META.pdfUrl}

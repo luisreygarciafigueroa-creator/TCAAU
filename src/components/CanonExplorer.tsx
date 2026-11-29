@@ -25,7 +25,7 @@ export function CanonExplorer() {
       <div className="max-w-[1200px] mx-auto px-6 py-16 space-y-12">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <p className="text-xs font-medium tracking-wider uppercase text-[#8C6A1C]">
+            <p className="text-xs font-medium tracking-wide text-[#8C6A1C]">
               Secciones 2, 4, 5, 6, 7 y 10 · Canon único en dos estratos
             </p>
             <h2 className="font-serif text-3xl font-semibold text-[#163832]">
@@ -76,7 +76,15 @@ export function CanonExplorer() {
                   <span className="font-mono font-semibold text-[#163832]">{item.code}</span>
                   <span>
                     {item.stratum === 'nucleo' ? 'Núcleo canónico' : 'Canon ampliado'} ·{' '}
-                    {item.category}
+                    {item.category === 'axioma'
+                      ? 'Axioma'
+                      : item.category === 'definicion'
+                        ? 'Definición'
+                        : item.category === 'proposicion'
+                          ? 'Proposición'
+                          : item.category === 'corolario'
+                            ? 'Corolario'
+                            : 'Proposición canónica'}
                   </span>
                 </div>
                 <h3 className="font-serif text-lg font-semibold text-stone-900">{item.title}</h3>
@@ -286,6 +294,61 @@ export function CanonExplorer() {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+
+        {/* §8 / D13 — Colmena anidada y equivalencia hexágono–celda (p. 12) */}
+        <div className="bg-white border border-stone-200 rounded-md p-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-5 flex flex-col items-center">
+            <svg
+              viewBox="0 0 240 200"
+              className="w-56 h-48"
+              role="img"
+              aria-label="Esquema de hexágonos anidados: hexágono, colmena teórica y hexágono"
+            >
+              <polygon
+                points="120,12 204,56 204,144 120,188 36,144 36,56"
+                fill="none"
+                stroke="#163832"
+                strokeWidth="2.5"
+              />
+              <polygon
+                points="120,38 178,69 178,131 120,162 62,131 62,69"
+                fill="none"
+                stroke="#8C6A1C"
+                strokeWidth="2"
+              />
+              <polygon
+                points="120,66 150,82 150,118 120,134 90,118 90,82"
+                fill="#F3EFE6"
+                stroke="#292524"
+                strokeWidth="1.75"
+              />
+              <text x="120" y="104" textAnchor="middle" fontSize="11" className="font-mono" fill="#163832">
+                Hex(Tᵢ)
+              </text>
+            </svg>
+            <p className="text-xs text-stone-700 font-medium mt-1">
+              Hexágono → colmena teórica → hexágono
+            </p>
+            <p className="text-[11px] text-stone-500">
+              Anidamiento = re-indexación, no jerarquía (p. 12)
+            </p>
+          </div>
+
+          <div className="lg:col-span-7 space-y-3">
+            <p className="text-xs font-medium tracking-wide text-[#8C6A1C]">
+              Sección 8 · D13 y R6–R7 · Sin exterior al panal
+            </p>
+            <h3 className="font-serif text-xl font-semibold text-[#163832]">
+              Equivalencia hexágono–celda: Hex(Tᵢ) := Tᵢ vista desde dentro
+            </h3>
+            <p className="text-sm leading-relaxed text-stone-700">
+              El esquema no representa tres niveles de realidad ni una jerarquía de meta-sistemas
+              (prohibida por C17). Representa una sola operación leída tres veces: contener. Todo
+              enunciado cosmológico sobre hexágonos tiene traducción formal inmediata a las ocho
+              celdas del torsor, y «salir» de un hexágono es re-indexarlo por un elemento de (Z₂)³.
+            </p>
           </div>
         </div>
 

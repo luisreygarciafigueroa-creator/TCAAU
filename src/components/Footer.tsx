@@ -17,7 +17,7 @@ export function Footer() {
         </div>
 
         <div className="md:col-span-3 space-y-2">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-stone-300">
+          <h3 className="text-xs font-semibold tracking-wide text-stone-300">
             Secciones del corpus
           </h3>
           <ul className="space-y-1.5 text-sm text-stone-200">
@@ -50,7 +50,7 @@ export function Footer() {
         </div>
 
         <div className="md:col-span-3 space-y-3">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-stone-300">
+          <h3 className="text-xs font-semibold tracking-wide text-stone-300">
             Especificación del sitio
           </h3>
           <p className="text-xs text-stone-300 leading-relaxed">

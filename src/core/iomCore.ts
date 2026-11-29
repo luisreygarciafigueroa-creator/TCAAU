@@ -768,3 +768,42 @@ export async function computeCanonicalManifestDigest(): Promise<string> {
   const { createHash } = await import('node:crypto');
   return createHash('sha256').update(payload).digest('hex');
 }
+
+export interface ReproducibleInventoryPayload {
+  specVersion: string;
+  schemaVersion: string;
+  sha256: string;
+  summary: InventorySummary;
+  groupActionG: Record<ConfigId, Coord3>;
+  mirrorPairs: { id: string; a: string; b: string; triad: number; kind: 'lateral' | 'centro' }[];
+  candidates: { id: string; source: string; target: string; relation: RelationType }[];
+}
+
+export async function buildReproducibleInventoryPayload(): Promise<ReproducibleInventoryPayload> {
+  const nodes = buildNodes();
+  const candidates = buildDirectedCandidates(nodes);
+  const pairs = buildMirrorPairs(nodes);
+  const summary = summarizeInventory(nodes, candidates, pairs);
+  const sha256 = await computeCanonicalManifestDigest();
+
+  return {
+    specVersion: 'IOM v1.10.0',
+    schemaVersion: '1.1.0',
+    sha256,
+    summary,
+    groupActionG: CONFIG_COORDS,
+    mirrorPairs: pairs.map((p) => ({
+      id: p.id,
+      a: p.a.id,
+      b: p.b.id,
+      triad: p.triad,
+      kind: p.kind,
+    })),
+    candidates: candidates.map((c) => ({
+      id: c.id,
+      source: c.source.id,
+      target: c.target.id,
+      relation: c.relation,
+    })),
+  };
+}

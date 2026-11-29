@@ -12,7 +12,7 @@ export function HeroSection() {
       <div className="max-w-[1200px] mx-auto px-6 py-14 lg:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-7 space-y-6">
-            <p className="text-xs font-medium tracking-wider text-[#8C6A1C] uppercase">
+            <p className="text-xs font-medium tracking-wide text-[#8C6A1C]">
               Luis Rey García Figueroa · {DOCUMENT_META.specVersion}
             </p>
 

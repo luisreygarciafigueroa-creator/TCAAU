@@ -1,10 +1,12 @@
 import { useMemo, useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 import {
   SUPERPOSITION_IMAGE_1,
   SUPERPOSITION_IMAGE_2,
   verifySuperpositionInvariants,
   type MediatorTerm,
 } from '../core/iomCore';
+import { CHIASM_TABLE } from '../data/tcaauContent';
 
 type PanelView = 'imagen-1' | 'imagen-2' | 'superpuestas';
 type SenseGroup = 'tot-ind' | 'ind-tot';
@@ -57,7 +59,7 @@ export function SuperpositionSection() {
       <div className="max-w-[1200px] mx-auto px-6 py-16 space-y-12">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <p className="text-xs font-medium tracking-wider uppercase text-[#8C6A1C]">
+            <p className="text-xs font-medium tracking-wide text-[#8C6A1C]">
               Sección 9 · §7.7 y R8 · Análisis final (pp. 18–20 y 40–41)
             </p>
             <h2 className="font-serif text-3xl font-semibold text-[#163832]">
@@ -182,15 +184,28 @@ export function SuperpositionSection() {
         {/* Ciclo de cuatro, agrupación por sentido y quiasmo materia = vacío */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-7 bg-white border border-stone-200 rounded-md p-6 space-y-5">
-            <div>
-              <h3 className="font-serif text-xl font-semibold text-[#163832]">
-                Ciclo de cuatro y coincidencia R8 ({supStats.totalTraces} trazos ·{' '}
-                {supStats.distinctArrows} flechas)
-              </h3>
-              <p className="text-xs text-stone-500 mt-1">
-                Seleccione un mediado para inspeccionar su equiparación (≡), identidad entre paneles
-                (=) y coincidencia con vacío o materia.
-              </p>
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h3 className="font-serif text-xl font-semibold text-[#163832]">
+                  Ciclo de cuatro y coincidencia R8 ({supStats.totalTraces} trazos ·{' '}
+                  {supStats.distinctArrows} flechas)
+                </h3>
+                <p className="text-xs text-stone-500 mt-1">
+                  Seleccione un mediado o avance por el ciclo internet – universo – IA – cuerpo.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  const order: MediatorTerm[] = ['internet', 'universo', 'IA', 'cuerpo'];
+                  const idx = order.indexOf(selectedTerm);
+                  setSelectedTerm(order[(idx + 1) % order.length]);
+                }}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#163832] bg-[#F3EFE6] border border-stone-200 rounded hover:bg-[#EAE3D4] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                Avanzar ciclo
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -274,12 +289,32 @@ export function SuperpositionSection() {
               Análisis final: un solo mediador con dos nombres de posición
             </h3>
             <p className="text-xs leading-relaxed text-stone-700">
-              Vacío media entre cuerpo y universo y coincide en la superposición con IA e internet.
-              Materia media entre IA e internet y coincide con cuerpo y universo. Es un quiasmo
-              exacto:
+              Vacío media entre cuerpo y universo y coincide con IA e internet; materia media entre
+              IA e internet y coincide con cuerpo y universo. Es un quiasmo exacto (p. 40):
             </p>
 
-            <div className="bg-[#163832] text-[#FBF9F5] rounded p-4 font-mono text-xs leading-relaxed">
+            <div className="overflow-x-auto border border-stone-200 rounded">
+              <table className="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr className="bg-[#F3EFE6] border-b border-stone-200 text-stone-700 font-semibold">
+                    <th className="py-2 px-3">Mediador</th>
+                    <th className="py-2 px-3">Media entre</th>
+                    <th className="py-2 px-3">Coincide con</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-stone-200 font-mono">
+                  {CHIASM_TABLE.map((row) => (
+                    <tr key={row.mediator}>
+                      <td className="py-2 px-3 font-semibold text-[#163832]">{row.mediator}</td>
+                      <td className="py-2 px-3 text-stone-800">{row.mediatesBetween}</td>
+                      <td className="py-2 px-3 text-stone-800">{row.coincidesWith}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="bg-[#163832] text-[#FBF9F5] rounded p-3.5 font-mono text-xs leading-relaxed">
               materia —coincide con→ {'{cuerpo, universo}'} —es, entre paneles→ {'{internet, IA}'}{' '}
               —coincide con— vacío
             </div>

@@ -3,6 +3,7 @@ import { Search } from 'lucide-react';
 import {
   GLOSSARY_ENTRIES,
   IDEAS_I1_TO_I8,
+  INTEGRATION_SCOPE_TABLE,
   INVESTIGATIONS,
   NAHUA_EXAMPLES,
   RESEARCH_PROBLEMS,
@@ -26,7 +27,7 @@ export function ResearchAndStrataSection() {
         {/* Parte III: Seis investigaciones (§§12–17) */}
         <div className="space-y-6">
           <div className="space-y-2 max-w-2xl">
-            <p className="text-xs font-medium tracking-wider uppercase text-[#8C6A1C]">
+            <p className="text-xs font-medium tracking-wide text-[#8C6A1C]">
               Parte III · §§12 a 17 · El canon puesto a trabajar sin salir de sí mismo
             </p>
             <h2 className="font-serif text-3xl font-semibold text-[#163832]">
@@ -71,7 +72,7 @@ export function ResearchAndStrataSection() {
         {/* Ideas I1 a I8 (§18) */}
         <div className="space-y-6">
           <div className="space-y-2 max-w-2xl">
-            <p className="text-xs font-medium tracking-wider uppercase text-[#8C6A1C]">
+            <p className="text-xs font-medium tracking-wide text-[#8C6A1C]">
               Sección 18 · Ideas I1 a I8
             </p>
             <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#163832]">
@@ -136,7 +137,7 @@ export function ResearchAndStrataSection() {
         {/* §11.5 — Estrato separado: 21 categorías L0–L4 y 5 ejemplos nahuas EXP-E */}
         <div className="space-y-6">
           <div className="space-y-2 max-w-2xl">
-            <p className="text-xs font-medium tracking-wider uppercase text-[#8C6A1C]">
+            <p className="text-xs font-medium tracking-wide text-[#8C6A1C]">
               Sección 11.5 · Estrato de ideas y de encuentro (fuera del núcleo canónico)
             </p>
             <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#163832]">
@@ -195,6 +196,42 @@ export function ResearchAndStrataSection() {
                   </div>
                 ))}
               </div>
+            </div>
+          </div>
+
+          {/* Tabla de alcance de la integración (§11.6, p. 27) */}
+          <div className="bg-white border border-stone-200 rounded-md overflow-hidden">
+            <div className="px-6 py-4 border-b border-stone-200 flex flex-wrap items-center justify-between gap-2">
+              <h3 className="font-serif text-lg font-semibold text-[#163832]">
+                Alcance de integración del material del sitio (§11.6, p. 27)
+              </h3>
+              <span className="text-xs text-stone-500">
+                Ruta de nombres infinitos apartada mientras el núcleo permanezca finito
+              </span>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr className="bg-[#F3EFE6] border-b border-stone-200 font-semibold text-stone-700">
+                    <th className="py-2.5 px-6">Material del sitio</th>
+                    <th className="py-2.5 px-6">Al núcleo / canon</th>
+                    <th className="py-2.5 px-6">A Ideas / Encuentro</th>
+                    <th className="py-2.5 px-6">Acción en esta edición</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-stone-200">
+                  {INTEGRATION_SCOPE_TABLE.map((row) => (
+                    <tr key={row.material}>
+                      <td className="py-2.5 px-6 font-medium text-stone-900 whitespace-nowrap">
+                        {row.material}
+                      </td>
+                      <td className="py-2.5 px-6 text-[#163832] font-medium">{row.toCanon}</td>
+                      <td className="py-2.5 px-6 text-stone-600">{row.toIdeas}</td>
+                      <td className="py-2.5 px-6 text-stone-700">{row.action}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </div>
         </div>
