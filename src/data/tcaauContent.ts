@@ -109,7 +109,8 @@ export const DOCUMENT_META = {
   pdfSizeLabel: '1,53 MB',
   hipercuboImageUrl: '/assets/aistudio/Hipercubo_be164766.jpg',
   figura2ImageUrl: '/assets/aistudio/LR_e59ef9ae.jpg',
-  figura3ImageUrl: '/assets/aistudio/Figura_3___imagen_del_28_de_noviembre__21_17_647c514b.jpg',
+  figura3ImageUrl:
+    '/assets/aistudio/Figura_3___imagen_del_28_de_noviembre__21_17__1__647c514b.jpg',
 };
 
 export const CONSTITUTION_CHAIN = [

@@ -415,7 +415,7 @@ export function TesseractDiagramSection() {
 
         {view === 'original' && (
           <div className="bg-white border border-stone-200 rounded-md p-6 space-y-6">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <figure className="space-y-3">
                 <div className="bg-[#F7F4EE] border border-stone-200 rounded p-3">
                   {!hipercuboError ? (
@@ -433,10 +433,14 @@ export function TesseractDiagramSection() {
                     </div>
                   )}
                 </div>
-                <figcaption className="text-xs font-serif italic text-stone-600 leading-relaxed">
-                  Lámina estructural del hipercubo (sin rótulos nominales). Muestra las ocho celdas
-                  en damero entre real/virtual y materia/vacío con sus cubos, flechas rectas y
-                  bucles horarios/antihorarios puros.
+                <figcaption className="space-y-1">
+                  <p className="text-xs font-semibold text-stone-800">
+                    Lámina estructural del hipercubo (sin rótulos nominales)
+                  </p>
+                  <p className="text-xs font-serif italic text-stone-600 leading-relaxed">
+                    Muestra las ocho celdas en damero entre real/virtual y materia/vacío con sus
+                    cubos, flechas rectas y bucles horarios/antihorarios puros.
+                  </p>
                 </figcaption>
               </figure>
 
@@ -457,38 +461,36 @@ export function TesseractDiagramSection() {
                     </div>
                   )}
                 </div>
-                <figcaption className="text-xs font-serif italic text-stone-600 leading-relaxed">
-                  Figura 2 restituida — 28 de noviembre de 2026 (16:57). Misma retícula con los
-                  cuatro mediadores asignados (cuerpo ↔ universo e IA ↔ internet); sustituye como
-                  canónica a la imagen de las 21:17 (reproducida como Figura 3 en la p. 15 del PDF).
+                <figcaption className="space-y-1">
+                  <p className="text-xs font-semibold text-[#163832]">
+                    Figura 2 vigente · 28 nov 2026 (16:57)
+                  </p>
+                  <p className="text-xs font-serif italic text-stone-600 leading-relaxed">
+                    Juegos en damero (arriba: directo, inverso, inverso, directo; abajo: inverso,
+                    directo, directo, inverso). Inversión vertical exacta columna a columna y 4
+                    apariciones fijas por flecha con una sola identidad (cuerpo ↔ universo e IA ↔
+                    internet).
+                  </p>
                 </figcaption>
               </figure>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start bg-[#FBF9F5] border border-stone-200 rounded p-4 sm:p-5 text-xs">
-              <div className="lg:col-span-5 space-y-4">
-                <div className="space-y-1.5 bg-white border border-stone-200 rounded p-4">
-                  <p className="font-semibold text-[#163832]">
-                    Figura 2 vigente · 28 nov 2026 (16:57)
-                  </p>
-                  <p className="text-stone-600 leading-relaxed">
-                    Juegos en damero (arriba: directo, inverso, inverso, directo; abajo: inverso,
-                    directo, directo, inverso). Inversión vertical exacta columna a columna y 4
-                    apariciones fijas por flecha con una sola identidad.
-                  </p>
-                </div>
-                <div className="space-y-1.5 bg-white border border-stone-200 rounded p-4">
-                  <p className="font-semibold text-stone-800">
-                    Figura 3 archivada · 28 nov 2026 (21:17, p. 15)
-                  </p>
-                  <p className="text-stone-600 leading-relaxed">
-                    Fue Figura 2 brevemente: usaba damero completo por columnas (5, 3, 4 y 4
-                    apariciones por flecha) e identidad fijada por la leyenda de cada celda.
-                  </p>
-                </div>
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center bg-[#FBF9F5] border border-stone-200 rounded p-4 sm:p-5 text-xs">
+              <div className="md:col-span-5 space-y-2 bg-white border border-stone-200 rounded p-4">
+                <p className="font-semibold text-stone-800">
+                  Figura 3 archivada · 28 nov 2026 (21:17, p. 15)
+                </p>
+                <p className="text-stone-600 leading-relaxed">
+                  Fue Figura 2 brevemente: usaba damero completo por columnas (5, 3, 4 y 4
+                  apariciones por flecha) e identidad fijada por la leyenda de cada celda.
+                </p>
+                <p className="text-stone-500 leading-relaxed pt-1 border-t border-stone-100">
+                  Reproducida en la página 15 del PDF como referencia histórica frente a la
+                  geometría restituida de las 16:57.
+                </p>
               </div>
 
-              <figure className="lg:col-span-7 space-y-2.5">
+              <figure className="md:col-span-7 space-y-2">
                 <div className="bg-[#F7F4EE] border border-stone-200 rounded p-3">
                   {!figura3Error ? (
                     <img
@@ -506,8 +508,7 @@ export function TesseractDiagramSection() {
                   )}
                 </div>
                 <figcaption className="text-xs font-serif italic text-stone-600 leading-relaxed">
-                  Figura 3 archivada — 28 de noviembre de 2026 (21:17, p. 15 del PDF). Reproducida
-                  como referencia histórica frente a la geometría restituida de las 16:57.
+                  Figura 3 archivada — 28 de noviembre de 2026 (21:17, p. 15 del PDF).
                 </figcaption>
               </figure>
             </div>
