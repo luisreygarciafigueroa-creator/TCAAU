@@ -18,7 +18,7 @@ export function Header({ onVerifyCore }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 bg-[#FBF9F5]/95 backdrop-blur-sm border-b border-stone-200/80">
-      <div className="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
+      <div className="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between gap-4">
         <a
           href="#inicio"
           className="font-serif text-xl font-semibold tracking-tight text-[#163832] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#163832]"
@@ -26,7 +26,7 @@ export function Header({ onVerifyCore }: HeaderProps) {
           IOM Studio
         </a>
 
-        <nav aria-label="Navegación principal" className="hidden md:flex items-center gap-7">
+        <nav aria-label="Navegación principal" className="hidden md:flex items-center gap-5">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
