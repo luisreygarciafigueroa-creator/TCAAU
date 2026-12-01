@@ -11,11 +11,14 @@ import {
   DIAGRAM_2X4_CELLS,
   evaluateCreationRule,
   findConnectingElement,
+  MIXED_TESSERACT_CELLS,
   runInvarianceAudit,
   summarizeInventory,
+  TWO_LINES_CELLS,
   verifyDiagram2x4Invariants,
   verifyGroupProperties,
   verifySuperpositionInvariants,
+  verifyTwoLinesInvariants,
   verifyVerEquivariance,
   type GeneratorName,
 } from './iomCore';
@@ -88,7 +91,20 @@ test('§11.4 — Invariancia conserva 390/390 y el control negativo cae a 389/39
   assert.equal(failAudit.passed, false);
 });
 
-test('§7.6.5 — Diagrama 2×4 (28 nov 2026): 8 celdas, 16 transiciones, 4 apariciones fijas e inversión vertical', () => {
+test('§7.6 & Fig. 2 (1 dic 2026) — Diagrama de las dos líneas: 16 celdas, 32 líneas, reflejo y espejo', () => {
+  assert.equal(TWO_LINES_CELLS.length, 16);
+  assert.equal(MIXED_TESSERACT_CELLS.length, 8);
+  const twoLines = verifyTwoLinesInvariants();
+  assert.equal(twoLines.totalLines, 32);
+  assert.equal(twoLines.continuas, 8);
+  assert.equal(twoLines.punteadas, 8);
+  assert.equal(twoLines.allLabels4Times2And2, true);
+  assert.equal(twoLines.reflejoValid, true);
+  assert.equal(twoLines.espejoValid, true);
+  assert.equal(twoLines.compuestaValid, true);
+});
+
+test('§7.6.5 & Fig. 3 — Diagrama 2×4 (28 nov 2026): 8 celdas, 16 transiciones, 4 apariciones fijas e inversión vertical', () => {
   assert.equal(DIAGRAM_2X4_CELLS.length, 8);
   const inv = verifyDiagram2x4Invariants();
   assert.equal(inv.totalTransitions, 16);

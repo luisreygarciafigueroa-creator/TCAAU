@@ -28,7 +28,7 @@ export function Footer() {
             </li>
             <li>
               <a href="#teseracto" className="hover:underline">
-                Diagrama 2×4 y Grupo G
+                Diagrama de las dos líneas, Fig. 3 y G
               </a>
             </li>
             <li>

@@ -7,7 +7,7 @@
  * - Acción explícita del grupo G ≅ (Z₂)³ sobre {T1..T8} (§11.1)
  * - Acto Ver equivariante e idempotente (D12) y equivalencia hexágono–celda (D13)
  * - Auditoría de invariancia (390/390) y control negativo (389/390) (§11.4)
- * - Proyección canónica 2×4 del 28 de noviembre de 2026 (§7.6.5) y superposición 2×2 (§7.7, R8)
+ * - Proyección canónica: Diagrama de las dos líneas (1 dic 2026, Fig. 2), Teseracto 2×4 (Fig. 3) y superposición 2×2 (§7.7, R8)
  */
 
 export type Phase = 'evolución' | 'involución';
@@ -807,3 +807,370 @@ export async function buildReproducibleInventoryPayload(): Promise<ReproducibleI
     })),
   };
 }
+
+/**
+ * §7.6 & Figura 2 (1 de diciembre de 2026, pp. 13–14) — Diagrama de las dos líneas:
+ * 16 celdas en 4 bloques de 2×2, recta + bucle, reflejo y espejo.
+ */
+export type TwoLinesStyle = 'continua' | 'punteada';
+export type TwoLinesLabel = MediatorTerm | DomainLabel;
+export type TwoLinesBlock =
+  | 'Superior izquierdo'
+  | 'Superior derecho'
+  | 'Inferior izquierdo'
+  | 'Inferior derecho';
+
+export interface TwoLinesCell {
+  id: number; // 1..16
+  row: 1 | 2 | 3 | 4;
+  col: 1 | 2 | 3 | 4;
+  block: TwoLinesBlock;
+  forma: 'forma 1' | 'forma 2';
+  estilo: TwoLinesStyle;
+  recta: { dir: '→' | '←'; label: TwoLinesLabel };
+  bucle: { dir: '↻' | '↺'; label: TwoLinesLabel };
+  reflejoId: number;
+  espejoId: number;
+  compuestaId: number;
+  mixedCell: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H';
+}
+
+export const REFLEJO_PAIRING: Record<TwoLinesLabel, TwoLinesLabel> = {
+  universo: 'real',
+  real: 'universo',
+  cuerpo: 'materia',
+  materia: 'cuerpo',
+  internet: 'vacío',
+  vacío: 'internet',
+  IA: 'virtual',
+  virtual: 'IA',
+};
+
+export const TWO_LINES_CELLS: readonly TwoLinesCell[] = [
+  {
+    id: 1,
+    row: 1,
+    col: 1,
+    block: 'Superior izquierdo',
+    forma: 'forma 2',
+    estilo: 'continua',
+    recta: { dir: '→', label: 'universo' },
+    bucle: { dir: '↻', label: 'cuerpo' },
+    reflejoId: 4,
+    espejoId: 13,
+    compuestaId: 16,
+    mixedCell: 'A',
+  },
+  {
+    id: 2,
+    row: 1,
+    col: 2,
+    block: 'Superior izquierdo',
+    forma: 'forma 2',
+    estilo: 'punteada',
+    recta: { dir: '→', label: 'internet' },
+    bucle: { dir: '↻', label: 'IA' },
+    reflejoId: 3,
+    espejoId: 14,
+    compuestaId: 15,
+    mixedCell: 'A',
+  },
+  {
+    id: 3,
+    row: 1,
+    col: 3,
+    block: 'Superior derecho',
+    forma: 'forma 1',
+    estilo: 'punteada',
+    recta: { dir: '→', label: 'vacío' },
+    bucle: { dir: '↻', label: 'virtual' },
+    reflejoId: 2,
+    espejoId: 15,
+    compuestaId: 14,
+    mixedCell: 'C',
+  },
+  {
+    id: 4,
+    row: 1,
+    col: 4,
+    block: 'Superior derecho',
+    forma: 'forma 1',
+    estilo: 'continua',
+    recta: { dir: '→', label: 'real' },
+    bucle: { dir: '↻', label: 'materia' },
+    reflejoId: 1,
+    espejoId: 16,
+    compuestaId: 13,
+    mixedCell: 'C',
+  },
+  {
+    id: 5,
+    row: 2,
+    col: 1,
+    block: 'Superior izquierdo',
+    forma: 'forma 2',
+    estilo: 'continua',
+    recta: { dir: '←', label: 'cuerpo' },
+    bucle: { dir: '↺', label: 'universo' },
+    reflejoId: 8,
+    espejoId: 9,
+    compuestaId: 12,
+    mixedCell: 'B',
+  },
+  {
+    id: 6,
+    row: 2,
+    col: 2,
+    block: 'Superior izquierdo',
+    forma: 'forma 2',
+    estilo: 'punteada',
+    recta: { dir: '←', label: 'IA' },
+    bucle: { dir: '↺', label: 'internet' },
+    reflejoId: 7,
+    espejoId: 10,
+    compuestaId: 11,
+    mixedCell: 'B',
+  },
+  {
+    id: 7,
+    row: 2,
+    col: 3,
+    block: 'Superior derecho',
+    forma: 'forma 1',
+    estilo: 'punteada',
+    recta: { dir: '←', label: 'virtual' },
+    bucle: { dir: '↺', label: 'vacío' },
+    reflejoId: 6,
+    espejoId: 11,
+    compuestaId: 10,
+    mixedCell: 'D',
+  },
+  {
+    id: 8,
+    row: 2,
+    col: 4,
+    block: 'Superior derecho',
+    forma: 'forma 1',
+    estilo: 'continua',
+    recta: { dir: '←', label: 'materia' },
+    bucle: { dir: '↺', label: 'real' },
+    reflejoId: 5,
+    espejoId: 12,
+    compuestaId: 9,
+    mixedCell: 'D',
+  },
+  {
+    id: 9,
+    row: 3,
+    col: 1,
+    block: 'Inferior izquierdo',
+    forma: 'forma 1',
+    estilo: 'continua',
+    recta: { dir: '→', label: 'materia' },
+    bucle: { dir: '↻', label: 'real' },
+    reflejoId: 12,
+    espejoId: 5,
+    compuestaId: 8,
+    mixedCell: 'E',
+  },
+  {
+    id: 10,
+    row: 3,
+    col: 2,
+    block: 'Inferior izquierdo',
+    forma: 'forma 1',
+    estilo: 'punteada',
+    recta: { dir: '→', label: 'virtual' },
+    bucle: { dir: '↻', label: 'vacío' },
+    reflejoId: 11,
+    espejoId: 6,
+    compuestaId: 7,
+    mixedCell: 'E',
+  },
+  {
+    id: 11,
+    row: 3,
+    col: 3,
+    block: 'Inferior derecho',
+    forma: 'forma 2',
+    estilo: 'punteada',
+    recta: { dir: '→', label: 'IA' },
+    bucle: { dir: '↻', label: 'internet' },
+    reflejoId: 10,
+    espejoId: 7,
+    compuestaId: 6,
+    mixedCell: 'G',
+  },
+  {
+    id: 12,
+    row: 3,
+    col: 4,
+    block: 'Inferior derecho',
+    forma: 'forma 2',
+    estilo: 'continua',
+    recta: { dir: '→', label: 'cuerpo' },
+    bucle: { dir: '↻', label: 'universo' },
+    reflejoId: 9,
+    espejoId: 8,
+    compuestaId: 5,
+    mixedCell: 'G',
+  },
+  {
+    id: 13,
+    row: 4,
+    col: 1,
+    block: 'Inferior izquierdo',
+    forma: 'forma 1',
+    estilo: 'continua',
+    recta: { dir: '←', label: 'real' },
+    bucle: { dir: '↺', label: 'materia' },
+    reflejoId: 16,
+    espejoId: 1,
+    compuestaId: 4,
+    mixedCell: 'F',
+  },
+  {
+    id: 14,
+    row: 4,
+    col: 2,
+    block: 'Inferior izquierdo',
+    forma: 'forma 1',
+    estilo: 'punteada',
+    recta: { dir: '←', label: 'vacío' },
+    bucle: { dir: '↺', label: 'virtual' },
+    reflejoId: 15,
+    espejoId: 2,
+    compuestaId: 3,
+    mixedCell: 'F',
+  },
+  {
+    id: 15,
+    row: 4,
+    col: 3,
+    block: 'Inferior derecho',
+    forma: 'forma 2',
+    estilo: 'punteada',
+    recta: { dir: '←', label: 'internet' },
+    bucle: { dir: '↺', label: 'IA' },
+    reflejoId: 14,
+    espejoId: 3,
+    compuestaId: 2,
+    mixedCell: 'H',
+  },
+  {
+    id: 16,
+    row: 4,
+    col: 4,
+    block: 'Inferior derecho',
+    forma: 'forma 2',
+    estilo: 'continua',
+    recta: { dir: '←', label: 'universo' },
+    bucle: { dir: '↺', label: 'cuerpo' },
+    reflejoId: 13,
+    espejoId: 4,
+    compuestaId: 1,
+    mixedCell: 'H',
+  },
+];
+
+export interface MixedTesseractCell {
+  code: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H';
+  estilo: TwoLinesStyle;
+  twoLinesPair: [number, number];
+  reflejoCode: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H';
+  espejoCode: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H';
+}
+
+export const MIXED_TESSERACT_CELLS: readonly MixedTesseractCell[] = [
+  { code: 'A', estilo: 'continua', twoLinesPair: [1, 2], reflejoCode: 'C', espejoCode: 'E' },
+  { code: 'B', estilo: 'punteada', twoLinesPair: [5, 6], reflejoCode: 'D', espejoCode: 'F' },
+  { code: 'C', estilo: 'punteada', twoLinesPair: [3, 4], reflejoCode: 'A', espejoCode: 'G' },
+  { code: 'D', estilo: 'continua', twoLinesPair: [7, 8], reflejoCode: 'B', espejoCode: 'H' },
+  { code: 'E', estilo: 'continua', twoLinesPair: [9, 10], reflejoCode: 'G', espejoCode: 'A' },
+  { code: 'F', estilo: 'punteada', twoLinesPair: [13, 14], reflejoCode: 'H', espejoCode: 'B' },
+  { code: 'G', estilo: 'punteada', twoLinesPair: [11, 12], reflejoCode: 'E', espejoCode: 'C' },
+  { code: 'H', estilo: 'continua', twoLinesPair: [15, 16], reflejoCode: 'F', espejoCode: 'D' },
+];
+
+export function verifyTwoLinesInvariants() {
+  const byId = new Map(TWO_LINES_CELLS.map((c) => [c.id, c]));
+  const labelCounts: Record<
+    TwoLinesLabel,
+    { total: number; recta: number; bucle: number }
+  > = {
+    universo: { total: 0, recta: 0, bucle: 0 },
+    cuerpo: { total: 0, recta: 0, bucle: 0 },
+    internet: { total: 0, recta: 0, bucle: 0 },
+    IA: { total: 0, recta: 0, bucle: 0 },
+    real: { total: 0, recta: 0, bucle: 0 },
+    materia: { total: 0, recta: 0, bucle: 0 },
+    vacío: { total: 0, recta: 0, bucle: 0 },
+    virtual: { total: 0, recta: 0, bucle: 0 },
+  };
+
+  let continuas = 0;
+  let punteadas = 0;
+  let reflejoValid = true;
+  let espejoValid = true;
+  let compuestaValid = true;
+
+  for (const cell of TWO_LINES_CELLS) {
+    if (cell.estilo === 'continua') continuas++;
+    else punteadas++;
+
+    labelCounts[cell.recta.label].total++;
+    labelCounts[cell.recta.label].recta++;
+    labelCounts[cell.bucle.label].total++;
+    labelCounts[cell.bucle.label].bucle++;
+
+    const ref = byId.get(cell.reflejoId)!;
+    if (
+      ref.estilo !== cell.estilo ||
+      ref.recta.dir !== cell.recta.dir ||
+      ref.bucle.dir !== cell.bucle.dir ||
+      ref.recta.label !== REFLEJO_PAIRING[cell.recta.label] ||
+      ref.bucle.label !== REFLEJO_PAIRING[cell.bucle.label]
+    ) {
+      reflejoValid = false;
+    }
+
+    const esp = byId.get(cell.espejoId)!;
+    if (
+      esp.estilo !== cell.estilo ||
+      esp.recta.dir === cell.recta.dir ||
+      esp.bucle.dir === cell.bucle.dir ||
+      esp.recta.label !== REFLEJO_PAIRING[cell.recta.label] ||
+      esp.bucle.label !== REFLEJO_PAIRING[cell.bucle.label]
+    ) {
+      espejoValid = false;
+    }
+
+    const comp = byId.get(cell.compuestaId)!;
+    if (
+      comp.estilo !== cell.estilo ||
+      comp.recta.dir === cell.recta.dir ||
+      comp.bucle.dir === cell.bucle.dir ||
+      comp.recta.label !== cell.recta.label ||
+      comp.bucle.label !== cell.bucle.label
+    ) {
+      compuestaValid = false;
+    }
+  }
+
+  const allLabels4Times2And2 = Object.values(labelCounts).every(
+    (v) => v.total === 4 && v.recta === 2 && v.bucle === 2
+  );
+
+  return {
+    totalCells: TWO_LINES_CELLS.length,
+    totalLines: TWO_LINES_CELLS.length * 2,
+    continuas,
+    punteadas,
+    labelCounts,
+    allLabels4Times2And2,
+    reflejoValid,
+    espejoValid,
+    compuestaValid,
+  };
+}
+

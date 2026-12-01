@@ -340,7 +340,7 @@ export function CombinatorialVerifierSection({
                 En los 13 pares de centro, verse no cambia de etiqueta: cambia de fase (I3).
               </p>
             </div>
-            <div className="inline-flex items-center gap-1 p-1 bg-stone-100 rounded border border-stone-200">
+            <div className="inline-flex flex-wrap max-w-full items-center gap-1 p-1 bg-stone-100 rounded border border-stone-200">
               {[
                 { id: 'todos', label: 'Todos (39)' },
                 { id: 'lateral', label: 'Laterales (26)' },

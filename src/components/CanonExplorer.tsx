@@ -41,7 +41,7 @@ export function CanonExplorer() {
           <div
             role="group"
             aria-label="Filtrar estrato del canon"
-            className="inline-flex items-center gap-1 p-1 bg-stone-200/70 rounded-lg self-start lg:self-auto"
+            className="inline-flex flex-wrap max-w-full items-center gap-1 p-1 bg-stone-200/70 rounded-lg self-start lg:self-auto"
           >
             {[
               { id: 'todos', label: 'Todo el canon (17)' },

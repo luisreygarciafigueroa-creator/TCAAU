@@ -33,7 +33,7 @@ export function HeroSection() {
                 href="#teseracto"
                 className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[#FBF9F5] bg-[#163832] rounded-md hover:bg-[#1E4A42] transition-colors whitespace-nowrap"
               >
-                Explorar diagrama 2×4
+                Explorar dos líneas (Fig. 2)
                 <ArrowRight className="w-4 h-4" />
               </a>
               <a
@@ -93,7 +93,7 @@ export function HeroSection() {
               <div className="py-2.5 flex justify-between items-baseline gap-4">
                 <dt className="text-stone-500 whitespace-nowrap">Actualización gráfica</dt>
                 <dd className="font-medium text-stone-900 text-right whitespace-nowrap">
-                  28 de nov. de 2026 (16:57)
+                  1 de dic. de 2026 (dos líneas)
                 </dd>
               </div>
               <div className="py-2.5 flex justify-between items-baseline gap-4">

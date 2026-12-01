@@ -95,21 +95,22 @@ export const DOCUMENT_META = {
   framework: 'IOM — construcción formal de la unidad informativa',
   referenceUrl: 'https://iom-studio-1.ai.studio',
   editionNote:
-    'Texto canónico revisado · Edición que restituye la imagen del teseracto del 28 de noviembre de 2026 (16:57) — diagrama 2×4 con los juegos directo e inverso en damero y una identidad fija por flecha; integración del material del sitio con el alcance fijado por el autor · Noviembre de 2026',
+    'Texto canónico revisado · Edición que pone como Figura 2 el diagrama de las dos líneas del autor (1 de diciembre de 2026) — dieciséis celdas en cuatro bloques, reflejo y espejo; el diagrama 2×4 anterior queda como Figura 3 · Diciembre de 2026',
   epigraph:
     'Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.',
   synthesisQuote:
     'La teoría completa, en una frase: no hay exterior; hay distinciones trazadas desde dentro que se sostienen por no consumarse, y cuyo límite no es un afuera, sino el punto en que dejan de poder trazarse.',
   specVersion: 'IOM v1.10.0 · Esquema 1.1.0 · Fuente 2026-11-09',
   pdfUrl:
-    '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf',
-  pdfDownloadName: 'Teoria_completa_TCAAU_28nov2026_1657.pdf',
+    '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf',
+  pdfDownloadName: 'Teoria_completa_TCAAU_edicion_dos_lineas_1dic2026.pdf',
   pdfPages: 41,
-  pdfSizeBytes: '1.534.714 bytes',
-  pdfSizeLabel: '1,53 MB',
+  pdfSizeBytes: '1.409.872 bytes',
+  pdfSizeLabel: '1,41 MB',
+  teseractoMixtoImageUrl: '/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png',
   hipercuboImageUrl: '/assets/aistudio/Hipercubo_be164766.jpg',
-  figura2ImageUrl: '/assets/aistudio/LR_e59ef9ae.jpg',
-  figura3ImageUrl:
+  figura3ImageUrl: '/assets/aistudio/LR_e59ef9ae.jpg',
+  archived2117ImageUrl:
     '/assets/aistudio/Figura_3___imagen_del_28_de_noviembre__21_17__1__647c514b.jpg',
 };
 
@@ -147,7 +148,7 @@ export const REGISTERS_TABLE: RegisterEntry[] = [
     id: 'definiciones-nuevas',
     title: 'Definiciones nuevas D12–D13',
     summary:
-      'D12 define Ver como acto equivariante en tres niveles —configuraciones, pares mirrorOf y polos vía σ— que conmuta con σ, τ y ρ. D13 fija la equivalencia hexágono–celda: Hex(Tᵢ) := Tᵢ vista desde dentro. El diagrama 2×4 entra como proyección canónica (§7.6.5).',
+      'D12 define Ver como acto equivariante en tres niveles —configuraciones, pares mirrorOf y polos vía σ— que conmuta con σ, τ y ρ por construcción. D13 fija la equivalencia hexágono–celda. La Figura 2 (p. 13) es el diagrama de las dos líneas del autor (1 de diciembre de 2026): dieciséis celdas, reflejo y espejo; el 2×4 anterior queda como Figura 3; su superposición, en §7.7 (pp. 18–20).',
   },
   {
     id: 'ideas-investigaciones',
@@ -670,8 +671,9 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     usage: 'Una celda Tᵢ vista desde dentro: Hex(Tᵢ) := Tᵢ en registro cosmológico. Hexágono y celda son el mismo objeto con dos nombres.',
   },
   {
-    term: 'Diagrama 2×4 (§7.6)',
-    usage: 'Proyección del teseracto a los cuatro mediadores, canónica en su nivel (Figura 2, 28 de noviembre de 2026, 16:57): juegos directo e inverso en damero, cada flecha 4 veces; leyenda en damero; una recta y un bucle por celda.',
+    term: 'Diagrama de las dos líneas (§7.6)',
+    usage:
+      'Dieciséis celdas en cuatro bloques, dos líneas por celda —recta y bucle— del mismo estilo; reflejo y espejo con traducción fija de etiquetas; canónico en su nivel (Figura 2, 1 de diciembre de 2026). El 2×4 anterior queda como Figura 3.',
   },
   {
     term: 'Superposición (§7.7)',

@@ -7,7 +7,7 @@ interface HeaderProps {
 
 const NAV_LINKS = [
   { href: '#canon', label: 'Canon' },
-  { href: '#teseracto', label: 'Teseracto' },
+  { href: '#teseracto', label: 'Dos líneas' },
   { href: '#superposicion', label: 'Superposición' },
   { href: '#nucleo', label: 'Núcleo' },
   { href: '#investigacion', label: 'Investigación' },
