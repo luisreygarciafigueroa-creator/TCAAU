@@ -1,5 +1,7 @@
 import { ArrowRight, Download } from 'lucide-react';
+import { VECTORIAL_CIRCUIT_20_STEPS } from '../core/iomCore';
 import {
+  COMPANION_DOCUMENTS,
   CONSTITUTION_CHAIN,
   DOCUMENT_META,
   FIVE_PERSPECTIVES,
@@ -113,6 +115,25 @@ export function HeroSection() {
                   </a>
                 </dd>
               </div>
+              <div className="py-2.5 flex justify-between items-start gap-4">
+                <dt className="text-stone-500 sm:whitespace-nowrap">Anexos PDF</dt>
+                <dd className="font-mono text-[11px] text-[#163832] text-right space-y-1.5">
+                  {COMPANION_DOCUMENTS.slice(1).map((doc) => (
+                    <div key={doc.id}>
+                      <a
+                        href={doc.url}
+                        download={doc.downloadName}
+                        className="inline-flex items-center justify-end gap-1.5 font-medium underline underline-offset-4 hover:text-[#1E4A42] sm:whitespace-nowrap"
+                      >
+                        <Download className="w-3 h-3 shrink-0" />
+                        <span>
+                          {doc.shortTitle} ({doc.pages} pp.)
+                        </span>
+                      </a>
+                    </div>
+                  ))}
+                </dd>
+              </div>
             </dl>
 
             <p className="text-xs leading-relaxed text-stone-600 pt-1">
@@ -158,17 +179,49 @@ export function HeroSection() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {FIVE_PERSPECTIVES.map((p, idx) => (
+            {FIVE_PERSPECTIVES.map((p) => (
               <div key={p.name} className="bg-white border border-stone-200 rounded-md p-4">
-                <p className="font-mono text-xs text-stone-500 tabular-nums">
-                  Perspectiva 0{idx + 1}
-                </p>
+                <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-stone-500 tabular-nums">
+                  <span>
+                    0{p.index} · {p.code}
+                  </span>
+                  <span className="text-[#8C6A1C]">{p.kind}</span>
+                </div>
                 <h3 className="font-serif text-base font-semibold text-[#163832] mt-1">
                   {p.name}
                 </h3>
                 <p className="text-xs leading-relaxed text-stone-600 mt-1.5">{p.role}</p>
               </div>
             ))}
+          </div>
+
+          <div className="bg-[#F3EFE6] border border-stone-200 rounded-md p-5 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="font-serif text-base font-semibold text-[#163832]">
+                Circuito formal de 20 pasos de trayectoria (4 × 5 · Doc. de Posición §1.1)
+              </h3>
+              <span className="font-mono text-xs text-[#8C6A1C] tabular-nums">
+                2 perspectivas vectoriales × 2 fases
+              </span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {VECTORIAL_CIRCUIT_20_STEPS.map((tr) => (
+                <div
+                  key={tr.id}
+                  className="bg-white border border-stone-200 rounded px-3.5 py-2.5 flex flex-col gap-1"
+                >
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="font-semibold text-[#163832]">
+                      {tr.perspective} en {tr.phase}
+                    </span>
+                    <span className="font-mono text-[11px] text-stone-500">
+                      ejes {tr.axes.join(', ')}
+                    </span>
+                  </div>
+                  <p className="font-mono text-xs text-stone-800">{tr.path}</p>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Tabla de los tres registros */}

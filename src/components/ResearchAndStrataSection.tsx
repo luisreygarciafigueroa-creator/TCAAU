@@ -1,13 +1,20 @@
 import { useMemo, useState } from 'react';
-import { Search } from 'lucide-react';
+import { Download, Search } from 'lucide-react';
 import {
+  COMPANION_DOCUMENTS,
+  DISAMBIGUATION_RULES_I5,
+  EPISTEMIC_FIREWALL_RULE,
   GLOSSARY_ENTRIES,
   IDEAS_I1_TO_I8,
   INTEGRATION_SCOPE_TABLE,
   INVESTIGATIONS,
+  LAWVERE_YONEDA_MAPPING,
   NAHUA_EXAMPLES,
   RESEARCH_PROBLEMS,
   SEPARATE_STRATUM_CATEGORIES,
+  SPENCER_BROWN_FRONTIERS,
+  THEORETICAL_RESONANCE_MATRIX,
+  VON_FOERSTER_COMPARISON,
 } from '../data/tcaauContent';
 import { TcdText } from './StyleGlyph';
 
@@ -56,7 +63,7 @@ export function ResearchAndStrataSection() {
                   <p className="text-xs leading-relaxed text-stone-700">{inv.summary}</p>
                   <p className="text-xs leading-relaxed text-stone-800 bg-[#F3EFE6] border border-stone-200 rounded p-3">
                     <strong className="font-semibold text-[#163832]">Lectura en IOM:</strong>{' '}
-                    {inv.iomReading}
+                    <TcdText text={inv.iomReading} />
                   </p>
                 </div>
                 <div className="pt-2 border-t border-stone-100 text-[11px] text-stone-600 flex flex-wrap justify-between gap-2">
@@ -67,6 +74,127 @@ export function ResearchAndStrataSection() {
                 </div>
               </article>
             ))}
+          </div>
+
+          {/* Cortafuegos epistemológico y Matriz comparativa (Doc. de Posición §§1.3, 2–5) */}
+          <div className="bg-[#F3EFE6] border border-stone-200 rounded-md p-5 space-y-2">
+            <h3 className="font-serif text-base font-semibold text-[#163832]">
+              {EPISTEMIC_FIREWALL_RULE.title}
+            </h3>
+            <p className="text-xs leading-relaxed text-stone-700">
+              {EPISTEMIC_FIREWALL_RULE.statement}
+            </p>
+          </div>
+
+          <div className="bg-white border border-stone-200 rounded-md overflow-hidden">
+            <div className="bg-[#163832] text-[#FBF9F5] px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
+              <h3 className="font-serif text-base font-medium">
+                Matriz de resonancia y divergencia teórica (Doc. de Posición §5.1)
+              </h3>
+              <span className="text-xs text-stone-300">
+                Traducciones instrumentales sin contaminación axiomática
+              </span>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr className="border-b border-stone-200 bg-[#F3EFE6] font-semibold text-stone-700">
+                    <th className="py-2.5 px-4">Marco teórico</th>
+                    <th className="py-2.5 px-4">Primitivo operativo</th>
+                    <th className="py-2.5 px-4">Puntos fijos / clausura</th>
+                    <th className="py-2.5 px-4">Frontera con la TCD</th>
+                    <th className="py-2.5 px-4">Traducción canónica</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-stone-200">
+                  {THEORETICAL_RESONANCE_MATRIX.map((row) => (
+                    <tr key={row.framework} className="hover:bg-stone-50 align-top">
+                      <td className="py-2.5 px-4 font-semibold text-[#163832]">{row.framework}</td>
+                      <td className="py-2.5 px-4 text-stone-800">
+                        <TcdText text={row.primitive} />
+                      </td>
+                      <td className="py-2.5 px-4 text-stone-700">{row.fixedPointMechanism}</td>
+                      <td className="py-2.5 px-4 text-stone-700">{row.frontierOrDivergence}</td>
+                      <td className="py-2.5 px-4 font-mono text-[11px] text-[#163832]">
+                        {row.canonicalTranslation}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <div className="bg-white border border-stone-200 rounded-md p-5 space-y-3">
+              <h3 className="font-serif text-base font-semibold text-[#163832]">
+                Fronteras frente a Spencer-Brown (§2.3)
+              </h3>
+              <ul className="space-y-2.5 text-xs text-stone-700">
+                {SPENCER_BROWN_FRONTIERS.map((f) => (
+                  <li key={f.title} className="border-l-2 border-[#8C6A1C] pl-3 space-y-0.5">
+                    <p className="font-semibold text-stone-900">{f.title}</p>
+                    <p className="leading-relaxed">{f.detail}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="bg-white border border-stone-200 rounded-md p-5 space-y-3">
+              <h3 className="font-serif text-base font-semibold text-[#163832]">
+                Isomorfismo Lawvere y Yoneda (§3.1)
+              </h3>
+              <ul className="space-y-2.5 text-xs text-stone-700">
+                {LAWVERE_YONEDA_MAPPING.map((m) => (
+                  <li key={m.concept} className="border-l-2 border-[#163832] pl-3 space-y-0.5">
+                    <p className="font-semibold text-stone-900">
+                      {m.concept} → <span className="text-[#163832]">{m.tcdEquivalent}</span>
+                    </p>
+                    <p className="leading-relaxed">{m.impact}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="bg-white border border-stone-200 rounded-md p-5 space-y-3">
+              <h3 className="font-serif text-base font-semibold text-[#163832]">
+                Cibernética 2° Orden vs. TCD (§4.2)
+              </h3>
+              <ul className="space-y-2.5 text-xs text-stone-700">
+                {VON_FOERSTER_COMPARISON.map((v) => (
+                  <li key={v.parameter} className="bg-[#FBF9F5] border border-stone-200 rounded p-2.5 space-y-1">
+                    <p className="font-semibold text-[#163832]">{v.parameter}</p>
+                    <p className="text-[11px] text-stone-600">
+                      <strong>Von Foerster:</strong> {v.cybernetics}
+                    </p>
+                    <p className="text-[11px] text-stone-800">
+                      <strong>TCD:</strong> {v.tcd}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="bg-white border border-stone-200 rounded-md p-5 space-y-3">
+            <h3 className="font-serif text-base font-semibold text-[#163832]">
+              Cuatro reglas estrictas de desambiguación léxico-ontológica (Idea I5 · §5.2)
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              {DISAMBIGUATION_RULES_I5.map((rule) => (
+                <div
+                  key={rule.id}
+                  className="bg-[#FBF9F5] border border-stone-200 rounded p-3.5 space-y-1"
+                >
+                  <p className="font-semibold text-[#163832]">
+                    {rule.number}. {rule.term}
+                  </p>
+                  <p className="text-stone-700 leading-relaxed">
+                    <TcdText text={rule.rule} />
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -153,9 +281,14 @@ export function ResearchAndStrataSection() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div className="lg:col-span-6 bg-white border border-stone-200 rounded-md p-6 space-y-4">
-              <h3 className="font-serif text-lg font-semibold text-[#163832]">
-                21 categorías operativas L0–L4 (Idea I8 · Problema P7)
-              </h3>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="font-serif text-lg font-semibold text-[#163832]">
+                  21 categorías operativas L0–L4 (Idea I8 · Problema P7)
+                </h3>
+                <span className="font-mono text-xs text-[#8C6A1C] tabular-nums">
+                  1 + 4 + 6 + 6 + 4 = 21
+                </span>
+              </div>
               <div className="divide-y divide-stone-100">
                 {SEPARATE_STRATUM_CATEGORIES.map((lvl) => (
                   <div key={lvl.level} className="py-3 space-y-1">
@@ -285,6 +418,44 @@ export function ResearchAndStrataSection() {
               ))}
             </dl>
           )}
+        </div>
+
+        {/* Documentos oficiales descargables */}
+        <div className="bg-white border border-stone-200 rounded-md p-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="font-serif text-xl font-semibold text-[#163832]">
+              Documentos canónicos y anexos técnicos en PDF
+            </h3>
+            <span className="font-mono text-xs text-stone-500">
+              3 documentos · edición revisada diciembre de 2026
+            </span>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {COMPANION_DOCUMENTS.map((doc) => (
+              <div
+                key={doc.id}
+                className="bg-[#FBF9F5] border border-stone-200 rounded p-4 flex flex-col justify-between gap-3"
+              >
+                <div className="space-y-1.5">
+                  <p className="font-mono text-[11px] text-[#8C6A1C] tabular-nums">
+                    {doc.pages} pp. · {doc.sizeBytes}
+                  </p>
+                  <h4 className="font-serif text-sm font-semibold text-[#163832] leading-snug">
+                    {doc.title}
+                  </h4>
+                  <p className="text-xs text-stone-600 leading-relaxed">{doc.scope}</p>
+                </div>
+                <a
+                  href={doc.url}
+                  download={doc.downloadName}
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#163832] underline underline-offset-4 hover:text-[#1E4A42]"
+                >
+                  <Download className="w-3.5 h-3.5 shrink-0" />
+                  Descargar ({doc.sizeLabel})
+                </a>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

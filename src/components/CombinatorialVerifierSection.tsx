@@ -5,8 +5,11 @@ import {
   buildMirrorPairs,
   buildNodes,
   buildReproducibleInventoryPayload,
+  CANONICAL_HASHES,
+  CANONICAL_TRIADS,
   computeCanonicalManifestDigest,
-  evaluateCreationRule,
+  computeTwoPassFixedPointDigest,
+  evaluateFormalRulePredicates,
   runInvarianceAudit,
   summarizeInventory,
 } from '../core/iomCore';
@@ -31,12 +34,18 @@ export function CombinatorialVerifierSection({
   const [corruptEdge, setCorruptEdge] = useState<boolean>(false);
   const [pairFilter, setPairFilter] = useState<'todos' | 'lateral' | 'centro'>('todos');
   const [manifestDigest, setManifestDigest] = useState<string>('calculando...');
+  const [twoPassOk, setTwoPassOk] = useState<boolean>(false);
 
   useEffect(() => {
     let mounted = true;
-    computeCanonicalManifestDigest().then((digest) => {
-      if (mounted) setManifestDigest(digest);
-    });
+    Promise.all([computeCanonicalManifestDigest(), computeTwoPassFixedPointDigest()]).then(
+      ([digest, fp]) => {
+        if (mounted) {
+          setManifestDigest(digest);
+          setTwoPassOk(fp.idempotent);
+        }
+      }
+    );
     return () => {
       mounted = false;
     };
@@ -52,7 +61,7 @@ export function CombinatorialVerifierSection({
   );
 
   const evaluation = useMemo(
-    () => evaluateCreationRule(sourceNode, targetNode),
+    () => evaluateFormalRulePredicates(sourceNode, targetNode),
     [sourceNode, targetNode]
   );
 
@@ -132,11 +141,11 @@ export function CombinatorialVerifierSection({
           <div className="lg:col-span-7 bg-white border border-stone-200 rounded-md p-6 space-y-5">
             <div>
               <h3 className="font-serif text-xl font-semibold text-[#163832]">
-                Evaluador computable creation_rules (§11.2)
+                Evaluador computable creation_rules / FormalRules (§4.2 · Lean 4)
               </h3>
               <p className="text-xs text-stone-500 mt-1">
-                Decide cualquier par ordenado de los 78 nodos según el Teorema 3 y devuelve
-                mirrorOf, creates o none.
+                Evalúa los 4 predicados booleanos (sameTriad, oppositePhase, mirrorPos, createsPos)
+                sobre cualquier par ordenado de los 78 nodos según el Teorema 3.
               </p>
             </div>
 
@@ -226,12 +235,34 @@ export function CombinatorialVerifierSection({
               </button>
             </div>
 
-            <div className="bg-[#F3EFE6] border border-stone-200 rounded p-4 space-y-2">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs text-stone-600">Resultado evaluado:</span>
+            <div className="bg-[#F3EFE6] border border-stone-200 rounded p-4 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs text-stone-700 font-medium">
+                  {sourceNode.term} → {targetNode.term}
+                </span>
                 <span className="font-mono text-sm font-semibold text-[#163832]">
                   {evaluation.relation}
                 </span>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 font-mono text-[11px]">
+                {[
+                  { name: 'sameTriad', val: evaluation.sameTriad },
+                  { name: 'oppositePhase', val: evaluation.oppositePhase },
+                  { name: 'mirrorPos', val: evaluation.mirrorPos },
+                  { name: 'createsPos', val: evaluation.createsPos },
+                ].map((pred) => (
+                  <div
+                    key={pred.name}
+                    className={`px-2 py-1 rounded border flex items-center justify-between gap-1 ${
+                      pred.val
+                        ? 'bg-white border-[#163832]/30 text-[#163832]'
+                        : 'bg-stone-100/80 border-stone-200 text-stone-500'
+                    }`}
+                  >
+                    <span>{pred.name}</span>
+                    <span className="font-semibold">{pred.val ? 'true' : 'false'}</span>
+                  </div>
+                ))}
               </div>
               <p className="text-xs leading-relaxed text-stone-700">{evaluation.reason}</p>
             </div>
@@ -241,10 +272,10 @@ export function CombinatorialVerifierSection({
           <div className="lg:col-span-5 bg-white border border-stone-200 rounded-md p-6 space-y-5">
             <div>
               <h3 className="font-serif text-xl font-semibold text-[#163832]">
-                Criterio de clausura (§11.3–§11.4)
+                Criterio de clausura (§5 y §11.3–§11.4)
               </h3>
               <p className="text-xs text-stone-500 mt-1">
-                Verificación interna por manifiesto SHA-256, invariancia bajo G y acuerdo κ.
+                Verificación por doble pasada SHA-256, invariancia bajo G y acuerdo κ de Fleiss.
               </p>
             </div>
 
@@ -252,7 +283,7 @@ export function CombinatorialVerifierSection({
               <div className="bg-[#FBF9F5] border border-stone-200 rounded p-3.5 space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="font-semibold text-stone-900">
-                    (i) Trazabilidad verificable (MANIFEST.sha256)
+                    (i) Trazabilidad SHA-256 (MANIFEST.sha256)
                   </p>
                   <button
                     type="button"
@@ -276,9 +307,22 @@ export function CombinatorialVerifierSection({
                     Exportar JSON (I6 · P3)
                   </button>
                 </div>
-                <p className="font-mono text-[11px] text-[#163832] break-all">
-                  {manifestDigest}
-                </p>
+                <div className="space-y-1 font-mono text-[10.5px]">
+                  <p className="text-stone-600">
+                    Digest manifiesto:{' '}
+                    <span className="text-[#163832] break-all">
+                      {CANONICAL_HASHES.manifestSha256}
+                    </span>
+                  </p>
+                  <p className="text-stone-600">
+                    Punto fijo pass1Hash = pass2Hash:{' '}
+                    <span className="text-[#163832] break-all">{CANONICAL_HASHES.pass1Hash}</span>
+                  </p>
+                  <p className="text-stone-500">
+                    Huella local ({twoPassOk ? 'idempotente' : 'verificando'}):{' '}
+                    <span className="text-stone-800 break-all">{manifestDigest}</span>
+                  </p>
+                </div>
               </div>
 
               <div className="bg-[#FBF9F5] border border-stone-200 rounded p-3.5 space-y-2.5">
@@ -367,7 +411,7 @@ export function CombinatorialVerifierSection({
               <div key={pair.id} className="bg-white px-5 py-3 flex items-center justify-between gap-3">
                 <div>
                   <p className="font-mono text-xs font-semibold text-stone-900">
-                    {pair.a.id} ↔ {pair.b.id}
+                    {pair.a.id} ({pair.a.term}) ↔ {pair.b.id} ({pair.b.term})
                   </p>
                   <p className="text-[11px] text-stone-500">
                     Tríada {String(pair.triad).padStart(2, '0')} · {pair.a.position} ↔{' '}
@@ -379,6 +423,44 @@ export function CombinatorialVerifierSection({
                 </span>
               </div>
             ))}
+          </div>
+        </div>
+
+        {/* Catálogo exhaustivo de las 13 tríadas canónicas (Espec. Técnica §4.3) */}
+        <div className="bg-white border border-stone-200 rounded-md overflow-hidden">
+          <div className="bg-[#163832] text-[#FBF9F5] px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
+            <h3 className="font-serif text-base font-medium">
+              Catálogo exhaustivo de las 13 tríadas canónicas (Especificación Técnica §4.3)
+            </h3>
+            <span className="font-mono text-xs text-stone-300 tabular-nums">
+              13 tríadas × 2 fases × 3 posiciones = 78 nodos
+            </span>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr className="border-b border-stone-200 bg-[#F3EFE6] font-semibold text-stone-700">
+                  <th className="py-2.5 px-4">ID</th>
+                  <th className="py-2.5 px-4">Fase de Avance (→) P₀ · P₁ · P₂</th>
+                  <th className="py-2.5 px-4">Fase de Retroceso (←) P₂ · P₁ · P₀</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-stone-200 font-mono">
+                {CANONICAL_TRIADS.map((t) => (
+                  <tr key={t.code} className="hover:bg-stone-50">
+                    <td className="py-2 px-4 font-semibold text-[#163832]">{t.code}</td>
+                    <td className="py-2 px-4 text-stone-900">
+                      {t.terms[0]} → <strong className="text-[#163832]">{t.terms[1]}</strong> →{' '}
+                      {t.terms[2]}
+                    </td>
+                    <td className="py-2 px-4 text-stone-700">
+                      {t.terms[2]} ← <strong className="text-[#8C6A1C]">{t.terms[1]}</strong> ←{' '}
+                      {t.terms[0]}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </div>

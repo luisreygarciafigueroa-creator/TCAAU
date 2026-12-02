@@ -111,6 +111,33 @@ export interface TcdTraceabilityRow {
   source: string;
 }
 
+export interface CompanionDocument {
+  id: string;
+  title: string;
+  shortTitle: string;
+  pages: number;
+  sizeBytes: string;
+  sizeLabel: string;
+  url: string;
+  downloadName: string;
+  scope: string;
+}
+
+export interface DisambiguationRule {
+  id: string;
+  number: number;
+  term: string;
+  rule: string;
+}
+
+export interface TheoreticalResonanceRow {
+  framework: string;
+  primitive: string;
+  fixedPointMechanism: string;
+  frontierOrDivergence: string;
+  canonicalTranslation: string;
+}
+
 export const DOCUMENT_META = {
   title: 'Teoría completa de la Creación Autónoma Absoluta del Universo',
   tcdTitle: 'Teoría de la Clausura Distincional (TCD)',
@@ -122,7 +149,7 @@ export const DOCUMENT_META = {
   framework: 'IOM / TCAAU · Teoría de la Clausura Distincional (TCD)',
   referenceUrl: 'https://iom-studio-1.ai.studio',
   editionNote:
-    'Edición revisada (diciembre de 2026) · Integra la Teoría de la Clausura Distincional (TCD) conforme a la versión más reciente del diagrama de las dos líneas: polaridad fija (entorno, habitante), modalidad superpuesta (⿻) y declaración explícita de rectificaciones.',
+    'Edición revisada (diciembre de 2026) · Integra la Teoría de la Clausura Distincional (TCD), la Especificación Técnica de Verificabilidad Computacional (IOM v1.10.0) y el Documento de Posición sobre Resonancias Ontológicas y Fronteras Inmanentes.',
   epigraph:
     'Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.',
   synthesisQuote:
@@ -136,12 +163,60 @@ export const DOCUMENT_META = {
   pdfPages: 41,
   pdfSizeBytes: '1.409.872 bytes',
   pdfSizeLabel: '1,41 MB',
+  specPdfUrl:
+    '/assets/aistudio/ESPECIFICACI_N_T_CNICA-_VERIFICABILIDAD_COMPUTACIONAL_Y_L_GICA_DEL_N_CLEO_INFORMACIONAL_IOM_v1.10.0_-_TCD_410d3133.pdf',
+  specPdfDownloadName: 'Especificacion_Tecnica_Verificabilidad_IOM_v1.10.0_TCD.pdf',
+  specPdfPages: 10,
+  specPdfSizeBytes: '254.115 bytes',
+  specPdfSizeLabel: '248 KB',
+  positionPdfUrl:
+    '/assets/aistudio/Documento_de_Posici_n-_Resonancias_Ontol_gicas__Isomorfismos_y_Fronteras_Inmanentes_de_la_TCD_frente_a_Marcos_Te_ricos_Externos_85f99240.pdf',
+  positionPdfDownloadName: 'Documento_de_Posicion_Resonancias_y_Fronteras_TCD.pdf',
+  positionPdfPages: 8,
+  positionPdfSizeBytes: '211.888 bytes',
+  positionPdfSizeLabel: '207 KB',
   teseractoMixtoImageUrl: '/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png',
   hipercuboImageUrl: '/assets/aistudio/Hipercubo_be164766.jpg',
   figura3ImageUrl: '/assets/aistudio/LR_e59ef9ae.jpg',
   archived2117ImageUrl:
     '/assets/aistudio/Figura_3___imagen_del_28_de_noviembre__21_17__1__647c514b.jpg',
 };
+
+export const COMPANION_DOCUMENTS: CompanionDocument[] = [
+  {
+    id: 'monografia',
+    title: 'Teoría completa de la Creación Autónoma Absoluta del Universo (Edición de las dos líneas)',
+    shortTitle: 'Monografía canónica TCAAU',
+    pages: 41,
+    sizeBytes: '1.409.872 bytes',
+    sizeLabel: '1,41 MB',
+    url: DOCUMENT_META.pdfUrl,
+    downloadName: DOCUMENT_META.pdfDownloadName,
+    scope: 'Núcleo A1–R8, D10–D13, diagramas 2×4 y dos líneas, superposición 2×2 (§7.7) y programa §§11–19.',
+  },
+  {
+    id: 'especificacion-tecnica',
+    title: 'Especificación Técnica: Verificabilidad Computacional y Lógica del Núcleo Informacional IOM v1.10.0 / TCD',
+    shortTitle: 'Especificación Técnica IOM / TCD',
+    pages: 10,
+    sizeBytes: '254.115 bytes',
+    sizeLabel: '248 KB',
+    url: DOCUMENT_META.specPdfUrl,
+    downloadName: DOCUMENT_META.specPdfDownloadName,
+    scope: 'FormalRules (4 predicados Lean 4), catálogo T01–T13, digests SHA-256, L0–L4 (1+4+6+6+4=21) y P1–P7.',
+  },
+  {
+    id: 'documento-posicion',
+    title: 'Documento de Posición: Resonancias Ontológicas, Isomorfismos y Fronteras Inmanentes de la TCD frente a Marcos Teóricos Externos',
+    shortTitle: 'Documento de Posición TCD',
+    pages: 8,
+    sizeBytes: '211.888 bytes',
+    sizeLabel: '207 KB',
+    url: DOCUMENT_META.positionPdfUrl,
+    downloadName: DOCUMENT_META.positionPdfDownloadName,
+    scope: 'Circuito vectorial de 20 pasos, cortafuegos epistemológico, matriz Spencer-Brown / Lawvere / von Foerster y reglas I5.',
+  },
+];
 
 export const CONSTITUTION_CHAIN = [
   'vacío informativo',
@@ -153,11 +228,41 @@ export const CONSTITUTION_CHAIN = [
 ] as const;
 
 export const FIVE_PERSPECTIVES = [
-  { name: 'Individualidad', role: 'Conserva el elemento distinguible.' },
-  { name: 'Dualidad', role: 'Registra la diferencia o la relación.' },
-  { name: 'Totalidad', role: 'Integra los elementos en una estructura.' },
-  { name: 'Evolución', role: 'Expande o proyecta la información.' },
-  { name: 'Involución', role: 'La regresa, la comprime o la reorganiza.' },
+  {
+    code: 'Ind',
+    index: 1,
+    kind: 'Posicional' as const,
+    name: 'Individualidad',
+    role: 'Conserva el elemento distinguible en su singularidad discreta (posición 1; P₀ o P₂ en fase).',
+  },
+  {
+    code: 'D',
+    index: 2,
+    kind: 'Posicional' as const,
+    name: 'Dualidad',
+    role: 'Registra formalmente la diferencia, interfaz o contraste binario entre polos (posición 2).',
+  },
+  {
+    code: 'Tot',
+    index: 3,
+    kind: 'Posicional' as const,
+    name: 'Totalidad',
+    role: 'Integra los elementos distinguidos dentro de una estructura o sistema cerrado (posición 3).',
+  },
+  {
+    code: 'Evol',
+    index: 4,
+    kind: 'Vectorial' as const,
+    name: 'Evolución',
+    role: 'Expande o proyecta la información en dirección de flujo de avance.',
+  },
+  {
+    code: 'Invol',
+    index: 5,
+    kind: 'Vectorial' as const,
+    name: 'Involución',
+    role: 'Regresa, comprime o reorganiza la información en dirección de flujo de retroceso.',
+  },
 ] as const;
 
 export const REGISTERS_TABLE: RegisterEntry[] = [
@@ -607,28 +712,35 @@ export const RESEARCH_PROBLEMS: ResearchProblem[] = [
 export const SEPARATE_STRATUM_CATEGORIES: CategoryLevel[] = [
   {
     level: 'L0',
-    label: 'Nivel 0 · Base de distinción',
-    categories: ['Vacío informativo', 'Marca de distinción', 'Soporte de trazo'],
+    label: 'Nivel 0 · Base de distinción (1)',
+    categories: ['Vacío Generativo'],
   },
   {
     level: 'L1',
-    label: 'Nivel 1 · Mediación primaria',
-    categories: ['Mediador corporal', 'Mediador cósmico', 'Mediador lógico-IA', 'Mediador reticular'],
+    label: 'Nivel 1 · Mediación primaria (4)',
+    categories: ['Potencia', 'Acto', 'Percepción', 'Acción'],
   },
   {
     level: 'L2',
-    label: 'Nivel 2 · Relación y espejo',
-    categories: ['Par lateral P0↔P2', 'Par de centro P1↔P1', 'Operador creates', 'Restricción de polo', 'Dualidad de fase'],
+    label: 'Nivel 2 · Relación y espejo (6)',
+    categories: [
+      'Sujeto-Objeto',
+      'Causa-Efecto',
+      'Presencia-Ausencia',
+      'Símbolo-Significado',
+      'Límite-Transgresión',
+      'Mediación',
+    ],
   },
   {
     level: 'L3',
-    label: 'Nivel 3 · Configuración y dominio',
-    categories: ['Celda real', 'Celda virtual', 'Celda materia', 'Celda vacío', 'Órbita de torsor G'],
+    label: 'Nivel 3 · Configuración y dominio (6)',
+    categories: ['Sistema', 'Entorno', 'Red', 'Holismo', 'Emergencia', 'Colapso'],
   },
   {
     level: 'L4',
-    label: 'Nivel 4 · Clausura e invariancia',
-    categories: ['Proyección 2×4', 'Superposición 2×2', 'Trazabilidad SHA-256', 'Criterio κ de clausura'],
+    label: 'Nivel 4 · Clausura e invariancia (4)',
+    categories: ['E', 'S_fwd', 'Ivo', 'S_rev'],
   },
 ];
 
@@ -972,4 +1084,130 @@ export const TCD_TRACEABILITY_TABLE: TcdTraceabilityRow[] = [
   { tcd: 'Inoperancia / clausura mutua', source: 'R4, R5' },
   { tcd: 'Autonomía / identidad como reconteo', source: 'D11, §11.3–11.4' },
 ];
+
+export const EPISTEMIC_FIREWALL_RULE = {
+  title: 'Cortafuegos epistemológico y regla de no-contaminación (Doc. de Posición §1.3)',
+  statement:
+    'Ninguna resonancia formal o isomorfismo estructural con marcos teóricos externos constituye una prueba empírica de validez ni posee la facultad de reescribir un solo axioma o definición del núcleo canónico (A1–A8, D10–D13, P11, C15–C17, R1–R8). Las teorías externas actúan exclusivamente como traducciones instrumentales en lenguajes ajenos que demuestran fidelidad de traducción sin subordinar los 5 primitivos, los 5 axiomas ni el inventario finito de 78 nodos y 390 candidatos.',
+};
+
+export const THEORETICAL_RESONANCE_MATRIX: TheoreticalResonanceRow[] = [
+  {
+    framework: 'Spencer-Brown (Laws of Form)',
+    primitive: 'La indicación primaria en un espacio no marcado.',
+    fixedPointMechanism: 'Oscilación temporal sin valor fijo en re-entradas f = no-f.',
+    frontierOrDivergence:
+      'Cálculo unipolar abstracto; carece de tríadas, mediadores del Teorema 3 e inventario de 390 candidatos.',
+    canonicalTranslation:
+      'R1, A4 e I1: Oscilación estructural de re-entrada con período mínimo dado por G ≅ (Z₂)³.',
+  },
+  {
+    framework: 'William Lawvere (Categorías)',
+    primitive: 'Morfismos, objetos y categorías cartesianas cerradas.',
+    fixedPointMechanism: 'Punto-sobreyectividad A → B^A fuerza la existencia de punto fijo.',
+    frontierOrDivergence:
+      'Requiere escalamiento jerárquico a meta-categorías o universos superiores para evitar paradojas.',
+    canonicalTranslation:
+      'A1, D12, C15 y T12 (I2): Inmanencia sin meta-sistema; Yoneda como matriz del acto de Ver.',
+  },
+  {
+    framework: 'Heinz von Foerster (Cibernética 2° Orden)',
+    primitive: 'Recursión del observador e inclusión en el bucle.',
+    fixedPointMechanism: 'Eigenformas estables generadas por iteración temporal continua.',
+    frontierOrDivergence:
+      'Dependencia de la secuencia temporal implícita para la estabilización del observador.',
+    canonicalTranslation:
+      'D12, R2, R3 e I3: Eigenformas como los 13 pares de centro de mirrorOf; Ver es idempotente en un acto.',
+  },
+  {
+    framework: 'TCD / TCAAU (Ontología Operacional)',
+    primitive: 'La operación de distinguir (entorno, habitante) en ⧠ y ⿻.',
+    fixedPointMechanism:
+      'Torsor G ≅ (Z₂)³, clausura combinatoria de 78 nodos y no-consumación de R1.',
+    frontierOrDivergence:
+      'Inmanencia absoluta sin contenedor exterior; la creación no es directa (requiere mediador).',
+    canonicalTranslation: 'NÚCLEO INMANENTE (A1–A5, D11–D13, P11, C15–C17, R1–R8).',
+  },
+];
+
+export const DISAMBIGUATION_RULES_I5: DisambiguationRule[] = [
+  {
+    id: 'disambig-virtual',
+    number: 1,
+    term: 'Virtual',
+    rule: 'Sin calificar designa estrictamente el dominio ontológico fijo superpuesto (vacío, virtual) en ⿻. Debe distinguirse del simulacro de Baudrillard, del virtual real-no-actual de Deleuze y de la partícula virtual del vacío cuántico (Casimir); todo uso externo se cita con apellido conceptual.',
+  },
+  {
+    id: 'disambig-autonomia',
+    number: 2,
+    term: 'Autonomía / Resiliencia',
+    rule: 'Se definen como la imposibilidad estructural de destrucción o interferencia externa debida a la re-indexación sobre G ≅ (Z₂)³. No representan resistencia activa, adaptación homeostática ni supervivencia biológica.',
+  },
+  {
+    id: 'disambig-hexagono',
+    number: 3,
+    term: 'Hexágono vs. Celda (D13)',
+    rule: 'Equivalencia estricta Hex(Tᵢ) := Tᵢ vista desde dentro. «Celda Tᵢ» pertenece al lenguaje formal del torsor, mientras que «hexágono» pertenece al registro cosmológico.',
+  },
+  {
+    id: 'disambig-mediador',
+    number: 4,
+    term: 'Mediador y Quiasmo (R8, §7.7)',
+    rule: 'El mediador no es una tercera entidad sustancial ni un puente exógeno, sino la posición que ocupa un término al ser leído desde el panel opuesto: vacío coincide con {IA, internet} y materia con {cuerpo, universo}, sustentando el ciclo internet → universo → IA → cuerpo → internet.',
+  },
+];
+
+export const SPENCER_BROWN_FRONTIERS = [
+  {
+    title: 'Unipolaridad vs. Arquitectura Tríadica',
+    detail:
+      'Laws of Form opera sobre un espacio abstracto indiferenciado; la TCD exige 13 tríadas con 78 nodos en fases de avance (→) y retroceso (←).',
+  },
+  {
+    title: 'Restricción del Teorema 3 (Mediación Obligatoria)',
+    detail:
+      'Mientras la re-entrada clásica cruza directamente el espacio, el Teorema 3 prohíbe creates directo entre polos: exige mediación P₀/P₂ ↔ P₁ en fase opuesta.',
+  },
+  {
+    title: 'Finitud Contable',
+    detail:
+      'El núcleo acota la dinámica a exactamente 390 candidatos dirigidos (78 mirrorOf + 104 creates + 208 none), impidiendo formas no trazables.',
+  },
+] as const;
+
+export const LAWVERE_YONEDA_MAPPING = [
+  {
+    concept: 'Punto-sobreyectividad (A → B^A)',
+    tcdEquivalent: 'Axioma A1 (Sin contenedor exógeno)',
+    impact: 'Imposibilidad de recibir nombres desde fuera; estados autogenerados e inmanentes.',
+  },
+  {
+    concept: 'Punto fijo (f(b) = b)',
+    tcdEquivalent: 'Veredicto sobre preguntas fundantes',
+    impact: '«¿Por qué hay algo?» y «¿quién creó el vacío?» se resuelven como puntos fijos estructurales.',
+  },
+  {
+    concept: 'Lema de Yoneda',
+    tcdEquivalent: 'Definición D12 (Acto de Ver)',
+    impact: 'La entidad equivale a la totalidad de sus 78 actos de ver y ser vista en la red.',
+  },
+] as const;
+
+export const VON_FOERSTER_COMPARISON = [
+  {
+    parameter: 'Génesis de la forma',
+    cybernetics: 'La eigenforma emerge progresivamente mediante iteración temporal (S_{n+1} = Ops(S_n)).',
+    tcd: 'La eigenforma está dada de manera inmanente en la estructura combinatoria del inventario.',
+  },
+  {
+    parameter: 'Naturaleza del Acto de Ver',
+    cybernetics: 'Bucle de realimentación recursivo extendido en el tiempo.',
+    tcd: 'D12: Ver es un acto idempotente, no involutivo y equivariante en un solo paso formal.',
+  },
+  {
+    parameter: 'Estructura del Espejo',
+    cybernetics: 'El reflejo es un proceso adaptativo de ajuste de fase.',
+    tcd: 'R3: mirrorOf(a, b) es simétrica, pero Ver es una sección asimétrica sobre {a, b}.',
+  },
+] as const;
 

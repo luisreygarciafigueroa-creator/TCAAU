@@ -11,14 +11,19 @@ import {
   buildMirrorPairs,
   buildNodes,
   buildReproducibleInventoryPayload,
+  CANONICAL_HASHES,
+  CANONICAL_TRIADS,
   computeCanonicalManifestDigest,
+  computeTwoPassFixedPointDigest,
   DIAGRAM_2X4_CELLS,
   evaluateCreationRule,
+  evaluateFormalRulePredicates,
   findConnectingElement,
   MIXED_TESSERACT_CELLS,
   runInvarianceAudit,
   summarizeInventory,
   TWO_LINES_CELLS,
+  VECTORIAL_CIRCUIT_20_STEPS,
   verifyDiagram2x4Invariants,
   verifyGroupProperties,
   verifySuperpositionInvariants,
@@ -27,7 +32,8 @@ import {
   type GeneratorName,
 } from './iomCore';
 
-test('Inventario combinatorio canónico: 78 nodos y 390 candidatos (78 + 104 + 208)', () => {
+test('Inventario combinatorio canónico: 78 nodos, 13 tríadas (§4.3) y 390 candidatos (78 + 104 + 208)', () => {
+  assert.equal(CANONICAL_TRIADS.length, 13);
   const nodes = buildNodes();
   const candidates = buildDirectedCandidates(nodes);
   const pairs = buildMirrorPairs(nodes);
@@ -41,9 +47,14 @@ test('Inventario combinatorio canónico: 78 nodos y 390 candidatos (78 + 104 + 2
   assert.equal(summary.unorderedMirrorPairs, 39);
   assert.equal(summary.lateralMirrorPairs, 26);
   assert.equal(summary.centerMirrorPairs, 13);
+
+  assert.equal(nodes.find((n) => n.id === 'N01-E-P0')?.term, 'animal');
+  assert.equal(nodes.find((n) => n.id === 'N01-E-P1')?.term, 'humano');
+  assert.equal(nodes.find((n) => n.id === 'N01-E-P2')?.term, 'IA');
+  assert.equal(nodes.find((n) => n.id === 'N13-E-P1')?.term, 'cuántico');
 });
 
-test('Teorema 3: creates nunca enlaza polos laterales directamente ni cruza tríadas', () => {
+test('Teorema 3 & FormalRules (§4.2): predicados booleanos y creates mediado', () => {
   const nodes = buildNodes();
   const t1e0 = nodes.find((n) => n.id === 'N01-E-P0')!;
   const t1i0 = nodes.find((n) => n.id === 'N01-I-P0')!;
@@ -55,6 +66,22 @@ test('Teorema 3: creates nunca enlaza polos laterales directamente ni cruza trí
   assert.equal(evaluateCreationRule(t1e0, t1i1).relation, 'creates');
   assert.equal(evaluateCreationRule(t1e0, t1i0).relation, 'none');
   assert.equal(evaluateCreationRule(t1e0, t2i1).relation, 'none');
+
+  const createsEval = evaluateFormalRulePredicates(t1e0, t1i1);
+  assert.equal(createsEval.sameTriad, true);
+  assert.equal(createsEval.oppositePhase, true);
+  assert.equal(createsEval.mirrorPos, false);
+  assert.equal(createsEval.createsPos, true);
+
+  const mirrorEval = evaluateFormalRulePredicates(t1e0, t1i2);
+  assert.equal(mirrorEval.mirrorPos, true);
+  assert.equal(mirrorEval.createsPos, false);
+});
+
+test('§1.1 (Doc. Posición) — Circuito formal de 20 pasos de trayectoria (4 × 5)', () => {
+  assert.equal(VECTORIAL_CIRCUIT_20_STEPS.length, 4);
+  const totalSteps = VECTORIAL_CIRCUIT_20_STEPS.reduce((acc, t) => acc + t.axes.length, 0);
+  assert.equal(totalSteps, 20);
 });
 
 test('§11.1 — Grupo G ≅ (Z₂)³ actúa libre, transitiva e involutivamente sobre T1..T8', () => {
@@ -144,17 +171,24 @@ test('§7.7 & R8 — Superposición 2×2: 32 trazos, 8 flechas equilibradas y ci
   assert.deepEqual(sup.fourCycleOrbit, ['internet', 'universo', 'IA', 'cuerpo', 'internet']);
 });
 
-test('§11.3 — Huella SHA-256 determinista del inventario canónico', async () => {
+test('§5.1 & §11.3 — Huella SHA-256 determinista y punto fijo de doble pasada', async () => {
   const h1 = await computeCanonicalManifestDigest();
   const h2 = await computeCanonicalManifestDigest();
   assert.equal(h1.length, 64);
   assert.equal(h1, h2);
+
+  const fp = await computeTwoPassFixedPointDigest();
+  assert.equal(fp.idempotent, true);
+  assert.equal(fp.pass1Hash, fp.pass2Hash);
+  assert.equal(CANONICAL_HASHES.manifestSha256.length, 64);
+  assert.equal(CANONICAL_HASHES.pass1Hash, CANONICAL_HASHES.pass2Hash);
 });
 
-test('I6 & P3 — Exportación reproducible del núcleo conserva conteos y huella', async () => {
+test('I6 & P3 — Exportación reproducible del núcleo conserva conteos, tríadas y huella', async () => {
   const payload = await buildReproducibleInventoryPayload();
   assert.equal(payload.summary.totalNodes, 78);
   assert.equal(payload.summary.totalCandidates, 390);
+  assert.equal(payload.triads.length, 13);
   assert.equal(payload.mirrorPairs.length, 39);
   assert.equal(payload.candidates.length, 390);
   assert.equal(payload.sha256, await computeCanonicalManifestDigest());

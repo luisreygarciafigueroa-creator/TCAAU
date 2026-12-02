@@ -1,12 +1,12 @@
 import { Download } from 'lucide-react';
-import { DOCUMENT_META } from '../data/tcaauContent';
+import { COMPANION_DOCUMENTS, DOCUMENT_META } from '../data/tcaauContent';
 import { StyleGlyph } from './StyleGlyph';
 
 export function Footer() {
   return (
     <footer className="bg-[#163832] text-[#FBF9F5] border-t border-stone-800">
       <div className="max-w-[1200px] mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-12 gap-8">
-        <div className="md:col-span-6 space-y-3">
+        <div className="md:col-span-5 space-y-3">
           <p className="font-serif text-xl font-semibold">IOM Studio — TCAAU</p>
           <p className="text-sm text-stone-300 leading-relaxed max-w-md">
             Construcción formal de la unidad informativa y Teoría Completa de la Creación Autónoma
@@ -51,24 +51,28 @@ export function Footer() {
           </ul>
         </div>
 
-        <div className="md:col-span-3 space-y-3">
+        <div className="md:col-span-4 space-y-3">
           <h3 className="text-xs font-semibold tracking-wide text-stone-300">
-            Especificación del sitio
+            Especificación y descargas PDF
           </h3>
           <p className="text-xs text-stone-300 leading-relaxed">
-            {DOCUMENT_META.specVersion}. Artefactos integrados: núcleo legible por máquina,
-            evaluador creation_rules, MANIFEST.sha256, invariancia bajo G y protocolo κ de Fleiss.
+            {DOCUMENT_META.specVersion}. Artefactos integrados: núcleo FormalRules, catálogo
+            T01–T13, MANIFEST.sha256, invariancia bajo G y protocolo κ de Fleiss.
           </p>
-          <p className="pt-1">
-            <a
-              href={DOCUMENT_META.pdfUrl}
-              download={DOCUMENT_META.pdfDownloadName}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#FBF9F5] underline underline-offset-4 hover:text-stone-200 transition-colors"
-            >
-              <Download className="w-3.5 h-3.5 shrink-0" />
-              Descargar PDF canónico ({DOCUMENT_META.pdfPages} pp. · {DOCUMENT_META.pdfSizeBytes})
-            </a>
-          </p>
+          <ul className="space-y-1.5 pt-1">
+            {COMPANION_DOCUMENTS.map((doc) => (
+              <li key={doc.id}>
+                <a
+                  href={doc.url}
+                  download={doc.downloadName}
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#FBF9F5] underline underline-offset-4 hover:text-stone-200 transition-colors"
+                >
+                  <Download className="w-3.5 h-3.5 shrink-0" />
+                  {doc.shortTitle} ({doc.pages} pp. · {doc.sizeLabel})
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>

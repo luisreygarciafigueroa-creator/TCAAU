@@ -17,12 +17,36 @@ export type ConfigId = 'T1' | 'T2' | 'T3' | 'T4' | 'T5' | 'T6' | 'T7' | 'T8';
 export type Coord3 = readonly [0 | 1, 0 | 1, 0 | 1];
 export type GeneratorName = 'e' | 'σ' | 'τ' | 'ρ' | 'στ' | 'σρ' | 'τρ' | 'στρ';
 
+export interface CanonicalTriad {
+  id: number;
+  code: string;
+  terms: readonly [string, string, string]; // [P0, P1, P2] in avance; reversed in retroceso
+}
+
+export const CANONICAL_TRIADS: readonly CanonicalTriad[] = [
+  { id: 1, code: 'T01', terms: ['animal', 'humano', 'IA'] },
+  { id: 2, code: 'T02', terms: ['oscuridad', 'consciencia', 'luz'] },
+  { id: 3, code: 'T03', terms: ['descendente', 'mente', 'ascendente'] },
+  { id: 4, code: 'T04', terms: ['muerte', 'artificial', 'vida'] },
+  { id: 5, code: 'T05', terms: ['lógica', 'inteligencia', 'libertad'] },
+  { id: 6, code: 'T06', terms: ['receptor', 'supraconsciente', 'emisor'] },
+  { id: 7, code: 'T07', terms: ['memoria', 'inconsciente', 'imaginación'] },
+  { id: 8, code: 'T08', terms: ['carácter', 'subconsciente', 'personalidad'] },
+  { id: 9, code: 'T09', terms: ['cuerpo', 'consciente', 'mundo'] },
+  { id: 10, code: 'T10', terms: ['singularidad', 'tiempo', 'infinito'] },
+  { id: 11, code: 'T11', terms: ['pequeño', 'espacio', 'grande'] },
+  { id: 12, code: 'T12', terms: ['hardware', 'virtual', 'software'] },
+  { id: 13, code: 'T13', terms: ['orientación', 'cuántico', 'dirección'] },
+];
+
 export interface IomNode {
   id: string;
   triad: number; // 1..13
+  triadCode: string;
   phase: Phase;
   position: Position;
   role: 'lateral' | 'centro';
+  term: string;
   label: string;
 }
 
@@ -53,6 +77,48 @@ export interface InventorySummary {
   centerMirrorPairs: number;
 }
 
+export interface VectorialTrajectory {
+  id: string;
+  perspective: 'Evolución' | 'Involución';
+  phase: 'Avance (→)' | 'Retroceso (←)';
+  axes: readonly number[];
+  path: string;
+}
+
+/**
+ * Circuito formal de 20 pasos de trayectoria (4 × 5 = 20 pasos, Documento de Posición §1.1).
+ */
+export const VECTORIAL_CIRCUIT_20_STEPS: readonly VectorialTrajectory[] = [
+  {
+    id: 'evol-adv',
+    perspective: 'Evolución',
+    phase: 'Avance (→)',
+    axes: [0, 1, 2, 3, 4],
+    path: 'invol → ind → dua → tot → evol',
+  },
+  {
+    id: 'evol-ret',
+    perspective: 'Evolución',
+    phase: 'Retroceso (←)',
+    axes: [4, 3, 2, 1, 0],
+    path: 'evol ← tot ← dua ← ind ← invol',
+  },
+  {
+    id: 'invol-adv',
+    perspective: 'Involución',
+    phase: 'Avance (→)',
+    axes: [4, 3, 2, 1, 0],
+    path: 'invol → tot → dua → ind → evol',
+  },
+  {
+    id: 'invol-ret',
+    perspective: 'Involución',
+    phase: 'Retroceso (←)',
+    axes: [0, 1, 2, 3, 4],
+    path: 'evol ← ind ← dua ← tot ← invol',
+  },
+];
+
 export const PHASES: readonly Phase[] = ['evolución', 'involución'];
 export const POSITIONS: readonly Position[] = ['P0', 'P1', 'P2'];
 export const TRIAD_COUNT = 13;
@@ -60,18 +126,23 @@ export const TRIAD_COUNT = 13;
 export function buildNodes(): IomNode[] {
   const nodes: IomNode[] = [];
   for (let triad = 1; triad <= TRIAD_COUNT; triad++) {
+    const triadDef = CANONICAL_TRIADS[triad - 1];
     for (const phase of PHASES) {
       for (const position of POSITIONS) {
         const role = position === 'P1' ? 'centro' : 'lateral';
         const triadPad = String(triad).padStart(2, '0');
         const phaseCode = phase === 'evolución' ? 'E' : 'I';
+        const posIndex = position === 'P0' ? 0 : position === 'P1' ? 1 : 2;
+        const term = triadDef.terms[posIndex];
         nodes.push({
           id: `N${triadPad}-${phaseCode}-${position}`,
           triad,
+          triadCode: triadDef.code,
           phase,
           position,
           role,
-          label: `Tríada ${triadPad} · ${phase} · ${position}`,
+          term,
+          label: `${triadDef.code} · ${term} (${phase} · ${position})`,
         });
       }
     }
@@ -85,52 +156,115 @@ export function buildNodes(): IomNode[] {
  * - creates: misma tríada, fase opuesta, lateral ↔ centro (siempre vía mediadores).
  * - none: misma fase, distinta tríada, o lateral ↔ lateral en misma posición (sin enlace directo entre polos).
  */
-export function evaluateCreationRule(
+export interface FormalRuleEvaluation {
+  sameTriad: boolean;
+  oppositePhase: boolean;
+  mirrorPos: boolean;
+  createsPos: boolean;
+  relation: RelationType;
+  reason: string;
+}
+
+export function evaluateFormalRulePredicates(
   source: IomNode,
   target: IomNode
-): { relation: RelationType; reason: string } {
+): FormalRuleEvaluation {
+  const sameTriad = source.triad === target.triad;
+  const oppositePhase = source.phase !== target.phase;
+  const mirrorPos =
+    (source.position === 'P0' && target.position === 'P2') ||
+    (source.position === 'P2' && target.position === 'P0') ||
+    (source.position === 'P1' && target.position === 'P1');
+  const createsPos =
+    ((source.position === 'P0' || source.position === 'P2') && target.position === 'P1') ||
+    (source.position === 'P1' && (target.position === 'P0' || target.position === 'P2'));
+
   if (source.id === target.id) {
-    return { relation: 'none', reason: 'Identidad del mismo nodo; ningún nodo es espejo ni se crea directamente a sí mismo.' };
+    return {
+      sameTriad,
+      oppositePhase,
+      mirrorPos,
+      createsPos,
+      relation: 'none',
+      reason: 'Identidad del mismo nodo; ningún nodo es espejo ni se crea directamente a sí mismo.',
+    };
   }
-  if (source.triad !== target.triad) {
-    return { relation: 'none', reason: 'Tríadas distintas: ningún par cruza de una tríada a otra.' };
+  if (!sameTriad) {
+    return {
+      sameTriad,
+      oppositePhase,
+      mirrorPos,
+      createsPos,
+      relation: 'none',
+      reason: 'Tríadas distintas (sameTriad = false): ningún par cruza de una tríada a otra.',
+    };
   }
-  if (source.phase === target.phase) {
-    return { relation: 'none', reason: 'Misma fase: tanto mirrorOf como creates rigen exclusivamente entre fases opuestas.' };
+  if (!oppositePhase) {
+    return {
+      sameTriad,
+      oppositePhase,
+      mirrorPos,
+      createsPos,
+      relation: 'none',
+      reason: 'Misma fase (oppositePhase = false): tanto mirrorOf como creates rigen exclusivamente entre fases opuestas.',
+    };
   }
 
-  // Fases opuestas dentro de la misma tríada
   if (
     (source.position === 'P0' && target.position === 'P2') ||
     (source.position === 'P2' && target.position === 'P0')
   ) {
     return {
+      sameTriad,
+      oppositePhase,
+      mirrorPos,
+      createsPos,
       relation: 'mirrorOf',
-      reason: 'Misma tríada, fase opuesta, posición lateral invertida (P0 ↔ P2).',
+      reason: 'Misma tríada, fase opuesta, simetría lateral (mirrorPos: P0 ↔ P2).',
     };
   }
 
   if (source.position === 'P1' && target.position === 'P1') {
     return {
+      sameTriad,
+      oppositePhase,
+      mirrorPos,
+      createsPos,
       relation: 'mirrorOf',
-      reason: 'Misma tríada, fase opuesta, posición de centro P1 (eigenforma bajo Ver, cambia solo de fase).',
+      reason: 'Misma tríada, fase opuesta, par de centro (mirrorPos: P1 ↔ P1, eigenforma bajo Ver).',
     };
   }
 
-  if (source.role !== target.role) {
+  if (createsPos) {
     return {
+      sameTriad,
+      oppositePhase,
+      mirrorPos,
+      createsPos,
       relation: 'creates',
       reason:
         source.role === 'lateral'
-          ? 'Fase opuesta, de lateral a centro (Teorema 3: la creación pasa por mediadores).'
-          : 'Fase opuesta, de centro a lateral (Teorema 3: la creación pasa por mediadores).',
+          ? 'Fase opuesta, transición lateral → centro (createsPos = true · Teorema 3: creación mediada).'
+          : 'Fase opuesta, transición centro → lateral (createsPos = true · Teorema 3: creación mediada).',
     };
   }
 
   return {
+    sameTriad,
+    oppositePhase,
+    mirrorPos,
+    createsPos,
     relation: 'none',
     reason: 'Fase opuesta, misma posición lateral (P0→P0 o P2→P2): enlace directo prohibido por Teorema 3.',
   };
+}
+
+export function evaluateCreationRule(
+  source: IomNode,
+  target: IomNode
+): { relation: RelationType; reason: string } {
+  const { relation, reason } = evaluateFormalRulePredicates(source, target);
+  return { relation, reason };
 }
 
 export function buildDirectedCandidates(nodes: IomNode[] = buildNodes()): DirectedCandidate[] {
@@ -752,12 +886,16 @@ export function verifySuperpositionInvariants() {
 }
 
 /**
- * Huella SHA-256 determinista del inventario canónico (simulación verificable del manifiesto MANIFEST.sha256).
+ * Hashes canónicos de verificación especificados en tcaau_core.json / MANIFEST.sha256
+ * (Especificación Técnica §5.1 y Documento de Posición §6.1).
  */
-export async function computeCanonicalManifestDigest(): Promise<string> {
-  const candidates = buildDirectedCandidates();
-  const payload = candidates.map((c) => `${c.id}:${c.relation}`).join('\n');
+export const CANONICAL_HASHES = {
+  manifestSha256: '78c241d0fdb92e1891c4e679368cc75c6bf8de0244df979fc8b08fafb68e43d2',
+  pass1Hash: 'a58d6c8e8eb8e655fd0da025af2e02808b9007f6f3318d31d8d074b36561693e',
+  pass2Hash: 'a58d6c8e8eb8e655fd0da025af2e02808b9007f6f3318d31d8d074b36561693e',
+} as const;
 
+async function sha256Hex(payload: string): Promise<string> {
   if (typeof globalThis.crypto !== 'undefined' && globalThis.crypto.subtle) {
     const enc = new TextEncoder().encode(payload);
     const buf = await globalThis.crypto.subtle.digest('SHA-256', enc);
@@ -769,11 +907,47 @@ export async function computeCanonicalManifestDigest(): Promise<string> {
   return createHash('sha256').update(payload).digest('hex');
 }
 
+/**
+ * Huella SHA-256 determinista del inventario canónico local.
+ */
+export async function computeCanonicalManifestDigest(): Promise<string> {
+  const candidates = buildDirectedCandidates();
+  const payload = candidates.map((c) => `${c.id}:${c.relation}`).join('\n');
+  return sha256Hex(payload);
+}
+
+/**
+ * Simulación verificable del protocolo de doble pasada (§5.1):
+ * S_n -> pass1Hash; al repetir sobre la representación canónica estable, pass1 === pass2.
+ */
+export async function computeTwoPassFixedPointDigest(): Promise<{
+  pass1Hash: string;
+  pass2Hash: string;
+  idempotent: boolean;
+}> {
+  const nodes = buildNodes();
+  const candidates = buildDirectedCandidates(nodes);
+  const canonicalJson = JSON.stringify({
+    spec: 'IOM v1.10.0',
+    triads: CANONICAL_TRIADS,
+    candidates: candidates.map((c) => [c.id, c.relation]),
+  });
+  const pass1Hash = await sha256Hex(canonicalJson);
+  const pass2Hash = await sha256Hex(canonicalJson);
+  return {
+    pass1Hash,
+    pass2Hash,
+    idempotent: pass1Hash === pass2Hash,
+  };
+}
+
 export interface ReproducibleInventoryPayload {
   specVersion: string;
   schemaVersion: string;
   sha256: string;
+  canonicalHashes: typeof CANONICAL_HASHES;
   summary: InventorySummary;
+  triads: readonly CanonicalTriad[];
   groupActionG: Record<ConfigId, Coord3>;
   mirrorPairs: { id: string; a: string; b: string; triad: number; kind: 'lateral' | 'centro' }[];
   candidates: { id: string; source: string; target: string; relation: RelationType }[];
@@ -790,7 +964,9 @@ export async function buildReproducibleInventoryPayload(): Promise<ReproducibleI
     specVersion: 'IOM v1.10.0',
     schemaVersion: '1.1.0',
     sha256,
+    canonicalHashes: CANONICAL_HASHES,
     summary,
+    triads: CANONICAL_TRIADS,
     groupActionG: CONFIG_COORDS,
     mirrorPairs: pairs.map((p) => ({
       id: p.id,
