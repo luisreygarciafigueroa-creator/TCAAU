@@ -5,6 +5,7 @@ import {
   FIVE_PERSPECTIVES,
   REGISTERS_TABLE,
 } from '../data/tcaauContent';
+import { StyleGlyph, TcdText } from './StyleGlyph';
 
 export function HeroSection() {
   return (
@@ -21,7 +22,7 @@ export function HeroSection() {
             </h1>
 
             <p className="text-base sm:text-lg leading-relaxed text-stone-700 max-w-2xl">
-              {DOCUMENT_META.subtitle}
+              <TcdText text={DOCUMENT_META.subtitle} />
             </p>
 
             <blockquote className="bg-[#F3EFE6] border border-stone-200 rounded-md p-6 font-serif italic text-stone-800 text-base sm:text-lg leading-relaxed">
@@ -70,7 +71,9 @@ export function HeroSection() {
               </div>
               <div className="py-2.5 flex justify-between gap-4">
                 <dt className="text-stone-500">Marco</dt>
-                <dd className="font-medium text-stone-900 text-right">IOM — unidad informativa</dd>
+                <dd className="font-medium text-stone-900 text-right">
+                  IOM / TCD — ontología operacional
+                </dd>
               </div>
               <div className="py-2.5 flex justify-between gap-4">
                 <dt className="text-stone-500">Sitio oficial</dt>
@@ -79,26 +82,27 @@ export function HeroSection() {
                 </dd>
               </div>
               <div className="py-2.5 flex justify-between items-baseline gap-4">
-                <dt className="text-stone-500 whitespace-nowrap">Núcleo</dt>
-                <dd className="font-mono text-xs text-stone-900 tabular-nums text-right whitespace-nowrap">
+                <dt className="text-stone-500 sm:whitespace-nowrap">Núcleo</dt>
+                <dd className="font-mono text-xs text-stone-900 tabular-nums text-right sm:whitespace-nowrap">
                   78 nodos · 390 cand. · 39 pares
                 </dd>
               </div>
               <div className="py-2.5 flex justify-between items-baseline gap-4">
-                <dt className="text-stone-500 whitespace-nowrap">Grupo operativo</dt>
-                <dd className="font-mono text-xs text-stone-900 tabular-nums text-right whitespace-nowrap">
-                  G ≅ (Z₂)³ (orden 8)
+                <dt className="text-stone-500 sm:whitespace-nowrap">Modelo dos líneas</dt>
+                <dd className="font-mono text-xs text-stone-900 tabular-nums text-right sm:whitespace-nowrap">
+                  16 celdas · 8 <StyleGlyph estilo="continuo" /> + 8{' '}
+                  <StyleGlyph estilo="superpuesto" /> · polaridad fija
                 </dd>
               </div>
               <div className="py-2.5 flex justify-between items-baseline gap-4">
-                <dt className="text-stone-500 whitespace-nowrap">Actualización gráfica</dt>
-                <dd className="font-medium text-stone-900 text-right whitespace-nowrap">
-                  1 de dic. de 2026 (dos líneas)
+                <dt className="text-stone-500 sm:whitespace-nowrap">Actualización</dt>
+                <dd className="font-medium text-stone-900 text-right sm:whitespace-nowrap">
+                  Dic. de 2026 (TCD · dos líneas)
                 </dd>
               </div>
               <div className="py-2.5 flex justify-between items-baseline gap-4">
-                <dt className="text-stone-500 whitespace-nowrap">Monografía PDF</dt>
-                <dd className="font-mono text-xs text-[#163832] tabular-nums text-right whitespace-nowrap">
+                <dt className="text-stone-500 sm:whitespace-nowrap">Monografía PDF</dt>
+                <dd className="font-mono text-xs text-[#163832] tabular-nums text-right sm:whitespace-nowrap">
                   <a
                     href={DOCUMENT_META.pdfUrl}
                     download={DOCUMENT_META.pdfDownloadName}
@@ -112,7 +116,7 @@ export function HeroSection() {
             </dl>
 
             <p className="text-xs leading-relaxed text-stone-600 pt-1">
-              {DOCUMENT_META.editionNote}
+              <TcdText text={DOCUMENT_META.editionNote} />
             </p>
           </aside>
         </div>
@@ -122,12 +126,13 @@ export function HeroSection() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-5 space-y-2">
               <h2 className="font-serif text-xl font-semibold text-[#163832]">
-                01. La unidad informativa y su cadena de constitución
+                01. La unidad informativa, TCD y su cadena de constitución
               </h2>
               <p className="text-sm leading-relaxed text-stone-600">
-                La unidad informativa es la mínima estructura autocontenida capaz de conservar una
-                distinción, relacionarla con su opuesto, integrarla en un sistema y transformarse sin
-                perder la trazabilidad de su identidad.
+                La Teoría de la Clausura Distincional (TCD) toma como primitivo no la cosa sino la
+                operación de distinguir: todo ente es una doble inscripción estabilizada (entorno,
+                habitante) en modalidad continua (<StyleGlyph estilo="continuo" />) o superpuesta (
+                <StyleGlyph estilo="superpuesto" />).
               </p>
             </div>
 
@@ -170,9 +175,9 @@ export function HeroSection() {
           <div className="bg-white border border-stone-200 rounded-md overflow-hidden">
             <div className="bg-[#163832] text-[#FBF9F5] px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-serif text-base font-medium">
-                Arquitectura documental: un solo canon en dos estratos e investigaciones
+                Arquitectura documental: canon TCAAU y ontología operacional TCD
               </h3>
-              <span className="text-xs text-stone-300">Páginas 2 y 22 del texto canónico</span>
+              <span className="text-xs text-stone-300">Edición revisada · Diciembre de 2026</span>
             </div>
             <div className="divide-y divide-stone-200">
               {REGISTERS_TABLE.map((row) => (
@@ -184,7 +189,7 @@ export function HeroSection() {
                     {row.title}
                   </div>
                   <div className="md:col-span-9 text-sm leading-relaxed text-stone-700">
-                    {row.summary}
+                    <TcdText text={row.summary} />
                   </div>
                 </div>
               ))}

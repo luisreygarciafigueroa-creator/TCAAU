@@ -9,6 +9,7 @@ import {
   RESEARCH_PROBLEMS,
   SEPARATE_STRATUM_CATEGORIES,
 } from '../data/tcaauContent';
+import { TcdText } from './StyleGlyph';
 
 export function ResearchAndStrataSection() {
   const [glossaryQuery, setGlossaryQuery] = useState('');
@@ -31,12 +32,12 @@ export function ResearchAndStrataSection() {
               Parte III · §§12 a 17 · El canon puesto a trabajar sin salir de sí mismo
             </p>
             <h2 className="font-serif text-3xl font-semibold text-[#163832]">
-              06. Seis investigaciones externas juzgadas en términos de IOM
+              06. Seis investigaciones externas juzgadas en términos de IOM y TCD
             </h2>
             <p className="text-sm sm:text-base leading-relaxed text-stone-700">
-              Ninguna resonancia se presenta como prueba empírica de la TCAAU, y ninguna fuente
-              externa reescribe una definición canónica. Cada resultado externo se somete a las
-              anclas internas de IOM.
+              Ninguna resonancia con la física o la teoría de categorías se presenta como prueba, y
+              ninguna fuente externa reescribe una definición canónica. Sus tesis admiten traducción
+              en otros marcos sin contaminarlos.
             </p>
           </div>
 
@@ -244,7 +245,7 @@ export function ResearchAndStrataSection() {
                 09. Glosario ampliado en el uso de esta teoría
               </h2>
               <p className="text-xs text-stone-500 mt-1">
-                18 términos canónicos (página 37 del texto revisado).
+                {GLOSSARY_ENTRIES.length} términos canónicos (corpus TCAAU y revisión TCD).
               </p>
             </div>
             <div className="relative w-full sm:w-72">
@@ -275,9 +276,11 @@ export function ResearchAndStrataSection() {
                   className="bg-[#FBF9F5] border border-stone-200 rounded p-4 space-y-1"
                 >
                   <dt className="font-serif text-base font-semibold text-[#163832]">
-                    {entry.term}
+                    <TcdText text={entry.term} />
                   </dt>
-                  <dd className="text-xs leading-relaxed text-stone-700">{entry.usage}</dd>
+                  <dd className="text-xs leading-relaxed text-stone-700">
+                    <TcdText text={entry.usage} />
+                  </dd>
                 </div>
               ))}
             </dl>

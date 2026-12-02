@@ -3,6 +3,10 @@ import assert from 'node:assert/strict';
 import {
   ALL_CONFIGS,
   applyGroupAction,
+  applyTwoLinesDirectionFlip,
+  applyTwoLinesEspejo,
+  applyTwoLinesReflejo,
+  applyTwoLinesStyleFlip,
   buildDirectedCandidates,
   buildMirrorPairs,
   buildNodes,
@@ -91,17 +95,36 @@ test('§11.4 — Invariancia conserva 390/390 y el control negativo cae a 389/39
   assert.equal(failAudit.passed, false);
 });
 
-test('§7.6 & Fig. 2 (1 dic 2026) — Diagrama de las dos líneas: 16 celdas, 32 líneas, reflejo y espejo', () => {
+test('TCD §3 — Diagrama de las dos líneas revisado: polaridad fija, superposición ⧠/⿻, torsors portadores y d/s', () => {
   assert.equal(TWO_LINES_CELLS.length, 16);
   assert.equal(MIXED_TESSERACT_CELLS.length, 8);
   const twoLines = verifyTwoLinesInvariants();
+  assert.equal(twoLines.totalCells, 16);
   assert.equal(twoLines.totalLines, 32);
   assert.equal(twoLines.continuas, 8);
-  assert.equal(twoLines.punteadas, 8);
-  assert.equal(twoLines.allLabels4Times2And2, true);
-  assert.equal(twoLines.reflejoValid, true);
+  assert.equal(twoLines.superpuestas, 8);
+  assert.equal(twoLines.rightCount, 8);
+  assert.equal(twoLines.leftCount, 8);
+  assert.equal(twoLines.fixedPolarityHolds, true);
+  assert.equal(twoLines.fixedPairsHold, true);
+  assert.equal(twoLines.styleByPairHolds, true);
+  assert.equal(twoLines.blocks2And3Identical, true);
+  assert.equal(twoLines.dInvolutionValid, true);
+  assert.equal(twoLines.sPartialValid, true);
   assert.equal(twoLines.espejoValid, true);
-  assert.equal(twoLines.compuestaValid, true);
+  assert.equal(twoLines.reflejoValid, true);
+  assert.equal(twoLines.carrierTorsorsValid, true);
+
+  // Comprobar acción parcial s: definida en portadores (1, 2), nula en dominios fijos (5, 6)
+  assert.equal(applyTwoLinesStyleFlip(1)?.id, 14);
+  assert.equal(applyTwoLinesStyleFlip(2)?.id, 13);
+  assert.equal(applyTwoLinesStyleFlip(5), null);
+  assert.equal(applyTwoLinesStyleFlip(6), null);
+
+  // Comprobar d, espejo y reflejo
+  assert.equal(applyTwoLinesDirectionFlip(1).id, 16);
+  assert.equal(applyTwoLinesEspejo(5).id, 9);
+  assert.equal(applyTwoLinesReflejo(1).id, 5);
 });
 
 test('§7.6.5 & Fig. 3 — Diagrama 2×4 (28 nov 2026): 8 celdas, 16 transiciones, 4 apariciones fijas e inversión vertical', () => {

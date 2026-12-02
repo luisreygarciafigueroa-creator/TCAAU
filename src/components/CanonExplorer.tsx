@@ -4,9 +4,13 @@ import {
   DOCUMENT_META,
   FOUNDATIONAL_QUESTIONS,
   FOUR_REGISTERS_SYNTHESIS,
+  TCD_ADEQUACY_CRITERIA,
+  TCD_AXIOMS_AND_PRINCIPLES,
+  TCD_PRIMITIVES,
 } from '../data/tcaauContent';
+import { TcdText } from './StyleGlyph';
 
-type CanonFilter = 'todos' | 'nucleo' | 'canon-ampliado';
+type CanonFilter = 'todos' | 'nucleo' | 'canon-ampliado' | 'tcd';
 type SystemMode = 'dependencia' | 'equivalencia';
 type MirrorSide = 'a' | 'b';
 
@@ -17,6 +21,7 @@ export function CanonExplorer() {
 
   const filteredItems = useMemo(() => {
     if (filter === 'todos') return CANON_ITEMS;
+    if (filter === 'tcd') return [];
     return CANON_ITEMS.filter((item) => item.stratum === filter);
   }, [filter]);
 
@@ -26,15 +31,15 @@ export function CanonExplorer() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
             <p className="text-xs font-medium tracking-wide text-[#8C6A1C]">
-              Secciones 2, 4, 5, 6, 7 y 10 · Canon único en dos estratos
+              Secciones 2, 4–10 y TCD §§1–10 · Canon único en dos estratos y ontología operacional
             </p>
             <h2 className="font-serif text-3xl font-semibold text-[#163832]">
-              02. Axiomas, definiciones y proposiciones canónicas R1–R8
+              02. Axiomas, definiciones y proposiciones canónicas R1–R8 y TCD
             </h2>
             <p className="text-sm sm:text-base leading-relaxed text-stone-700">
-              Ninguna proposición R1–R7 añade una arista al inventario ni altera el grupo G. Donde
-              una formulación parece exigir una flecha nueva, el canon la lee como punto fijo,
-              conversión de perspectiva o distinción que se vuelve inoperante.
+              Ninguna proposición R1–R7 añade una arista al inventario ni altera el grupo G. En su
+              formulación como Teoría de la Clausura Distincional (TCD), cinco primitivos y cinco
+              axiomas articulan la doble inscripción (entorno, habitante).
             </p>
           </div>
 
@@ -47,6 +52,7 @@ export function CanonExplorer() {
               { id: 'todos', label: 'Todo el canon (17)' },
               { id: 'nucleo', label: 'Núcleo A1–C17' },
               { id: 'canon-ampliado', label: 'Ampliado D12–R8' },
+              { id: 'tcd', label: 'Axiomas TCD (10)' },
             ].map((tab) => (
               <button
                 key={tab.id}
@@ -64,38 +70,108 @@ export function CanonExplorer() {
           </div>
         </div>
 
-        {/* Grid de axiomas y proposiciones */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filteredItems.map((item) => (
-            <article
-              key={item.id}
-              className="bg-white border border-stone-200 rounded-md p-5 flex flex-col justify-between gap-4"
-            >
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between gap-2 text-xs text-stone-500">
-                  <span className="font-mono font-semibold text-[#163832]">{item.code}</span>
-                  <span>
-                    {item.stratum === 'nucleo' ? 'Núcleo canónico' : 'Canon ampliado'} ·{' '}
-                    {item.category === 'axioma'
-                      ? 'Axioma'
-                      : item.category === 'definicion'
-                        ? 'Definición'
-                        : item.category === 'proposicion'
-                          ? 'Proposición'
-                          : item.category === 'corolario'
-                            ? 'Corolario'
-                            : 'Proposición canónica'}
-                  </span>
-                </div>
-                <h3 className="font-serif text-lg font-semibold text-stone-900">{item.title}</h3>
-                <p className="text-sm leading-relaxed text-stone-700">{item.statement}</p>
+        {/* Vista TCD: Estatus epistémico, 5 primitivos y 10 axiomas/doctrina/principios */}
+        {filter === 'tcd' ? (
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <div className="lg:col-span-5 bg-white border border-stone-200 rounded-md p-5 space-y-3">
+                <h3 className="font-serif text-lg font-semibold text-[#163832]">
+                  Cinco primitivos de la TCD (§2)
+                </h3>
+                <dl className="divide-y divide-stone-100 text-xs">
+                  {TCD_PRIMITIVES.map((p) => (
+                    <div key={p.term} className="py-2 flex items-baseline justify-between gap-4">
+                      <dt className="font-mono font-semibold text-[#163832]">{p.term}</dt>
+                      <dd className="text-stone-700 text-right">
+                        <TcdText text={p.meaning} />
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
-              <p className="text-xs leading-relaxed text-stone-600 pt-3 border-t border-stone-100">
-                {item.implication}
-              </p>
-            </article>
-          ))}
-        </div>
+
+              <div className="lg:col-span-7 bg-white border border-stone-200 rounded-md p-5 space-y-3">
+                <h3 className="font-serif text-lg font-semibold text-[#163832]">
+                  Estatus epistémico: tres criterios de adecuación (§1)
+                </h3>
+                <p className="text-xs text-stone-600 leading-relaxed">
+                  La TCD es ontología operacional, no física empírica: no predice fenómenos; ofrece
+                  invariantes estructurales y un programa de verificación interna.
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                  {TCD_ADEQUACY_CRITERIA.map((c) => (
+                    <div
+                      key={c.code}
+                      className="bg-[#FBF9F5] border border-stone-200 rounded p-3 space-y-1"
+                    >
+                      <p className="font-mono text-[11px] font-semibold text-[#8C6A1C]">
+                        ({c.code}) {c.title}
+                      </p>
+                      <p className="text-xs text-stone-700 leading-relaxed">{c.description}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {TCD_AXIOMS_AND_PRINCIPLES.map((item) => (
+                <article
+                  key={item.id}
+                  className="bg-white border border-stone-200 rounded-md p-5 flex flex-col justify-between gap-3"
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2 text-xs text-stone-500">
+                      <span className="font-mono font-semibold text-[#163832]">
+                        {item.numberLabel}
+                      </span>
+                      <span>{item.kind}</span>
+                    </div>
+                    <h3 className="font-serif text-lg font-semibold text-stone-900">
+                      <TcdText text={item.title} />
+                    </h3>
+                    <p className="text-sm leading-relaxed text-stone-700">
+                      <TcdText text={item.statement} />
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        ) : (
+          /* Grid de axiomas y proposiciones */
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {filteredItems.map((item) => (
+              <article
+                key={item.id}
+                className="bg-white border border-stone-200 rounded-md p-5 flex flex-col justify-between gap-4"
+              >
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between gap-2 text-xs text-stone-500">
+                    <span className="font-mono font-semibold text-[#163832]">{item.code}</span>
+                    <span>
+                      {item.stratum === 'nucleo' ? 'Núcleo canónico' : 'Canon ampliado'} ·{' '}
+                      {item.category === 'axioma'
+                        ? 'Axioma'
+                        : item.category === 'definicion'
+                          ? 'Definición'
+                          : item.category === 'proposicion'
+                            ? 'Proposición'
+                            : item.category === 'corolario'
+                              ? 'Corolario'
+                              : 'Proposición canónica'}
+                    </span>
+                  </div>
+                  <h3 className="font-serif text-lg font-semibold text-stone-900">{item.title}</h3>
+                  <p className="text-sm leading-relaxed text-stone-700">{item.statement}</p>
+                </div>
+                <p className="text-xs leading-relaxed text-stone-600 pt-3 border-t border-stone-100">
+                  {item.implication}
+                </p>
+              </article>
+            ))}
+          </div>
+        )}
 
         {/* Demostración interactiva de los dos modos (C15) y el acto Ver (D12 / R3) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -354,11 +430,12 @@ export function CanonExplorer() {
 
         {/* Síntesis de una sola operación en cuatro registros (§10) */}
         <div className="bg-white border border-stone-200 rounded-md overflow-hidden">
-          <div className="bg-[#163832] text-[#FBF9F5] px-6 py-4">
+          <div className="bg-[#163832] text-[#FBF9F5] px-6 py-4 space-y-1.5">
             <h3 className="font-serif text-lg font-medium">
-              Síntesis (§10): una sola operación leída en cuatro registros
+              Síntesis (§10 TCAAU / §10 TCD): una sola operación leída en cuatro registros
             </h3>
-            <p className="text-xs text-stone-300 mt-1">{DOCUMENT_META.synthesisQuote}</p>
+            <p className="text-xs text-stone-300">{DOCUMENT_META.synthesisQuote}</p>
+            <p className="text-xs text-[#E5D7B8]">{DOCUMENT_META.tcdSynthesisQuote}</p>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-sm">

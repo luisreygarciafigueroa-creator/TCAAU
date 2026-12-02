@@ -1,5 +1,6 @@
 import { Download } from 'lucide-react';
 import { DOCUMENT_META } from '../data/tcaauContent';
+import { StyleGlyph } from './StyleGlyph';
 
 export function Footer() {
   return (
@@ -27,8 +28,9 @@ export function Footer() {
               </a>
             </li>
             <li>
-              <a href="#teseracto" className="hover:underline">
-                Diagrama de las dos líneas, Fig. 3 y G
+              <a href="#teseracto" className="hover:underline inline-flex items-center gap-1 flex-wrap">
+                Dos líneas TCD (<StyleGlyph estilo="continuo" />/<StyleGlyph estilo="superpuesto" />),
+                Fig. 3 y G
               </a>
             </li>
             <li>

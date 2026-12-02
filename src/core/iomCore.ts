@@ -809,278 +809,334 @@ export async function buildReproducibleInventoryPayload(): Promise<ReproducibleI
 }
 
 /**
- * §7.6 & Figura 2 (1 de diciembre de 2026, pp. 13–14) — Diagrama de las dos líneas:
- * 16 celdas en 4 bloques de 2×2, recta + bucle, reflejo y espejo.
+ * TCD §3 — Modelo finito revisado: Diagrama de las dos líneas
+ * (polaridad fija de la inscripción y modalidad superpuesta: ⧠ continuo / ⿻ superpuesto).
+ * 16 celdas en 4 bloques, 4 parejas mínimas fijas (entorno, habitante),
+ * operaciones parciales d (global) y s (parcial sobre portadores).
  */
-export type TwoLinesStyle = 'continua' | 'punteada';
-export type TwoLinesLabel = MediatorTerm | DomainLabel;
-export type TwoLinesBlock =
-  | 'Superior izquierdo'
-  | 'Superior derecho'
-  | 'Inferior izquierdo'
-  | 'Inferior derecho';
+export type TwoLinesStyle = 'continuo' | 'superpuesto';
+export type EnvironmentTerm = 'universo' | 'internet' | 'vacío' | 'materia';
+export type InhabitantTerm = 'cuerpo' | 'IA' | 'virtual' | 'real';
+export type TwoLinesLabel = EnvironmentTerm | InhabitantTerm;
+export type MinimalPairId =
+  | 'universo-cuerpo'
+  | 'internet-IA'
+  | 'vacio-virtual'
+  | 'materia-real';
+export type PairRole = 'portador' | 'dominio-fijo';
+export type TwoLinesBlockId = 1 | 2 | 3 | 4;
+export type TwoLinesBlockName =
+  | 'Bloque 1 · Portadores'
+  | 'Bloque 2 · Dominios fijos'
+  | 'Bloque 3 · Dominios fijos'
+  | 'Bloque 4 · Portadores';
 
 export interface TwoLinesCell {
   id: number; // 1..16
-  row: 1 | 2 | 3 | 4;
-  col: 1 | 2 | 3 | 4;
-  block: TwoLinesBlock;
-  forma: 'forma 1' | 'forma 2';
+  blockId: TwoLinesBlockId;
+  blockName: TwoLinesBlockName;
+  positionInBlock: 1 | 2 | 3 | 4;
+  spatialOrder: 'recta-bucle' | 'bucle-recta';
+  pairId: MinimalPairId;
+  pairRole: PairRole;
   estilo: TwoLinesStyle;
-  recta: { dir: '→' | '←'; label: TwoLinesLabel };
-  bucle: { dir: '↻' | '↺'; label: TwoLinesLabel };
-  reflejoId: number;
-  espejoId: number;
-  compuestaId: number;
-  mixedCell: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H';
+  recta: { dir: '→' | '←'; label: EnvironmentTerm };
+  bucle: { dir: '↻' | '↺'; label: InhabitantTerm };
+  dTargetId: number; // Inversión de dirección d (involución global sobre 1..16)
+  sTargetId: number | null; // Volteo de estilo s (solo portadores)
+  espejoId: number; // Bloque 1↔4 intercambio (d), Bloque 2↔3 identidad ontológica
+  reflejoId: number; // Reflejo espacial dentro de cada mitad (Bloque 1↔2, Bloque 3↔4)
 }
 
-export const REFLEJO_PAIRING: Record<TwoLinesLabel, TwoLinesLabel> = {
-  universo: 'real',
-  real: 'universo',
-  cuerpo: 'materia',
-  materia: 'cuerpo',
-  internet: 'vacío',
-  vacío: 'internet',
-  IA: 'virtual',
-  virtual: 'IA',
-};
+export const ENVIRONMENT_TERMS: readonly EnvironmentTerm[] = [
+  'universo',
+  'internet',
+  'vacío',
+  'materia',
+];
+
+export const INHABITANT_TERMS: readonly InhabitantTerm[] = [
+  'cuerpo',
+  'IA',
+  'virtual',
+  'real',
+];
 
 export const TWO_LINES_CELLS: readonly TwoLinesCell[] = [
+  // Bloque 1 · Portadores (recta primero, bucle segundo)
   {
     id: 1,
-    row: 1,
-    col: 1,
-    block: 'Superior izquierdo',
-    forma: 'forma 2',
-    estilo: 'continua',
+    blockId: 1,
+    blockName: 'Bloque 1 · Portadores',
+    positionInBlock: 1,
+    spatialOrder: 'recta-bucle',
+    pairId: 'universo-cuerpo',
+    pairRole: 'portador',
+    estilo: 'continuo',
     recta: { dir: '→', label: 'universo' },
     bucle: { dir: '↻', label: 'cuerpo' },
-    reflejoId: 4,
-    espejoId: 13,
-    compuestaId: 16,
-    mixedCell: 'A',
+    dTargetId: 16,
+    sTargetId: 14,
+    espejoId: 16,
+    reflejoId: 5,
   },
   {
     id: 2,
-    row: 1,
-    col: 2,
-    block: 'Superior izquierdo',
-    forma: 'forma 2',
-    estilo: 'punteada',
+    blockId: 1,
+    blockName: 'Bloque 1 · Portadores',
+    positionInBlock: 2,
+    spatialOrder: 'recta-bucle',
+    pairId: 'internet-IA',
+    pairRole: 'portador',
+    estilo: 'superpuesto',
     recta: { dir: '→', label: 'internet' },
     bucle: { dir: '↻', label: 'IA' },
-    reflejoId: 3,
-    espejoId: 14,
-    compuestaId: 15,
-    mixedCell: 'A',
+    dTargetId: 15,
+    sTargetId: 13,
+    espejoId: 15,
+    reflejoId: 6,
   },
   {
     id: 3,
-    row: 1,
-    col: 3,
-    block: 'Superior derecho',
-    forma: 'forma 1',
-    estilo: 'punteada',
-    recta: { dir: '→', label: 'vacío' },
-    bucle: { dir: '↻', label: 'virtual' },
-    reflejoId: 2,
-    espejoId: 15,
-    compuestaId: 14,
-    mixedCell: 'C',
+    blockId: 1,
+    blockName: 'Bloque 1 · Portadores',
+    positionInBlock: 3,
+    spatialOrder: 'recta-bucle',
+    pairId: 'universo-cuerpo',
+    pairRole: 'portador',
+    estilo: 'superpuesto',
+    recta: { dir: '←', label: 'universo' },
+    bucle: { dir: '↺', label: 'cuerpo' },
+    dTargetId: 14,
+    sTargetId: 16,
+    espejoId: 14,
+    reflejoId: 7,
   },
   {
     id: 4,
-    row: 1,
-    col: 4,
-    block: 'Superior derecho',
-    forma: 'forma 1',
-    estilo: 'continua',
-    recta: { dir: '→', label: 'real' },
-    bucle: { dir: '↻', label: 'materia' },
-    reflejoId: 1,
-    espejoId: 16,
-    compuestaId: 13,
-    mixedCell: 'C',
+    blockId: 1,
+    blockName: 'Bloque 1 · Portadores',
+    positionInBlock: 4,
+    spatialOrder: 'recta-bucle',
+    pairId: 'internet-IA',
+    pairRole: 'portador',
+    estilo: 'continuo',
+    recta: { dir: '←', label: 'internet' },
+    bucle: { dir: '↺', label: 'IA' },
+    dTargetId: 13,
+    sTargetId: 15,
+    espejoId: 13,
+    reflejoId: 8,
   },
+
+  // Bloque 2 · Dominios fijos (bucle primero, recta segundo — reflejo)
   {
     id: 5,
-    row: 2,
-    col: 1,
-    block: 'Superior izquierdo',
-    forma: 'forma 2',
-    estilo: 'continua',
-    recta: { dir: '←', label: 'cuerpo' },
-    bucle: { dir: '↺', label: 'universo' },
-    reflejoId: 8,
+    blockId: 2,
+    blockName: 'Bloque 2 · Dominios fijos',
+    positionInBlock: 1,
+    spatialOrder: 'bucle-recta',
+    pairId: 'vacio-virtual',
+    pairRole: 'dominio-fijo',
+    estilo: 'superpuesto',
+    recta: { dir: '→', label: 'vacío' },
+    bucle: { dir: '↻', label: 'virtual' },
+    dTargetId: 8,
+    sTargetId: null,
     espejoId: 9,
-    compuestaId: 12,
-    mixedCell: 'B',
+    reflejoId: 1,
   },
   {
     id: 6,
-    row: 2,
-    col: 2,
-    block: 'Superior izquierdo',
-    forma: 'forma 2',
-    estilo: 'punteada',
-    recta: { dir: '←', label: 'IA' },
-    bucle: { dir: '↺', label: 'internet' },
-    reflejoId: 7,
+    blockId: 2,
+    blockName: 'Bloque 2 · Dominios fijos',
+    positionInBlock: 2,
+    spatialOrder: 'bucle-recta',
+    pairId: 'materia-real',
+    pairRole: 'dominio-fijo',
+    estilo: 'continuo',
+    recta: { dir: '→', label: 'materia' },
+    bucle: { dir: '↻', label: 'real' },
+    dTargetId: 7,
+    sTargetId: null,
     espejoId: 10,
-    compuestaId: 11,
-    mixedCell: 'B',
+    reflejoId: 2,
   },
   {
     id: 7,
-    row: 2,
-    col: 3,
-    block: 'Superior derecho',
-    forma: 'forma 1',
-    estilo: 'punteada',
-    recta: { dir: '←', label: 'virtual' },
-    bucle: { dir: '↺', label: 'vacío' },
-    reflejoId: 6,
+    blockId: 2,
+    blockName: 'Bloque 2 · Dominios fijos',
+    positionInBlock: 3,
+    spatialOrder: 'bucle-recta',
+    pairId: 'materia-real',
+    pairRole: 'dominio-fijo',
+    estilo: 'continuo',
+    recta: { dir: '←', label: 'materia' },
+    bucle: { dir: '↺', label: 'real' },
+    dTargetId: 6,
+    sTargetId: null,
     espejoId: 11,
-    compuestaId: 10,
-    mixedCell: 'D',
+    reflejoId: 3,
   },
   {
     id: 8,
-    row: 2,
-    col: 4,
-    block: 'Superior derecho',
-    forma: 'forma 1',
-    estilo: 'continua',
-    recta: { dir: '←', label: 'materia' },
-    bucle: { dir: '↺', label: 'real' },
-    reflejoId: 5,
+    blockId: 2,
+    blockName: 'Bloque 2 · Dominios fijos',
+    positionInBlock: 4,
+    spatialOrder: 'bucle-recta',
+    pairId: 'vacio-virtual',
+    pairRole: 'dominio-fijo',
+    estilo: 'superpuesto',
+    recta: { dir: '←', label: 'vacío' },
+    bucle: { dir: '↺', label: 'virtual' },
+    dTargetId: 5,
+    sTargetId: null,
     espejoId: 12,
-    compuestaId: 9,
-    mixedCell: 'D',
+    reflejoId: 4,
   },
+
+  // Bloque 3 · Dominios fijos (duplicación idéntica celda a celda de Bloque 2, recta primero)
   {
     id: 9,
-    row: 3,
-    col: 1,
-    block: 'Inferior izquierdo',
-    forma: 'forma 1',
-    estilo: 'continua',
-    recta: { dir: '→', label: 'materia' },
-    bucle: { dir: '↻', label: 'real' },
-    reflejoId: 12,
+    blockId: 3,
+    blockName: 'Bloque 3 · Dominios fijos',
+    positionInBlock: 1,
+    spatialOrder: 'recta-bucle',
+    pairId: 'vacio-virtual',
+    pairRole: 'dominio-fijo',
+    estilo: 'superpuesto',
+    recta: { dir: '→', label: 'vacío' },
+    bucle: { dir: '↻', label: 'virtual' },
+    dTargetId: 12,
+    sTargetId: null,
     espejoId: 5,
-    compuestaId: 8,
-    mixedCell: 'E',
+    reflejoId: 13,
   },
   {
     id: 10,
-    row: 3,
-    col: 2,
-    block: 'Inferior izquierdo',
-    forma: 'forma 1',
-    estilo: 'punteada',
-    recta: { dir: '→', label: 'virtual' },
-    bucle: { dir: '↻', label: 'vacío' },
-    reflejoId: 11,
+    blockId: 3,
+    blockName: 'Bloque 3 · Dominios fijos',
+    positionInBlock: 2,
+    spatialOrder: 'recta-bucle',
+    pairId: 'materia-real',
+    pairRole: 'dominio-fijo',
+    estilo: 'continuo',
+    recta: { dir: '→', label: 'materia' },
+    bucle: { dir: '↻', label: 'real' },
+    dTargetId: 11,
+    sTargetId: null,
     espejoId: 6,
-    compuestaId: 7,
-    mixedCell: 'E',
+    reflejoId: 14,
   },
   {
     id: 11,
-    row: 3,
-    col: 3,
-    block: 'Inferior derecho',
-    forma: 'forma 2',
-    estilo: 'punteada',
-    recta: { dir: '→', label: 'IA' },
-    bucle: { dir: '↻', label: 'internet' },
-    reflejoId: 10,
+    blockId: 3,
+    blockName: 'Bloque 3 · Dominios fijos',
+    positionInBlock: 3,
+    spatialOrder: 'recta-bucle',
+    pairId: 'materia-real',
+    pairRole: 'dominio-fijo',
+    estilo: 'continuo',
+    recta: { dir: '←', label: 'materia' },
+    bucle: { dir: '↺', label: 'real' },
+    dTargetId: 10,
+    sTargetId: null,
     espejoId: 7,
-    compuestaId: 6,
-    mixedCell: 'G',
+    reflejoId: 15,
   },
   {
     id: 12,
-    row: 3,
-    col: 4,
-    block: 'Inferior derecho',
-    forma: 'forma 2',
-    estilo: 'continua',
-    recta: { dir: '→', label: 'cuerpo' },
-    bucle: { dir: '↻', label: 'universo' },
-    reflejoId: 9,
+    blockId: 3,
+    blockName: 'Bloque 3 · Dominios fijos',
+    positionInBlock: 4,
+    spatialOrder: 'recta-bucle',
+    pairId: 'vacio-virtual',
+    pairRole: 'dominio-fijo',
+    estilo: 'superpuesto',
+    recta: { dir: '←', label: 'vacío' },
+    bucle: { dir: '↺', label: 'virtual' },
+    dTargetId: 9,
+    sTargetId: null,
     espejoId: 8,
-    compuestaId: 5,
-    mixedCell: 'G',
+    reflejoId: 16,
   },
+
+  // Bloque 4 · Portadores (bucle primero, recta segundo — reflejo)
   {
     id: 13,
-    row: 4,
-    col: 1,
-    block: 'Inferior izquierdo',
-    forma: 'forma 1',
-    estilo: 'continua',
-    recta: { dir: '←', label: 'real' },
-    bucle: { dir: '↺', label: 'materia' },
-    reflejoId: 16,
-    espejoId: 1,
-    compuestaId: 4,
-    mixedCell: 'F',
+    blockId: 4,
+    blockName: 'Bloque 4 · Portadores',
+    positionInBlock: 1,
+    spatialOrder: 'bucle-recta',
+    pairId: 'internet-IA',
+    pairRole: 'portador',
+    estilo: 'continuo',
+    recta: { dir: '→', label: 'internet' },
+    bucle: { dir: '↻', label: 'IA' },
+    dTargetId: 4,
+    sTargetId: 2,
+    espejoId: 4,
+    reflejoId: 9,
   },
   {
     id: 14,
-    row: 4,
-    col: 2,
-    block: 'Inferior izquierdo',
-    forma: 'forma 1',
-    estilo: 'punteada',
-    recta: { dir: '←', label: 'vacío' },
-    bucle: { dir: '↺', label: 'virtual' },
-    reflejoId: 15,
-    espejoId: 2,
-    compuestaId: 3,
-    mixedCell: 'F',
+    blockId: 4,
+    blockName: 'Bloque 4 · Portadores',
+    positionInBlock: 2,
+    spatialOrder: 'bucle-recta',
+    pairId: 'universo-cuerpo',
+    pairRole: 'portador',
+    estilo: 'superpuesto',
+    recta: { dir: '→', label: 'universo' },
+    bucle: { dir: '↻', label: 'cuerpo' },
+    dTargetId: 3,
+    sTargetId: 1,
+    espejoId: 3,
+    reflejoId: 10,
   },
   {
     id: 15,
-    row: 4,
-    col: 3,
-    block: 'Inferior derecho',
-    forma: 'forma 2',
-    estilo: 'punteada',
+    blockId: 4,
+    blockName: 'Bloque 4 · Portadores',
+    positionInBlock: 3,
+    spatialOrder: 'bucle-recta',
+    pairId: 'internet-IA',
+    pairRole: 'portador',
+    estilo: 'superpuesto',
     recta: { dir: '←', label: 'internet' },
     bucle: { dir: '↺', label: 'IA' },
-    reflejoId: 14,
-    espejoId: 3,
-    compuestaId: 2,
-    mixedCell: 'H',
+    dTargetId: 2,
+    sTargetId: 4,
+    espejoId: 2,
+    reflejoId: 11,
   },
   {
     id: 16,
-    row: 4,
-    col: 4,
-    block: 'Inferior derecho',
-    forma: 'forma 2',
-    estilo: 'continua',
+    blockId: 4,
+    blockName: 'Bloque 4 · Portadores',
+    positionInBlock: 4,
+    spatialOrder: 'bucle-recta',
+    pairId: 'universo-cuerpo',
+    pairRole: 'portador',
+    estilo: 'continuo',
     recta: { dir: '←', label: 'universo' },
     bucle: { dir: '↺', label: 'cuerpo' },
-    reflejoId: 13,
-    espejoId: 4,
-    compuestaId: 1,
-    mixedCell: 'H',
+    dTargetId: 1,
+    sTargetId: 3,
+    espejoId: 1,
+    reflejoId: 12,
   },
 ];
 
 export interface MixedTesseractCell {
   code: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H';
-  estilo: TwoLinesStyle;
+  estilo: 'continua' | 'punteada';
   twoLinesPair: [number, number];
   reflejoCode: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H';
   espejoCode: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H';
 }
 
+// Referencia de la lámina archivada del 1 de dic. (01:18, previo a la revisión TCD de polaridad fija)
 export const MIXED_TESSERACT_CELLS: readonly MixedTesseractCell[] = [
   { code: 'A', estilo: 'continua', twoLinesPair: [1, 2], reflejoCode: 'C', espejoCode: 'E' },
   { code: 'B', estilo: 'punteada', twoLinesPair: [5, 6], reflejoCode: 'D', espejoCode: 'F' },
@@ -1092,85 +1148,211 @@ export const MIXED_TESSERACT_CELLS: readonly MixedTesseractCell[] = [
   { code: 'H', estilo: 'continua', twoLinesPair: [15, 16], reflejoCode: 'F', espejoCode: 'D' },
 ];
 
+export function applyTwoLinesDirectionFlip(cellId: number): TwoLinesCell {
+  const byId = new Map(TWO_LINES_CELLS.map((c) => [c.id, c]));
+  const cell = byId.get(cellId);
+  if (!cell) throw new Error(`Celda inexistente: ${cellId}`);
+  return byId.get(cell.dTargetId)!;
+}
+
+export function applyTwoLinesStyleFlip(cellId: number): TwoLinesCell | null {
+  const byId = new Map(TWO_LINES_CELLS.map((c) => [c.id, c]));
+  const cell = byId.get(cellId);
+  if (!cell) throw new Error(`Celda inexistente: ${cellId}`);
+  if (cell.sTargetId === null) return null;
+  return byId.get(cell.sTargetId)!;
+}
+
+export function applyTwoLinesEspejo(cellId: number): TwoLinesCell {
+  const byId = new Map(TWO_LINES_CELLS.map((c) => [c.id, c]));
+  const cell = byId.get(cellId);
+  if (!cell) throw new Error(`Celda inexistente: ${cellId}`);
+  return byId.get(cell.espejoId)!;
+}
+
+export function applyTwoLinesReflejo(cellId: number): TwoLinesCell {
+  const byId = new Map(TWO_LINES_CELLS.map((c) => [c.id, c]));
+  const cell = byId.get(cellId);
+  if (!cell) throw new Error(`Celda inexistente: ${cellId}`);
+  return byId.get(cell.reflejoId)!;
+}
+
 export function verifyTwoLinesInvariants() {
   const byId = new Map(TWO_LINES_CELLS.map((c) => [c.id, c]));
-  const labelCounts: Record<
-    TwoLinesLabel,
-    { total: number; recta: number; bucle: number }
+
+  const rectaCounts: Record<EnvironmentTerm, number> = {
+    universo: 0,
+    internet: 0,
+    vacío: 0,
+    materia: 0,
+  };
+  const bucleCounts: Record<InhabitantTerm, number> = {
+    cuerpo: 0,
+    IA: 0,
+    virtual: 0,
+    real: 0,
+  };
+  const pairStats: Record<
+    MinimalPairId,
+    { total: number; right: number; left: number; continuo: number; superpuesto: number }
   > = {
-    universo: { total: 0, recta: 0, bucle: 0 },
-    cuerpo: { total: 0, recta: 0, bucle: 0 },
-    internet: { total: 0, recta: 0, bucle: 0 },
-    IA: { total: 0, recta: 0, bucle: 0 },
-    real: { total: 0, recta: 0, bucle: 0 },
-    materia: { total: 0, recta: 0, bucle: 0 },
-    vacío: { total: 0, recta: 0, bucle: 0 },
-    virtual: { total: 0, recta: 0, bucle: 0 },
+    'universo-cuerpo': { total: 0, right: 0, left: 0, continuo: 0, superpuesto: 0 },
+    'internet-IA': { total: 0, right: 0, left: 0, continuo: 0, superpuesto: 0 },
+    'vacio-virtual': { total: 0, right: 0, left: 0, continuo: 0, superpuesto: 0 },
+    'materia-real': { total: 0, right: 0, left: 0, continuo: 0, superpuesto: 0 },
   };
 
   let continuas = 0;
-  let punteadas = 0;
-  let reflejoValid = true;
+  let superpuestas = 0;
+  let rightCount = 0;
+  let leftCount = 0;
+  let dInvolutionValid = true;
+  let sPartialValid = true;
   let espejoValid = true;
-  let compuestaValid = true;
+  let reflejoValid = true;
 
   for (const cell of TWO_LINES_CELLS) {
-    if (cell.estilo === 'continua') continuas++;
-    else punteadas++;
+    if (cell.estilo === 'continuo') continuas++;
+    else superpuestas++;
 
-    labelCounts[cell.recta.label].total++;
-    labelCounts[cell.recta.label].recta++;
-    labelCounts[cell.bucle.label].total++;
-    labelCounts[cell.bucle.label].bucle++;
+    if (cell.recta.dir === '→') rightCount++;
+    else leftCount++;
 
-    const ref = byId.get(cell.reflejoId)!;
+    rectaCounts[cell.recta.label]++;
+    bucleCounts[cell.bucle.label]++;
+
+    const pStat = pairStats[cell.pairId];
+    pStat.total++;
+    if (cell.recta.dir === '→') pStat.right++;
+    else pStat.left++;
+    if (cell.estilo === 'continuo') pStat.continuo++;
+    else pStat.superpuesto++;
+
+    // Verificar d (involución global: misma pareja, mismo estilo, dirección invertida)
+    const dCell = byId.get(cell.dTargetId)!;
     if (
-      ref.estilo !== cell.estilo ||
-      ref.recta.dir !== cell.recta.dir ||
-      ref.bucle.dir !== cell.bucle.dir ||
-      ref.recta.label !== REFLEJO_PAIRING[cell.recta.label] ||
-      ref.bucle.label !== REFLEJO_PAIRING[cell.bucle.label]
+      dCell.pairId !== cell.pairId ||
+      dCell.estilo !== cell.estilo ||
+      dCell.recta.dir === cell.recta.dir ||
+      dCell.bucle.dir === cell.bucle.dir ||
+      dCell.dTargetId !== cell.id
     ) {
-      reflejoValid = false;
+      dInvolutionValid = false;
     }
 
+    // Verificar s (solo portadores: misma pareja, misma dirección, estilo invertido)
+    if (cell.pairRole === 'portador') {
+      if (cell.sTargetId === null) {
+        sPartialValid = false;
+      } else {
+        const sCell = byId.get(cell.sTargetId)!;
+        if (
+          sCell.pairId !== cell.pairId ||
+          sCell.recta.dir !== cell.recta.dir ||
+          sCell.bucle.dir !== cell.bucle.dir ||
+          sCell.estilo === cell.estilo ||
+          sCell.sTargetId !== cell.id
+        ) {
+          sPartialValid = false;
+        }
+      }
+    } else if (cell.sTargetId !== null) {
+      sPartialValid = false;
+    }
+
+    // Verificar espejo: bloque 1↔4 intercambio (d), bloque 2↔3 identidad celda a celda
     const esp = byId.get(cell.espejoId)!;
-    if (
-      esp.estilo !== cell.estilo ||
-      esp.recta.dir === cell.recta.dir ||
-      esp.bucle.dir === cell.bucle.dir ||
-      esp.recta.label !== REFLEJO_PAIRING[cell.recta.label] ||
-      esp.bucle.label !== REFLEJO_PAIRING[cell.bucle.label]
-    ) {
-      espejoValid = false;
+    if (cell.blockId === 1 || cell.blockId === 4) {
+      if (esp.pairId !== cell.pairId || esp.estilo !== cell.estilo || esp.recta.dir === cell.recta.dir) {
+        espejoValid = false;
+      }
+    } else {
+      if (
+        esp.pairId !== cell.pairId ||
+        esp.estilo !== cell.estilo ||
+        esp.recta.dir !== cell.recta.dir ||
+        esp.bucle.dir !== cell.bucle.dir
+      ) {
+        espejoValid = false;
+      }
     }
 
-    const comp = byId.get(cell.compuestaId)!;
-    if (
-      comp.estilo !== cell.estilo ||
-      comp.recta.dir === cell.recta.dir ||
-      comp.bucle.dir === cell.bucle.dir ||
-      comp.recta.label !== cell.recta.label ||
-      comp.bucle.label !== cell.bucle.label
-    ) {
-      compuestaValid = false;
+    // Verificar reflejo espacial (Bloque 1↔2 y Bloque 3↔4: orden invertido, misma dirección)
+    const ref = byId.get(cell.reflejoId)!;
+    if (ref.recta.dir !== cell.recta.dir || ref.spatialOrder === cell.spatialOrder) {
+      reflejoValid = false;
     }
   }
 
-  const allLabels4Times2And2 = Object.values(labelCounts).every(
-    (v) => v.total === 4 && v.recta === 2 && v.bucle === 2
+  // (i) Polaridad fija: cada término aparece exactamente 4 veces en su tipo de línea
+  const fixedPolarityHolds =
+    Object.values(rectaCounts).every((n) => n === 4) &&
+    Object.values(bucleCounts).every((n) => n === 4);
+
+  // (ii) Cuatro parejas mínimas fijas, cada una con 2→ y 2←
+  const fixedPairsHold = Object.values(pairStats).every(
+    (s) => s.total === 4 && s.right === 2 && s.left === 2
+  );
+
+  // (iii) Estilo por pareja: (materia, real) siempre continuo, (vacío, virtual) siempre superpuesto,
+  // portadores cubren las 4 combinaciones {→, ←} × {continuo, superpuesto}
+  const styleByPairHolds =
+    pairStats['materia-real'].continuo === 4 &&
+    pairStats['materia-real'].superpuesto === 0 &&
+    pairStats['vacio-virtual'].superpuesto === 4 &&
+    pairStats['vacio-virtual'].continuo === 0 &&
+    pairStats['universo-cuerpo'].continuo === 2 &&
+    pairStats['universo-cuerpo'].superpuesto === 2 &&
+    pairStats['internet-IA'].continuo === 2 &&
+    pairStats['internet-IA'].superpuesto === 2;
+
+  // (iv) Duplicación del registro ontológico: bloques 2 y 3 idénticos celda a celda
+  const block2 = TWO_LINES_CELLS.filter((c) => c.blockId === 2);
+  const block3 = TWO_LINES_CELLS.filter((c) => c.blockId === 3);
+  const blocks2And3Identical = block2.every((c2, idx) => {
+    const c3 = block3[idx];
+    return (
+      c2.pairId === c3.pairId &&
+      c2.estilo === c3.estilo &&
+      c2.recta.dir === c3.recta.dir &&
+      c2.bucle.dir === c3.bucle.dir
+    );
+  });
+
+  // (v) Torsor (Z₂)² sobre cada pareja portadora: {c, d(c), s(c), d(s(c))} tiene 4 elementos distintos
+  const carrierTorsorsValid = (['universo-cuerpo', 'internet-IA'] as MinimalPairId[]).every(
+    (pid) => {
+      const first = TWO_LINES_CELLS.find((c) => c.pairId === pid)!;
+      const orbit = new Set<number>([
+        first.id,
+        first.dTargetId,
+        first.sTargetId!,
+        byId.get(first.sTargetId!)!.dTargetId,
+      ]);
+      return orbit.size === 4;
+    }
   );
 
   return {
     totalCells: TWO_LINES_CELLS.length,
     totalLines: TWO_LINES_CELLS.length * 2,
     continuas,
-    punteadas,
-    labelCounts,
-    allLabels4Times2And2,
-    reflejoValid,
+    superpuestas,
+    rightCount,
+    leftCount,
+    rectaCounts,
+    bucleCounts,
+    pairStats,
+    fixedPolarityHolds,
+    fixedPairsHold,
+    styleByPairHolds,
+    blocks2And3Identical,
+    dInvolutionValid,
+    sPartialValid,
     espejoValid,
-    compuestaValid,
+    reflejoValid,
+    carrierTorsorsValid,
   };
 }
+
 

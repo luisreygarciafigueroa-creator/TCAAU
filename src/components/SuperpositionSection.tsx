@@ -7,6 +7,7 @@ import {
   type MediatorTerm,
 } from '../core/iomCore';
 import { CHIASM_TABLE } from '../data/tcaauContent';
+import { StyleGlyph } from './StyleGlyph';
 
 type PanelView = 'imagen-1' | 'imagen-2' | 'superpuestas';
 type SenseGroup = 'tot-ind' | 'ind-tot';
@@ -66,9 +67,12 @@ export function SuperpositionSection() {
               04. La superposición 2×2: vacío y materia como un solo mediador
             </h2>
             <p className="text-sm sm:text-base leading-relaxed text-stone-700">
-              Las dos imágenes 2×2 del 25 de noviembre no se leen por separado: se superponen. Al
-              superponerlas, vacío coincide siempre con IA e internet, y materia con cuerpo y
-              universo, formando el ciclo de cuatro sin términos fijos.
+              Las dos imágenes 2×2 del 25 de noviembre no se leen por separado: se superponen. En la
+              TCD, la modalidad antes punteada se nota como superposición (
+              <StyleGlyph estilo="superpuesto" />
+              ), alineada con la coincidencia del mediador: vacío coincide siempre con IA e
+              internet, y materia con cuerpo y universo, formando el ciclo de cuatro sin términos
+              fijos.
             </p>
           </div>
 

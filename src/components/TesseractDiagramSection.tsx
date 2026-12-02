@@ -1,92 +1,74 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeftRight, Download, FlipVertical, RotateCcw, RotateCw } from 'lucide-react';
+import { ArrowLeftRight, Download, FlipVertical, Layers, MoveHorizontal, RotateCcw } from 'lucide-react';
 import {
   actVerOnConfig,
   applyGroupAction,
   CONFIG_COORDS,
   DIAGRAM_2X4_CELLS,
   MIXED_TESSERACT_CELLS,
-  REFLEJO_PAIRING,
   TWO_LINES_CELLS,
   verifyDiagram2x4Invariants,
   verifyTwoLinesInvariants,
   verifyVerEquivariance,
   type ConfigId,
   type GeneratorName,
+  type MinimalPairId,
   type TesseractCell,
   type TwoLinesCell,
   type TwoLinesStyle,
 } from '../core/iomCore';
-import { DOCUMENT_META } from '../data/tcaauContent';
+import {
+  DOCUMENT_META,
+  TCD_RECTIFICATIONS,
+  TCD_TRACEABILITY_TABLE,
+} from '../data/tcaauContent';
+import { StyleGlyph, TcdText } from './StyleGlyph';
 
 type DiagramView = 'dos-lineas' | 'teseracto-2x4' | 'laminas' | 'tabla';
-type SymmetryRelation = 'reflejo' | 'espejo' | 'compuesta';
+type TwoLinesOp = 'd' | 's' | 'espejo' | 'reflejo';
 
-function TwoLinesCellGlyph({
-  rectaDir,
-  bucleDir,
-  rectaLabel,
-  bucleLabel,
-  estilo,
+const PAIR_LABEL: Record<MinimalPairId, string> = {
+  'universo-cuerpo': '(universo, cuerpo) · portador cosmológico',
+  'internet-IA': '(internet, IA) · portador tecnológico',
+  'vacio-virtual': '(vacío, virtual) · dominio fijo ⿻',
+  'materia-real': '(materia, real) · dominio fijo ⧠',
+};
+
+function TwoLinesCellEntry({
+  cell,
   selected,
 }: {
-  rectaDir: '→' | '←';
-  bucleDir: '↻' | '↺';
-  rectaLabel: string;
-  bucleLabel: string;
-  estilo: TwoLinesStyle;
-  selected?: boolean;
+  cell: TwoLinesCell;
+  selected: boolean;
 }) {
-  const dashed = estilo === 'punteada' ? '3 2.5' : undefined;
   const stroke = selected ? '#163832' : '#292524';
+  const overlayStroke = selected ? '#8C6A1C' : '#78716C';
+  const isSuperposed = cell.estilo === 'superpuesto';
 
-  return (
-    <div className="space-y-1.5 text-center select-none">
-      <p className="font-mono text-[11px] font-semibold text-stone-800">{rectaLabel}</p>
-      <svg viewBox="0 0 110 54" className="w-full max-w-[110px] h-12 mx-auto" aria-hidden="true">
-        {/* Línea recta */}
-        <line
-          x1="16"
-          y1="12"
-          x2="94"
-          y2="12"
-          stroke={stroke}
-          strokeWidth="1.75"
-          strokeDasharray={dashed}
-        />
-        {rectaDir === '→' ? (
-          <polyline
-            points="87,7 94,12 87,17"
-            fill="none"
-            stroke={stroke}
-            strokeWidth="1.75"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        ) : (
-          <polyline
-            points="23,7 16,12 23,17"
-            fill="none"
-            stroke={stroke}
-            strokeWidth="1.75"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+  const rectaFragment = (
+    <div className="flex items-center gap-1.5 min-w-0">
+      <svg viewBox="0 0 38 18" className="w-8 h-4 shrink-0" aria-hidden="true">
+        {isSuperposed && (
+          <line
+            x1="4"
+            y1="12"
+            x2="34"
+            y2="12"
+            stroke={overlayStroke}
+            strokeWidth="1.2"
           />
         )}
-
-        {/* Línea circular en bucle */}
-        <circle
-          cx="55"
-          cy="36"
-          r="12"
-          fill="none"
+        <line
+          x1="4"
+          y1={isSuperposed ? '7.5' : '9'}
+          x2="34"
+          y2={isSuperposed ? '7.5' : '9'}
           stroke={stroke}
-          strokeWidth="1.65"
-          strokeDasharray={dashed}
+          strokeWidth="1.6"
         />
-        {bucleDir === '↻' ? (
+        {cell.recta.dir === '→' ? (
           <polyline
-            points="63,24 67,30 60,31"
+            points={isSuperposed ? '29,3.5 34,7.5 29,11.5' : '29,5 34,9 29,13'}
             fill="none"
             stroke={stroke}
             strokeWidth="1.6"
@@ -95,7 +77,7 @@ function TwoLinesCellGlyph({
           />
         ) : (
           <polyline
-            points="47,24 43,30 50,31"
+            points={isSuperposed ? '9,3.5 4,7.5 9,11.5' : '9,5 4,9 9,13'}
             fill="none"
             stroke={stroke}
             strokeWidth="1.6"
@@ -104,7 +86,72 @@ function TwoLinesCellGlyph({
           />
         )}
       </svg>
-      <p className="font-mono text-[11px] font-semibold text-stone-800">{bucleLabel}</p>
+      <span className="font-mono text-[11px] font-semibold text-stone-900 truncate">
+        {cell.recta.label}
+      </span>
+    </div>
+  );
+
+  const bucleFragment = (
+    <div className="flex items-center gap-1.5 min-w-0">
+      <svg viewBox="0 0 22 22" className="w-5 h-5 shrink-0" aria-hidden="true">
+        {isSuperposed && (
+          <circle
+            cx="12.2"
+            cy="12.2"
+            r="6.2"
+            fill="none"
+            stroke={overlayStroke}
+            strokeWidth="1.15"
+          />
+        )}
+        <circle
+          cx={isSuperposed ? '9.8' : '11'}
+          cy={isSuperposed ? '9.8' : '11'}
+          r="6.2"
+          fill="none"
+          stroke={stroke}
+          strokeWidth="1.5"
+        />
+        {cell.bucle.dir === '↻' ? (
+          <polyline
+            points={isSuperposed ? '13.5,4.2 16.4,7.8 12.2,8.5' : '14.5,5.2 17.4,8.8 13.2,9.5'}
+            fill="none"
+            stroke={stroke}
+            strokeWidth="1.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        ) : (
+          <polyline
+            points={isSuperposed ? '6.1,4.2 3.2,7.8 7.4,8.5' : '7.5,5.2 4.6,8.8 8.8,9.5'}
+            fill="none"
+            stroke={stroke}
+            strokeWidth="1.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        )}
+      </svg>
+      <span className="font-mono text-[11px] font-semibold text-stone-900 truncate">
+        {cell.bucle.label}
+      </span>
+    </div>
+  );
+
+  return (
+    <div className="flex items-center justify-between gap-2 pt-0.5">
+      {cell.spatialOrder === 'recta-bucle' ? (
+        <>
+          {rectaFragment}
+          {bucleFragment}
+        </>
+      ) : (
+        <>
+          {bucleFragment}
+          {rectaFragment}
+        </>
+      )}
     </div>
   );
 }
@@ -187,9 +234,9 @@ function SchlegelCubeSvg({
 export function TesseractDiagramSection() {
   const [view, setView] = useState<DiagramView>('dos-lineas');
 
-  // Estado del diagrama vigente: las dos líneas (16 celdas, 1 dic 2026)
+  // Estado del modelo finito revisado TCD §3 (16 celdas en 4 bloques)
   const [selectedTwoLinesId, setSelectedTwoLinesId] = useState<number>(1);
-  const [activeSymmetry, setActiveSymmetry] = useState<SymmetryRelation>('reflejo');
+  const [activeOp, setActiveOp] = useState<TwoLinesOp>('d');
 
   // Estado del diagrama 2×4 anterior (Figura 3) y acción del grupo G
   const [selectedCellId, setSelectedCellId] = useState<string>('arriba-1');
@@ -211,13 +258,14 @@ export function TesseractDiagramSection() {
   );
 
   const partnerId = useMemo(() => {
-    if (activeSymmetry === 'reflejo') return selectedTwoLinesCell.reflejoId;
-    if (activeSymmetry === 'espejo') return selectedTwoLinesCell.espejoId;
-    return selectedTwoLinesCell.compuestaId;
-  }, [selectedTwoLinesCell, activeSymmetry]);
+    if (activeOp === 'd') return selectedTwoLinesCell.dTargetId;
+    if (activeOp === 's') return selectedTwoLinesCell.sTargetId;
+    if (activeOp === 'espejo') return selectedTwoLinesCell.espejoId;
+    return selectedTwoLinesCell.reflejoId;
+  }, [selectedTwoLinesCell, activeOp]);
 
-  const partnerCell: TwoLinesCell = useMemo(
-    () => TWO_LINES_CELLS.find((c) => c.id === partnerId) ?? TWO_LINES_CELLS[0],
+  const partnerCell: TwoLinesCell | null = useMemo(
+    () => (partnerId ? TWO_LINES_CELLS.find((c) => c.id === partnerId) ?? null : null),
     [partnerId]
   );
 
@@ -284,26 +332,55 @@ export function TesseractDiagramSection() {
 
   const isGenActive = (gen: 'σ' | 'τ' | 'ρ') => activeGenerator.includes(gen);
 
-  const twoLinesBlocks = useMemo(
-    () => [
-      {
-        title: 'Bloque 1 · Forma 2 (celdas 1, 2, 5, 6)',
-        cells: TWO_LINES_CELLS.filter((c) => c.block === 'Superior izquierdo'),
-      },
-      {
-        title: 'Bloque 2 · Forma 1 (celdas 3, 4, 7, 8)',
-        cells: TWO_LINES_CELLS.filter((c) => c.block === 'Superior derecho'),
-      },
-      {
-        title: 'Bloque 3 · Forma 1 (celdas 9, 10, 13, 14)',
-        cells: TWO_LINES_CELLS.filter((c) => c.block === 'Inferior izquierdo'),
-      },
-      {
-        title: 'Bloque 4 · Forma 2 (celdas 11, 12, 15, 16)',
-        cells: TWO_LINES_CELLS.filter((c) => c.block === 'Inferior derecho'),
-      },
-    ],
-    []
+  const block1 = useMemo(() => TWO_LINES_CELLS.filter((c) => c.blockId === 1), []);
+  const block2 = useMemo(() => TWO_LINES_CELLS.filter((c) => c.blockId === 2), []);
+  const block3 = useMemo(() => TWO_LINES_CELLS.filter((c) => c.blockId === 3), []);
+  const block4 = useMemo(() => TWO_LINES_CELLS.filter((c) => c.blockId === 4), []);
+
+  const renderBlockCard = (
+    title: string,
+    subtitle: string,
+    cells: TwoLinesCell[]
+  ) => (
+    <div className="bg-white border border-stone-200 rounded-md p-4 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs border-b border-stone-100 pb-2">
+        <span className="font-semibold text-[#163832]">{title}</span>
+        <span className="font-mono text-[11px] text-stone-500">{subtitle}</span>
+      </div>
+      <div className="space-y-2">
+        {cells.map((cell, idx) => {
+          const isSelected = cell.id === selectedTwoLinesCell.id;
+          const isPartner = partnerCell !== null && cell.id === partnerCell.id;
+          return (
+            <div key={cell.id} className={idx === 2 ? 'pt-2 border-t border-dashed border-stone-200' : ''}>
+              <button
+                type="button"
+                onClick={() => setSelectedTwoLinesId(cell.id)}
+                aria-pressed={isSelected}
+                aria-label={`Celda ${cell.id}: ${cell.recta.dir} ${cell.recta.label}, ${cell.bucle.dir} ${cell.bucle.label}, estilo ${cell.estilo}`}
+                className={`w-full text-left rounded-md px-3 py-2.5 border transition-colors cursor-pointer space-y-1 ${
+                  isSelected
+                    ? 'bg-white border-[#163832] ring-1 ring-[#163832]'
+                    : isPartner
+                      ? 'bg-[#F3EFE6] border-[#8C6A1C]'
+                      : 'bg-[#FBF9F5] border-stone-200 hover:border-stone-400'
+                }`}
+              >
+                <div className="flex items-center justify-between text-[11px] font-mono">
+                  <span className="font-semibold text-[#163832] tabular-nums">
+                    Celda {cell.id} · {cell.pairRole === 'portador' ? 'portador' : 'dominio fijo'}
+                  </span>
+                  <span className="text-stone-600 inline-flex items-center gap-1">
+                    <StyleGlyph estilo={cell.estilo} /> {cell.estilo}
+                  </span>
+                </div>
+                <TwoLinesCellEntry cell={cell} selected={isSelected} />
+              </button>
+            </div>
+          );
+        })}
+      </div>
+    </div>
   );
 
   return (
@@ -312,29 +389,30 @@ export function TesseractDiagramSection() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
             <p className="text-xs font-medium tracking-wide text-[#8C6A1C]">
-              Sección 9 · §7.6 y §7.6.5 · Edición de las dos líneas (1 de diciembre de 2026)
+              TCD §3 y §7.6 · Polaridad fija de la inscripción y modalidad superpuesta (
+              <StyleGlyph estilo="continuo" /> / <StyleGlyph estilo="superpuesto" />)
             </p>
             <h2 className="font-serif text-3xl font-semibold text-[#163832]">
-              03. El diagrama de las dos líneas, teseracto mixto y acción de G
+              03. El diagrama de las dos líneas revisado y modelo finito TCD
             </h2>
             <p className="text-sm sm:text-base leading-relaxed text-stone-700">
-              La Figura 2 vigente (1 de diciembre de 2026) organiza dieciséis celdas en cuatro
-              bloques de 2×2: cada celda lleva una línea recta (reglas para que algo sea tangible)
-              y un bucle (reglas para existir sobre la línea continua). El diagrama 2×4 anterior
-              (16:57 del 28 de nov.) queda como Figura 3.
+              La doble inscripción adquiere polaridad fija: el registro de entorno habita en la línea
+              recta (universo, internet, vacío, materia) y el de habitante en el bucle (cuerpo, IA,
+              virtual, real). La modalidad antes punteada se nota como superposición (
+              <StyleGlyph estilo="superpuesto" />).
             </p>
           </div>
 
           <div
             role="group"
             aria-label="Modo de visualización de la sección 03"
-            className="inline-flex flex-wrap items-center gap-1 p-1 bg-stone-200/70 rounded-lg self-start lg:self-auto"
+            className="inline-flex flex-wrap max-w-full items-center gap-1 p-1 bg-stone-200/70 rounded-lg self-start lg:self-auto"
           >
             {[
-              { id: 'dos-lineas', label: 'Dos líneas (Fig. 2)' },
+              { id: 'dos-lineas', label: 'Dos líneas (TCD §3)' },
               { id: 'teseracto-2x4', label: 'Teseracto 2×4 (Fig. 3) y G' },
               { id: 'laminas', label: 'Láminas del autor' },
-              { id: 'tabla', label: 'Tabla canónica (p. 14)' },
+              { id: 'tabla', label: 'Tabla y trazabilidad' },
             ].map((tab) => (
               <button
                 key={tab.id}
@@ -352,137 +430,149 @@ export function TesseractDiagramSection() {
           </div>
         </div>
 
-        {/* Vista 1: Diagrama de las dos líneas (16 celdas en 4 bloques de 2×2) */}
+        {/* Vista 1: Diagrama de las dos líneas revisado (polaridad fija, ⧠ y ⿻) */}
         {view === 'dos-lineas' && (
           <div className="space-y-6">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {twoLinesBlocks.map((block) => (
-                <div
-                  key={block.title}
-                  className="bg-white border border-stone-200 rounded-md p-4 space-y-3"
-                >
-                  <div className="flex items-center justify-between gap-2 text-xs border-b border-stone-100 pb-2">
-                    <span className="font-semibold text-[#163832]">{block.title}</span>
-                    <span className="font-mono text-[11px] text-stone-500">
-                      {block.cells[0].forma}
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-2 gap-3">
-                    {block.cells.map((cell) => {
-                      const isSelected = cell.id === selectedTwoLinesCell.id;
-                      const isPartner = cell.id === partnerCell.id;
-                      return (
-                        <button
-                          key={cell.id}
-                          type="button"
-                          onClick={() => setSelectedTwoLinesId(cell.id)}
-                          aria-pressed={isSelected}
-                          className={`text-left rounded-md p-3 border transition-colors cursor-pointer space-y-2 ${
-                            isSelected
-                              ? 'bg-white border-[#163832] ring-1 ring-[#163832]'
-                              : isPartner
-                                ? 'bg-[#F3EFE6] border-[#8C6A1C]'
-                                : 'bg-[#FBF9F5] border-stone-200 hover:border-stone-400'
-                          }`}
-                        >
-                          <div className="flex items-center justify-between text-[11px] font-mono">
-                            <span className="font-semibold text-[#163832] tabular-nums">
-                              Celda {cell.id}
-                            </span>
-                            <span className="text-stone-500">
-                              {cell.estilo} · {cell.mixedCell}
-                            </span>
-                          </div>
-                          <TwoLinesCellGlyph
-                            rectaDir={cell.recta.dir}
-                            bucleDir={cell.bucle.dir}
-                            rectaLabel={cell.recta.label}
-                            bucleLabel={cell.bucle.label}
-                            estilo={cell.estilo}
-                            selected={isSelected}
-                          />
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              ))}
+            {/* Mitad superior: Bloque 1 --- reflejo --- Bloque 2 */}
+            <div className="grid grid-cols-1 lg:grid-cols-11 gap-4 items-stretch">
+              <div className="lg:col-span-5">
+                {renderBlockCard('Bloque 1 · Portadores', 'Celdas 1–4 · (recta, bucle)', block1)}
+              </div>
+              <div className="lg:col-span-1 flex items-center justify-center py-1">
+                <span className="font-mono text-[11px] font-medium text-[#8C6A1C] tracking-wide whitespace-nowrap">
+                  — reflejo —
+                </span>
+              </div>
+              <div className="lg:col-span-5">
+                {renderBlockCard(
+                  'Bloque 2 · Dominios fijos',
+                  'Celdas 5–8 · (bucle, recta)',
+                  block2
+                )}
+              </div>
             </div>
 
-            {/* Inspector de celda + Simetrías Reflejo / Espejo / Compuesta */}
+            {/* Separador Espejo */}
+            <div className="flex items-center gap-4">
+              <div className="h-px bg-stone-300 flex-1" />
+              <span className="font-mono text-xs font-semibold text-[#163832] tracking-wide text-center">
+                — espejo (bloque 1 ↔ 4 intercambio · bloque 2 ↔ 3 identidad) —
+              </span>
+              <div className="h-px bg-stone-300 flex-1" />
+            </div>
+
+            {/* Mitad inferior: Bloque 3 --- reflejo --- Bloque 4 */}
+            <div className="grid grid-cols-1 lg:grid-cols-11 gap-4 items-stretch">
+              <div className="lg:col-span-5">
+                {renderBlockCard(
+                  'Bloque 3 · Dominios fijos',
+                  'Celdas 9–12 · copia de B2 (recta, bucle)',
+                  block3
+                )}
+              </div>
+              <div className="lg:col-span-1 flex items-center justify-center py-1">
+                <span className="font-mono text-[11px] font-medium text-[#8C6A1C] tracking-wide whitespace-nowrap">
+                  — reflejo —
+                </span>
+              </div>
+              <div className="lg:col-span-5">
+                {renderBlockCard(
+                  'Bloque 4 · Portadores',
+                  'Celdas 13–16 · (bucle, recta)',
+                  block4
+                )}
+              </div>
+            </div>
+
+            {/* Inspector de celda + Operaciones parciales d, s, espejo y reflejo */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               <div className="lg:col-span-7 bg-white border border-stone-200 rounded-md p-6 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h3 className="font-serif text-xl font-semibold text-[#163832]">
-                      Inspector: Celda {selectedTwoLinesCell.id} ({selectedTwoLinesCell.forma} ·{' '}
+                      Inspector: Celda {selectedTwoLinesCell.id} (
+                      <StyleGlyph estilo={selectedTwoLinesCell.estilo} />{' '}
                       {selectedTwoLinesCell.estilo})
                     </h3>
                     <p className="text-xs text-stone-500 mt-0.5">
-                      {selectedTwoLinesCell.block} · Corresponde a Celda {selectedTwoLinesCell.mixedCell} del teseracto mixto
+                      {selectedTwoLinesCell.blockName} ·{' '}
+                      <TcdText text={PAIR_LABEL[selectedTwoLinesCell.pairId]} />
                     </p>
                   </div>
                   <span className="font-mono text-xs text-[#8C6A1C] tabular-nums">
-                    Fila {selectedTwoLinesCell.row} · Col {selectedTwoLinesCell.col}
+                    {selectedTwoLinesCell.pairRole === 'portador'
+                      ? 'Torsor portador ⟨d, s⟩ ≅ (Z₂)²'
+                      : 'Dominio fijo · solo par d (Z₂)'}
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="bg-[#F3EFE6] border border-stone-200 rounded p-4 space-y-1">
-                    <p className="text-xs font-medium text-stone-500">Línea recta (entorno)</p>
+                    <p className="text-xs font-medium text-stone-500">
+                      Línea recta · Registro de entorno
+                    </p>
                     <p className="font-mono text-sm font-semibold text-stone-900">
-                      {selectedTwoLinesCell.recta.dir} {selectedTwoLinesCell.recta.label}
+                      {selectedTwoLinesCell.recta.dir}{' '}
+                      <StyleGlyph estilo={selectedTwoLinesCell.estilo} />{' '}
+                      {selectedTwoLinesCell.recta.label}
                     </p>
                     <p className="text-xs text-stone-700 leading-relaxed">
-                      Reglas para que algo sea tangible ({selectedTwoLinesCell.estilo}).
+                      Regla de manifestación (cómo se da a otra posición). Polaridad fija en recta.
                     </p>
                   </div>
                   <div className="bg-[#F3EFE6] border border-stone-200 rounded p-4 space-y-1">
                     <p className="text-xs font-medium text-stone-500">
-                      Línea en bucle (línea continua)
+                      Línea en bucle · Registro de habitante
                     </p>
                     <p className="font-mono text-sm font-semibold text-stone-900">
-                      {selectedTwoLinesCell.bucle.dir} {selectedTwoLinesCell.bucle.label}
+                      {selectedTwoLinesCell.bucle.dir}{' '}
+                      <StyleGlyph estilo={selectedTwoLinesCell.estilo} />{' '}
+                      {selectedTwoLinesCell.bucle.label}
                     </p>
                     <p className="text-xs text-stone-700 leading-relaxed">
-                      Reglas para existir sobre la línea continua ({selectedTwoLinesCell.estilo}).
+                      Regla de persistencia (cómo se mantiene a través del cambio). Polaridad fija en
+                      bucle.
                     </p>
                   </div>
                 </div>
 
                 <p className="text-xs leading-relaxed text-stone-600 bg-[#FBF9F5] border border-stone-200 rounded p-3.5">
-                  <strong className="font-semibold text-[#163832]">El diagrama y R1 (p. 17):</strong>{' '}
-                  Que cada etiqueta aparezca cuatro veces y ninguna celda salga del circuito de las
-                  dos líneas es la versión dibujada de la no-consumación: la otra mitad no concluye
-                  la primera; la traduce y la invierte.
+                  <strong className="font-semibold text-[#163832]">
+                    Sin origen en el portador (TCD §3.3):
+                  </strong>{' '}
+                  Ninguna celda de (universo, cuerpo) ni de (internet, IA) es fija bajo ⟨d, s⟩; los
+                  dominios ontológicos (materia, real) en <StyleGlyph estilo="continuo" /> y
+                  (vacío, virtual) en <StyleGlyph estilo="superpuesto" /> son invariantes de estilo
+                  y se duplican idénticamente en los bloques 2 y 3.
                 </p>
               </div>
 
               <div className="lg:col-span-5 bg-white border border-stone-200 rounded-md p-6 space-y-4">
                 <div>
                   <h3 className="font-serif text-lg font-semibold text-[#163832]">
-                    Reflejo, espejo y giro de 180°
+                    Operaciones parciales y simetrías (§3.3)
                   </h3>
                   <p className="text-xs text-stone-500 mt-0.5">
-                    Emparejamiento fijo: universo↔real, cuerpo↔materia, internet↔vacío, IA↔virtual
+                    d es global sobre las 16 celdas; s actúa solo sobre las 8 portadoras.
                   </p>
                 </div>
 
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   {[
-                    { id: 'reflejo' as const, label: 'Reflejo', icon: ArrowLeftRight },
+                    { id: 'd' as const, label: 'd (dir.)', icon: MoveHorizontal },
+                    { id: 's' as const, label: 's (estilo)', icon: Layers },
                     { id: 'espejo' as const, label: 'Espejo', icon: FlipVertical },
-                    { id: 'compuesta' as const, label: '180°', icon: RotateCw },
+                    { id: 'reflejo' as const, label: 'Reflejo', icon: ArrowLeftRight },
                   ].map((op) => {
                     const Icon = op.icon;
                     return (
                       <button
                         key={op.id}
                         type="button"
-                        onClick={() => setActiveSymmetry(op.id)}
-                        aria-pressed={activeSymmetry === op.id}
-                        className={`py-2 px-2.5 rounded border text-xs font-medium transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 ${
-                          activeSymmetry === op.id
+                        onClick={() => setActiveOp(op.id)}
+                        aria-pressed={activeOp === op.id}
+                        className={`py-2 px-2 rounded border text-xs font-medium transition-colors cursor-pointer inline-flex items-center justify-center gap-1 ${
+                          activeOp === op.id
                             ? 'bg-[#163832] text-[#FBF9F5] border-[#163832]'
                             : 'bg-[#FBF9F5] text-stone-800 border-stone-300 hover:bg-stone-100'
                         }`}
@@ -495,46 +585,108 @@ export function TesseractDiagramSection() {
                 </div>
 
                 <div className="bg-[#F3EFE6] border border-stone-200 rounded p-4 space-y-2 text-xs">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-stone-600">Celda emparejada:</span>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedTwoLinesId(partnerCell.id)}
-                      className="font-mono font-semibold text-[#163832] underline underline-offset-4 cursor-pointer"
-                    >
-                      Ir a Celda {partnerCell.id} ({partnerCell.forma})
-                    </button>
-                  </div>
-                  <div className="font-mono text-stone-800 space-y-1 pt-1 border-t border-stone-200/80">
-                    <p>
-                      Recta: {partnerCell.recta.dir} {partnerCell.recta.label} (traducción:{' '}
-                      {selectedTwoLinesCell.recta.label} →{' '}
-                      {activeSymmetry === 'compuesta'
-                        ? selectedTwoLinesCell.recta.label
-                        : REFLEJO_PAIRING[selectedTwoLinesCell.recta.label]}
-                      )
-                    </p>
-                    <p>
-                      Bucle: {partnerCell.bucle.dir} {partnerCell.bucle.label} (dirección{' '}
-                      {activeSymmetry === 'reflejo' ? 'conservada' : 'invertida'})
-                    </p>
-                  </div>
+                  {partnerCell ? (
+                    <>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-stone-600">Celda imagen:</span>
+                        <button
+                          type="button"
+                          onClick={() => setSelectedTwoLinesId(partnerCell.id)}
+                          className="font-mono font-semibold text-[#163832] underline underline-offset-4 cursor-pointer"
+                        >
+                          Ir a Celda {partnerCell.id} (Bloque {partnerCell.blockId})
+                        </button>
+                      </div>
+                      <div className="font-mono text-stone-800 space-y-1 pt-1 border-t border-stone-200/80">
+                        <p>
+                          ({partnerCell.recta.dir} {partnerCell.recta.label}, {partnerCell.bucle.dir}{' '}
+                          {partnerCell.bucle.label}) · <StyleGlyph estilo={partnerCell.estilo} />{' '}
+                          {partnerCell.estilo}
+                        </p>
+                        <p className="text-stone-600">
+                          {activeOp === 'd' ? (
+                            'Invierte dirección conservando pareja y estilo.'
+                          ) : activeOp === 's' ? (
+                            <>
+                              Voltea estilo (<StyleGlyph estilo="continuo" /> ↔{' '}
+                              <StyleGlyph estilo="superpuesto" />) conservando pareja portadora y
+                              dirección.
+                            </>
+                          ) : activeOp === 'espejo' ? (
+                            selectedTwoLinesCell.blockId === 1 ||
+                            selectedTwoLinesCell.blockId === 4 ? (
+                              'Bloque 1 ↔ 4: intercambia portadores invirtiendo dirección.'
+                            ) : (
+                              'Bloque 2 ↔ 3: identidad exacta celda a celda del dominio.'
+                            )
+                          ) : (
+                            'Invierte la disposición espacial (recta, bucle) ↔ (bucle, recta).'
+                          )}
+                        </p>
+                      </div>
+                    </>
+                  ) : (
+                    <div className="space-y-1.5 text-stone-700">
+                      <p className="font-semibold text-[#8C6A1C]">
+                        s no está definida sobre esta celda (dominio fijo)
+                      </p>
+                      <p className="leading-relaxed">
+                        <TcdText text={PAIR_LABEL[selectedTwoLinesCell.pairId]} /> tiene estilo
+                        constante <StyleGlyph estilo={selectedTwoLinesCell.estilo} /> (
+                        {selectedTwoLinesCell.estilo}); solo las 8 celdas portadoras admiten volteo de
+                        estilo s.
+                      </p>
+                    </div>
+                  )}
                 </div>
+              </div>
+            </div>
+
+            {/* Rectificaciones explícitas respecto de la edición anterior (TCD §3.4) */}
+            <div className="bg-white border border-stone-200 rounded-md overflow-hidden">
+              <div className="bg-[#163832] text-[#FBF9F5] px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
+                <h3 className="font-serif text-base font-medium">
+                  Rectificaciones explícitas respecto de la edición anterior (TCD §3.4)
+                </h3>
+                <span className="text-xs text-stone-300">
+                  Tres supuestos superados por el modelo revisado
+                </span>
+              </div>
+              <div className="divide-y divide-stone-200">
+                {TCD_RECTIFICATIONS.map((r) => (
+                  <div
+                    key={r.id}
+                    className="px-6 py-4 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-start text-xs"
+                  >
+                    <div className="md:col-span-5 text-stone-500">
+                      <span className="font-semibold text-stone-700 block mb-0.5">
+                        Superado:
+                      </span>
+                      <TcdText text={r.superseded} />
+                    </div>
+                    <div className="md:col-span-7 text-stone-800 leading-relaxed">
+                      <span className="font-semibold text-[#163832] block mb-0.5">
+                        Revisión TCD vigente:
+                      </span>
+                      <TcdText text={r.replacement} />
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
         )}
 
-        {/* Vista 2: Teseracto 2×4 (Figura 3, 28 nov 16:57) y acción de G */}
+        {/* Vista 2: Teseracto 2×4 (Figura 3, 28 nov 16:57) y acción independiente de G */}
         {view === 'teseracto-2x4' && (
           <div className="space-y-6">
-            <div className="bg-white border border-stone-200 rounded-md px-4 py-3 text-xs text-stone-700">
+            <div className="bg-white border border-stone-200 rounded-md px-4 py-3 text-xs text-stone-700 leading-relaxed">
               <strong className="font-semibold text-[#163832]">
-                Figura 3 · Versión 2×4 (28 nov 2026, 16:57):
+                Figura 3 · Versión 2×4 (28 nov 2026) y torsor G ≅ (Z₂)³:
               </strong>{' '}
-              Ancla visual del teseracto con las ocho configuraciones T1–T8 y los juegos en damero.
-              El 30 de noviembre el autor precisó el significado del bucle (reglas para existir sobre
-              la línea continua) y de la recta (reglas para que algo sea tangible).
+              Conforme a TCD §3.4, el torsor grueso (Z₂)³ sobre ocho configuraciones T1–T8 se
+              conserva como afirmación independiente de la fuente (no rederivada de la Figura 2 de
+              polaridad fija).
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -564,17 +716,25 @@ export function TesseractDiagramSection() {
                     </div>
 
                     <div className="flex items-center justify-between text-[11px] text-stone-600 font-mono border-b border-stone-100 pb-2">
-                      <span>
+                      <span className="inline-flex items-center gap-1">
                         {cell.legendOrder[0]}:{' '}
-                        {cell.legendOrder[0] === 'real' || cell.legendOrder[0] === 'materia'
-                          ? '□'
-                          : '⊡'}
+                        <StyleGlyph
+                          estilo={
+                            cell.legendOrder[0] === 'real' || cell.legendOrder[0] === 'materia'
+                              ? 'continuo'
+                              : 'superpuesto'
+                          }
+                        />
                       </span>
-                      <span>
+                      <span className="inline-flex items-center gap-1">
                         {cell.legendOrder[1]}:{' '}
-                        {cell.legendOrder[1] === 'real' || cell.legendOrder[1] === 'materia'
-                          ? '□'
-                          : '⊡'}
+                        <StyleGlyph
+                          estilo={
+                            cell.legendOrder[1] === 'real' || cell.legendOrder[1] === 'materia'
+                              ? 'continuo'
+                              : 'superpuesto'
+                          }
+                        />
                       </span>
                     </div>
 
@@ -687,12 +847,6 @@ export function TesseractDiagramSection() {
                     </span>
                   </div>
                 </div>
-
-                <p className="text-xs leading-relaxed text-stone-600">
-                  La celda de la fila opuesta ({selectedCell.mirrorCellId.replace('-', ' ')}) es
-                  el inverso exacto columna a columna. Las dos transiciones de cada celda apuntan
-                  siempre en sentidos opuestos.
-                </p>
               </div>
 
               <div className="lg:col-span-5 bg-white border border-stone-200 rounded-md p-6 space-y-4">
@@ -762,20 +916,19 @@ export function TesseractDiagramSection() {
           </div>
         )}
 
-        {/* Vista 3: Láminas del autor (1 dic + 28 nov Fig. 3 + 21:17 archivada) */}
+        {/* Vista 3: Láminas del autor */}
         {view === 'laminas' && (
           <div className="bg-white border border-stone-200 rounded-md p-6 space-y-8">
-            {/* Lámina mixta 1 de diciembre: Teseracto 2×4 — Espejo y Reflejo (Celdas A–H) */}
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center bg-[#FBF9F5] border border-stone-200 rounded p-4 sm:p-5">
               <div className="md:col-span-5 space-y-3 text-xs">
                 <div className="space-y-1.5">
                   <p className="font-semibold text-[#163832] text-sm">
-                    Teseracto 2×4 mixto · Espejo y Reflejo (1 dic 2026)
+                    Teseracto 2×4 mixto · Espejo y Reflejo (1 dic 2026, variante previa a TCD)
                   </p>
                   <p className="text-stone-600 leading-relaxed">
-                    Integra las ocho celdas cúbicas del teseracto (Celdas A–H) con las dieciséis
-                    celdas del diagrama de las dos líneas: cada cubo empareja una celda continua y
-                    otra punteada bajo las simetrías de Reflejo y Espejo.
+                    Integra las ocho celdas cúbicas (Celdas A–H) con la primera versión de las 16
+                    celdas del 1 de diciembre; la revisión TCD posterior fija la polaridad y sustituye
+                    el trazo punteado por la modalidad superpuesta <StyleGlyph estilo="superpuesto" />.
                   </p>
                 </div>
 
@@ -812,12 +965,11 @@ export function TesseractDiagramSection() {
                 </div>
                 <figcaption className="text-xs font-serif italic text-stone-600 leading-relaxed">
                   Lámina del autor (1 de diciembre de 2026): Celdas A–H enlazando los cubos de
-                  Schlegel con las treinta y dos líneas de la Figura 2.
+                  Schlegel con las treinta y dos líneas.
                 </figcaption>
               </figure>
             </div>
 
-            {/* Figura 3 (antes Figura 2): Diagrama 2×4 del 28 nov (16:57) y lámina estructural */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <figure className="space-y-3">
                 <div className="bg-[#F7F4EE] border border-stone-200 rounded p-3">
@@ -867,27 +1019,24 @@ export function TesseractDiagramSection() {
                     Figura 3 · Diagrama 2×4 anterior (28 nov 2026, 16:57 · p. 15)
                   </p>
                   <p className="text-xs font-serif italic text-stone-600 leading-relaxed">
-                    Fue Figura 2 hasta la edición del 1 de diciembre. Mantiene los juegos en damero
-                    (arriba: directo, inverso, inverso, directo; abajo: inverso, directo, directo,
-                    inverso) y cuatro apariciones fijas por flecha.
+                    Conserva los juegos en damero y cuatro apariciones fijas por flecha; la acción
+                    del torsor (Z₂)³ queda como afirmación independiente de la fuente.
                   </p>
                 </figcaption>
               </figure>
             </div>
 
-            {/* Nota archivada §7.6.5: 28 nov 2026 (21:17) */}
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center bg-[#FBF9F5] border border-stone-200 rounded p-4 sm:p-5 text-xs">
               <div className="md:col-span-5 space-y-2 bg-white border border-stone-200 rounded p-4">
                 <p className="font-semibold text-stone-800">
                   Archivada en §7.6.5 · 28 nov 2026 (21:17)
                 </p>
                 <p className="text-stone-600 leading-relaxed">
-                  Fue Figura 2 brevemente y luego Figura 3: usaba damero completo por columnas (5, 3,
-                  4 y 4 apariciones por flecha) e identidad fijada por la leyenda de cada celda.
+                  Usaba damero completo por columnas (5, 3, 4 y 4 apariciones por flecha) e
+                  identidad fijada por la leyenda de cada celda.
                 </p>
                 <p className="text-stone-500 leading-relaxed pt-1 border-t border-stone-100">
-                  En la edición del 1 de diciembre deja de reproducirse como figura numerada en el
-                  PDF y se conserva archivada en esta nota histórica.
+                  Se conserva como registro histórico de desarrollo.
                 </p>
               </div>
 
@@ -915,9 +1064,9 @@ export function TesseractDiagramSection() {
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-stone-200">
               <p className="text-xs text-stone-600 leading-relaxed max-w-3xl">
-                La edición del 1 de diciembre establece el diagrama de las dos líneas (p. 13) como
-                Figura 2 canónica en su nivel, desplaza el 2×4 de las 16:57 a Figura 3 (p. 15) y
-                archiva la variante de las 21:17 en §7.6.5.
+                La edición PDF del 1 de diciembre ({DOCUMENT_META.pdfPages} pp.) recoge la base
+                editorial sobre la que la revisión TCD explicita la polaridad fija (entorno,
+                habitante) y la modalidad superpuesta <StyleGlyph estilo="superpuesto" />.
               </p>
               <a
                 href={DOCUMENT_META.pdfUrl}
@@ -931,18 +1080,18 @@ export function TesseractDiagramSection() {
           </div>
         )}
 
-        {/* Vista 4: Tabla canónica (p. 14 — 16 celdas del diagrama de las dos líneas) */}
+        {/* Vista 4: Tabla verificada TCD §3.1 + Trazabilidad TCD §12 + Referencia Fig. 3 */}
         {view === 'tabla' && (
           <div className="space-y-6">
             <div className="bg-white border border-stone-200 rounded-md overflow-hidden">
               <div className="bg-[#163832] text-[#FBF9F5] px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-serif text-base font-medium">
-                  Transcripción completa: dieciséis celdas en cuatro bloques (p. 14)
+                  Transcripción verificada del modelo finito revisado (TCD §3.1)
                 </h3>
-                <span className="font-mono text-xs text-stone-300 tabular-nums">
+                <span className="font-mono text-xs text-stone-300 tabular-nums inline-flex items-center gap-1.5">
                   {twoLinesInvariants.totalCells} celdas · {twoLinesInvariants.totalLines} líneas ·{' '}
-                  {twoLinesInvariants.continuas} continuas · {twoLinesInvariants.punteadas}{' '}
-                  punteadas
+                  {twoLinesInvariants.continuas} <StyleGlyph estilo="continuo" /> ·{' '}
+                  {twoLinesInvariants.superpuestas} <StyleGlyph estilo="superpuesto" />
                 </span>
               </div>
               <div className="overflow-x-auto">
@@ -950,13 +1099,14 @@ export function TesseractDiagramSection() {
                   <thead>
                     <tr className="border-b border-stone-200 bg-[#F3EFE6] text-xs font-semibold text-stone-700">
                       <th className="py-3 px-4">Celda</th>
-                      <th className="py-3 px-4">Forma</th>
-                      <th className="py-3 px-4">Línea recta</th>
-                      <th className="py-3 px-4">Línea en bucle</th>
-                      <th className="py-3 px-4">Estilo</th>
-                      <th className="py-3 px-4">Reflejo</th>
+                      <th className="py-3 px-4">Bloque</th>
+                      <th className="py-3 px-4">Recta (entorno)</th>
+                      <th className="py-3 px-4">Bucle (habitante)</th>
+                      <th className="py-3 px-4">Dir.</th>
+                      <th className="py-3 px-4">Est.</th>
+                      <th className="py-3 px-4">d</th>
+                      <th className="py-3 px-4">s (parcial)</th>
                       <th className="py-3 px-4">Espejo</th>
-                      <th className="py-3 px-4">Teseracto</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-stone-200 font-mono text-xs">
@@ -965,22 +1115,54 @@ export function TesseractDiagramSection() {
                         <td className="py-2.5 px-4 font-semibold text-[#163832] tabular-nums">
                           {cell.id}
                         </td>
-                        <td className="py-2.5 px-4 text-stone-600">{cell.forma}</td>
-                        <td className="py-2.5 px-4 text-stone-900">
-                          {cell.recta.dir} {cell.recta.label}
-                        </td>
-                        <td className="py-2.5 px-4 text-stone-900">
-                          {cell.bucle.dir} {cell.bucle.label}
-                        </td>
-                        <td className="py-2.5 px-4 text-stone-700">{cell.estilo}</td>
-                        <td className="py-2.5 px-4 text-stone-600 tabular-nums">
-                          ↔ {cell.reflejoId}
+                        <td className="py-2.5 px-4 text-stone-600">B{cell.blockId}</td>
+                        <td className="py-2.5 px-4 text-stone-900">{cell.recta.label}</td>
+                        <td className="py-2.5 px-4 text-stone-900">{cell.bucle.label}</td>
+                        <td className="py-2.5 px-4 text-stone-800">{cell.recta.dir}</td>
+                        <td className="py-2.5 px-4 text-stone-800 whitespace-nowrap">
+                          <span className="inline-flex items-center gap-1">
+                            <StyleGlyph estilo={cell.estilo} /> {cell.estilo}
+                          </span>
                         </td>
                         <td className="py-2.5 px-4 text-stone-600 tabular-nums">
+                          ↔ {cell.dTargetId}
+                        </td>
+                        <td className="py-2.5 px-4 text-stone-600 tabular-nums">
+                          {cell.sTargetId ? `↔ ${cell.sTargetId}` : '— (fijo)'}
+                        </td>
+                        <td className="py-2.5 px-4 font-semibold text-[#8C6A1C] tabular-nums">
                           ↔ {cell.espejoId}
                         </td>
-                        <td className="py-2.5 px-4 font-semibold text-[#8C6A1C]">
-                          Celda {cell.mixedCell}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div className="bg-white border border-stone-200 rounded-md overflow-hidden">
+              <div className="bg-[#163832] text-[#FBF9F5] px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
+                <h4 className="font-serif text-base font-medium">
+                  Tabla de correspondencia y trazabilidad (TCD §12)
+                </h4>
+                <span className="text-xs text-stone-300">TCD revisado ↔ Fuente / figura</span>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="border-b border-stone-200 bg-[#F3EFE6] font-semibold text-stone-700">
+                      <th className="py-2.5 px-6">TCD (revisado)</th>
+                      <th className="py-2.5 px-6">Fuente / figura</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-stone-200">
+                    {TCD_TRACEABILITY_TABLE.map((row) => (
+                      <tr key={row.tcd} className="hover:bg-stone-50">
+                        <td className="py-2.5 px-6 font-medium text-[#163832]">
+                          <TcdText text={row.tcd} />
+                        </td>
+                        <td className="py-2.5 px-6 font-mono text-stone-800">
+                          <TcdText text={row.source} />
                         </td>
                       </tr>
                     ))}
@@ -1061,26 +1243,27 @@ export function TesseractDiagramSection() {
               <p className="font-mono text-xs text-[#8C6A1C] tabular-nums">
                 {twoLinesInvariants.totalCells} celdas · {twoLinesInvariants.totalLines} líneas
               </p>
-              <p className="text-sm font-semibold text-stone-900 mt-1">
-                {twoLinesInvariants.continuas} continuas · {twoLinesInvariants.punteadas} punteadas
+              <p className="text-sm font-semibold text-stone-900 mt-1 inline-flex items-center gap-1 flex-wrap">
+                {twoLinesInvariants.continuas} continuas (<StyleGlyph estilo="continuo" />) ·{' '}
+                {twoLinesInvariants.superpuestas} superpuestas (<StyleGlyph estilo="superpuesto" />)
               </p>
             </div>
             <div className="bg-white border border-stone-200 rounded-md p-4">
-              <p className="font-mono text-xs text-[#8C6A1C]">Invariante de frecuencia</p>
+              <p className="font-mono text-xs text-[#8C6A1C]">Polaridad fija (§3.2)</p>
               <p className="text-sm font-semibold text-stone-900 mt-1">
-                4 por etiqueta (2 recta · 2 bucle)
+                Recta: entorno · Bucle: habitante
               </p>
             </div>
             <div className="bg-white border border-stone-200 rounded-md p-4">
-              <p className="font-mono text-xs text-[#8C6A1C]">Reflejo y espejo</p>
+              <p className="font-mono text-xs text-[#8C6A1C]">Parejas y duplicación</p>
               <p className="text-sm font-semibold text-stone-900 mt-1">
-                Reflejo ∘ Espejo = giro de 180°
+                4 parejas fijas · Bloques 2 = 3
               </p>
             </div>
             <div className="bg-white border border-stone-200 rounded-md p-4">
-              <p className="font-mono text-xs text-[#8C6A1C]">Teseracto mixto</p>
+              <p className="font-mono text-xs text-[#8C6A1C]">Operaciones parciales (§3.3)</p>
               <p className="text-sm font-semibold text-stone-900 mt-1">
-                Celdas A–H ↔ pares de 1 a 16
+                d global · s solo en portadores
               </p>
             </div>
           </div>
