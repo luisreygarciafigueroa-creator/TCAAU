@@ -13,6 +13,7 @@ import {
   runInvarianceAudit,
   summarizeInventory,
 } from '../core/iomCore';
+import { ONTOLOGICAL_VERIFICATION_VERDICT } from '../data/tcaauContent';
 
 interface CombinatorialVerifierSectionProps {
   verificationTrigger?: number;
@@ -461,6 +462,44 @@ export function CombinatorialVerifierSection({
                 ))}
               </tbody>
             </table>
+          </div>
+          <p className="px-6 py-3 bg-[#FBF9F5] border-t border-stone-200 text-[11px] text-stone-600 leading-relaxed">
+            <strong className="font-semibold text-stone-800">Identidad no ordinal (Dictamen §1.1):</strong>{' '}
+            la identidad de cada tríada reside exclusivamente en el conjunto intrínseco de sus tres etiquetas
+            constitutivas y no en su ordinal de presentación (T01–T13), previniendo la dependencia de
+            contenedores ordinales exógenos.
+          </p>
+        </div>
+
+        {/* Dictamen Final de Validación Ontológica (Dictamen §6) */}
+        <div className="bg-white border border-stone-200 rounded-md overflow-hidden">
+          <div className="bg-[#163832] text-[#FBF9F5] px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 className="font-serif text-lg font-medium">
+                {ONTOLOGICAL_VERIFICATION_VERDICT.title}
+              </h3>
+              <p className="text-xs text-stone-300 mt-0.5">
+                {ONTOLOGICAL_VERIFICATION_VERDICT.subtitle}
+              </p>
+            </div>
+            <span className="font-mono text-[11px] font-semibold tracking-wide bg-[#FBF9F5] text-[#163832] px-3 py-1.5 rounded">
+              {ONTOLOGICAL_VERIFICATION_VERDICT.verdict}
+            </span>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-stone-200">
+            {ONTOLOGICAL_VERIFICATION_VERDICT.clauses.map((clause) => (
+              <div key={clause.code} className="p-5 space-y-2">
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span className="font-serif font-semibold text-stone-900">
+                    {clause.code}. {clause.title}
+                  </span>
+                  <span className="font-mono text-[10.5px] font-semibold text-[#163832] bg-[#F3EFE6] border border-stone-200 px-2 py-0.5 rounded whitespace-nowrap">
+                    {clause.badge}
+                  </span>
+                </div>
+                <p className="text-xs leading-relaxed text-stone-700">{clause.detail}</p>
+              </div>
+            ))}
           </div>
         </div>
       </div>

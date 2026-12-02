@@ -149,7 +149,7 @@ export const DOCUMENT_META = {
   framework: 'IOM / TCAAU · Teoría de la Clausura Distincional (TCD)',
   referenceUrl: 'https://iom-studio-1.ai.studio',
   editionNote:
-    'Edición revisada (diciembre de 2026) · Integra la Teoría de la Clausura Distincional (TCD), la Especificación Técnica de Verificabilidad Computacional (IOM v1.10.0) y el Documento de Posición sobre Resonancias Ontológicas y Fronteras Inmanentes.',
+    'Edición revisada (diciembre de 2026) · Integra la Teoría de la Clausura Distincional (TCD), la Especificación Técnica de Verificabilidad Computacional (IOM v1.10.0), el Documento de Posición sobre Resonancias Ontológicas y el Dictamen de Verificación Ontológica.',
   epigraph:
     'Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.',
   synthesisQuote:
@@ -175,6 +175,12 @@ export const DOCUMENT_META = {
   positionPdfPages: 8,
   positionPdfSizeBytes: '211.888 bytes',
   positionPdfSizeLabel: '207 KB',
+  dictamenPdfUrl:
+    '/assets/aistudio/DICTAMEN_DE_VERIFICACI_N_ONTOL_GICA-_EVALUACI_N_DE_FORMALIZACI_N__INVARIANCIA_Y_TRAZABILIDAD_EJECUTABLE_DEL_SISTEMA_TCD-TCAAU_77b9be4e.pdf',
+  dictamenPdfDownloadName: 'Dictamen_de_Verificacion_Ontologica_TCD_TCAAU.pdf',
+  dictamenPdfPages: 8,
+  dictamenPdfSizeBytes: '214.883 bytes',
+  dictamenPdfSizeLabel: '210 KB',
   teseractoMixtoImageUrl: '/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png',
   hipercuboImageUrl: '/assets/aistudio/Hipercubo_be164766.jpg',
   figura3ImageUrl: '/assets/aistudio/LR_e59ef9ae.jpg',
@@ -215,6 +221,17 @@ export const COMPANION_DOCUMENTS: CompanionDocument[] = [
     url: DOCUMENT_META.positionPdfUrl,
     downloadName: DOCUMENT_META.positionPdfDownloadName,
     scope: 'Circuito vectorial de 20 pasos, cortafuegos epistemológico, matriz Spencer-Brown / Lawvere / von Foerster y reglas I5.',
+  },
+  {
+    id: 'dictamen-verificacion',
+    title: 'Dictamen de Verificación Ontológica: Evaluación de Formalización, Invariancia y Trazabilidad Ejecutable del Sistema TCD/TCAAU',
+    shortTitle: 'Dictamen de Verificación TCD',
+    pages: 8,
+    sizeBytes: '214.883 bytes',
+    sizeLabel: '210 KB',
+    url: DOCUMENT_META.dictamenPdfUrl,
+    downloadName: DOCUMENT_META.dictamenPdfDownloadName,
+    scope: 'Auditoría 78/390, invariancia 100 % bajo G, idempotencia pass1=pass2, estratificación tripartita y dictamen final de clausura.',
   },
 ];
 
@@ -1120,6 +1137,32 @@ export const THEORETICAL_RESONANCE_MATRIX: TheoreticalResonanceRow[] = [
       'D12, R2, R3 e I3: Eigenformas como los 13 pares de centro de mirrorOf; Ver es idempotente en un acto.',
   },
   {
+    framework: 'Geometría N-Dimensional',
+    primitive: 'Teseracto {4,3,3} (grupo hiperoctaédrico B₄, orden 384).',
+    fixedPointMechanism: 'Proyección iterada Schlegel que modela el anidamiento Hex(Tᵢ).',
+    frontierOrDivergence:
+      'El torsor grueso G ≅ (Z₂)³ de orden 8 actúa como subgrupo computable frente a la simetría completa de B₄.',
+    canonicalTranslation: 'Diagrama 2×4, D13, R6 e I4: Anidamiento por re-indexación interna.',
+  },
+  {
+    framework: 'QFT / Efecto Casimir',
+    primitive: 'Vacío cuántico activo y creación dinámica de pares.',
+    fixedPointMechanism: 'Pares virtuales convertidos en reales en presencia de fronteras dinámicas.',
+    frontierOrDivergence:
+      'Resonancia analógica en el registro ontológico; no constituye comprobación empírica física.',
+    canonicalTranslation:
+      'P11, espejo de fase y §16: Conversión mediada sin contacto directo entre polos.',
+  },
+  {
+    framework: 'J. Baudrillard / G. Deleuze',
+    primitive: 'Hiperrealidad; lo virtual real-no-actual.',
+    fixedPointMechanism: 'Simulacro sin origen y diferenciación real sin actualización empírica.',
+    frontierOrDivergence:
+      'Requiere demarcación estricta frente al término técnico «virtual» propio del dominio ⿻.',
+    canonicalTranslation:
+      'R4, R5, (vacío, virtual) ⿻ e I5: Todo uso externo se cita con apellido conceptual.',
+  },
+  {
     framework: 'TCD / TCAAU (Ontología Operacional)',
     primitive: 'La operación de distinguir (entorno, habitante) en ⧠ y ⿻.',
     fixedPointMechanism:
@@ -1210,4 +1253,62 @@ export const VON_FOERSTER_COMPARISON = [
     tcd: 'R3: mirrorOf(a, b) es simétrica, pero Ver es una sección asimétrica sobre {a, b}.',
   },
 ] as const;
+
+export const TRIPARTITE_CORPUS_STRATA = [
+  {
+    id: 'estrato-1',
+    number: '1',
+    name: 'Estrato Canónico (Núcleo)',
+    status: 'Inmutable y normativo',
+    contents:
+      'Axiomas A1–A8, Definiciones D10–D13, Proposición P11, Corolarios C15–C17, Proposiciones R1–R8, Teoremas 1–11 y módulo creation_rules.',
+  },
+  {
+    id: 'estrato-2',
+    number: '2',
+    name: 'Estrato de Ideas / Desarrollo',
+    status: 'Programa activo sin alterar núcleo',
+    contents:
+      'Ideas I1–I8, Teorema T12 propuesto y taxonomía operativa L0–L4 (1 + 4 + 6 + 6 + 4 = 21 categorías), sin capacidad de modificar el cómputo de 78/390.',
+  },
+  {
+    id: 'estrato-3',
+    number: '3',
+    name: 'Estrato de Encuentro / Ilustrativo',
+    status: 'Modelos narrativos incomunicados',
+    contents:
+      'Ejemplos de la Cosmología del Mictlán (EXP-E1 a EXP-E5). Aporta modelos ilustrativos bajo regla estricta de no-contaminación del núcleo combinatorio.',
+  },
+] as const;
+
+export const ONTOLOGICAL_VERIFICATION_VERDICT = {
+  title: 'Dictamen Final de Validación Ontológica (Dictamen §6)',
+  verdict: 'ONTOLOGÍA OPERACIONAL CERRADA, INMANENTE Y AUTOCONTENIDA',
+  subtitle:
+    'Auditoría técnica, formal y computable sobre el corpus TCD/TCAAU (IOM v1.10.0, revisión de diciembre de 2026), formalizada sin requerir contenedor exógeno alguno.',
+  clauses: [
+    {
+      code: '1',
+      title: 'Consistencia Lógica e Invariancia Simétrica',
+      badge: 'VERIFICADA',
+      detail:
+        'Partición exacta de creation_rules (78 + 104 + 208 = 390) e invariancia 390/390 (100 %) bajo G ≅ (Z₂)³, corroborada mediante control negativo (389/390).',
+    },
+    {
+      code: '2',
+      title: 'Verificabilidad y Trazabilidad Computable',
+      badge: 'VALIDEZ ABSOLUTA',
+      detail:
+        'Cadena criptográfica validada con MANIFEST.sha256 (78c241d0…8e43d2) e idempotencia pass1Hash = pass2Hash (a58d6c8e…61693e) por reconteo interno.',
+    },
+    {
+      code: '3',
+      title: 'Veredicto de Clausura Formal',
+      badge: 'SATISFACCIÓN INTEGRAL',
+      detail:
+        'Satisface los tres criterios de adecuación formal: consistencia lógica, recontabilidad interna y fidelidad de traducción (κ = 0,6871).',
+    },
+  ],
+} as const;
+
 

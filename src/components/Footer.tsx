@@ -57,7 +57,7 @@ export function Footer() {
           </h3>
           <p className="text-xs text-stone-300 leading-relaxed">
             {DOCUMENT_META.specVersion}. Artefactos integrados: núcleo FormalRules, catálogo
-            T01–T13, MANIFEST.sha256, invariancia bajo G y protocolo κ de Fleiss.
+            T01–T13, MANIFEST.sha256, invariancia bajo G, protocolo κ y Dictamen §6.
           </p>
           <ul className="space-y-1.5 pt-1">
             {COMPANION_DOCUMENTS.map((doc) => (

@@ -14,6 +14,7 @@ import {
   SEPARATE_STRATUM_CATEGORIES,
   SPENCER_BROWN_FRONTIERS,
   THEORETICAL_RESONANCE_MATRIX,
+  TRIPARTITE_CORPUS_STRATA,
   VON_FOERSTER_COMPARISON,
 } from '../data/tcaauContent';
 import { TcdText } from './StyleGlyph';
@@ -114,9 +115,11 @@ export function ResearchAndStrataSection() {
                         <TcdText text={row.primitive} />
                       </td>
                       <td className="py-2.5 px-4 text-stone-700">{row.fixedPointMechanism}</td>
-                      <td className="py-2.5 px-4 text-stone-700">{row.frontierOrDivergence}</td>
+                      <td className="py-2.5 px-4 text-stone-700">
+                        <TcdText text={row.frontierOrDivergence} />
+                      </td>
                       <td className="py-2.5 px-4 font-mono text-[11px] text-[#163832]">
-                        {row.canonicalTranslation}
+                        <TcdText text={row.canonicalTranslation} />
                       </td>
                     </tr>
                   ))}
@@ -279,6 +282,36 @@ export function ResearchAndStrataSection() {
             </p>
           </div>
 
+          <div className="bg-white border border-stone-200 rounded-md p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="font-serif text-lg font-semibold text-[#163832]">
+                Estratificación tripartita del corpus y regla de no-contaminación (Dictamen §5.2)
+              </h3>
+              <span className="text-xs text-stone-500">
+                Tres estratos formalmente incomunicados en su nivel de validez
+              </span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {TRIPARTITE_CORPUS_STRATA.map((stratum) => (
+                <div
+                  key={stratum.id}
+                  className="bg-[#FBF9F5] border border-stone-200 rounded p-4 space-y-1.5"
+                >
+                  <div className="flex items-center justify-between gap-2 text-[11px]">
+                    <span className="font-mono font-semibold text-[#8C6A1C]">
+                      Estrato {stratum.number}
+                    </span>
+                    <span className="text-stone-500">{stratum.status}</span>
+                  </div>
+                  <h4 className="font-serif text-sm font-semibold text-[#163832]">
+                    {stratum.name}
+                  </h4>
+                  <p className="text-xs leading-relaxed text-stone-700">{stratum.contents}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div className="lg:col-span-6 bg-white border border-stone-200 rounded-md p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -427,10 +460,10 @@ export function ResearchAndStrataSection() {
               Documentos canónicos y anexos técnicos en PDF
             </h3>
             <span className="font-mono text-xs text-stone-500">
-              3 documentos · edición revisada diciembre de 2026
+              {COMPANION_DOCUMENTS.length} documentos · edición revisada diciembre de 2026
             </span>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {COMPANION_DOCUMENTS.map((doc) => (
               <div
                 key={doc.id}
