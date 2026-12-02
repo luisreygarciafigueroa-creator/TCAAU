@@ -112,9 +112,10 @@ test('D12 — Ver es equivariante con todas las operaciones de G (σ, τ, ρ y c
   }
 });
 
-test('§11.4 — Invariancia conserva 390/390 y el control negativo cae a 389/390', () => {
+test('§4.3 & §9 — Invariancia bajo ⟨φ, μ, ι⟩ ≅ (Z₂)³ conserva 390/390, estabilizador de centro y control negativo 389/390', () => {
   const passAudit = runInvarianceAudit(false);
   assert.equal(passAudit.preservedUnderG, 390);
+  assert.equal(passAudit.centerStabilizerNonTrivial, true);
   assert.equal(passAudit.passed, true);
 
   const failAudit = runInvarianceAudit(true);
@@ -122,7 +123,7 @@ test('§11.4 — Invariancia conserva 390/390 y el control negativo cae a 389/39
   assert.equal(failAudit.passed, false);
 });
 
-test('TCD §3 — Diagrama de las dos líneas revisado: polaridad fija, superposición ⧠/⿻, torsors portadores y d/s', () => {
+test('TCD §5 — Diagrama de las dos líneas (versión vigente): polaridad fija, estilo por (pareja, bloque), d local y dos órbitas portadoras', () => {
   assert.equal(TWO_LINES_CELLS.length, 16);
   assert.equal(MIXED_TESSERACT_CELLS.length, 8);
   const twoLines = verifyTwoLinesInvariants();
@@ -134,6 +135,7 @@ test('TCD §3 — Diagrama de las dos líneas revisado: polaridad fija, superpos
   assert.equal(twoLines.leftCount, 8);
   assert.equal(twoLines.fixedPolarityHolds, true);
   assert.equal(twoLines.fixedPairsHold, true);
+  assert.equal(twoLines.styleIsFunctionOfPairAndBlock, true);
   assert.equal(twoLines.styleByPairHolds, true);
   assert.equal(twoLines.blocks2And3Identical, true);
   assert.equal(twoLines.dInvolutionValid, true);
@@ -141,15 +143,24 @@ test('TCD §3 — Diagrama de las dos líneas revisado: polaridad fija, superpos
   assert.equal(twoLines.espejoValid, true);
   assert.equal(twoLines.reflejoValid, true);
   assert.equal(twoLines.carrierTorsorsValid, true);
+  assert.deepEqual(twoLines.carrierOrbits, [
+    [1, 4, 14, 15],
+    [2, 3, 13, 16],
+  ]);
 
-  // Comprobar acción parcial s: definida en portadores (1, 2), nula en dominios fijos (5, 6)
+  // Comprobar acción parcial s = (1 14)(4 15)(2 13)(3 16): definida en portadores, nula en dominios (5, 6)
   assert.equal(applyTwoLinesStyleFlip(1)?.id, 14);
   assert.equal(applyTwoLinesStyleFlip(2)?.id, 13);
+  assert.equal(applyTwoLinesStyleFlip(3)?.id, 16);
+  assert.equal(applyTwoLinesStyleFlip(4)?.id, 15);
   assert.equal(applyTwoLinesStyleFlip(5), null);
   assert.equal(applyTwoLinesStyleFlip(6), null);
 
-  // Comprobar d, espejo y reflejo
-  assert.equal(applyTwoLinesDirectionFlip(1).id, 16);
+  // Comprobar d local por bloque (1 4)(2 3)(5 8)... y espejo (B1↔B4 intercambio, B2↔B3 identidad)
+  assert.equal(applyTwoLinesDirectionFlip(1).id, 4);
+  assert.equal(applyTwoLinesDirectionFlip(2).id, 3);
+  assert.equal(applyTwoLinesDirectionFlip(13).id, 16);
+  assert.equal(applyTwoLinesEspejo(1).id, 14);
   assert.equal(applyTwoLinesEspejo(5).id, 9);
   assert.equal(applyTwoLinesReflejo(1).id, 5);
 });

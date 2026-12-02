@@ -149,14 +149,14 @@ export const DOCUMENT_META = {
   framework: 'IOM / TCAAU · Teoría de la Clausura Distincional (TCD)',
   referenceUrl: 'https://iom-studio-1.ai.studio',
   editionNote:
-    'Edición revisada (diciembre de 2026) · Integra la Teoría de la Clausura Distincional (TCD), la Especificación Técnica de Verificabilidad Computacional (IOM v1.10.0), el Documento de Posición sobre Resonancias Ontológicas y el Dictamen de Verificación Ontológica.',
+    'Edición integrada v1.10.0 · revisión auditada (diciembre de 2026) · Distingue estatus [V] verificado por enumeración, [R] reportado por la fuente y [A] abierto/propuesto, e incorpora nueve rectificaciones de auditoría (R-1 a R-9).',
   epigraph:
     'Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.',
   synthesisQuote:
     'La teoría completa, en una frase: no hay exterior; hay distinciones trazadas desde dentro que se sostienen por no consumarse, y cuyo límite no es un afuera, sino el punto en que dejan de poder trazarse.',
   tcdSynthesisQuote:
-    'Hay algo porque la distinción entre nada y todo no puede cerrarse desde dentro, y su no-cierre es el mundo: todo cambio es reindexación; toda creación, mediata; toda observación, posicional; toda identidad, reconteo.',
-  specVersion: 'IOM v1.10.0 · TCD rev. dic. 2026 · Esquema 1.1.0',
+    'No hay exterior; hay parejas (entorno, habitante) trazadas desde dentro, cuyo sentido y cuyo registro se voltean independientemente, que se sostienen por no consumarse, cuya creación es siempre mediada, cuyo límite no es un afuera sino el punto en que la distinción deja de poder trazarse, y cuya identidad es reconteo.',
+  specVersion: 'IOM v1.10.0 · TCD rev. auditada dic. 2026 · Esquema 1.1.0',
   pdfUrl:
     '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf',
   pdfDownloadName: 'Teoria_completa_TCAAU_edicion_dos_lineas_1dic2026.pdf',
@@ -297,9 +297,9 @@ export const REGISTERS_TABLE: RegisterEntry[] = [
   },
   {
     id: 'definiciones-nuevas',
-    title: 'Definiciones D12–D13 y revisión TCD',
+    title: 'Definiciones D12–D13 y revisión TCD vigente',
     summary:
-      'D12 define Ver como acto equivariante en tres niveles y D13 fija la equivalencia hexágono–celda. En esta edición, la Figura 2 (diagrama de las dos líneas) adopta polaridad fija (entorno en recta, habitante en bucle), cuatro parejas mínimas fijas, estilo continuo (⧠) frente a superpuesto (⿻), y las operaciones d global y s parcial sobre portadores; el 2×4 anterior permanece como Figura 3 y la superposición en §7.7.',
+      'D12 define Ver como acto equivariante en tres niveles y D13 fija la equivalencia hexágono–celda. En la versión vigente del diagrama de las dos líneas (§5), las filas de retroceso portadoras conservan el estilo de avance, d es local a cada bloque y s = (1 14)(4 15)(2 13)(3 16) forma dos órbitas de tamaño cuatro.',
   },
   {
     id: 'ideas-investigaciones',
@@ -544,11 +544,11 @@ export const INVESTIGATIONS: InvestigationItem[] = [
     title: 'Punto fijo categórico: Lawvere, Cantor, Gödel y Yoneda',
     anchor: '§4 Punto fijo, Cambio de modo',
     summary:
-      'El teorema de Lawvere (1969) demuestra que si existe una aplicación punto-sobreyectiva A → B^A en una categoría cartesiana cerrada, todo endomorfismo de B tiene un punto fijo. Unifica Cantor, Russell, Tarski, Turing y Gödel.',
+      'El teorema de Lawvere (1969) se enuncia dentro de una única categoría cartesiana cerrada: si existe A → B^A punto-sobreyectiva, todo endomorfismo de B tiene punto fijo, unificando Cantor, Russell, Tarski, Turing y Gödel (R-6).',
     iomReading:
-      'La punto-sobreyectividad equivale a A1 (ningún nombre viene de fuera). El lema de Yoneda traduce D12: una configuración es la totalidad de sus actos de ver y ser vista.',
-    limitNote: 'T12 queda formulado como teorema propuesto (ruta prioritaria P1: localización).',
-    producesIdea: 'I2 · Teorema T12 (propuesto)',
+      'La localización sobre G es una elección de construcción para Dep/Eq, no una corrección a Lawvere. Yoneda aparece como resonancia estructural restringida al inventario finito de 78 actos de Ver (R-8).',
+    limitNote: 'T12 (P1) permanece como enunciado abierto [A].',
+    producesIdea: 'I2 · Teorema T12 [A]',
   },
   {
     id: 'inv-14',
@@ -568,10 +568,10 @@ export const INVESTIGATIONS: InvestigationItem[] = [
     title: 'Geometría completa del teseracto: B₄ frente a G',
     anchor: 'Diagrama 2×4, D13, R6',
     summary:
-      'El teseracto {4,3,3} posee 16 vértices, 32 aristas, 24 caras cuadradas y 8 celdas cúbicas (χ = 16 − 32 + 24 − 8 = 0). Su grupo completo de simetría B₄ tiene orden 384.',
+      'El teseracto {4,3,3} posee 16 vértices, 32 aristas, 24 caras cuadradas y 8 celdas cúbicas (χ = 16 − 32 + 24 − 8 = 0). Su grupo completo B₄ tiene orden 384; en H³ existen exactamente cuatro panales regulares compactos ({5,3,4}, {4,3,5}, {3,5,3}, {5,3,5}).',
     iomReading:
-      'G ≅ (Z₂)³ (orden 8) no es «la simetría del teseracto», sino el subgrupo operativo seleccionado internamente por la TCAAU (§11.1).',
-    limitNote: 'Los panales hiperbólicos de H³ o euclídeos {4,3,4} delimitan el sentido literal frente a Hex(Tᵢ).',
+      'G ≅ (Z₂)³ (orden 8) es una decisión operativa de la teoría, no dato de la figura; la identificación canónica 16 ↔ 8 sigue abierta [A].',
+    limitNote: 'Nada de ello se afirma del espacio físico: D13 traduce el hexágono como celda vista desde dentro.',
     producesIdea: 'I4 · Proyección iterada',
   },
   {
@@ -580,10 +580,10 @@ export const INVESTIGATIONS: InvestigationItem[] = [
     title: 'Vacío cuántico y efecto Casimir dinámico',
     anchor: 'Vacío, P11, espejo',
     summary:
-      'En QFT el vacío conserva energía de punto cero (ΔE·Δt ≥ ħ/2). En el efecto Casimir dinámico (Moore 1970; Wilson et al., Nature 2011; PNAS 2013), un espejo relativista convierte fotones virtuales en pares reales.',
+      'El vacío de campo es estado de mínima energía, no la nada; un cambio de condición de frontera convierte excitaciones virtuales en reales (Moore 1970; Wilson et al., Nature 2011; metamaterial de Josephson, Lähteenmäki 2013).',
     iomReading:
-      'Resonancia exacta con tres tesis formales: el vacío es activo, la creación surge en pares mediados y un espejo convierte lo virtual en real.',
-    limitNote: 'Resonancia, no prueba empírica: la TCAAU es formal, no física falsable.',
+      'Resonancia, no identidad: el vacío de la TCD es término inmanente (P11), no estado de campo físico.',
+    limitNote: 'No se importan cifras empíricas no verificadas aquí: ontología operacional, no física empírica.',
   },
   {
     id: 'inv-17',
@@ -829,9 +829,9 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     usage: 'Una celda Tᵢ vista desde dentro: Hex(Tᵢ) := Tᵢ en registro cosmológico. Hexágono y celda son el mismo objeto con dos nombres.',
   },
   {
-    term: 'Diagrama de las dos líneas (§7.6 / TCD §3)',
+    term: 'Diagrama de las dos líneas (§5 / versión vigente)',
     usage:
-      'Dieciséis celdas en cuatro bloques con polaridad fija: recta para entorno {universo, internet, vacío, materia} y bucle para habitante {cuerpo, IA, virtual, real}; cuatro parejas mínimas fijas, estilo continuo (⧠) o superpuesto (⿻), inversión global d y volteo parcial s solo sobre portadores.',
+      'Dieciséis celdas en cuatro bloques con polaridad fija: recta para entorno {universo, internet, vacío, materia} y bucle para habitante {cuerpo, IA, virtual, real}. El estilo es función de (pareja, bloque); d es local a cada bloque y s = (1 14)(4 15)(2 13)(3 16) es parcial sobre portadores.',
   },
   {
     term: 'Polaridad fija (entorno, habitante)',
@@ -861,23 +861,23 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
   },
   {
     term: 'Punto fijo (I2)',
-    usage: 'Lo que una operación devuelve sin cambio al aplicarse a sí misma. Así se lee la autocreación; Lawvere da su condición general.',
+    usage: 'Lo que una operación devuelve sin cambio al aplicarse a sí misma. Así se lee la autocreación; Lawvere da su condición general en una única categoría cartesiana cerrada (R-6).',
   },
   {
     term: 'Eigenforma (I3)',
-    usage: 'En von Foerster y Kauffman, el objeto como ficha de un comportamiento estable. En IOM: los 13 nodos de los pares de centro bajo Ver.',
+    usage: 'En von Foerster y Kauffman, el objeto como ficha de un comportamiento estable. En IOM: los 13 pares de centro de mirrorOf [V].',
   },
   {
     term: 'Torsor',
-    usage: 'Conjunto con acción libre y transitiva de un grupo, sin identidad privilegiada. En el modelo revisado, ⟨d, s⟩ ≅ (Z₂)² forma un torsor de orden 4 sobre cada pareja portadora; el torsor grueso (Z₂)³ queda como afirmación independiente de la fuente.',
+    usage: 'Conjunto con acción libre y transitiva de un grupo. ⟨d, s⟩ ≅ (Z₂)² forma dos torsores portadores U = {1, 4, 14, 15} e I = {2, 3, 13, 16} (no un G-torsor único de 16 celdas, R-1/R-2); el nivel grueso T1..T8 sí es G-torsor (Z₂)³ [V].',
   },
   {
-    term: 'Trazabilidad verificable (§11.3)',
-    usage: 'Huella SHA-256 en MANIFEST.sha256; corolario de D11/P11 y del criterio TCD de identidad como reconteo.',
+    term: 'Trazabilidad verificable (§9 / R-4)',
+    usage: 'Huella SHA-256 reportada [R] en MANIFEST.sha256; verifica integridad por reconteo respecto del manifiesto siempre que la serialización canónica excluya los campos de digest del payload.',
   },
   {
-    term: 'Invariancia y κ (§11.4)',
-    usage: 'G conserva los 390 (control negativo: 389); κ de Fleiss = 0,6871 sobre 14 ítems (A1, A2, A3).',
+    term: 'Invariancia y κ (§4.3 y §9 / R-5)',
+    usage: '⟨φ, μ, ι⟩ ≅ (Z₂)³ conserva los 390 candidatos intra-tríada [V] (control negativo: 389); κ de Fleiss = 0,6871 [R] indica acuerdo sustancial en la muestra, no univocidad absoluta.',
   },
   {
     term: 'Virtual',
@@ -1058,21 +1058,21 @@ export const TCD_AXIOMS_AND_PRINCIPLES: TcdPrincipleItem[] = [
 export const TCD_RECTIFICATIONS: TcdRectificationItem[] = [
   {
     id: 'rect-1',
-    superseded: 'El invariante «dos recta y dos bucle por término»',
+    superseded: 'El invariante «dos recta y dos bucle por término» y el volteo de estilo en filas de retroceso portadoras',
     replacement:
-      'Polaridad fija: cada término aparece cuatro veces en un único tipo de línea —recta exclusivamente {universo, internet, vacío, materia} y bucle exclusivamente {cuerpo, IA, virtual, real}— formando cuatro parejas mínimas fijas.',
+      'Polaridad fija y estilo por (pareja, bloque): las filas de retroceso portadoras (celdas 3–4 y 15–16) conservan el estilo de sus filas de avance e invierten el orden de filas dentro de cada bloque.',
   },
   {
     id: 'rect-2',
-    superseded: 'La acción uniforme de un grupo de Klein sobre las 16 celdas con cuatro órbitas de tamaño cuatro',
+    superseded: 'La acción transitiva de ⟨d, s⟩ sobre las 8 portadoras o un G-torsor único sobre las 16 celdas (R-1, R-2, R-7)',
     replacement:
-      'Inversión de dirección d global sobre las 16 celdas y volteo de estilo s parcial (solo sobre las 8 celdas portadoras), dando dos torsors ⟨d, s⟩ ≅ (Z₂)² en portadores y pares Z₂ duplicados en los bloques 2–3 de dominio fijo.',
+      'd = (1 4)(2 3)(5 8)(6 7)(9 12)(10 11)(13 16)(14 15) es local a cada bloque; s = (1 14)(4 15)(2 13)(3 16) intercambia bloques 1 ↔ 4 y no está definida en los dominios V, M. ⟨d, s⟩ ≅ (Z₂)² genera dos órbitas disjuntas de tamaño 4: U = {1, 4, 14, 15} e I = {2, 3, 13, 16}.',
   },
   {
     id: 'rect-3',
-    superseded: 'El emparejamiento fijo universal del reflejo y el torsor (Z₂)³ rederivado de esta figura',
+    superseded: 'La identificación canónica cerrada entre las 16 celdas y las 8 configuraciones T1..T8',
     replacement:
-      'Espejo permuta portadores (bloque 1 ↔ 4) y fija dominios (bloque 2 ↔ 3 idénticos); reflejo invierte el orden espacial en cada mitad. El torsor grueso (Z₂)³ sobre T1..T8 se conserva únicamente como afirmación independiente de la fuente.',
+      'Espejo intercambia los bloques portadores (1 ↔ 4) y fija los dominios (2 ↔ 3 idénticos); las conjugaciones α, β satisfacen αβ = (U I)(V M) (R8). La correspondencia canónica 16 ↔ 8 permanece abierta [A].',
   },
 ];
 
@@ -1120,12 +1120,12 @@ export const THEORETICAL_RESONANCE_MATRIX: TheoreticalResonanceRow[] = [
   },
   {
     framework: 'William Lawvere (Categorías)',
-    primitive: 'Morfismos, objetos y categorías cartesianas cerradas.',
-    fixedPointMechanism: 'Punto-sobreyectividad A → B^A fuerza la existencia de punto fijo.',
+    primitive: 'Morfismos, objetos y una única categoría cartesiana cerrada.',
+    fixedPointMechanism: 'Punto-sobreyectividad A → B^A fuerza la existencia de punto fijo (diagonal).',
     frontierOrDivergence:
-      'Requiere escalamiento jerárquico a meta-categorías o universos superiores para evitar paradojas.',
+      'Se enuncia dentro de una única CCC (sin meta-categorías, R-6); Yoneda queda como resonancia finita de 78 actos (R-8).',
     canonicalTranslation:
-      'A1, D12, C15 y T12 (I2): Inmanencia sin meta-sistema; Yoneda como matriz del acto de Ver.',
+      'A1, D12, C15 y T12 [A]: Localización sobre G como elección constructiva de Dep/Eq.',
   },
   {
     framework: 'Heinz von Foerster (Cibernética 2° Orden)',
@@ -1220,19 +1220,19 @@ export const SPENCER_BROWN_FRONTIERS = [
 
 export const LAWVERE_YONEDA_MAPPING = [
   {
-    concept: 'Punto-sobreyectividad (A → B^A)',
-    tcdEquivalent: 'Axioma A1 (Sin contenedor exógeno)',
-    impact: 'Imposibilidad de recibir nombres desde fuera; estados autogenerados e inmanentes.',
+    concept: 'Punto-sobreyectividad en una única CCC (A → B^A)',
+    tcdEquivalent: 'Axioma A1 y elección constructiva (R-6)',
+    impact: 'No requiere meta-categorías; localizar Dep/Eq sobre G es decisión interna mientras T12 sigue abierto [A].',
   },
   {
     concept: 'Punto fijo (f(b) = b)',
-    tcdEquivalent: 'Veredicto sobre preguntas fundantes',
-    impact: '«¿Por qué hay algo?» y «¿quién creó el vacío?» se resuelven como puntos fijos estructurales.',
+    tcdEquivalent: 'Lema diagonal y no-consumación (R1, §4)',
+    impact: '«¿Por qué hay algo?» y «¿quién creó el vacío?» se leen como puntos fijos estructurales mediados.',
   },
   {
-    concept: 'Lema de Yoneda',
-    tcdEquivalent: 'Definición D12 (Acto de Ver)',
-    impact: 'La entidad equivale a la totalidad de sus 78 actos de ver y ser vista en la red.',
+    concept: 'Resonancia tipo Yoneda (inventario finito)',
+    tcdEquivalent: 'Definición D12 (78 actos de Ver · R-8)',
+    impact: 'Determinación relacional restringida a los 39 pares finitos (78 actos), no el lema de Yoneda general.',
   },
 ] as const;
 
@@ -1282,33 +1282,141 @@ export const TRIPARTITE_CORPUS_STRATA = [
 ] as const;
 
 export const ONTOLOGICAL_VERIFICATION_VERDICT = {
-  title: 'Dictamen Final de Validación Ontológica (Dictamen §6)',
-  verdict: 'ONTOLOGÍA OPERACIONAL CERRADA, INMANENTE Y AUTOCONTENIDA',
+  title: 'Síntesis y Veredicto Auditado (TCD §12 · Rectificación R-9)',
+  verdict: 'CLAUSURA DE INVENTARIO [V] · CLAUSURA CATEGÓRICA ABIERTA [A]',
   subtitle:
-    'Auditoría técnica, formal y computable sobre el corpus TCD/TCAAU (IOM v1.10.0, revisión de diciembre de 2026), formalizada sin requerir contenedor exógeno alguno.',
+    'El dictamen de «ontología operacional cerrada» se sostiene en el nivel del inventario recontable [V]; T12, P1–P7 y la identificación 16 ↔ 8 permanecen abiertos [A] (R-5, R-9).',
   clauses: [
     {
       code: '1',
-      title: 'Consistencia Lógica e Invariancia Simétrica',
-      badge: 'VERIFICADA',
+      title: 'Establecido por enumeración [V]',
+      badge: 'VERIFICADO [V]',
       detail:
-        'Partición exacta de creation_rules (78 + 104 + 208 = 390) e invariancia 390/390 (100 %) bajo G ≅ (Z₂)³, corroborada mediante control negativo (389/390).',
+        'Consistencia del inventario 78 / 390 (78 + 104 + 208 intra-tríada, R-3); mediación obligatoria (Teorema 3); invariancia de la partición bajo ⟨φ, μ, ι⟩ ≅ (Z₂)³ con estabilizador de centro {e, φι}; torsor G de T1..T8; dos torsores portadores U/I y ciclo R8.',
     },
     {
       code: '2',
-      title: 'Verificabilidad y Trazabilidad Computable',
-      badge: 'VALIDEZ ABSOLUTA',
+      title: 'Reportado por la fuente [R]',
+      badge: 'REPORTADO [R]',
       detail:
-        'Cadena criptográfica validada con MANIFEST.sha256 (78c241d0…8e43d2) e idempotencia pass1Hash = pass2Hash (a58d6c8e…61693e) por reconteo interno.',
+        'Huellas MANIFEST.sha256 (78c241d0…8e43d2) e idempotencia pass1 = pass2 (a58d6c8e…61693e, condicionada a excluir digest del payload, R-4), junto con κ = 0,6871 (Fleiss, acuerdo sustancial en muestra de 14 ítems, R-5).',
     },
     {
       code: '3',
-      title: 'Veredicto de Clausura Formal',
-      badge: 'SATISFACCIÓN INTEGRAL',
+      title: 'Abierto o propuesto [A]',
+      badge: 'ABIERTO [A]',
       detail:
-        'Satisface los tres criterios de adecuación formal: consistencia lógica, recontabilidad interna y fidelidad de traducción (κ = 0,6871).',
+        'La clausura categórica (conjetura T12 / P1), la formalización axiomática del cambio de panel R8 (P6), los problemas P1–P7 y la correspondencia canónica entre las 16 celdas y las 8 configuraciones siguen abiertos.',
     },
   ],
 } as const;
+
+export const EPISTEMIC_STATUS_LEGEND = [
+  {
+    tag: '[V]',
+    label: 'Verificado por enumeración',
+    detail: 'Re-derivado y comprobado íntegramente sobre el modelo finito (78 nodos, 390 candidatos, 16 celdas).',
+  },
+  {
+    tag: '[R]',
+    label: 'Reportado por la fuente',
+    detail: 'Cifras registradas de origen (MANIFEST.sha256, tasas de auditoría, κ de Fleiss = 0,6871).',
+  },
+  {
+    tag: '[A]',
+    label: 'Abierto o propuesto',
+    detail: 'Conjetura o programa pendiente: clausura categórica T12, P1–P7 y biyección canónica 16 ↔ 8.',
+  },
+] as const;
+
+export const CONJUGATIONS_ALPHA_BETA = [
+  {
+    name: 'α (mediación)',
+    mapping: 'U ↔ V, I ↔ M',
+    separators: 'Reflejo 1–2 · Espejo 1–3',
+    reading: 'Empareja cada portador con el dominio que lo media, volteando el estilo.',
+  },
+  {
+    name: 'β (coincidencia)',
+    mapping: 'U ↔ M, V ↔ I',
+    separators: 'Reflejo 3–4 · Espejo 2–4',
+    reading: 'Empareja cada portador con el dominio con el que coincide en R8, volteando el estilo.',
+  },
+  {
+    name: 'αβ (quiasmo R8)',
+    mapping: 'αβ = (U I)(V M)',
+    separators: 'Alineación con §7',
+    reading: 'Su composición reproduce el quiasmo de R8; no se elevan a automorfismo global porque V, M tienen estilo fijo.',
+  },
+] as const;
+
+export const TWO_LINES_VERSION_NOTE = {
+  title: 'Nota sobre la versión vigente del diagrama (§5 y Apéndice A)',
+  body: 'Respecto de la versión inmediatamente anterior, esta edición modifica únicamente las filas de retroceso de los bloques portadores (celdas 3–4 y 15–16): conservan el estilo de sus filas de avance e invierten el orden de filas. En consecuencia, el estilo es función de (pareja, bloque), d se vuelve local a cada bloque y s = (1 14)(4 15)(2 13)(3 16) intercambia bloques 1 ↔ 4, concordando con espejo (intercambio en portadores e identidad en dominios 2 ↔ 3).',
+} as const;
+
+export interface AuditRectificationItem {
+  code: string;
+  supersededClaim: string;
+  auditedRectification: string;
+}
+
+export const AUDIT_RECTIFICATIONS_R1_TO_R9: readonly AuditRectificationItem[] = [
+  {
+    code: 'R-1',
+    supersededClaim: '«Las 16 celdas constituyen un G-torsor» (Dictamen §2.1).',
+    auditedRectification:
+      'Imposible porque |G| = 8 ≠ 16. El G-torsor corresponde a las 8 configuraciones T1..T8 [V]; las 16 celdas se descomponen en dos (Z₂)²-torsores portadores más pares de dominio duplicados.',
+  },
+  {
+    code: 'R-2',
+    supersededClaim: '«⟨d, s⟩ actúa libre y transitivamente sobre P (8 portadoras)» (Espec. §2.2).',
+    auditedRectification:
+      'Es libre con dos órbitas disjuntas de tamaño 4: U = {1, 4, 14, 15} e I = {2, 3, 13, 16}; es transitiva solo sobre cada órbita.',
+  },
+  {
+    code: 'R-3',
+    supersededClaim: '«390 pares ordenados dentro de este universo» (Dictamen §1.2).',
+    auditedRectification:
+      '390 = 13 × 6 × 5 es exclusivamente el inventario intra-tríada; el grafo dirigido completo sobre 78 nodos tendría 78 × 77 = 6.006 pares, excluyendo los inter-tríada por sameTriad.',
+  },
+  {
+    code: 'R-4',
+    supersededClaim: 'Igualdad incondicional pass1Hash = pass2Hash sin especificar exclusión de payload.',
+    auditedRectification:
+      'La idempotencia exige que la serialización canónica excluya los campos de digest del payload hasheado; inyectar el hash dentro del contenido rompe la igualdad.',
+  },
+  {
+    code: 'R-5',
+    supersededClaim: 'Calificativos absolutos como «VALIDEZ ABSOLUTA» y «libre de ambigüedades».',
+    auditedRectification:
+      'Son sobreafirmaciones: la huella SHA-256 verifica integridad por reconteo respecto del manifiesto [R], y κ = 0,6871 expresa acuerdo sustancial en la muestra de 14 ítems.',
+  },
+  {
+    code: 'R-6',
+    supersededClaim: '«Lawvere requiere escalamiento jerárquico a meta-categorías» (Posición §5.1).',
+    auditedRectification:
+      'Falso: el teorema de punto fijo de Lawvere se enuncia dentro de una única categoría cartesiana cerrada; localizar Dep/Eq sobre G es elección de construcción, no corrección a Lawvere.',
+  },
+  {
+    code: 'R-7',
+    supersededClaim: 'Afirmar de modo laxo que los dominios V, M son «invariantes bajo s».',
+    auditedRectification:
+      's es una involución parcial definida únicamente en las 8 celdas portadoras; el registro de dominio admite únicamente la operación d.',
+  },
+  {
+    code: 'R-8',
+    supersededClaim: 'Identificar los 78 actos de Ver con el lema de Yoneda en general.',
+    auditedRectification:
+      'Es una resonancia estructural de determinación relacional restringida al inventario finito (39 pares, 78 actos), no el lema de Yoneda general.',
+  },
+  {
+    code: 'R-9',
+    supersededClaim: 'Veredicto sin distinción entre clausura del inventario y clausura categórica.',
+    auditedRectification:
+      'Se templa el dictamen: queda demostrada la clausura del inventario finito [V], mientras T12, P6 y P1–P7 permanecen abiertos [A].',
+  },
+];
+
 
 

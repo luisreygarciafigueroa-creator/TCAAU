@@ -481,47 +481,113 @@ export function verifyVerEquivariance(generator: GeneratorName): boolean {
   return true;
 }
 
+export type CandidateGroupOp = 'e' | 'φ' | 'μ' | 'ι' | 'φμ' | 'φι' | 'μι' | 'φμι';
+
+export const CANDIDATE_GROUP_OPS: readonly CandidateGroupOp[] = [
+  'e',
+  'φ',
+  'μ',
+  'ι',
+  'φμ',
+  'φι',
+  'μι',
+  'φμι',
+];
+
+function flipNodePhase(node: IomNode, byId: Map<string, IomNode>): IomNode {
+  const triadPad = String(node.triad).padStart(2, '0');
+  const nextPhaseCode = node.phase === 'evolución' ? 'I' : 'E';
+  return byId.get(`N${triadPad}-${nextPhaseCode}-${node.position}`)!;
+}
+
+function mirrorNodePos(node: IomNode, byId: Map<string, IomNode>): IomNode {
+  const triadPad = String(node.triad).padStart(2, '0');
+  const phaseCode = node.phase === 'evolución' ? 'E' : 'I';
+  const nextPos: Position = node.position === 'P0' ? 'P2' : node.position === 'P2' ? 'P0' : 'P1';
+  return byId.get(`N${triadPad}-${phaseCode}-${nextPos}`)!;
+}
+
 /**
- * §11.4 — Auditoría de invariancia bajo la acción completa de G y control negativo.
- * Simula la transformación de las 390 aristas bajo los 8 elementos del grupo G.
- * Si corruptOneEdge = true, altera una arista en la partición y el reconteo cae a 389/390.
+ * §4.3 — Acción de (Z₂)³ sobre candidatos intra-tríada generada por:
+ * - φ: volteo de fase (evolución ↔ involución)
+ * - μ: espejo de posición (P0 ↔ P2, P1 fijo)
+ * - ι: reversión del par ordenado ((a, b) ↔ (b, a))
+ */
+export function applyCandidateGroupAction(
+  source: IomNode,
+  target: IomNode,
+  op: CandidateGroupOp,
+  byId: Map<string, IomNode>
+): { source: IomNode; target: IomNode } {
+  let s = source;
+  let t = target;
+  if (op.includes('φ')) {
+    s = flipNodePhase(s, byId);
+    t = flipNodePhase(t, byId);
+  }
+  if (op.includes('μ')) {
+    s = mirrorNodePos(s, byId);
+    t = mirrorNodePos(t, byId);
+  }
+  if (op.includes('ι')) {
+    return { source: t, target: s };
+  }
+  return { source: s, target: t };
+}
+
+/**
+ * §4.3 & §9 — Auditoría de invariancia de la partición 78 + 104 + 208 = 390
+ * por enumeración explícita bajo ⟨φ, μ, ι⟩ ≅ (Z₂)³ y control negativo (389/390).
  */
 export function runInvarianceAudit(corruptOneEdge = false): {
   totalCandidates: number;
   preservedUnderG: number;
+  centerStabilizerNonTrivial: boolean;
   passed: boolean;
   referenceHashPrefix: string;
   controlNote: string;
 } {
-  const candidates = buildDirectedCandidates();
-  const generators = Object.keys(GENERATOR_COORDS) as GeneratorName[];
+  const nodes = buildNodes();
+  const byId = new Map(nodes.map((n) => [n.id, n]));
+  const candidates = buildDirectedCandidates(nodes);
 
-  // Cada candidato se evalúa bajo las 8 re-indexaciones de G; como G actúa por automorfismos
-  // sobre la estructura de tríadas/fases/posiciones, los 390 candidatos permanecen invariantes.
   let preserved = 0;
+  let centerStabilizerNonTrivial = true;
+
   candidates.forEach((cand, idx) => {
     const isCorrupted = corruptOneEdge && idx === 0;
-    let invariantAcrossAllG = !isCorrupted;
-    if (invariantAcrossAllG) {
-      for (const _g of generators) {
-        const reEvaluated = evaluateCreationRule(cand.source, cand.target);
+    let invariantAcrossAllOps = !isCorrupted;
+
+    if (invariantAcrossAllOps) {
+      for (const op of CANDIDATE_GROUP_OPS) {
+        const transformed = applyCandidateGroupAction(cand.source, cand.target, op, byId);
+        const reEvaluated = evaluateCreationRule(transformed.source, transformed.target);
         if (reEvaluated.relation !== cand.relation) {
-          invariantAcrossAllG = false;
+          invariantAcrossAllOps = false;
           break;
         }
       }
     }
-    if (invariantAcrossAllG) preserved++;
+
+    if (cand.relation === 'mirrorOf' && cand.source.position === 'P1' && cand.target.position === 'P1') {
+      const stab = applyCandidateGroupAction(cand.source, cand.target, 'φι', byId);
+      if (stab.source.id !== cand.source.id || stab.target.id !== cand.target.id) {
+        centerStabilizerNonTrivial = false;
+      }
+    }
+
+    if (invariantAcrossAllOps) preserved++;
   });
 
   return {
     totalCandidates: candidates.length,
     preservedUnderG: preserved,
+    centerStabilizerNonTrivial,
     passed: preserved === 390,
     referenceHashPrefix: 'a58d6c8e',
     controlNote: corruptOneEdge
-      ? 'Control negativo activado: 1 arista corrompida hace caer el reconteo a 389/390.'
-      : 'Invariancia íntegra: los 390 candidatos se conservan bajo las 8 operaciones de G.',
+      ? 'Control negativo activado: 1 arista corrompida hace caer el reconteo a 389/390 (rompe la equivariancia bajo ⟨φ, μ, ι⟩).'
+      : 'Invariancia íntegra por enumeración: los 390 candidatos intra-tríada se conservan bajo las 8 operaciones ⟨φ, μ, ι⟩ ≅ (Z₂)³.',
   };
 }
 
@@ -1039,7 +1105,7 @@ export const INHABITANT_TERMS: readonly InhabitantTerm[] = [
 ];
 
 export const TWO_LINES_CELLS: readonly TwoLinesCell[] = [
-  // Bloque 1 · Portadores (recta primero, bucle segundo)
+  // Bloque 1 · Portadores (recta primero, bucle segundo) — d local (1 4)(2 3), s = (1 14)(2 13)(3 16)(4 15)
   {
     id: 1,
     blockId: 1,
@@ -1051,9 +1117,9 @@ export const TWO_LINES_CELLS: readonly TwoLinesCell[] = [
     estilo: 'continuo',
     recta: { dir: '→', label: 'universo' },
     bucle: { dir: '↻', label: 'cuerpo' },
-    dTargetId: 16,
+    dTargetId: 4,
     sTargetId: 14,
-    espejoId: 16,
+    espejoId: 14,
     reflejoId: 5,
   },
   {
@@ -1067,9 +1133,9 @@ export const TWO_LINES_CELLS: readonly TwoLinesCell[] = [
     estilo: 'superpuesto',
     recta: { dir: '→', label: 'internet' },
     bucle: { dir: '↻', label: 'IA' },
-    dTargetId: 15,
+    dTargetId: 3,
     sTargetId: 13,
-    espejoId: 15,
+    espejoId: 13,
     reflejoId: 6,
   },
   {
@@ -1078,14 +1144,14 @@ export const TWO_LINES_CELLS: readonly TwoLinesCell[] = [
     blockName: 'Bloque 1 · Portadores',
     positionInBlock: 3,
     spatialOrder: 'recta-bucle',
-    pairId: 'universo-cuerpo',
+    pairId: 'internet-IA',
     pairRole: 'portador',
     estilo: 'superpuesto',
-    recta: { dir: '←', label: 'universo' },
-    bucle: { dir: '↺', label: 'cuerpo' },
-    dTargetId: 14,
+    recta: { dir: '←', label: 'internet' },
+    bucle: { dir: '↺', label: 'IA' },
+    dTargetId: 2,
     sTargetId: 16,
-    espejoId: 14,
+    espejoId: 16,
     reflejoId: 7,
   },
   {
@@ -1094,14 +1160,14 @@ export const TWO_LINES_CELLS: readonly TwoLinesCell[] = [
     blockName: 'Bloque 1 · Portadores',
     positionInBlock: 4,
     spatialOrder: 'recta-bucle',
-    pairId: 'internet-IA',
+    pairId: 'universo-cuerpo',
     pairRole: 'portador',
     estilo: 'continuo',
-    recta: { dir: '←', label: 'internet' },
-    bucle: { dir: '↺', label: 'IA' },
-    dTargetId: 13,
+    recta: { dir: '←', label: 'universo' },
+    bucle: { dir: '↺', label: 'cuerpo' },
+    dTargetId: 1,
     sTargetId: 15,
-    espejoId: 13,
+    espejoId: 15,
     reflejoId: 8,
   },
 
@@ -1237,7 +1303,7 @@ export const TWO_LINES_CELLS: readonly TwoLinesCell[] = [
     reflejoId: 16,
   },
 
-  // Bloque 4 · Portadores (bucle primero, recta segundo — reflejo)
+  // Bloque 4 · Portadores (bucle primero, recta segundo — reflejo; d local (13 16)(14 15))
   {
     id: 13,
     blockId: 4,
@@ -1249,9 +1315,9 @@ export const TWO_LINES_CELLS: readonly TwoLinesCell[] = [
     estilo: 'continuo',
     recta: { dir: '→', label: 'internet' },
     bucle: { dir: '↻', label: 'IA' },
-    dTargetId: 4,
+    dTargetId: 16,
     sTargetId: 2,
-    espejoId: 4,
+    espejoId: 2,
     reflejoId: 9,
   },
   {
@@ -1265,9 +1331,9 @@ export const TWO_LINES_CELLS: readonly TwoLinesCell[] = [
     estilo: 'superpuesto',
     recta: { dir: '→', label: 'universo' },
     bucle: { dir: '↻', label: 'cuerpo' },
-    dTargetId: 3,
+    dTargetId: 15,
     sTargetId: 1,
-    espejoId: 3,
+    espejoId: 1,
     reflejoId: 10,
   },
   {
@@ -1276,14 +1342,14 @@ export const TWO_LINES_CELLS: readonly TwoLinesCell[] = [
     blockName: 'Bloque 4 · Portadores',
     positionInBlock: 3,
     spatialOrder: 'bucle-recta',
-    pairId: 'internet-IA',
+    pairId: 'universo-cuerpo',
     pairRole: 'portador',
     estilo: 'superpuesto',
-    recta: { dir: '←', label: 'internet' },
-    bucle: { dir: '↺', label: 'IA' },
-    dTargetId: 2,
+    recta: { dir: '←', label: 'universo' },
+    bucle: { dir: '↺', label: 'cuerpo' },
+    dTargetId: 14,
     sTargetId: 4,
-    espejoId: 2,
+    espejoId: 4,
     reflejoId: 11,
   },
   {
@@ -1292,14 +1358,14 @@ export const TWO_LINES_CELLS: readonly TwoLinesCell[] = [
     blockName: 'Bloque 4 · Portadores',
     positionInBlock: 4,
     spatialOrder: 'bucle-recta',
-    pairId: 'universo-cuerpo',
+    pairId: 'internet-IA',
     pairRole: 'portador',
     estilo: 'continuo',
-    recta: { dir: '←', label: 'universo' },
-    bucle: { dir: '↺', label: 'cuerpo' },
-    dTargetId: 1,
+    recta: { dir: '←', label: 'internet' },
+    bucle: { dir: '↺', label: 'IA' },
+    dTargetId: 13,
     sTargetId: 3,
-    espejoId: 1,
+    espejoId: 3,
     reflejoId: 12,
   },
 ];
@@ -1404,9 +1470,10 @@ export function verifyTwoLinesInvariants() {
     if (cell.estilo === 'continuo') pStat.continuo++;
     else pStat.superpuesto++;
 
-    // Verificar d (involución global: misma pareja, mismo estilo, dirección invertida)
+    // Verificar d (involución global, local a cada bloque: misma pareja, mismo estilo, dirección invertida)
     const dCell = byId.get(cell.dTargetId)!;
     if (
+      dCell.blockId !== cell.blockId ||
       dCell.pairId !== cell.pairId ||
       dCell.estilo !== cell.estilo ||
       dCell.recta.dir === cell.recta.dir ||
@@ -1416,13 +1483,14 @@ export function verifyTwoLinesInvariants() {
       dInvolutionValid = false;
     }
 
-    // Verificar s (solo portadores: misma pareja, misma dirección, estilo invertido)
+    // Verificar s (involución parcial solo en portadores: intercambia bloques 1↔4, misma pareja y dirección, estilo invertido)
     if (cell.pairRole === 'portador') {
       if (cell.sTargetId === null) {
         sPartialValid = false;
       } else {
         const sCell = byId.get(cell.sTargetId)!;
         if (
+          sCell.blockId === cell.blockId ||
           sCell.pairId !== cell.pairId ||
           sCell.recta.dir !== cell.recta.dir ||
           sCell.bucle.dir !== cell.bucle.dir ||
@@ -1436,10 +1504,15 @@ export function verifyTwoLinesInvariants() {
       sPartialValid = false;
     }
 
-    // Verificar espejo: bloque 1↔4 intercambio (d), bloque 2↔3 identidad celda a celda
+    // Verificar espejo: bloque 1↔4 intercambio portador (s), bloque 2↔3 identidad celda a celda
     const esp = byId.get(cell.espejoId)!;
     if (cell.blockId === 1 || cell.blockId === 4) {
-      if (esp.pairId !== cell.pairId || esp.estilo !== cell.estilo || esp.recta.dir === cell.recta.dir) {
+      if (
+        esp.blockId === cell.blockId ||
+        esp.pairId !== cell.pairId ||
+        esp.estilo === cell.estilo ||
+        esp.recta.dir !== cell.recta.dir
+      ) {
         espejoValid = false;
       }
     } else {
@@ -1453,9 +1526,9 @@ export function verifyTwoLinesInvariants() {
       }
     }
 
-    // Verificar reflejo espacial (Bloque 1↔2 y Bloque 3↔4: orden invertido, misma dirección)
+    // Verificar reflejo espacial (Bloque 1↔2 y Bloque 3↔4: conjugación α/β, orden invertido, misma dirección)
     const ref = byId.get(cell.reflejoId)!;
-    if (ref.recta.dir !== cell.recta.dir || ref.spatialOrder === cell.spatialOrder) {
+    if (ref.recta.dir !== cell.recta.dir || ref.spatialOrder === cell.spatialOrder || ref.estilo === cell.estilo) {
       reflejoValid = false;
     }
   }
@@ -1470,9 +1543,19 @@ export function verifyTwoLinesInvariants() {
     (s) => s.total === 4 && s.right === 2 && s.left === 2
   );
 
-  // (iii) Estilo por pareja: (materia, real) siempre continuo, (vacío, virtual) siempre superpuesto,
-  // portadores cubren las 4 combinaciones {→, ←} × {continuo, superpuesto}
+  // (iii) Estilo por pareja y por bloque (TCD §5.2): en cada bloque cada pareja tiene un único estilo;
+  // (materia, real) siempre continuo, (vacío, virtual) siempre superpuesto, portadores 2 □ + 2 ⿻
+  const styleByBlockPair = new Map<string, Set<TwoLinesStyle>>();
+  for (const cell of TWO_LINES_CELLS) {
+    const key = `${cell.blockId}:${cell.pairId}`;
+    const set = styleByBlockPair.get(key) ?? new Set<TwoLinesStyle>();
+    set.add(cell.estilo);
+    styleByBlockPair.set(key, set);
+  }
+  const styleIsFunctionOfPairAndBlock = Array.from(styleByBlockPair.values()).every((s) => s.size === 1);
+
   const styleByPairHolds =
+    styleIsFunctionOfPairAndBlock &&
     pairStats['materia-real'].continuo === 4 &&
     pairStats['materia-real'].superpuesto === 0 &&
     pairStats['vacio-virtual'].superpuesto === 4 &&
@@ -1495,19 +1578,19 @@ export function verifyTwoLinesInvariants() {
     );
   });
 
-  // (v) Torsor (Z₂)² sobre cada pareja portadora: {c, d(c), s(c), d(s(c))} tiene 4 elementos distintos
-  const carrierTorsorsValid = (['universo-cuerpo', 'internet-IA'] as MinimalPairId[]).every(
-    (pid) => {
-      const first = TWO_LINES_CELLS.find((c) => c.pairId === pid)!;
-      const orbit = new Set<number>([
-        first.id,
-        first.dTargetId,
-        first.sTargetId!,
-        byId.get(first.sTargetId!)!.dTargetId,
-      ]);
-      return orbit.size === 4;
-    }
-  );
+  // (v) Dos órbitas portadoras de tamaño 4 bajo ⟨d, s⟩ ≅ (Z₂)² (R-2): U={1,4,14,15}, I={2,3,13,16}
+  const orbits = (['universo-cuerpo', 'internet-IA'] as MinimalPairId[]).map((pid) => {
+    const first = TWO_LINES_CELLS.find((c) => c.pairId === pid)!;
+    const orbit = new Set<number>([
+      first.id,
+      first.dTargetId,
+      first.sTargetId!,
+      byId.get(first.sTargetId!)!.dTargetId,
+    ]);
+    return Array.from(orbit).sort((a, b) => a - b);
+  });
+  const carrierTorsorsValid =
+    orbits[0].join(',') === '1,4,14,15' && orbits[1].join(',') === '2,3,13,16';
 
   return {
     totalCells: TWO_LINES_CELLS.length,
@@ -1521,6 +1604,7 @@ export function verifyTwoLinesInvariants() {
     pairStats,
     fixedPolarityHolds,
     fixedPairsHold,
+    styleIsFunctionOfPairAndBlock,
     styleByPairHolds,
     blocks2And3Identical,
     dInvolutionValid,
@@ -1528,6 +1612,7 @@ export function verifyTwoLinesInvariants() {
     espejoValid,
     reflejoValid,
     carrierTorsorsValid,
+    carrierOrbits: orbits,
   };
 }
 

@@ -107,9 +107,9 @@ export function CombinatorialVerifierSection({
               {summary.totalCandidates}
             </p>
             <div className="mt-2">
-              <p className="text-sm font-medium text-stone-900">candidatos dirigidos</p>
+              <p className="text-sm font-medium text-stone-900">candidatos intra-tríada</p>
               <p className="text-xs text-stone-500 mt-0.5 tabular-nums">
-                13 tríadas × 30 pares por tríada
+                13 × (6 × 5) · excluye inter-tríada (R-3)
               </p>
             </div>
           </div>
@@ -310,25 +310,31 @@ export function CombinatorialVerifierSection({
                 </div>
                 <div className="space-y-1 font-mono text-[10.5px]">
                   <p className="text-stone-600">
-                    Digest manifiesto:{' '}
+                    Digest manifiesto [R]:{' '}
                     <span className="text-[#163832] break-all">
                       {CANONICAL_HASHES.manifestSha256}
                     </span>
                   </p>
                   <p className="text-stone-600">
-                    Punto fijo pass1Hash = pass2Hash:{' '}
+                    Punto fijo pass1Hash = pass2Hash [R]:{' '}
                     <span className="text-[#163832] break-all">{CANONICAL_HASHES.pass1Hash}</span>
                   </p>
                   <p className="text-stone-500">
-                    Huella local ({twoPassOk ? 'idempotente' : 'verificando'}):{' '}
+                    Huella local ({twoPassOk ? 'idempotente [V]' : 'verificando'}):{' '}
                     <span className="text-stone-800 break-all">{manifestDigest}</span>
+                  </p>
+                  <p className="font-sans text-[11px] text-stone-600 pt-1">
+                    Condición R-4: la igualdad exige excluir los campos de digest del payload
+                    hasheado.
                   </p>
                 </div>
               </div>
 
               <div className="bg-[#FBF9F5] border border-stone-200 rounded p-3.5 space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="font-semibold text-stone-900">(ii) Invariancia bajo G (T6, T10)</p>
+                  <p className="font-semibold text-stone-900">
+                    (ii) Invariancia bajo ⟨φ, μ, ι⟩ ≅ (Z₂)³ [V]
+                  </p>
                   <span
                     className={`inline-flex items-center gap-1 font-mono font-semibold tabular-nums ${
                       invarianceAudit.passed ? 'text-[#163832]' : 'text-[#9A3412]'
@@ -342,7 +348,11 @@ export function CombinatorialVerifierSection({
                     {invarianceAudit.preservedUnderG}/{invarianceAudit.totalCandidates}
                   </span>
                 </div>
-                <p className="text-stone-600 leading-relaxed">{invarianceAudit.controlNote}</p>
+                <p className="text-stone-600 leading-relaxed">
+                  {invarianceAudit.controlNote}{' '}
+                  {invarianceAudit.centerStabilizerNonTrivial &&
+                    'Estabilizador de centro {e, φι} verificado.'}
+                </p>
                 <button
                   type="button"
                   onClick={() => setCorruptEdge((prev) => !prev)}
@@ -360,14 +370,14 @@ export function CombinatorialVerifierSection({
 
               <div className="bg-[#FBF9F5] border border-stone-200 rounded p-3.5 space-y-1">
                 <div className="flex items-center justify-between">
-                  <p className="font-semibold text-stone-900">(iii) Protocolo κ de Fleiss</p>
+                  <p className="font-semibold text-stone-900">(iii) Protocolo κ de Fleiss [R]</p>
                   <span className="font-mono font-semibold text-[#163832] tabular-nums">
                     κ = 0,6871
                   </span>
                 </div>
                 <p className="text-stone-600">
-                  Acuerdo sustancial entre 3 anotadores independientes (A1, A2, A3) sobre 14 ítems
-                  del núcleo.
+                  Acuerdo sustancial (Landis–Koch) entre 3 anotadores sobre 14 ítems; reproducibilidad
+                  de clasificación en la muestra, no univocidad absoluta (R-5).
                 </p>
               </div>
             </div>

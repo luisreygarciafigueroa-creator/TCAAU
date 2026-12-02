@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react';
 import { Download, Search } from 'lucide-react';
 import {
+  AUDIT_RECTIFICATIONS_R1_TO_R9,
   COMPANION_DOCUMENTS,
   DISAMBIGUATION_RULES_I5,
+  EPISTEMIC_STATUS_LEGEND,
   EPISTEMIC_FIREWALL_RULE,
   GLOSSARY_ENTRIES,
   IDEAS_I1_TO_I8,
@@ -145,7 +147,7 @@ export function ResearchAndStrataSection() {
 
             <div className="bg-white border border-stone-200 rounded-md p-5 space-y-3">
               <h3 className="font-serif text-base font-semibold text-[#163832]">
-                Isomorfismo Lawvere y Yoneda (§3.1)
+                Lawvere, categoría única y Yoneda finito (R-6, R-8)
               </h3>
               <ul className="space-y-2.5 text-xs text-stone-700">
                 {LAWVERE_YONEDA_MAPPING.map((m) => (
@@ -399,6 +401,57 @@ export function ResearchAndStrataSection() {
                   ))}
                 </tbody>
               </table>
+            </div>
+          </div>
+
+          {/* Apéndice A de auditoría: nueve rectificaciones (R-1 a R-9) y convención de estatus */}
+          <div className="bg-white border border-stone-200 rounded-md overflow-hidden">
+            <div className="bg-[#163832] text-[#FBF9F5] px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 className="font-serif text-lg font-medium">
+                  Apéndice de auditoría: nueve rectificaciones (R-1 a R-9) y estatus [V] / [R] / [A]
+                </h3>
+                <p className="text-xs text-stone-300 mt-0.5">
+                  Revisión auditada v1.10.0 · rectifica nueve formulaciones de fuentes previas que no
+                  se sostienen literalmente.
+                </p>
+              </div>
+              <span className="font-mono text-xs text-[#E5D7B8] tabular-nums">
+                9 rectificaciones · R-1 a R-9
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 px-6 py-4 bg-[#F3EFE6] border-b border-stone-200 text-xs">
+              {EPISTEMIC_STATUS_LEGEND.map((item) => (
+                <div key={item.tag} className="bg-white border border-stone-200 rounded p-3 space-y-1">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono font-semibold text-[#163832]">{item.tag}</span>
+                    <span className="font-semibold text-stone-900">{item.label}</span>
+                  </div>
+                  <p className="text-stone-600 leading-relaxed">{item.detail}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="divide-y divide-stone-200">
+              {AUDIT_RECTIFICATIONS_R1_TO_R9.map((r) => (
+                <div
+                  key={r.code}
+                  className="px-6 py-3.5 grid grid-cols-1 lg:grid-cols-12 gap-2 lg:gap-6 items-start text-xs"
+                >
+                  <div className="lg:col-span-1 font-mono font-semibold text-[#8C6A1C]">
+                    {r.code}
+                  </div>
+                  <div className="lg:col-span-5 text-stone-600 leading-relaxed">
+                    <span className="font-semibold text-stone-800">En la fuente: </span>
+                    <TcdText text={r.supersededClaim} />
+                  </div>
+                  <div className="lg:col-span-6 text-stone-800 leading-relaxed">
+                    <span className="font-semibold text-[#163832]">Rectificación auditada: </span>
+                    <TcdText text={r.auditedRectification} />
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>

@@ -18,9 +18,11 @@ import {
   type TwoLinesStyle,
 } from '../core/iomCore';
 import {
+  CONJUGATIONS_ALPHA_BETA,
   DOCUMENT_META,
   TCD_RECTIFICATIONS,
   TCD_TRACEABILITY_TABLE,
+  TWO_LINES_VERSION_NOTE,
 } from '../data/tcaauContent';
 import { StyleGlyph, TcdText } from './StyleGlyph';
 
@@ -538,22 +540,24 @@ export function TesseractDiagramSection() {
 
                 <p className="text-xs leading-relaxed text-stone-600 bg-[#FBF9F5] border border-stone-200 rounded p-3.5">
                   <strong className="font-semibold text-[#163832]">
-                    Sin origen en el portador (TCD §3.3):
+                    Dos órbitas portadoras y dominios fijos (TCD §5.3 · R-1, R-2, R-7):
                   </strong>{' '}
-                  Ninguna celda de (universo, cuerpo) ni de (internet, IA) es fija bajo ⟨d, s⟩; los
-                  dominios ontológicos (materia, real) en <StyleGlyph estilo="continuo" /> y
-                  (vacío, virtual) en <StyleGlyph estilo="superpuesto" /> son invariantes de estilo
-                  y se duplican idénticamente en los bloques 2 y 3.
+                  ⟨d, s⟩ ≅ (Z₂)² forma dos órbitas disjuntas de tamaño 4 —U ={' '}
+                  {'{'}{twoLinesInvariants.carrierOrbits[0].join(', ')}{'}'} e I ={' '}
+                  {'{'}{twoLinesInvariants.carrierOrbits[1].join(', ')}{'}'}— sin origen privilegiado;
+                  los dominios (materia, real) en <StyleGlyph estilo="continuo" /> y (vacío, virtual)
+                  en <StyleGlyph estilo="superpuesto" /> admiten únicamente d (s no está definida).
                 </p>
               </div>
 
               <div className="lg:col-span-5 bg-white border border-stone-200 rounded-md p-6 space-y-4">
                 <div>
                   <h3 className="font-serif text-lg font-semibold text-[#163832]">
-                    Operaciones parciales y simetrías (§3.3)
+                    Operaciones d, s y simetrías (§5.3)
                   </h3>
                   <p className="text-xs text-stone-500 mt-0.5">
-                    d es global sobre las 16 celdas; s actúa solo sobre las 8 portadoras.
+                    d es global y local a cada bloque; s = (1 14)(4 15)(2 13)(3 16) intercambia
+                    bloques 1 ↔ 4.
                   </p>
                 </div>
 
@@ -615,12 +619,12 @@ export function TesseractDiagramSection() {
                           ) : activeOp === 'espejo' ? (
                             selectedTwoLinesCell.blockId === 1 ||
                             selectedTwoLinesCell.blockId === 4 ? (
-                              'Bloque 1 ↔ 4: intercambia portadores invirtiendo dirección.'
+                              'Bloque 1 ↔ 4: intercambia bloques portadores invirtiendo estilo (s), conservando pareja y dirección.'
                             ) : (
                               'Bloque 2 ↔ 3: identidad exacta celda a celda del dominio.'
                             )
                           ) : (
-                            'Invierte la disposición espacial (recta, bucle) ↔ (bucle, recta).'
+                            'Invierte la disposición espacial (recta, bucle) ↔ (bucle, recta) con conjugación α o β.'
                           )}
                         </p>
                       </div>
@@ -642,14 +646,50 @@ export function TesseractDiagramSection() {
               </div>
             </div>
 
-            {/* Rectificaciones explícitas respecto de la edición anterior (TCD §3.4) */}
+            {/* Conjugaciones α, β y Nota sobre la versión vigente (§5.4 y Apéndice A) */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div className="lg:col-span-7 bg-white border border-stone-200 rounded-md p-6 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-serif text-lg font-semibold text-[#163832]">
+                    Conjugaciones de registro α, β y alineación con R8 (§5.4)
+                  </h3>
+                  <span className="font-mono text-xs text-[#8C6A1C]">
+                    αβ = (U I)(V M)
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                  {CONJUGATIONS_ALPHA_BETA.map((conj) => (
+                    <div
+                      key={conj.name}
+                      className="bg-[#FBF9F5] border border-stone-200 rounded p-3 space-y-1"
+                    >
+                      <p className="font-mono font-semibold text-[#163832]">{conj.name}</p>
+                      <p className="font-mono text-[11px] text-stone-900">{conj.mapping}</p>
+                      <p className="text-[11px] text-[#8C6A1C]">{conj.separators}</p>
+                      <p className="text-stone-600 leading-relaxed pt-1">{conj.reading}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 bg-[#F3EFE6] border border-stone-200 rounded-md p-6 space-y-2.5 flex flex-col justify-center">
+                <h3 className="font-serif text-base font-semibold text-[#163832]">
+                  {TWO_LINES_VERSION_NOTE.title}
+                </h3>
+                <p className="text-xs leading-relaxed text-stone-700">
+                  {TWO_LINES_VERSION_NOTE.body}
+                </p>
+              </div>
+            </div>
+
+            {/* Rectificaciones explícitas respecto de la edición anterior (TCD §5.3 / §3.4) */}
             <div className="bg-white border border-stone-200 rounded-md overflow-hidden">
               <div className="bg-[#163832] text-[#FBF9F5] px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-serif text-base font-medium">
-                  Rectificaciones explícitas respecto de la edición anterior (TCD §3.4)
+                  Rectificaciones explícitas respecto de la edición anterior (TCD §5.3)
                 </h3>
                 <span className="text-xs text-stone-300">
-                  Tres supuestos superados por el modelo revisado
+                  Tres supuestos superados por el modelo revisado vigente
                 </span>
               </div>
               <div className="divide-y divide-stone-200">
@@ -1249,21 +1289,21 @@ export function TesseractDiagramSection() {
               </p>
             </div>
             <div className="bg-white border border-stone-200 rounded-md p-4">
-              <p className="font-mono text-xs text-[#8C6A1C]">Polaridad fija (§3.2)</p>
+              <p className="font-mono text-xs text-[#8C6A1C]">Polaridad fija (§5.2)</p>
               <p className="text-sm font-semibold text-stone-900 mt-1">
                 Recta: entorno · Bucle: habitante
               </p>
             </div>
             <div className="bg-white border border-stone-200 rounded-md p-4">
-              <p className="font-mono text-xs text-[#8C6A1C]">Parejas y duplicación</p>
+              <p className="font-mono text-xs text-[#8C6A1C]">Estilo por (pareja, bloque)</p>
               <p className="text-sm font-semibold text-stone-900 mt-1">
                 4 parejas fijas · Bloques 2 = 3
               </p>
             </div>
             <div className="bg-white border border-stone-200 rounded-md p-4">
-              <p className="font-mono text-xs text-[#8C6A1C]">Operaciones parciales (§3.3)</p>
+              <p className="font-mono text-xs text-[#8C6A1C]">Operaciones y órbitas (§5.3)</p>
               <p className="text-sm font-semibold text-stone-900 mt-1">
-                d global · s solo en portadores
+                d local por bloque · 2 órbitas (U, I)
               </p>
             </div>
           </div>
