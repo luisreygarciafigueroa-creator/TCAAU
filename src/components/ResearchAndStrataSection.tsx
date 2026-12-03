@@ -12,6 +12,7 @@ import {
   INVESTIGATIONS,
   LAWVERE_YONEDA_MAPPING,
   NAHUA_EXAMPLES,
+  PROGRAM_FINAL_DIRECTIVES,
   RESEARCH_PROBLEMS,
   SEPARATE_STRATUM_CATEGORIES,
   SPENCER_BROWN_FRONTIERS,
@@ -233,16 +234,17 @@ export function ResearchAndStrataSection() {
           </div>
         </div>
 
-        {/* Programa de investigación P1–P7 (§19 y §11.6) */}
+        {/* Programa de investigación P1–P7 (§19, §11.6 y Dictamen Académico §5–§6.2) */}
         <div className="bg-white border border-stone-200 rounded-md overflow-hidden">
           <div className="bg-[#163832] text-[#FBF9F5] px-6 py-4 flex flex-wrap items-center justify-between gap-4">
             <div>
               <h2 className="font-serif text-xl font-medium">
-                07. Programa de investigación: siete problemas comprobables (§19)
+                07. Programa de investigación: siete problemas comprobables (P1–P7 · [A])
               </h2>
               <p className="text-xs text-stone-300 mt-1">
-                Ruta prioritaria para T12 (§11.6): localización sobre el mismo torsor G; la ruta de
-                nombres infinitos queda apartada mientras el núcleo permanezca finito.
+                Hoja de ruta de prueba y refutación (Dictamen Académico §5): localización finita
+                sobre G para T12; la ruta de nombres infinitos queda apartada mientras el núcleo
+                permanezca finito.
               </p>
             </div>
           </div>
@@ -250,21 +252,45 @@ export function ResearchAndStrataSection() {
             {RESEARCH_PROBLEMS.map((p) => (
               <div
                 key={p.id}
-                className="px-6 py-4 grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-6 items-start"
+                className="px-6 py-4 grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-5 items-start"
               >
                 <div className="lg:col-span-3 space-y-0.5">
                   <span className="font-mono text-xs font-semibold text-[#8C6A1C]">{p.code}</span>
                   <h3 className="font-serif text-base font-semibold text-[#163832]">{p.title}</h3>
+                  <p className="text-xs leading-relaxed text-stone-600 pt-1">{p.task}</p>
                 </div>
-                <p className="lg:col-span-5 text-xs sm:text-sm leading-relaxed text-stone-700">
-                  {p.task}
-                </p>
-                <p className="lg:col-span-4 text-xs leading-relaxed text-stone-600 bg-[#FBF9F5] border border-stone-200 rounded p-3">
-                  <strong className="font-semibold text-stone-900">Criterio:</strong>{' '}
+                <p className="lg:col-span-5 text-xs leading-relaxed text-stone-700 bg-[#FBF9F5] border border-stone-200 rounded p-3">
+                  <strong className="font-semibold text-[#163832]">Criterio de prueba:</strong>{' '}
                   {p.resultCriterion}
+                </p>
+                <p className="lg:col-span-4 text-xs leading-relaxed text-stone-700 bg-[#F3EFE6] border border-stone-200 rounded p-3">
+                  <strong className="font-semibold text-[#8C6A1C]">
+                    Criterio de refutación:
+                  </strong>{' '}
+                  {p.refutationCriterion}
                 </p>
               </div>
             ))}
+          </div>
+
+          <div className="bg-[#F3EFE6] border-t border-stone-200 px-6 py-4 space-y-3">
+            <p className="text-xs font-semibold text-[#163832]">
+              Directivas de ejecución y salvaguarda del programa (Dictamen Académico §6.2)
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+              {PROGRAM_FINAL_DIRECTIVES.map((dir) => (
+                <div
+                  key={dir.id}
+                  className="bg-white border border-stone-200 rounded p-3.5 space-y-1"
+                >
+                  <span className="font-mono text-[11px] font-semibold text-[#8C6A1C]">
+                    {dir.code}
+                  </span>
+                  <p className="font-serif text-sm font-semibold text-[#163832]">{dir.title}</p>
+                  <p className="text-stone-600 leading-relaxed">{dir.detail}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -513,10 +539,10 @@ export function ResearchAndStrataSection() {
               Documentos canónicos y anexos técnicos en PDF
             </h3>
             <span className="font-mono text-xs text-stone-500">
-              {COMPANION_DOCUMENTS.length} documentos · edición revisada diciembre de 2026
+              {COMPANION_DOCUMENTS.length} documentos · edición auditada diciembre de 2026
             </span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {COMPANION_DOCUMENTS.map((doc) => (
               <div
                 key={doc.id}

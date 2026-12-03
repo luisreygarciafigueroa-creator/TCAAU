@@ -53,6 +53,7 @@ export interface ResearchProblem {
   title: string;
   task: string;
   resultCriterion: string;
+  refutationCriterion: string;
 }
 
 export interface GlossaryEntry {
@@ -181,6 +182,12 @@ export const DOCUMENT_META = {
   dictamenPdfPages: 8,
   dictamenPdfSizeBytes: '214.883 bytes',
   dictamenPdfSizeLabel: '210 KB',
+  dictamenAcademicoPdfUrl:
+    '/assets/aistudio/DICTAMEN_ACAD_MICO_Y_EVALUACI_N_CR_TICA_DEL_PROGRAMA_DE_INVESTIGACI_N_TCD__IOM_V1.10.0__241cd8f5.pdf',
+  dictamenAcademicoPdfDownloadName: 'Dictamen_Academico_Evaluacion_Critica_TCD_IOM_v1.10.0.pdf',
+  dictamenAcademicoPdfPages: 8,
+  dictamenAcademicoPdfSizeBytes: '211.930 bytes',
+  dictamenAcademicoPdfSizeLabel: '207 KB',
   teseractoMixtoImageUrl: '/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png',
   hipercuboImageUrl: '/assets/aistudio/Hipercubo_be164766.jpg',
   figura3ImageUrl: '/assets/aistudio/LR_e59ef9ae.jpg',
@@ -231,7 +238,18 @@ export const COMPANION_DOCUMENTS: CompanionDocument[] = [
     sizeLabel: '210 KB',
     url: DOCUMENT_META.dictamenPdfUrl,
     downloadName: DOCUMENT_META.dictamenPdfDownloadName,
-    scope: 'Auditoría 78/390, invariancia 100 % bajo G, idempotencia pass1=pass2, estratificación tripartita y dictamen final de clausura.',
+    scope: 'Auditoría 78/390, invariancia bajo G, idempotencia pass1=pass2, estratificación tripartita y evaluación del núcleo.',
+  },
+  {
+    id: 'dictamen-academico',
+    title: 'Dictamen Académico y Evaluación Crítica del Programa de Investigación TCD (IOM v1.10.0)',
+    shortTitle: 'Dictamen Académico Crítico TCD',
+    pages: 8,
+    sizeBytes: '211.930 bytes',
+    sizeLabel: '207 KB',
+    url: DOCUMENT_META.dictamenAcademicoPdfUrl,
+    downloadName: DOCUMENT_META.dictamenAcademicoPdfDownloadName,
+    scope: 'Hoja de ruta de prueba y refutación para P1–P7, bifurcación Dep → Eq para T12 y directivas metodológicas (§6.2).',
   },
 ];
 
@@ -678,53 +696,84 @@ export const RESEARCH_PROBLEMS: ResearchProblem[] = [
   {
     id: 'P1',
     code: 'P1',
-    title: 'Demostrar o refutar T12',
-    task: 'Construir las categorías Dep y Eq, exhibir el funtor del cambio de modo y verificar la punto-sobreyectividad entre vacíos por la ruta prioritaria de localización (§11.6).',
-    resultCriterion: 'Una demostración completa o el contraejemplo exacto donde la proyección no pueda nombrarse desde dentro.',
+    title: 'Demostrar o refutar T12 [A]',
+    task: 'Construir las categorías Dep y Eq, exhibir el funtor F: Dep → Eq de cambio de modo y verificar la punto-sobreyectividad de Lawvere entre vacíos por localización finita sobre G ≅ (Z₂)³ (§11.6).',
+    resultCriterion: 'Prueba formativa de Dep, Eq y F: Dep → Eq forzando la punto-sobreyectividad entre vacío real y vacío virtual sin insumos exógenos.',
+    refutationCriterion: 'Exhibición de una proyección válida que no pueda ser nombrada ni re-indexada desde el interior por ningún elemento de G (refutando la clausura de A1).',
   },
   {
     id: 'P2',
     code: 'P2',
-    title: 'Semántica de oscilación para R1',
-    task: 'Asignar a cada uno de los 39 pares mirrorOf su comportamiento bajo re-entrada (fijo, oscilante de período 2 o de centro) y comprobar que conmuta con G.',
-    resultCriterion: 'Tabla exhaustiva de comportamientos sin excepciones sin clasificar.',
+    title: 'Semántica de oscilación para R1 [A]',
+    task: 'Mapear la re-entrada sobre los 39 pares mirrorOf (estables, oscilatorios de período 2 o autofórmicos de centro) y evaluar su conmutación con las 8 operaciones de G.',
+    resultCriterion: 'Tabla exhaustiva de comportamientos que conmute unívocamente bajo G.',
+    refutationCriterion: 'Existencia de un par mirrorOf cuya oscilación rompa la equivariancia bajo G o devuelva un estado indefinido.',
   },
   {
     id: 'P3',
     code: 'P3',
-    title: 'La enumeración ejecutable (I6)',
-    task: 'Publicar el procedimiento que regenera los 78 nodos y 390 candidatos y verifica 78 + 104 + 208, 26 + 13 pares y los pares antipodales del Teorema 8.',
-    resultCriterion: 'El reconteo coincide exactamente o la discrepancia localiza el error.',
+    title: 'Enumeración ejecutable reproducible (I6) [A]',
+    task: 'Publicar el procedimiento determinista de referencia que regenera los 78 nodos y 390 candidatos intra-tríada (78 + 104 + 208), los 39 pares de D12 y los pares antipodales.',
+    resultCriterion: 'Replicación exacta y determinista de 78 + 104 + 208 = 390, 26 + 13 pares y pares antipodales.',
+    refutationCriterion: 'Discrepancia matemática o indeterminación en el reconteo sobre el procedimiento estandarizado.',
   },
   {
     id: 'P4',
     code: 'P4',
-    title: '¿Necesita Ver una fase?',
-    task: 'Decidir si la idempotencia de D12 basta para los pares de centro o si Ver requiere un parámetro de fase que distinga avance y retroceso.',
-    resultCriterion: 'Prueba de redundancia de la fase o definición D14 que la fije sin romper la equivariancia con σ, τ y ρ.',
+    title: 'Parámetro de fase para Ver (D12) [A]',
+    task: 'Evaluar si la idempotencia de D12 basta para los 13 pares de centro o si Ver requiere un parámetro de fase que distinga avance y retroceso.',
+    resultCriterion: 'Prueba formal de redundancia de la fase o definición D14 equivariante con σ, τ y ρ.',
+    refutationCriterion: 'Demostración de ambigüedad direccional irresoluble en los pares de centro sin romper la equivariancia del grupo.',
   },
   {
     id: 'P5',
     code: 'P5',
-    title: 'El torsor, contado',
-    task: 'Verificar que el conjunto de configuraciones es un G-torsor sin elemento neutro privilegiado y que ninguna definición elige un origen implícito.',
-    resultCriterion: 'Auditoría definición por definición con cada origen eliminado o justificado como re-indexación.',
+    title: 'Auditoría de conteo del torsor [A]',
+    task: 'Garantizar que el conjunto de configuraciones T1..T8 es un G-torsor libre de elemento neutro privilegiado en cada definición del canon.',
+    resultCriterion: 'Auditoría línea por línea que pruebe que toda elección de origen está eliminada o justificada como re-indexación.',
+    refutationCriterion: 'Identificación de una celda o configuración con privilegio de simetría fijo («origen absoluto» inamovible).',
   },
   {
     id: 'P6',
     code: 'P6',
-    title: 'La superposición, formalizada (R8)',
-    task: 'Definir el cambio de panel distinguiendo equiparación e identidad entre paneles y verificar el ciclo de cuatro, agrupación por sentido y coincidencia de mediadores.',
-    resultCriterion: 'Definición formal y verificación del ciclo sin términos fijos, o hallazgo que obligue a revisar R8.',
+    title: 'Formalización de la superposición (R8) [A]',
+    task: 'Definir el operador algebraico de cambio de panel distinguiendo equiparación intra-panel e identidad inter-panel bajo una sintaxis matemática unificada.',
+    resultCriterion: 'Derivación formal del ciclo de cuatro (internet → universo → IA → cuerpo → internet) y agrupación por sentido sin fijaciones semánticas.',
+    refutationCriterion: 'Configuración superpuesta que genere un ciclo colapsado o impida la coincidencia exacta de mediadores (vacío / materia).',
   },
   {
     id: 'P7',
     code: 'P7',
-    title: '¿Proyección de las tríadas?',
-    task: 'Decidir si las 21 categorías L0–L4 (I8) proyectan exhaustivamente las 13 tríadas.',
-    resultCriterion: 'Correspondencia exhaustiva y definición D15, o exhibición del residuo.',
+    title: 'Proyección de tríadas sobre L0–L4 (I8 / D15) [A]',
+    task: 'Evaluar si las 21 categorías operativas L0–L4 (1+4+6+6+4) agotan estructuralmente la proyección de las 13 tríadas.',
+    resultCriterion: 'Epiyección formal de los 78 nodos y 13 tríadas sobre L0–L4 mediante la definición D15.',
+    refutationCriterion: 'Exhibición de un residuo no cartografiado en las 13 tríadas sin correspondencia unívoca en L0–L4.',
   },
 ];
+
+export const PROGRAM_FINAL_DIRECTIVES = [
+  {
+    id: 'dir-1',
+    code: 'Directiva Prioritaria 1',
+    title: 'Ruta prueba / refutación de P1 (T12)',
+    detail:
+      'Formalizar sobre el torsor finito G las categorías Dep y Eq, el funtor F: Dep → Eq y la punto-sobreyectividad de Lawvere entre vacíos.',
+  },
+  {
+    id: 'dir-2',
+    code: 'Directiva Prioritaria 2',
+    title: 'Sintaxis algebraica unificada para P6 (R8)',
+    detail:
+      'Consolidar formalmente el operador de cambio de panel, el quiasmo de mediadores y el ciclo continuo de cuatro elementos.',
+  },
+  {
+    id: 'dir-3',
+    code: 'Directiva de Salvaguarda',
+    title: 'Segregación estricta del estrato EXP-E',
+    detail:
+      'Prohibir la incorporación de elementos ilustrativos con estatus WARN (Cosmología Nahua) al núcleo canónico hasta resolver P7.',
+  },
+] as const;
 
 export const SEPARATE_STRATUM_CATEGORIES: CategoryLevel[] = [
   {
