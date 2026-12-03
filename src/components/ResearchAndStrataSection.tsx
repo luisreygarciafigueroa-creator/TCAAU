@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
 import { Download, Search } from 'lucide-react';
 import {
-  AUDIT_RECTIFICATIONS_R1_TO_R9,
+  AUDIT_RECTIFICATIONS_R1_TO_R10,
   COMPANION_DOCUMENTS,
   DISAMBIGUATION_RULES_I5,
+  DOCUMENT_META,
   EPISTEMIC_STATUS_LEGEND,
   EPISTEMIC_FIREWALL_RULE,
   GLOSSARY_ENTRIES,
@@ -430,20 +431,20 @@ export function ResearchAndStrataSection() {
             </div>
           </div>
 
-          {/* Apéndice A de auditoría: nueve rectificaciones (R-1 a R-9) y convención de estatus */}
+          {/* Apéndice A de auditoría: diez rectificaciones (R-1 a R-10) y convención de estatus */}
           <div className="bg-white border border-stone-200 rounded-md overflow-hidden">
             <div className="bg-[#163832] text-[#FBF9F5] px-6 py-4 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className="font-serif text-lg font-medium">
-                  Apéndice de auditoría: nueve rectificaciones (R-1 a R-9) y estatus [V] / [R] / [A]
+                  Apéndice de auditoría: diez rectificaciones (R-1 a R-10) y estatus [V] / [R] / [A]
                 </h3>
                 <p className="text-xs text-stone-300 mt-0.5">
-                  Revisión auditada v1.10.0 · rectifica nueve formulaciones de fuentes previas que no
-                  se sostienen literalmente.
+                  Revisión auditada v1.10.0 · rectifica diez formulaciones o anclajes de fuentes
+                  previas que no se sostienen literalmente sin el estándar C-1.
                 </p>
               </div>
               <span className="font-mono text-xs text-[#E5D7B8] tabular-nums">
-                9 rectificaciones · R-1 a R-9
+                10 rectificaciones · R-1 a R-10
               </span>
             </div>
 
@@ -460,7 +461,7 @@ export function ResearchAndStrataSection() {
             </div>
 
             <div className="divide-y divide-stone-200">
-              {AUDIT_RECTIFICATIONS_R1_TO_R9.map((r) => (
+              {AUDIT_RECTIFICATIONS_R1_TO_R10.map((r) => (
                 <div
                   key={r.code}
                   className="px-6 py-3.5 grid grid-cols-1 lg:grid-cols-12 gap-2 lg:gap-6 items-start text-xs"
@@ -536,10 +537,18 @@ export function ResearchAndStrataSection() {
         <div className="bg-white border border-stone-200 rounded-md p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-serif text-xl font-semibold text-[#163832]">
-              Documentos canónicos y anexos técnicos en PDF
+              Documentos canónicos, anexos PDF y fuente TCD
             </h3>
             <span className="font-mono text-xs text-stone-500">
-              {COMPANION_DOCUMENTS.length} documentos · edición auditada diciembre de 2026
+              {COMPANION_DOCUMENTS.length} documentos · edición auditada dic. 2026 · DOI{' '}
+              <a
+                href={DOCUMENT_META.doiUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#163832] underline underline-offset-2 hover:text-[#1E4A42]"
+              >
+                {DOCUMENT_META.doiLabel}
+              </a>
             </span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -550,7 +559,7 @@ export function ResearchAndStrataSection() {
               >
                 <div className="space-y-1.5">
                   <p className="font-mono text-[11px] text-[#8C6A1C] tabular-nums">
-                    {doc.pages} pp. · {doc.sizeBytes}
+                    {doc.unitLabel ?? `${doc.pages} pp.`} · {doc.sizeBytes}
                   </p>
                   <h4 className="font-serif text-sm font-semibold text-[#163832] leading-snug">
                     {doc.title}

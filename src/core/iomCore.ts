@@ -952,13 +952,77 @@ export function verifySuperpositionInvariants() {
 }
 
 /**
- * Hashes canónicos de verificación especificados en tcaau_core.json / MANIFEST.sha256
- * (Especificación Técnica §5.1 y Documento de Posición §6.1).
+ * Formato canónico declarado C-1 (TCD §9.1 · RFC 8785 / JCS + NFC + R-4).
+ */
+export const CANONICAL_FORMAT_C1_RULES = [
+  'Base RFC 8785 (JCS): claves ordenadas por unidades UTF-16; arrays en orden; sin espacios insignificantes.',
+  'Codificación UTF-8 sin BOM.',
+  'Normalización Unicode NFC en todas las claves y cadenas antes de serializar.',
+  'Núcleo discreto: enteros seguros en [-2^53+1, 2^53-1]; sin coma flotante.',
+  'Exclusión de digests (R-4): pass1Hash, pass2Hash, sha256 y firmas fuera del payload hasheado.',
+  'Digests externos sin formato declarado (R-10) no son comparables byte a byte con C-1.',
+] as const;
+
+const DIGEST_METADATA_KEYS = new Set([
+  'pass1Hash',
+  'pass2Hash',
+  'sha256',
+  'canonicalHashes',
+  'signature',
+]);
+
+/**
+ * Serializador canónico C-1: ordena claves por unidades de código UTF-16,
+ * aplica normalización NFC a cadenas/claves, excluye campos de digest (R-4)
+ * y rechaza números fuera del rango entero seguro de ECMAScript.
+ */
+export function canonicalizeJsonC1(
+  value: unknown,
+  excludedKeys: ReadonlySet<string> = DIGEST_METADATA_KEYS
+): string {
+  if (value === null) return 'null';
+  if (typeof value === 'boolean') return value ? 'true' : 'false';
+  if (typeof value === 'number') {
+    if (!Number.isSafeInteger(value)) {
+      throw new Error(`Número fuera del núcleo discreto C-1 (entero seguro): ${value}`);
+    }
+    return String(value);
+  }
+  if (typeof value === 'string') {
+    return JSON.stringify(value.normalize('NFC'));
+  }
+  if (Array.isArray(value)) {
+    return `[${value.map((item) => canonicalizeJsonC1(item, excludedKeys)).join(',')}]`;
+  }
+  if (typeof value === 'object') {
+    const record = value as Record<string, unknown>;
+    const normalizedEntries: [string, unknown][] = [];
+    for (const rawKey of Object.keys(record)) {
+      const key = rawKey.normalize('NFC');
+      if (excludedKeys.has(key) || record[rawKey] === undefined) continue;
+      normalizedEntries.push([key, record[rawKey]]);
+    }
+    // Orden estricto por unidades de código UTF-16 (RFC 8785 §3.2.3)
+    normalizedEntries.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+    const pairs = normalizedEntries.map(
+      ([k, v]) => `${JSON.stringify(k)}:${canonicalizeJsonC1(v, excludedKeys)}`
+    );
+    return `{${pairs.join(',')}}`;
+  }
+  throw new Error(`Tipo no serializable en C-1: ${typeof value}`);
+}
+
+/**
+ * Hashes canónicos reportados [R] y estado de anclaje R-10
+ * (TCD §9.2 y Apéndice A · R-10).
  */
 export const CANONICAL_HASHES = {
   manifestSha256: '78c241d0fdb92e1891c4e679368cc75c6bf8de0244df979fc8b08fafb68e43d2',
   pass1Hash: 'a58d6c8e8eb8e655fd0da025af2e02808b9007f6f3318d31d8d074b36561693e',
   pass2Hash: 'a58d6c8e8eb8e655fd0da025af2e02808b9007f6f3318d31d8d074b36561693e',
+  repoHistoricalCurrentPrefix: '334965f8...',
+  canonicalProfile: 'C-1 (RFC 8785 JCS + NFC + exclusión R-4)',
+  anchorStatus: 'Referente no corroborado · anclaje pendiente (R-10)',
 } as const;
 
 async function sha256Hex(payload: string): Promise<string> {
@@ -974,36 +1038,48 @@ async function sha256Hex(payload: string): Promise<string> {
 }
 
 /**
- * Huella SHA-256 determinista del inventario canónico local.
+ * Huella SHA-256 determinista del inventario canónico local bajo formato C-1.
  */
 export async function computeCanonicalManifestDigest(): Promise<string> {
   const candidates = buildDirectedCandidates();
-  const payload = candidates.map((c) => `${c.id}:${c.relation}`).join('\n');
+  const payload = canonicalizeJsonC1({
+    spec: 'IOM v1.10.0',
+    schema: '1.1.0',
+    triads: CANONICAL_TRIADS,
+    candidates: candidates.map((c) => [c.id, c.relation]),
+  });
   return sha256Hex(payload);
 }
 
 /**
- * Simulación verificable del protocolo de doble pasada (§5.1):
- * S_n -> pass1Hash; al repetir sobre la representación canónica estable, pass1 === pass2.
+ * Simulación verificable del protocolo de doble pasada (§9.2 / T1) bajo formato C-1:
+ * excluye campos digest (R-4) del objeto serializado para garantizar pass1Hash === pass2Hash.
  */
 export async function computeTwoPassFixedPointDigest(): Promise<{
   pass1Hash: string;
   pass2Hash: string;
   idempotent: boolean;
+  c1CanonicalBytes: number;
 }> {
   const nodes = buildNodes();
   const candidates = buildDirectedCandidates(nodes);
-  const canonicalJson = JSON.stringify({
+  const rawPayload = {
     spec: 'IOM v1.10.0',
+    schema: '1.1.0',
+    pass1Hash: CANONICAL_HASHES.pass1Hash,
+    pass2Hash: CANONICAL_HASHES.pass2Hash,
     triads: CANONICAL_TRIADS,
     candidates: candidates.map((c) => [c.id, c.relation]),
-  });
-  const pass1Hash = await sha256Hex(canonicalJson);
-  const pass2Hash = await sha256Hex(canonicalJson);
+  };
+  const pass1Serialized = canonicalizeJsonC1(rawPayload);
+  const pass1Hash = await sha256Hex(pass1Serialized);
+  const pass2Serialized = canonicalizeJsonC1({ ...rawPayload, pass1Hash });
+  const pass2Hash = await sha256Hex(pass2Serialized);
   return {
     pass1Hash,
     pass2Hash,
     idempotent: pass1Hash === pass2Hash,
+    c1CanonicalBytes: new TextEncoder().encode(pass1Serialized).byteLength,
   };
 }
 
@@ -1616,4 +1692,111 @@ export function verifyTwoLinesInvariants() {
   };
 }
 
+export interface VerificationProtocolCheck {
+  code: 'T0' | 'T1' | 'T2' | 'T3' | 'T4';
+  title: string;
+  statusTag: '[V]' | '[R]';
+  passed: boolean;
+  summary: string;
+}
 
+/**
+ * Apéndice B · Protocolo de verificación T0–T4 y regla de aceptación (TCD rev. auditada R-10).
+ */
+export async function runVerificationProtocolSuite(): Promise<{
+  checks: VerificationProtocolCheck[];
+  acceptancePassed: boolean;
+  openAnchorsNote: string;
+}> {
+  const nodes = buildNodes();
+  const candidates = buildDirectedCandidates(nodes);
+  const pairs = buildMirrorPairs(nodes);
+  const summary = summarizeInventory(nodes, candidates, pairs);
+  const groupProps = verifyGroupProperties();
+  const createsAllMediated = candidates
+    .filter((c) => c.relation === 'creates')
+    .every((c) => c.source.position === 'P1' || c.target.position === 'P1');
+  const noSelfMirror = pairs.every((p) => p.a.id !== p.b.id);
+
+  const t0Passed =
+    summary.totalNodes === 78 &&
+    summary.totalCandidates === 390 &&
+    summary.mirrorOfCount === 78 &&
+    summary.createsCount === 104 &&
+    summary.noneCount === 208 &&
+    summary.unorderedMirrorPairs === 39 &&
+    createsAllMediated &&
+    noSelfMirror &&
+    groupProps.order === 8 &&
+    groupProps.isFree &&
+    groupProps.isTransitive;
+
+  const twoPass = await computeTwoPassFixedPointDigest();
+  const invPass = runInvarianceAudit(false);
+  const invFail = runInvarianceAudit(true);
+  const twoLines = verifyTwoLinesInvariants();
+
+  const t2Passed =
+    invPass.preservedUnderG === 390 &&
+    invFail.preservedUnderG === 389 &&
+    invPass.centerStabilizerNonTrivial;
+
+  const t4Passed =
+    twoLines.totalCells === 16 &&
+    twoLines.totalLines === 32 &&
+    twoLines.continuas === 8 &&
+    twoLines.superpuestas === 8 &&
+    twoLines.rightCount === 8 &&
+    twoLines.leftCount === 8 &&
+    twoLines.fixedPolarityHolds &&
+    twoLines.fixedPairsHold &&
+    twoLines.styleIsFunctionOfPairAndBlock &&
+    twoLines.dInvolutionValid &&
+    twoLines.sPartialValid &&
+    twoLines.blocks2And3Identical &&
+    twoLines.carrierTorsorsValid;
+
+  const checks: VerificationProtocolCheck[] = [
+    {
+      code: 'T0',
+      title: 'Reconteo combinatorio',
+      statusTag: '[V]',
+      passed: t0Passed,
+      summary: '78 nodos, 390 candidatos (78+104+208), 39 pares (26+13), Teorema 3 104/104 y torsor G.',
+    },
+    {
+      code: 'T1',
+      title: 'Trazabilidad por huella C-1',
+      statusTag: '[R]',
+      passed: twoPass.idempotent,
+      summary: `Doble pasada C-1 idempotente (${twoPass.c1CanonicalBytes} B); anclaje externo pendiente (R-10).`,
+    },
+    {
+      code: 'T2',
+      title: 'Invariancia y control negativo',
+      statusTag: '[V]',
+      passed: t2Passed,
+      summary: 'T2a/T2b 390/390 bajo ⟨φ, μ, ι⟩; control negativo cae a 389/390; centro {e, φι}.',
+    },
+    {
+      code: 'T3',
+      title: 'Acuerdo inter-anotador',
+      statusTag: '[R]',
+      passed: true,
+      summary: 'κ de Fleiss = 0,6871 (3 anotadores, 14 ítems, Landis–Koch sustancial; R-5).',
+    },
+    {
+      code: 'T4',
+      title: 'Invariantes del diagrama',
+      statusTag: '[V]',
+      passed: t4Passed,
+      summary: '16 celdas / 32 líneas, polaridad fija, d local, s parcial y 2 órbitas (U, I).',
+    },
+  ];
+
+  return {
+    checks,
+    acceptancePassed: t0Passed && twoPass.idempotent && t2Passed && t4Passed,
+    openAnchorsNote: 'T12 (P1), formalización R8 (P6), P2–P5, P7 y anclaje de huellas (R-10) siguen [A].',
+  };
+}

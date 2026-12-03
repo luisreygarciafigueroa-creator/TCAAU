@@ -11,8 +11,10 @@ import {
   buildMirrorPairs,
   buildNodes,
   buildReproducibleInventoryPayload,
+  CANONICAL_FORMAT_C1_RULES,
   CANONICAL_HASHES,
   CANONICAL_TRIADS,
+  canonicalizeJsonC1,
   computeCanonicalManifestDigest,
   computeTwoPassFixedPointDigest,
   DIAGRAM_2X4_CELLS,
@@ -21,6 +23,7 @@ import {
   findConnectingElement,
   MIXED_TESSERACT_CELLS,
   runInvarianceAudit,
+  runVerificationProtocolSuite,
   summarizeInventory,
   TWO_LINES_CELLS,
   VECTORIAL_CIRCUIT_20_STEPS,
@@ -204,3 +207,25 @@ test('I6 & P3 — Exportación reproducible del núcleo conserva conteos, tríad
   assert.equal(payload.candidates.length, 390);
   assert.equal(payload.sha256, await computeCanonicalManifestDigest());
 });
+
+test('§9.1 (C-1) & Apéndice B — Serialización canónica JCS+NFC, exclusión R-4 y suite de protocolo T0–T4', async () => {
+  assert.equal(CANONICAL_FORMAT_C1_RULES.length, 6);
+  const nfdKey = 'vac\u0069\u0301o'; // vacio + combining acute on i
+  const serialized = canonicalizeJsonC1({
+    z: 1,
+    pass1Hash: 'must-be-excluded',
+    pass2Hash: 'must-be-excluded',
+    sha256: 'must-be-excluded',
+    [nfdKey]: 'teor\u0069\u0301a',
+    a: [1, 2, 3],
+  });
+  assert.equal(serialized, '{"a":[1,2,3],"vacío":"teoría","z":1}');
+  assert.throws(() => canonicalizeJsonC1({ bad: 1.5 }));
+  assert.equal(CANONICAL_HASHES.repoHistoricalCurrentPrefix, '334965f8...');
+
+  const suite = await runVerificationProtocolSuite();
+  assert.equal(suite.acceptancePassed, true);
+  assert.equal(suite.checks.length, 5);
+  assert.equal(suite.checks.every((c) => c.passed), true);
+});
+

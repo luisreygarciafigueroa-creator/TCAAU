@@ -117,6 +117,7 @@ export interface CompanionDocument {
   title: string;
   shortTitle: string;
   pages: number;
+  unitLabel?: string;
   sizeBytes: string;
   sizeLabel: string;
   url: string;
@@ -149,15 +150,17 @@ export const DOCUMENT_META = {
   author: 'Luis Rey García Figueroa',
   framework: 'IOM / TCAAU · Teoría de la Clausura Distincional (TCD)',
   referenceUrl: 'https://iom-studio-1.ai.studio',
+  doiLabel: '10.5281/zenodo.24664551',
+  doiUrl: 'https://doi.org/10.5281/zenodo.24664551',
   editionNote:
-    'Edición integrada v1.10.0 · revisión auditada (diciembre de 2026) · Distingue estatus [V] verificado por enumeración, [R] reportado por la fuente y [A] abierto/propuesto, e incorpora nueve rectificaciones de auditoría (R-1 a R-9).',
+    'Edición integrada v1.10.0 · revisión auditada (diciembre de 2026) · Distingue estatus [V] verificado por enumeración, [R] reportado por la fuente y [A] abierto/propuesto; fija el formato canónico C-1, el protocolo T0–T4 e incorpora diez rectificaciones de auditoría (R-1 a R-10).',
   epigraph:
     'Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.',
   synthesisQuote:
     'La teoría completa, en una frase: no hay exterior; hay distinciones trazadas desde dentro que se sostienen por no consumarse, y cuyo límite no es un afuera, sino el punto en que dejan de poder trazarse.',
   tcdSynthesisQuote:
     'No hay exterior; hay parejas (entorno, habitante) trazadas desde dentro, cuyo sentido y cuyo registro se voltean independientemente, que se sostienen por no consumarse, cuya creación es siempre mediada, cuyo límite no es un afuera sino el punto en que la distinción deja de poder trazarse, y cuya identidad es reconteo.',
-  specVersion: 'IOM v1.10.0 · TCD rev. auditada dic. 2026 · Esquema 1.1.0',
+  specVersion: 'IOM v1.10.0 · TCD rev. auditada dic. 2026 · Esquema 1.1.0 · C-1 / R-1..R-10',
   pdfUrl:
     '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf',
   pdfDownloadName: 'Teoria_completa_TCAAU_edicion_dos_lineas_1dic2026.pdf',
@@ -188,6 +191,11 @@ export const DOCUMENT_META = {
   dictamenAcademicoPdfPages: 8,
   dictamenAcademicoPdfSizeBytes: '211.930 bytes',
   dictamenAcademicoPdfSizeLabel: '207 KB',
+  tcdLatexUrl: '/assets/aistudio/TCD_533bc746.txt',
+  tcdLatexDownloadName: 'TCD_edicion_integrada_v1.10.0_R1-R10.tex',
+  tcdLatexLines: 799,
+  tcdLatexSizeBytes: '43.788 bytes',
+  tcdLatexSizeLabel: '43 KB',
   teseractoMixtoImageUrl: '/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png',
   hipercuboImageUrl: '/assets/aistudio/Hipercubo_be164766.jpg',
   figura3ImageUrl: '/assets/aistudio/LR_e59ef9ae.jpg',
@@ -250,6 +258,18 @@ export const COMPANION_DOCUMENTS: CompanionDocument[] = [
     url: DOCUMENT_META.dictamenAcademicoPdfUrl,
     downloadName: DOCUMENT_META.dictamenAcademicoPdfDownloadName,
     scope: 'Hoja de ruta de prueba y refutación para P1–P7, bifurcación Dep → Eq para T12 y directivas metodológicas (§6.2).',
+  },
+  {
+    id: 'tcd-latex-audit',
+    title: 'Teoría de la Clausura Distincional (TCD) — Edición integrada v1.10.0 (LaTeX auditado)',
+    shortTitle: 'TCD auditada v1.10.0 (LaTeX)',
+    pages: 17,
+    unitLabel: '799 lín. TeX',
+    sizeBytes: DOCUMENT_META.tcdLatexSizeBytes,
+    sizeLabel: DOCUMENT_META.tcdLatexSizeLabel,
+    url: DOCUMENT_META.tcdLatexUrl,
+    downloadName: DOCUMENT_META.tcdLatexDownloadName,
+    scope: 'Fuente autocontenida con formato canónico C-1 (§9.1), diez rectificaciones R-1 a R-10 y protocolo de verificación T0–T4.',
   },
 ];
 
@@ -729,7 +749,7 @@ export const RESEARCH_PROBLEMS: ResearchProblem[] = [
     id: 'P5',
     code: 'P5',
     title: 'Auditoría de conteo del torsor [A]',
-    task: 'Garantizar que el conjunto de configuraciones T1..T8 es un G-torsor libre de elemento neutro privilegiado en cada definición del canon.',
+    task: 'Eliminación o reindexación de todo origen implícito, definición por definición; verificación de que el conjunto de configuraciones T1..T8 opera como G-torsor estricto sin elemento neutro privilegiado.',
     resultCriterion: 'Auditoría línea por línea que pruebe que toda elección de origen está eliminada o justificada como re-indexación.',
     refutationCriterion: 'Identificación de una celda o configuración con privilegio de simetría fijo («origen absoluto» inamovible).',
   },
@@ -921,8 +941,8 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     usage: 'Conjunto con acción libre y transitiva de un grupo. ⟨d, s⟩ ≅ (Z₂)² forma dos torsores portadores U = {1, 4, 14, 15} e I = {2, 3, 13, 16} (no un G-torsor único de 16 celdas, R-1/R-2); el nivel grueso T1..T8 sí es G-torsor (Z₂)³ [V].',
   },
   {
-    term: 'Trazabilidad verificable (§9 / R-4)',
-    usage: 'Huella SHA-256 reportada [R] en MANIFEST.sha256; verifica integridad por reconteo respecto del manifiesto siempre que la serialización canónica excluya los campos de digest del payload.',
+    term: 'Trazabilidad verificable (§9 / C-1, R-4 y R-10)',
+    usage: 'Serialización canónica declarada C-1 (RFC 8785 JCS + NFC + enteros seguros + exclusión de digests R-4). Las huellas históricas reportadas [R] (78c241d0… y a58d6c8e…) mantienen su anclaje pendiente ante el digest actual 334965f8… del repositorio (R-10).',
   },
   {
     term: 'Invariancia y κ (§4.3 y §9 / R-5)',
@@ -1331,31 +1351,31 @@ export const TRIPARTITE_CORPUS_STRATA = [
 ] as const;
 
 export const ONTOLOGICAL_VERIFICATION_VERDICT = {
-  title: 'Síntesis y Veredicto Auditado (TCD §12 · Rectificación R-9)',
-  verdict: 'CLAUSURA DE INVENTARIO [V] · CLAUSURA CATEGÓRICA ABIERTA [A]',
+  title: 'Síntesis y Veredicto Auditado (TCD §12 · Rectificaciones R-9 y R-10)',
+  verdict: 'CLAUSURA DE INVENTARIO [V] · CLAUSURA CATEGÓRICA Y ANCLAJE ABIERTOS [A]',
   subtitle:
-    'El dictamen de «ontología operacional cerrada» se sostiene en el nivel del inventario recontable [V]; T12, P1–P7 y la identificación 16 ↔ 8 permanecen abiertos [A] (R-5, R-9).',
+    'El dictamen de «ontología operacional cerrada» se sostiene en el nivel del inventario recontable [V]; la clausura categórica (T12 / P1), R8 (P6), P2–P7 y el anclaje de huellas (R-10) permanecen abiertos [A].',
   clauses: [
     {
       code: '1',
       title: 'Establecido por enumeración [V]',
       badge: 'VERIFICADO [V]',
       detail:
-        'Consistencia del inventario 78 / 390 (78 + 104 + 208 intra-tríada, R-3); mediación obligatoria (Teorema 3); invariancia de la partición bajo ⟨φ, μ, ι⟩ ≅ (Z₂)³ con estabilizador de centro {e, φι}; torsor G de T1..T8; dos torsores portadores U/I y ciclo R8.',
+        'Consistencia del inventario 78 / 390 (78 + 104 + 208 intra-tríada, R-3); mediación obligatoria (Teorema 3); invariancia (Z₂)³ de la partición con estabilizador de centro {e, φι}; torsor G de 8 configuraciones; dos torsores portadores U/I y ciclo de cuatro + quiasmo R8.',
     },
     {
       code: '2',
-      title: 'Reportado por la fuente [R]',
+      title: 'Reportado, no recomputado [R]',
       badge: 'REPORTADO [R]',
       detail:
-        'Huellas MANIFEST.sha256 (78c241d0…8e43d2) e idempotencia pass1 = pass2 (a58d6c8e…61693e, condicionada a excluir digest del payload, R-4), junto con κ = 0,6871 (Fleiss, acuerdo sustancial en muestra de 14 ítems, R-5).',
+        'Huellas reportadas 78c241d0…8e43d2 (referente no corroborado frente a las 8 versiones históricas del repositorio, actual 334965f8…, R-10) y a58d6c8e…61693e (atribución dividida entre measure_invariance.py §11.4 y pass1=pass2 §5.1, bajo C-1 y R-4), además de κ = 0,6871 (Fleiss) y tasa 389/390.',
     },
     {
       code: '3',
       title: 'Abierto o propuesto [A]',
       badge: 'ABIERTO [A]',
       detail:
-        'La clausura categórica (conjetura T12 / P1), la formalización axiomática del cambio de panel R8 (P6), los problemas P1–P7 y la correspondencia canónica entre las 16 celdas y las 8 configuraciones siguen abiertos.',
+        'La clausura categórica (T12 / P1), la formalización axiomática del cambio de panel R8 (P6), los problemas P2–P5 y P7, la identificación canónica 16 ↔ 8 y el anclaje verificable de huellas bajo formato C-1 (R-10) siguen abiertos.',
     },
   ],
 } as const;
@@ -1410,62 +1430,69 @@ export interface AuditRectificationItem {
   auditedRectification: string;
 }
 
-export const AUDIT_RECTIFICATIONS_R1_TO_R9: readonly AuditRectificationItem[] = [
+export const AUDIT_RECTIFICATIONS_R1_TO_R10: readonly AuditRectificationItem[] = [
   {
     code: 'R-1',
     supersededClaim: '«Las 16 celdas constituyen un G-torsor» (Dictamen §2.1).',
     auditedRectification:
-      'Imposible porque |G| = 8 ≠ 16. El G-torsor corresponde a las 8 configuraciones T1..T8 [V]; las 16 celdas se descomponen en dos (Z₂)²-torsores portadores más pares de dominio duplicados.',
+      'Imposible porque |G| = 8 ≠ 16. El G-torsor es el conjunto de ocho configuraciones T1..T8 bajo acción regular de (Z₂)³ [V]; las 16 celdas se descomponen en dos ⟨d, s⟩-torsores de orden 4 (portadores) más pares duplicados en dominios fijos. Se conserva la ausencia de origen privilegiado.',
   },
   {
     code: 'R-2',
     supersededClaim: '«⟨d, s⟩ actúa libre y transitivamente sobre P (8 portadoras)» (Espec. §2.2).',
     auditedRectification:
-      'Es libre con dos órbitas disjuntas de tamaño 4: U = {1, 4, 14, 15} e I = {2, 3, 13, 16}; es transitiva solo sobre cada órbita.',
+      'La prueba exhibe estabilizador trivial (libertad), no transitividad. Acción libre con dos órbitas de tamaño 4: U = {1, 4, 14, 15} e I = {2, 3, 13, 16}; cada órbita es por separado un (Z₂)²-torsor. Se conserva íntegra la conclusión «no hay centro u origen absoluto».',
   },
   {
     code: 'R-3',
-    supersededClaim: '«390 pares ordenados dentro de este universo» (Dictamen §1.2).',
+    supersededClaim: '«Pares ordenados dirigidos dentro de este universo» (Dictamen §1.2).',
     auditedRectification:
-      '390 = 13 × 6 × 5 es exclusivamente el inventario intra-tríada; el grafo dirigido completo sobre 78 nodos tendría 78 × 77 = 6.006 pares, excluyendo los inter-tríada por sameTriad.',
+      'La expresión sugiere 78 × 77 = 6.006. El universo de candidatos es el de pares intra-tríada 13 × 6 × 5 = 390; los 5.616 inter-tríada quedan fuera por sameTriad. Se conserva sin cambio la partición 78 + 104 + 208 y el Teorema 3.',
   },
   {
     code: 'R-4',
-    supersededClaim: 'Igualdad incondicional pass1Hash = pass2Hash sin especificar exclusión de payload.',
+    supersededClaim: 'Igualdad pass1Hash = pass2Hash sin especificar exclusión de digest (Espec. §5.1; Dictamen §2.1).',
     auditedRectification:
-      'La idempotencia exige que la serialización canónica excluya los campos de digest del payload hasheado; inyectar el hash dentro del contenido rompe la igualdad.',
+      'Si el digest forma parte del contenido hasheado, inyectarlo cambia la cadena y la igualdad es imposible. La serialización canónica C-1 debe excluir pass1Hash, pass2Hash y todo campo de huella del payload y guardarlos como metadatos. Punto fijo por construcción, no descubierto.',
   },
   {
     code: 'R-5',
-    supersededClaim: 'Calificativos absolutos como «VALIDEZ ABSOLUTA» y «libre de ambigüedades».',
+    supersededClaim: 'Calificativos absolutos como «VALIDEZ ABSOLUTA» y «libre de ambigüedades» (Dictamen §6.2; Espec. §5.3).',
     auditedRectification:
-      'Son sobreafirmaciones: la huella SHA-256 verifica integridad por reconteo respecto del manifiesto [R], y κ = 0,6871 expresa acuerdo sustancial en la muestra de 14 ítems.',
+      'Enunciar «integridad verificable por reconteo respecto del referente declarado» y «acuerdo sustancial reportado (κ = 0,6871; 3 anotadores; 14 ítems)». Se conservan los tres criterios de clausura y su función: fallar localiza desde dentro (D11).',
   },
   {
     code: 'R-6',
-    supersededClaim: '«Lawvere requiere escalamiento jerárquico a meta-categorías» (Posición §5.1).',
+    supersededClaim: '«Lawvere requiere meta-categorías / universos de Grothendieck» (Posición §5.1 y §3.3).',
     auditedRectification:
-      'Falso: el teorema de punto fijo de Lawvere se enuncia dentro de una única categoría cartesiana cerrada; localizar Dep/Eq sobre G es elección de construcción, no corrección a Lawvere.',
+      'El teorema de punto fijo se enuncia y demuestra dentro de una única categoría cartesiana cerrada mediante argumento diagonal interno. Suprimir la «divergencia» declarada: localizar Dep/Eq sobre G es elección de construcción interna. Ambos marcos son internos.',
   },
   {
     code: 'R-7',
-    supersededClaim: 'Afirmar de modo laxo que los dominios V, M son «invariantes bajo s».',
+    supersededClaim: 'Afirmar que los dominios V, M son «invariantes bajo s» (Espec. §2.2).',
     auditedRectification:
-      's es una involución parcial definida únicamente en las 8 celdas portadoras; el registro de dominio admite únicamente la operación d.',
+      'Si s no está definida allí, no fija nada; extenderla enviaría (V, ⿻) ↦ (V, ⧠), celda inexistente. s es involución parcial sobre las portadoras; el registro de dominio tiene estilo fijo y admite únicamente d.',
   },
   {
     code: 'R-8',
-    supersededClaim: 'Identificar los 78 actos de Ver con el lema de Yoneda en general.',
+    supersededClaim: 'Identificar los 78 actos de Ver con el lema de Yoneda general (Posición §3.1).',
     auditedRectification:
-      'Es una resonancia estructural de determinación relacional restringida al inventario finito (39 pares, 78 actos), no el lema de Yoneda general.',
+      'Yoneda determina un objeto por la totalidad de los morfismos del funtor Hom, salvo isomorfismo natural. Enunciar como resonancia estructural restringida al inventario finito (39 pares, 78 actos de D12), con la salvedad «salvo isomorfismo».',
   },
   {
     code: 'R-9',
-    supersededClaim: 'Veredicto sin distinción entre clausura del inventario y clausura categórica.',
+    supersededClaim: 'Veredicto único de clausura sin distinguir inventario y clausura categórica (Dictamen §6).',
     auditedRectification:
-      'Se templa el dictamen: queda demostrada la clausura del inventario finito [V], mientras T12, P6 y P1–P7 permanecen abiertos [A].',
+      'Veredicto en tres niveles: (a) núcleo combinatorio consistente y recontable — establecido [V]; (b) clausura formal en el inventario y la proyección — establecida modulo R-3 y R-4; (c) clausura categórica T12 (P1) y formalización de R8 (P6) — abiertas [A].',
+  },
+  {
+    code: 'R-10',
+    supersededClaim: 'Reportar 78c241d0… como huella de MANIFEST.sha256 y atribuir a58d6c8e… de forma ambigua.',
+    auditedRectification:
+      'La auditoría de las ocho versiones históricas del manifiesto del repositorio no halla 78c241d0… (actual: 334965f8…), y las fuentes difieren sobre a58d6c8e… (measure_invariance.py en §11.4 vs pass1=pass2 en Espec. §5.1). Toda huella [R] debe declarar objeto, formato C-1 y versión; anclaje pendiente [A].',
   },
 ];
+
 
 
 

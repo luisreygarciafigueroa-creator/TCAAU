@@ -13,7 +13,15 @@ export function Footer() {
             Absoluta del Universo, por {DOCUMENT_META.author}.
           </p>
           <p className="font-mono text-xs text-stone-400">
-            Referencia canónica: {DOCUMENT_META.referenceUrl}
+            Referencia canónica: {DOCUMENT_META.referenceUrl} · DOI:{' '}
+            <a
+              href={DOCUMENT_META.doiUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 hover:text-stone-200"
+            >
+              {DOCUMENT_META.doiLabel}
+            </a>
           </p>
         </div>
 
@@ -53,11 +61,11 @@ export function Footer() {
 
         <div className="md:col-span-4 space-y-3">
           <h3 className="text-xs font-semibold tracking-wide text-stone-300">
-            Especificación y descargas PDF
+            Especificación, PDFs y fuente
           </h3>
           <p className="text-xs text-stone-300 leading-relaxed">
             {DOCUMENT_META.specVersion}. Artefactos integrados: núcleo FormalRules, catálogo
-            T01–T13, MANIFEST.sha256, invariancia bajo G, protocolo κ y Dictamen §6.
+            T01–T13, formato C-1, protocolo T0–T4, protocolo κ y Dictamen §6.
           </p>
           <ul className="space-y-1.5 pt-1">
             {COMPANION_DOCUMENTS.map((doc) => (
@@ -68,7 +76,7 @@ export function Footer() {
                   className="inline-flex items-center gap-1.5 text-xs font-medium text-[#FBF9F5] underline underline-offset-4 hover:text-stone-200 transition-colors"
                 >
                   <Download className="w-3.5 h-3.5 shrink-0" />
-                  {doc.shortTitle} ({doc.pages} pp. · {doc.sizeLabel})
+                  {doc.shortTitle} ({doc.unitLabel ?? `${doc.pages} pp.`} · {doc.sizeLabel})
                 </a>
               </li>
             ))}

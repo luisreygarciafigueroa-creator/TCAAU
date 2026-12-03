@@ -5,13 +5,16 @@ import {
   buildMirrorPairs,
   buildNodes,
   buildReproducibleInventoryPayload,
+  CANONICAL_FORMAT_C1_RULES,
   CANONICAL_HASHES,
   CANONICAL_TRIADS,
   computeCanonicalManifestDigest,
   computeTwoPassFixedPointDigest,
   evaluateFormalRulePredicates,
   runInvarianceAudit,
+  runVerificationProtocolSuite,
   summarizeInventory,
+  type VerificationProtocolCheck,
 } from '../core/iomCore';
 import { ONTOLOGICAL_VERIFICATION_VERDICT } from '../data/tcaauContent';
 
@@ -36,17 +39,23 @@ export function CombinatorialVerifierSection({
   const [pairFilter, setPairFilter] = useState<'todos' | 'lateral' | 'centro'>('todos');
   const [manifestDigest, setManifestDigest] = useState<string>('calculando...');
   const [twoPassOk, setTwoPassOk] = useState<boolean>(false);
+  const [protocolChecks, setProtocolChecks] = useState<VerificationProtocolCheck[]>([]);
+  const [protocolAcceptance, setProtocolAcceptance] = useState<boolean>(false);
 
   useEffect(() => {
     let mounted = true;
-    Promise.all([computeCanonicalManifestDigest(), computeTwoPassFixedPointDigest()]).then(
-      ([digest, fp]) => {
-        if (mounted) {
-          setManifestDigest(digest);
-          setTwoPassOk(fp.idempotent);
-        }
+    Promise.all([
+      computeCanonicalManifestDigest(),
+      computeTwoPassFixedPointDigest(),
+      runVerificationProtocolSuite(),
+    ]).then(([digest, fp, suite]) => {
+      if (mounted) {
+        setManifestDigest(digest);
+        setTwoPassOk(fp.idempotent);
+        setProtocolChecks(suite.checks);
+        setProtocolAcceptance(suite.acceptancePassed);
       }
-    );
+    });
     return () => {
       mounted = false;
     };
@@ -310,22 +319,29 @@ export function CombinatorialVerifierSection({
                 </div>
                 <div className="space-y-1 font-mono text-[10.5px]">
                   <p className="text-stone-600">
-                    Digest manifiesto [R]:{' '}
+                    Digest reportado [R] (78c241d0…):{' '}
                     <span className="text-[#163832] break-all">
                       {CANONICAL_HASHES.manifestSha256}
                     </span>
                   </p>
                   <p className="text-stone-600">
-                    Punto fijo pass1Hash = pass2Hash [R]:{' '}
+                    Digest actual repo (R-10 · 8 vers.):{' '}
+                    <span className="text-[#8C6A1C] font-semibold">
+                      {CANONICAL_HASHES.repoHistoricalCurrentPrefix}
+                    </span>
+                  </p>
+                  <p className="text-stone-600">
+                    Segundo digest [R] (corpus §11.4 vs. Espec. §5.1):{' '}
                     <span className="text-[#163832] break-all">{CANONICAL_HASHES.pass1Hash}</span>
                   </p>
                   <p className="text-stone-500">
-                    Huella local ({twoPassOk ? 'idempotente [V]' : 'verificando'}):{' '}
+                    Huella local C-1 ({twoPassOk ? 'idempotente [V]' : 'verificando'}):{' '}
                     <span className="text-stone-800 break-all">{manifestDigest}</span>
                   </p>
-                  <p className="font-sans text-[11px] text-stone-600 pt-1">
-                    Condición R-4: la igualdad exige excluir los campos de digest del payload
-                    hasheado.
+                  <p className="font-sans text-[11px] text-stone-600 pt-1 leading-relaxed">
+                    Perfil {CANONICAL_HASHES.canonicalProfile}. R-10:{' '}
+                    {CANONICAL_HASHES.anchorStatus}; mientras el objeto hasheado no se publique bajo
+                    C-1, los digests [R] no son comparables entre sí ni con el repositorio.
                   </p>
                 </div>
               </div>
@@ -380,6 +396,92 @@ export function CombinatorialVerifierSection({
                   de clasificación en la muestra, no univocidad absoluta (R-5).
                 </p>
               </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Formato canónico declarado C-1 (§9.1) y Protocolo de verificación T0–T4 (Apéndice B) */}
+        <div className="bg-white border border-stone-200 rounded-md overflow-hidden">
+          <div className="bg-[#163832] text-[#FBF9F5] px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 className="font-serif text-lg font-medium">
+                Formato canónico C-1 (§9.1) y Protocolo de verificación T0–T4 (Apéndice B)
+              </h3>
+              <p className="text-xs text-stone-300 mt-0.5">
+                Precondiciones normativas (C-1, R-4, R-3, acción separada de grupo) y regla de
+                aceptación por reconteo interno.
+              </p>
+            </div>
+            <span className="font-mono text-[11px] font-semibold bg-[#FBF9F5] text-[#163832] px-3 py-1 rounded">
+              {protocolChecks.length === 5 && protocolAcceptance
+                ? 'T0–T4 EJECUTADOS · ACEPTACIÓN [V/R]'
+                : 'VERIFICANDO T0–T4…'}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-stone-200">
+            <div className="lg:col-span-5 p-6 space-y-3 bg-[#FBF9F5]">
+              <div className="flex items-center justify-between gap-2">
+                <h4 className="font-serif text-base font-semibold text-[#163832]">
+                  Formato canónico declarado (C-1)
+                </h4>
+                <span className="font-mono text-[11px] text-[#8C6A1C]">RFC 8785 + NFC</span>
+              </div>
+              <ol className="space-y-2 text-xs text-stone-700 list-decimal pl-4">
+                {CANONICAL_FORMAT_C1_RULES.map((rule, idx) => (
+                  <li key={idx} className="leading-relaxed">
+                    {rule}
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="lg:col-span-7 p-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h4 className="font-serif text-base font-semibold text-[#163832]">
+                  Protocolo T0–T4 sobre el núcleo ejecutable
+                </h4>
+                <span className="text-[11px] text-stone-500">
+                  Regla: pasa si y solo si pasan T0–T3 (y T4 para el registro gráfico)
+                </span>
+              </div>
+
+              <div className="divide-y divide-stone-200 border border-stone-200 rounded">
+                {protocolChecks.map((check) => (
+                  <div
+                    key={check.code}
+                    className="px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs bg-white"
+                  >
+                    <div className="space-y-0.5">
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono font-semibold text-[#163832]">
+                          {check.code}
+                        </span>
+                        <span className="font-semibold text-stone-900">{check.title}</span>
+                        <span className="font-mono text-[10.5px] text-[#8C6A1C] bg-[#F3EFE6] px-1.5 py-0.5 rounded">
+                          {check.statusTag}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-stone-600 leading-relaxed">{check.summary}</p>
+                    </div>
+                    <span
+                      className={`inline-flex items-center gap-1 font-mono text-[11px] font-semibold shrink-0 ${
+                        check.passed ? 'text-[#163832]' : 'text-[#9A3412]'
+                      }`}
+                    >
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      {check.passed ? 'OK' : 'FALLO'}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <p className="text-[11px] leading-relaxed text-stone-600 bg-[#F3EFE6] border border-stone-200 rounded p-3">
+                <strong className="font-semibold text-[#163832]">Lo que el protocolo no cierra:</strong>{' '}
+                la conjetura categórica T12 (P1), la formalización axiomática de R8 (P6), P2–P5, P7
+                y el anclaje de las huellas históricas (R-10) siguen abiertos [A]. Fallar T0–T4
+                localiza desde dentro dónde el inventario dejó de ser el afirmado (D11).
+              </p>
             </div>
           </div>
         </div>

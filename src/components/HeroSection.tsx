@@ -78,9 +78,17 @@ export function HeroSection() {
                 </dd>
               </div>
               <div className="py-2.5 flex justify-between gap-4">
-                <dt className="text-stone-500">Sitio oficial</dt>
+                <dt className="text-stone-500">Sitio y DOI</dt>
                 <dd className="font-mono text-xs text-[#163832] text-right">
-                  {DOCUMENT_META.referenceUrl}
+                  <div>{DOCUMENT_META.referenceUrl}</div>
+                  <a
+                    href={DOCUMENT_META.doiUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[11px] underline underline-offset-4 hover:text-[#1E4A42]"
+                  >
+                    DOI {DOCUMENT_META.doiLabel}
+                  </a>
                 </dd>
               </div>
               <div className="py-2.5 flex justify-between items-baseline gap-4">
@@ -99,7 +107,7 @@ export function HeroSection() {
               <div className="py-2.5 flex justify-between items-baseline gap-4">
                 <dt className="text-stone-500 sm:whitespace-nowrap">Actualización</dt>
                 <dd className="font-medium text-stone-900 text-right sm:whitespace-nowrap">
-                  Dic. de 2026 (TCD rev. auditada)
+                  Dic. de 2026 (C-1 · R-1..R-10)
                 </dd>
               </div>
               <div className="py-2.5 flex justify-between items-baseline gap-4">
@@ -116,7 +124,7 @@ export function HeroSection() {
                 </dd>
               </div>
               <div className="py-2.5 flex justify-between items-start gap-4">
-                <dt className="text-stone-500 sm:whitespace-nowrap">Anexos PDF</dt>
+                <dt className="text-stone-500 sm:whitespace-nowrap">Anexos y fuente</dt>
                 <dd className="font-mono text-[11px] text-[#163832] text-right space-y-1.5">
                   {COMPANION_DOCUMENTS.slice(1).map((doc) => (
                     <div key={doc.id}>
@@ -127,7 +135,7 @@ export function HeroSection() {
                       >
                         <Download className="w-3 h-3 shrink-0" />
                         <span>
-                          {doc.shortTitle} ({doc.pages} pp.)
+                          {doc.shortTitle} ({doc.unitLabel ?? `${doc.pages} pp.`})
                         </span>
                       </a>
                     </div>
