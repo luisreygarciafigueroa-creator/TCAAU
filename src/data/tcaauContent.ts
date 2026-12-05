@@ -153,14 +153,14 @@ export const DOCUMENT_META = {
   doiLabel: '10.5281/zenodo.24664551',
   doiUrl: 'https://doi.org/10.5281/zenodo.24664551',
   editionNote:
-    'Edición integrada v1.10.0 · revisión auditada (diciembre de 2026) · Distingue estatus [V] verificado por enumeración, [R] reportado por la fuente y [A] abierto/propuesto; fija el formato canónico C-1, el protocolo T0–T4 e incorpora diez rectificaciones de auditoría (R-1 a R-10).',
+    'Edición integrada v1.10.0 · revisión auditada (5 de diciembre de 2026) · Incorpora la lámina dual de teseractos y matriz 16×2 (5 dic.), distingue estatus [V] / [R] / [A], fija el formato canónico C-1, el protocolo T0–T4 y diez rectificaciones de auditoría (R-1 a R-10).',
   epigraph:
     'Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.',
   synthesisQuote:
     'La teoría completa, en una frase: no hay exterior; hay distinciones trazadas desde dentro que se sostienen por no consumarse, y cuyo límite no es un afuera, sino el punto en que dejan de poder trazarse.',
   tcdSynthesisQuote:
     'No hay exterior; hay parejas (entorno, habitante) trazadas desde dentro, cuyo sentido y cuyo registro se voltean independientemente, que se sostienen por no consumarse, cuya creación es siempre mediada, cuyo límite no es un afuera sino el punto en que la distinción deja de poder trazarse, y cuya identidad es reconteo.',
-  specVersion: 'IOM v1.10.0 · TCD rev. auditada dic. 2026 · Esquema 1.1.0 · C-1 / R-1..R-10',
+  specVersion: 'IOM v1.10.0 · TCD rev. auditada · 5 dic. 2026 · C-1 / R-1..R-10',
   pdfUrl:
     '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf',
   pdfDownloadName: 'Teoria_completa_TCAAU_edicion_dos_lineas_1dic2026.pdf',
@@ -196,6 +196,8 @@ export const DOCUMENT_META = {
   tcdLatexLines: 799,
   tcdLatexSizeBytes: '43.788 bytes',
   tcdLatexSizeLabel: '43 KB',
+  dualCubeMatrixImageUrl: '/assets/aistudio/1796507028106_21cb82f4.png',
+  dualCubeMatrixDownloadName: 'Lamina_dual_teseractos_matriz_16x2_5dic2026.png',
   teseractoMixtoImageUrl: '/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png',
   hipercuboImageUrl: '/assets/aistudio/Hipercubo_be164766.jpg',
   figura3ImageUrl: '/assets/aistudio/LR_e59ef9ae.jpg',
@@ -903,6 +905,11 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
       'Dieciséis celdas en cuatro bloques con polaridad fija: recta para entorno {universo, internet, vacío, materia} y bucle para habitante {cuerpo, IA, virtual, real}. El estilo es función de (pareja, bloque); d es local a cada bloque y s = (1 14)(4 15)(2 13)(3 16) es parcial sobre portadores.',
   },
   {
+    term: 'Matriz dual 16×2 y cubos invertidos (5 dic 2026)',
+    usage:
+      'Lámina del autor que enmarca 16 filas × 2 columnas (32 entradas, 1 ⧠ + 1 ⿻ por fila) entre dos teseractos de Schlegel invertidos (exterior ⧠ / interior ⿻ arriba; exterior ⿻ / interior ⧠ abajo). Los portadores alternan 2 recta + 2 bucle, mientras los dominios conservan polaridad y estilo fijos e invierten sentido a través del espejo B2 ↔ B3.',
+  },
+  {
     term: 'Polaridad fija (entorno, habitante)',
     usage:
       'En la revisión TCD, cada término aparece cuatro veces siempre en el mismo tipo de línea: entorno exclusivamente en recta, habitante exclusivamente en bucle, formando cuatro parejas mínimas fijas.',
@@ -1423,6 +1430,39 @@ export const TWO_LINES_VERSION_NOTE = {
   title: 'Nota sobre la versión vigente del diagrama (§5 y Apéndice A)',
   body: 'Respecto de la versión inmediatamente anterior, esta edición modifica únicamente las filas de retroceso de los bloques portadores (celdas 3–4 y 15–16): conservan el estilo de sus filas de avance e invierten el orden de filas. En consecuencia, el estilo es función de (pareja, bloque), d se vuelve local a cada bloque y s = (1 14)(4 15)(2 13)(3 16) intercambia bloques 1 ↔ 4, concordando con espejo (intercambio en portadores e identidad en dominios 2 ↔ 3).',
 } as const;
+
+export const DUAL_CUBE_COMPARISON_ROWS = [
+  {
+    aspect: 'Cubos de Schlegel',
+    dualCube: 'Dos proyecciones invertidas: arriba exterior ⧠ / interior ⿻; abajo exterior ⿻ / interior ⧠.',
+    tcdTwoLines: 'Sin cubos de cierre integrados en la tabla §3 (referidos aparte en Fig. 3).',
+  },
+  {
+    aspect: 'Composición de fila',
+    dualCube: '16 filas homogéneas en tipo (recta|recta o bucle|bucle) y siempre mixtas en estilo (1 ⧠ + 1 ⿻).',
+    tcdTwoLines: '16 celdas mixtas en tipo (recta + bucle) y homogéneas en estilo (ambas líneas ⧠ o ambas ⿻).',
+  },
+  {
+    aspect: 'Portadores (universo, cuerpo, internet, IA)',
+    dualCube: '2 recta + 2 bucle y 2 ⧠ + 2 ⿻ por término; cosmológico siempre →/↻, tecnológico siempre ←/↺.',
+    tcdTwoLines: 'Polaridad fija: universo/internet 4 recta; cuerpo/IA 4 bucle; cada pareja 2 → y 2 ←.',
+  },
+  {
+    aspect: 'Dominios fijos (materia, vacío, real, virtual)',
+    dualCube: 'Polaridad y estilo fijos: materia (4 recta ⧠), vacío (4 recta ⿻), real (4 bucle ⧠), virtual (4 bucle ⿻).',
+    tcdTwoLines: 'Idéntica polaridad y estilo fijos: (materia, real) siempre ⧠ y (vacío, virtual) siempre ⿻.',
+  },
+  {
+    aspect: 'Espejo central (B2 ↔ B3)',
+    dualCube: 'Intercambia columnas (materia ↔ vacío, real ↔ virtual) e invierte sentidos (→ ↔ ←, ↻ ↔ ↺).',
+    tcdTwoLines: 'Duplicación idéntica celda a celda de B2 en B3 (invirtiendo solo orden espacial).',
+  },
+  {
+    aspect: 'Extremos portadores (B1 ↔ B4)',
+    dualCube: 'Conserva posiciones y sentidos; invierte estilo (⧠ ↔ ⿻) y orden de lectura (hacia centro ↔ fuera).',
+    tcdTwoLines: 'Intercambia bloques 1 ↔ 4 por s = (1 14)(4 15)(2 13)(3 16) volteando estilo.',
+  },
+] as const;
 
 export interface AuditRectificationItem {
   code: string;

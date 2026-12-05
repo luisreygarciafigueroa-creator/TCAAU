@@ -24,9 +24,10 @@ import {
   TCD_TRACEABILITY_TABLE,
   TWO_LINES_VERSION_NOTE,
 } from '../data/tcaauContent';
+import { DualCubeMatrixView } from './DualCubeMatrixView';
 import { StyleGlyph, TcdText } from './StyleGlyph';
 
-type DiagramView = 'dos-lineas' | 'teseracto-2x4' | 'laminas' | 'tabla';
+type DiagramView = 'matriz-dual' | 'dos-lineas' | 'teseracto-2x4' | 'laminas' | 'tabla';
 type TwoLinesOp = 'd' | 's' | 'espejo' | 'reflejo';
 
 const PAIR_LABEL: Record<MinimalPairId, string> = {
@@ -234,7 +235,7 @@ function SchlegelCubeSvg({
 }
 
 export function TesseractDiagramSection() {
-  const [view, setView] = useState<DiagramView>('dos-lineas');
+  const [view, setView] = useState<DiagramView>('matriz-dual');
 
   // Estado del modelo finito revisado TCD §3 (16 celdas en 4 bloques)
   const [selectedTwoLinesId, setSelectedTwoLinesId] = useState<number>(1);
@@ -246,6 +247,7 @@ export function TesseractDiagramSection() {
   const [verSide, setVerSide] = useState<'polo-actual' | 'polo-opuesto'>('polo-actual');
 
   // Errores de carga de láminas
+  const [dualCubeError, setDualCubeError] = useState(false);
   const [mixtoError, setMixtoError] = useState(false);
   const [hipercuboError, setHipercuboError] = useState(false);
   const [figura3Error, setFigura3Error] = useState(false);
@@ -411,6 +413,7 @@ export function TesseractDiagramSection() {
             className="inline-flex flex-wrap max-w-full items-center gap-1 p-1 bg-stone-200/70 rounded-lg self-start lg:self-auto"
           >
             {[
+              { id: 'matriz-dual', label: 'Matriz dual 16×2 (5 dic)' },
               { id: 'dos-lineas', label: 'Dos líneas (TCD §3)' },
               { id: 'teseracto-2x4', label: 'Teseracto 2×4 (Fig. 3) y G' },
               { id: 'laminas', label: 'Láminas del autor' },
@@ -431,6 +434,9 @@ export function TesseractDiagramSection() {
             ))}
           </div>
         </div>
+
+        {/* Vista 0: Lámina dual de teseractos y matriz 16×2 (5 dic 2026) */}
+        {view === 'matriz-dual' && <DualCubeMatrixView />}
 
         {/* Vista 1: Diagrama de las dos líneas revisado (polaridad fija, ⧠ y ⿻) */}
         {view === 'dos-lineas' && (
@@ -959,6 +965,69 @@ export function TesseractDiagramSection() {
         {/* Vista 3: Láminas del autor */}
         {view === 'laminas' && (
           <div className="bg-white border border-stone-200 rounded-md p-6 space-y-8">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start bg-[#FBF9F5] border border-stone-200 rounded p-4 sm:p-5">
+              <div className="md:col-span-6 space-y-3 text-xs">
+                <div className="space-y-1.5">
+                  <span className="font-mono text-[11px] font-semibold text-[#8C6A1C]">
+                    Nueva lámina · 5 de diciembre de 2026
+                  </span>
+                  <p className="font-semibold text-[#163832] text-sm">
+                    Teseractos duales invertidos y matriz 16×2 (32 entradas)
+                  </p>
+                  <p className="text-stone-600 leading-relaxed">
+                    Acopla dos proyecciones de Schlegel invertidas (arriba: cubo exterior continuo{' '}
+                    <StyleGlyph estilo="continuo" /> e interior punteado; abajo: cubo exterior
+                    punteado e interior continuo) con 16 filas × 2 columnas en cuatro bloques. Cada
+                    fila combina una entrada continua y una superpuesta punteada.
+                  </p>
+                </div>
+                <ul className="space-y-1.5 text-stone-700 bg-white border border-stone-200 rounded p-3.5 font-mono text-[11px]">
+                  <li>• 16 filas = 32 entradas (16 continuas + 16 superpuestas)</li>
+                  <li>• Portadores: 2 recta + 2 bucle por término (B1 ↔ B4 voltea estilo)</li>
+                  <li>• Dominios: materia/vacío 4 recta; real/virtual 4 bucle</li>
+                  <li>• Espejo B2 ↔ B3: cruza columnas e invierte sentidos</li>
+                </ul>
+                <div className="flex flex-wrap items-center gap-4 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setView('matriz-dual')}
+                    className="px-3 py-1.5 text-xs font-medium bg-[#163832] text-[#FBF9F5] rounded hover:bg-[#1E4A42] cursor-pointer"
+                  >
+                    Abrir explorador interactivo 16×2
+                  </button>
+                  <a
+                    href={DOCUMENT_META.dualCubeMatrixImageUrl}
+                    download={DOCUMENT_META.dualCubeMatrixDownloadName}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#163832] underline underline-offset-4 hover:text-[#1E4A42]"
+                  >
+                    <Download className="w-3.5 h-3.5 shrink-0" />
+                    Descargar lámina
+                  </a>
+                </div>
+              </div>
+
+              <figure className="md:col-span-6 space-y-2">
+                <div className="bg-[#161918] border border-stone-200 rounded p-2 max-h-[520px] overflow-y-auto flex justify-center">
+                  {!dualCubeError ? (
+                    <img
+                      src={DOCUMENT_META.dualCubeMatrixImageUrl}
+                      alt="Lámina dual de teseractos y matriz 16×2 del 5 de diciembre de 2026"
+                      referrerPolicy="no-referrer"
+                      onError={() => setDualCubeError(true)}
+                      className="w-full max-w-[280px] h-auto rounded block"
+                    />
+                  ) : (
+                    <div className="py-16 text-center text-sm text-stone-300">
+                      Lámina dual de teseractos y matriz 16×2 (5 dic. 2026).
+                    </div>
+                  )}
+                </div>
+                <figcaption className="text-xs font-serif italic text-stone-600 leading-relaxed">
+                  Lámina del autor (5 de diciembre de 2026 · 1080×4154 px, desplazable).
+                </figcaption>
+              </figure>
+            </div>
+
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center bg-[#FBF9F5] border border-stone-200 rounded p-4 sm:p-5">
               <div className="md:col-span-5 space-y-3 text-xs">
                 <div className="space-y-1.5">
@@ -1276,6 +1345,36 @@ export function TesseractDiagramSection() {
                 </div>
               );
             })}
+          </div>
+        ) : view === 'matriz-dual' ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C] tabular-nums">
+                16 filas × 2 col. · 32 entradas
+              </p>
+              <p className="text-sm font-semibold text-stone-900 mt-1 inline-flex items-center gap-1 flex-wrap">
+                16 <StyleGlyph estilo="continuo" /> + 16 <StyleGlyph estilo="superpuesto" /> (1+1/fila)
+              </p>
+            </div>
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C]">Equilibrio de flechas [V]</p>
+              <p className="text-sm font-semibold text-stone-900 mt-1 tabular-nums">
+                8 → · 8 ← · 8 ↻ · 8 ↺
+              </p>
+            </div>
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C]">Portadores (B1 ↔ B4)</p>
+              <p className="text-sm font-semibold text-stone-900 mt-1 inline-flex items-center gap-1 flex-wrap">
+                2 recta + 2 bucle · volteo <StyleGlyph estilo="continuo" />/
+                <StyleGlyph estilo="superpuesto" />
+              </p>
+            </div>
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C]">Espejo central (B2 ↔ B3)</p>
+              <p className="text-sm font-semibold text-stone-900 mt-1">
+                Cruza columnas e invierte sentido
+              </p>
+            </div>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

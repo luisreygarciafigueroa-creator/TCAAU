@@ -1800,3 +1800,322 @@ export async function runVerificationProtocolSuite(): Promise<{
     openAnchorsNote: 'T12 (P1), formalización R8 (P6), P2–P5, P7 y anclaje de huellas (R-10) siguen [A].',
   };
 }
+
+/**
+ * Lámina dual de teseractos y matriz 16×2 (5 de diciembre de 2026).
+ * Enmarca 16 filas × 2 columnas (32 entradas en 4 bloques de 4 filas) entre dos
+ * proyecciones de Schlegel invertidas: cubo superior (exterior continuo □, interior punteado ⿻)
+ * y cubo inferior (exterior punteado ⿻, interior continuo □).
+ */
+export type DualCubeDir = '→' | '←' | '↻' | '↺';
+export type DualCubeTokenOrder = 'label-glyph-arrow' | 'arrow-glyph-label';
+
+export interface DualCubeEntry {
+  term: TwoLinesLabel;
+  estilo: TwoLinesStyle;
+  lineType: 'recta' | 'bucle';
+  dir: DualCubeDir;
+  tokenOrder: DualCubeTokenOrder;
+}
+
+export interface DualCubeMatrixRow {
+  row: number; // 1..16
+  blockId: TwoLinesBlockId;
+  rowInBlock: 1 | 2 | 3 | 4;
+  rowKind: 'recta' | 'bucle';
+  arrowFacing: 'hacia-centro' | 'hacia-fuera';
+  counterpartRow: number; // B1↔B4 inversión de estilo (row±12), B2↔B3 espejo de dominio (row±4)
+  left: DualCubeEntry;
+  right: DualCubeEntry;
+}
+
+export const DUAL_CUBE_MATRIX_ROWS: readonly DualCubeMatrixRow[] = [
+  // Bloque 1 · Portadores (cubo superior: exterior □ continuo, interior ⿻ punteado)
+  {
+    row: 1,
+    blockId: 1,
+    rowInBlock: 1,
+    rowKind: 'recta',
+    arrowFacing: 'hacia-centro',
+    counterpartRow: 13,
+    left: { term: 'cuerpo', estilo: 'continuo', lineType: 'recta', dir: '→', tokenOrder: 'label-glyph-arrow' },
+    right: { term: 'internet', estilo: 'superpuesto', lineType: 'recta', dir: '←', tokenOrder: 'arrow-glyph-label' },
+  },
+  {
+    row: 2,
+    blockId: 1,
+    rowInBlock: 2,
+    rowKind: 'bucle',
+    arrowFacing: 'hacia-fuera',
+    counterpartRow: 14,
+    left: { term: 'internet', estilo: 'superpuesto', lineType: 'bucle', dir: '↺', tokenOrder: 'arrow-glyph-label' },
+    right: { term: 'cuerpo', estilo: 'continuo', lineType: 'bucle', dir: '↻', tokenOrder: 'label-glyph-arrow' },
+  },
+  {
+    row: 3,
+    blockId: 1,
+    rowInBlock: 3,
+    rowKind: 'bucle',
+    arrowFacing: 'hacia-fuera',
+    counterpartRow: 15,
+    left: { term: 'universo', estilo: 'continuo', lineType: 'bucle', dir: '↻', tokenOrder: 'arrow-glyph-label' },
+    right: { term: 'IA', estilo: 'superpuesto', lineType: 'bucle', dir: '↺', tokenOrder: 'label-glyph-arrow' },
+  },
+  {
+    row: 4,
+    blockId: 1,
+    rowInBlock: 4,
+    rowKind: 'recta',
+    arrowFacing: 'hacia-centro',
+    counterpartRow: 16,
+    left: { term: 'IA', estilo: 'superpuesto', lineType: 'recta', dir: '←', tokenOrder: 'label-glyph-arrow' },
+    right: { term: 'universo', estilo: 'continuo', lineType: 'recta', dir: '→', tokenOrder: 'arrow-glyph-label' },
+  },
+
+  // Bloque 2 · Dominios fijos (separado de B1 por reflejo en blanco)
+  {
+    row: 5,
+    blockId: 2,
+    rowInBlock: 1,
+    rowKind: 'recta',
+    arrowFacing: 'hacia-fuera',
+    counterpartRow: 9,
+    left: { term: 'materia', estilo: 'continuo', lineType: 'recta', dir: '→', tokenOrder: 'arrow-glyph-label' },
+    right: { term: 'vacío', estilo: 'superpuesto', lineType: 'recta', dir: '←', tokenOrder: 'label-glyph-arrow' },
+  },
+  {
+    row: 6,
+    blockId: 2,
+    rowInBlock: 2,
+    rowKind: 'bucle',
+    arrowFacing: 'hacia-centro',
+    counterpartRow: 10,
+    left: { term: 'virtual', estilo: 'superpuesto', lineType: 'bucle', dir: '↺', tokenOrder: 'label-glyph-arrow' },
+    right: { term: 'real', estilo: 'continuo', lineType: 'bucle', dir: '↻', tokenOrder: 'arrow-glyph-label' },
+  },
+  {
+    row: 7,
+    blockId: 2,
+    rowInBlock: 3,
+    rowKind: 'bucle',
+    arrowFacing: 'hacia-centro',
+    counterpartRow: 11,
+    left: { term: 'real', estilo: 'continuo', lineType: 'bucle', dir: '↻', tokenOrder: 'label-glyph-arrow' },
+    right: { term: 'virtual', estilo: 'superpuesto', lineType: 'bucle', dir: '↺', tokenOrder: 'arrow-glyph-label' },
+  },
+  {
+    row: 8,
+    blockId: 2,
+    rowInBlock: 4,
+    rowKind: 'recta',
+    arrowFacing: 'hacia-fuera',
+    counterpartRow: 12,
+    left: { term: 'vacío', estilo: 'superpuesto', lineType: 'recta', dir: '←', tokenOrder: 'arrow-glyph-label' },
+    right: { term: 'materia', estilo: 'continuo', lineType: 'recta', dir: '→', tokenOrder: 'label-glyph-arrow' },
+  },
+
+  // --- espejo (línea discontinua horizontal) ---
+
+  // Bloque 3 · Dominios fijos (intercambia columnas e invierte sentidos respecto a B2)
+  {
+    row: 9,
+    blockId: 3,
+    rowInBlock: 1,
+    rowKind: 'recta',
+    arrowFacing: 'hacia-centro',
+    counterpartRow: 5,
+    left: { term: 'vacío', estilo: 'superpuesto', lineType: 'recta', dir: '→', tokenOrder: 'label-glyph-arrow' },
+    right: { term: 'materia', estilo: 'continuo', lineType: 'recta', dir: '←', tokenOrder: 'arrow-glyph-label' },
+  },
+  {
+    row: 10,
+    blockId: 3,
+    rowInBlock: 2,
+    rowKind: 'bucle',
+    arrowFacing: 'hacia-fuera',
+    counterpartRow: 6,
+    left: { term: 'real', estilo: 'continuo', lineType: 'bucle', dir: '↺', tokenOrder: 'arrow-glyph-label' },
+    right: { term: 'virtual', estilo: 'superpuesto', lineType: 'bucle', dir: '↻', tokenOrder: 'label-glyph-arrow' },
+  },
+  {
+    row: 11,
+    blockId: 3,
+    rowInBlock: 3,
+    rowKind: 'bucle',
+    arrowFacing: 'hacia-fuera',
+    counterpartRow: 7,
+    left: { term: 'virtual', estilo: 'superpuesto', lineType: 'bucle', dir: '↻', tokenOrder: 'arrow-glyph-label' },
+    right: { term: 'real', estilo: 'continuo', lineType: 'bucle', dir: '↺', tokenOrder: 'label-glyph-arrow' },
+  },
+  {
+    row: 12,
+    blockId: 3,
+    rowInBlock: 4,
+    rowKind: 'recta',
+    arrowFacing: 'hacia-centro',
+    counterpartRow: 8,
+    left: { term: 'materia', estilo: 'continuo', lineType: 'recta', dir: '←', tokenOrder: 'label-glyph-arrow' },
+    right: { term: 'vacío', estilo: 'superpuesto', lineType: 'recta', dir: '→', tokenOrder: 'arrow-glyph-label' },
+  },
+
+  // Bloque 4 · Portadores (cubo inferior: exterior ⿻ punteado, interior □ continuo)
+  {
+    row: 13,
+    blockId: 4,
+    rowInBlock: 1,
+    rowKind: 'recta',
+    arrowFacing: 'hacia-fuera',
+    counterpartRow: 1,
+    left: { term: 'cuerpo', estilo: 'superpuesto', lineType: 'recta', dir: '→', tokenOrder: 'arrow-glyph-label' },
+    right: { term: 'internet', estilo: 'continuo', lineType: 'recta', dir: '←', tokenOrder: 'label-glyph-arrow' },
+  },
+  {
+    row: 14,
+    blockId: 4,
+    rowInBlock: 2,
+    rowKind: 'bucle',
+    arrowFacing: 'hacia-centro',
+    counterpartRow: 2,
+    left: { term: 'internet', estilo: 'continuo', lineType: 'bucle', dir: '↺', tokenOrder: 'label-glyph-arrow' },
+    right: { term: 'cuerpo', estilo: 'superpuesto', lineType: 'bucle', dir: '↻', tokenOrder: 'arrow-glyph-label' },
+  },
+  {
+    row: 15,
+    blockId: 4,
+    rowInBlock: 3,
+    rowKind: 'bucle',
+    arrowFacing: 'hacia-centro',
+    counterpartRow: 3,
+    left: { term: 'universo', estilo: 'superpuesto', lineType: 'bucle', dir: '↻', tokenOrder: 'label-glyph-arrow' },
+    right: { term: 'IA', estilo: 'continuo', lineType: 'bucle', dir: '↺', tokenOrder: 'arrow-glyph-label' },
+  },
+  {
+    row: 16,
+    blockId: 4,
+    rowInBlock: 4,
+    rowKind: 'recta',
+    arrowFacing: 'hacia-fuera',
+    counterpartRow: 4,
+    left: { term: 'IA', estilo: 'continuo', lineType: 'recta', dir: '←', tokenOrder: 'arrow-glyph-label' },
+    right: { term: 'universo', estilo: 'superpuesto', lineType: 'recta', dir: '→', tokenOrder: 'label-glyph-arrow' },
+  },
+];
+
+export function verifyDualCubeMatrixInvariants() {
+  const termStats: Record<
+    TwoLinesLabel,
+    { total: number; recta: number; bucle: number; continuo: number; superpuesto: number }
+  > = {
+    universo: { total: 0, recta: 0, bucle: 0, continuo: 0, superpuesto: 0 },
+    cuerpo: { total: 0, recta: 0, bucle: 0, continuo: 0, superpuesto: 0 },
+    internet: { total: 0, recta: 0, bucle: 0, continuo: 0, superpuesto: 0 },
+    IA: { total: 0, recta: 0, bucle: 0, continuo: 0, superpuesto: 0 },
+    materia: { total: 0, recta: 0, bucle: 0, continuo: 0, superpuesto: 0 },
+    vacío: { total: 0, recta: 0, bucle: 0, continuo: 0, superpuesto: 0 },
+    real: { total: 0, recta: 0, bucle: 0, continuo: 0, superpuesto: 0 },
+    virtual: { total: 0, recta: 0, bucle: 0, continuo: 0, superpuesto: 0 },
+  };
+
+  let continuoCount = 0;
+  let superpuestoCount = 0;
+  let rectaRight = 0;
+  let rectaLeft = 0;
+  let bucleCW = 0;
+  let bucleCCW = 0;
+  let everyRowMixedStyle = true;
+  let everyRowHomogeneousLineType = true;
+
+  for (const r of DUAL_CUBE_MATRIX_ROWS) {
+    if (r.left.estilo === r.right.estilo) everyRowMixedStyle = false;
+    if (r.left.lineType !== r.rowKind || r.right.lineType !== r.rowKind) {
+      everyRowHomogeneousLineType = false;
+    }
+    for (const e of [r.left, r.right]) {
+      const s = termStats[e.term];
+      s.total++;
+      if (e.lineType === 'recta') s.recta++;
+      else s.bucle++;
+      if (e.estilo === 'continuo') {
+        s.continuo++;
+        continuoCount++;
+      } else {
+        s.superpuesto++;
+        superpuestoCount++;
+      }
+      if (e.dir === '→') rectaRight++;
+      else if (e.dir === '←') rectaLeft++;
+      else if (e.dir === '↻') bucleCW++;
+      else bucleCCW++;
+    }
+  }
+
+  const everyTermAppearsFourTimes = Object.values(termStats).every((s) => s.total === 4);
+  const carriersSplitTwoRectaTwoBucle = (['universo', 'cuerpo', 'internet', 'IA'] as const).every(
+    (t) =>
+      termStats[t].recta === 2 &&
+      termStats[t].bucle === 2 &&
+      termStats[t].continuo === 2 &&
+      termStats[t].superpuesto === 2
+  );
+  const domainsKeepFixedPolarity =
+    termStats.materia.recta === 4 &&
+    termStats.vacío.recta === 4 &&
+    termStats.real.bucle === 4 &&
+    termStats.virtual.bucle === 4;
+  const domainsKeepFixedStyle =
+    termStats.materia.continuo === 4 &&
+    termStats.real.continuo === 4 &&
+    termStats.vacío.superpuesto === 4 &&
+    termStats.virtual.superpuesto === 4;
+
+  // B1 ↔ B4: misma posición de término y mismo sentido, invierte estilo (□ ↔ ⿻) y orden de lectura
+  const carriersFlipStyleB1ToB4 = [0, 1, 2, 3].every((i) => {
+    const r1 = DUAL_CUBE_MATRIX_ROWS[i];
+    const r4 = DUAL_CUBE_MATRIX_ROWS[i + 12];
+    return (
+      r1.left.term === r4.left.term &&
+      r1.right.term === r4.right.term &&
+      r1.left.dir === r4.left.dir &&
+      r1.right.dir === r4.right.dir &&
+      r1.left.estilo !== r4.left.estilo &&
+      r1.right.estilo !== r4.right.estilo &&
+      r1.left.tokenOrder !== r4.left.tokenOrder &&
+      r1.right.tokenOrder !== r4.right.tokenOrder
+    );
+  });
+
+  // B2 ↔ B3 (espejo central): intercambia columnas (materia↔vacío, real↔virtual), conserva estilo e invierte dirección
+  const domainsSwapAndInvertAcrossMirror = [0, 1, 2, 3].every((i) => {
+    const r2 = DUAL_CUBE_MATRIX_ROWS[i + 4];
+    const r3 = DUAL_CUBE_MATRIX_ROWS[i + 8];
+    return (
+      r2.left.term === r3.right.term &&
+      r2.right.term === r3.left.term &&
+      r2.left.estilo === r3.right.estilo &&
+      r2.right.estilo === r3.left.estilo &&
+      r2.left.dir !== r3.right.dir &&
+      r2.right.dir !== r3.left.dir
+    );
+  });
+
+  return {
+    totalRows: DUAL_CUBE_MATRIX_ROWS.length,
+    totalEntries: DUAL_CUBE_MATRIX_ROWS.length * 2,
+    continuoCount,
+    superpuestoCount,
+    rectaRight,
+    rectaLeft,
+    bucleCW,
+    bucleCCW,
+    everyRowMixedStyle,
+    everyRowHomogeneousLineType,
+    everyTermAppearsFourTimes,
+    carriersSplitTwoRectaTwoBucle,
+    domainsKeepFixedPolarity,
+    domainsKeepFixedStyle,
+    carriersFlipStyleB1ToB4,
+    domainsSwapAndInvertAcrossMirror,
+    termStats,
+  };
+}
+

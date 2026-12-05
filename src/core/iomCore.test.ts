@@ -18,6 +18,7 @@ import {
   computeCanonicalManifestDigest,
   computeTwoPassFixedPointDigest,
   DIAGRAM_2X4_CELLS,
+  DUAL_CUBE_MATRIX_ROWS,
   evaluateCreationRule,
   evaluateFormalRulePredicates,
   findConnectingElement,
@@ -28,6 +29,7 @@ import {
   TWO_LINES_CELLS,
   VECTORIAL_CIRCUIT_20_STEPS,
   verifyDiagram2x4Invariants,
+  verifyDualCubeMatrixInvariants,
   verifyGroupProperties,
   verifySuperpositionInvariants,
   verifyTwoLinesInvariants,
@@ -228,4 +230,25 @@ test('§9.1 (C-1) & Apéndice B — Serialización canónica JCS+NFC, exclusión
   assert.equal(suite.checks.length, 5);
   assert.equal(suite.checks.every((c) => c.passed), true);
 });
+
+test('5 dic 2026 — Lámina dual de teseractos y matriz 16×2: 32 entradas, 2 recta + 2 bucle en portadores y espejo B2↔B3', () => {
+  assert.equal(DUAL_CUBE_MATRIX_ROWS.length, 16);
+  const inv = verifyDualCubeMatrixInvariants();
+  assert.equal(inv.totalEntries, 32);
+  assert.equal(inv.continuoCount, 16);
+  assert.equal(inv.superpuestoCount, 16);
+  assert.equal(inv.rectaRight, 8);
+  assert.equal(inv.rectaLeft, 8);
+  assert.equal(inv.bucleCW, 8);
+  assert.equal(inv.bucleCCW, 8);
+  assert.equal(inv.everyRowMixedStyle, true);
+  assert.equal(inv.everyRowHomogeneousLineType, true);
+  assert.equal(inv.everyTermAppearsFourTimes, true);
+  assert.equal(inv.carriersSplitTwoRectaTwoBucle, true);
+  assert.equal(inv.domainsKeepFixedPolarity, true);
+  assert.equal(inv.domainsKeepFixedStyle, true);
+  assert.equal(inv.carriersFlipStyleB1ToB4, true);
+  assert.equal(inv.domainsSwapAndInvertAcrossMirror, true);
+});
+
 
