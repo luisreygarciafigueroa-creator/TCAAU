@@ -1,6 +1,7 @@
 import { Fragment, useMemo, useState } from 'react';
 import { Download } from 'lucide-react';
 import {
+  BW_TABLE_DIAGONAL_CELLS,
   COLOR_TABLE_DIAGONAL_CELLS,
   DUAL_CUBE_COLOR_MATRIX_ROWS,
   DUAL_CUBE_MATRIX_ROWS,
@@ -284,7 +285,8 @@ function DualCubeEntryCell({
 }
 
 export function DualCubeMatrixView() {
-  const [variant, setVariant] = useState<MatrixVariant>('color');
+  const [variant, setVariant] = useState<MatrixVariant>('bn');
+  const [diagSource, setDiagSource] = useState<'bn' | 'color'>('bn');
   const [colorLinkMode, setColorLinkMode] = useState<ColorLinkMode>('espejo');
   const [selectedRow, setSelectedRow] = useState<number>(1);
   const [activeTerm, setActiveTerm] = useState<TwoLinesLabel | 'todos'>('todos');
@@ -329,55 +331,59 @@ export function DualCubeMatrixView() {
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
           <div className="space-y-1 max-w-3xl">
             <p className="font-mono text-[11px] font-semibold text-[#8C6A1C]">
-              Edición de la tabla · 5 de diciembre de 2026 · 32 entradas verificadas [V] · Fe de
-              erratas E-1 / E-2 aplicada
+              Figura 2 vigente · PDF actualizado (p. 13) · 32 entradas verificadas [V] · Fe de
+              erratas E-1 / E-2
             </p>
             <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
-              Ambas láminas del 5 de diciembre (en color, Figura 2 p. 13, y B&amp;N) comparten el
-              mismo multiconjunto de 16 celdas diagonales (1 <StyleGlyph estilo="continuo" /> + 1{' '}
-              <StyleGlyph estilo="superpuesto" /> por fila), pero{' '}
+              La nueva versión del PDF actualiza la Figura 2 (p. 13) a la lámina{' '}
+              <strong className="font-semibold text-[#163832]">B&amp;N vigente</strong> (orden
+              recta-bucle-bucle-recta en los 4 bloques y 1 <StyleGlyph estilo="continuo" /> + 1{' '}
+              <StyleGlyph estilo="superpuesto" /> por fila). Se conserva la versión anterior en
+              color como referencia archivada; ambas{' '}
               <strong className="font-semibold text-[#163832]">
                 difieren en {colorAudit.differingRowIndices.length} de las 16 filas
               </strong>{' '}
-              (B2: filas 5–8 y B4: filas 13–16; ver{' '}
+              (B2: 5–8 y B4: 13–16; ver{' '}
               <a
                 href="#fe-de-erratas"
                 className="text-[#163832] underline underline-offset-2 hover:text-[#1E4A42]"
               >
                 errata E-1
               </a>
-              ).
+              , pues la tabla de p. 14 del PDF aún conserva el orden anterior).
             </p>
           </div>
           <a
             href={
-              variant === 'bn'
-                ? DOCUMENT_META.dualCubeMatrixImageUrl
-                : DOCUMENT_META.dualCubeColorImageUrl
+              variant === 'color'
+                ? DOCUMENT_META.dualCubeColorImageUrl
+                : DOCUMENT_META.dualCubeMatrixImageUrl
             }
             download={
-              variant === 'bn'
-                ? DOCUMENT_META.dualCubeMatrixDownloadName
-                : DOCUMENT_META.dualCubeColorDownloadName
+              variant === 'color'
+                ? DOCUMENT_META.dualCubeColorDownloadName
+                : DOCUMENT_META.dualCubeMatrixDownloadName
             }
             className="inline-flex items-center gap-1.5 text-xs font-medium text-[#163832] underline underline-offset-4 hover:text-[#1E4A42] whitespace-nowrap shrink-0"
           >
             <Download className="w-3.5 h-3.5 shrink-0" />
-            {variant === 'bn' ? 'Descargar B&N (1080×4154)' : 'Descargar color (840×3152)'}
+            {variant === 'color'
+              ? 'Descargar color anterior (840×3152)'
+              : 'Descargar Fig. 2 vigente (1080×4154)'}
           </a>
         </div>
 
         <div
           className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-stone-100"
           role="group"
-          aria-label="Seleccionar variante de la tabla del 5 de diciembre"
+          aria-label="Seleccionar variante de la Figura 2"
         >
           <div className="flex flex-wrap gap-1.5">
             {(
               [
-                { id: 'color', label: 'Color · Fig. 2 (PDF p. 13)' },
-                { id: 'bn', label: 'Blanco y negro (5 dic.)' },
-                { id: 'diagonales', label: '16 celdas diagonales (p. 14)' },
+                { id: 'bn', label: 'Fig. 2 vigente · B&N (PDF p. 13)' },
+                { id: 'diagonales', label: '16 celdas diagonales (corregida)' },
+                { id: 'color', label: 'Color anterior (archivada)' },
               ] as const
             ).map((tab) => (
               <button
@@ -427,8 +433,8 @@ export function DualCubeMatrixView() {
           )}
         </div>
 
-        {/* Leyenda de colores en vista color / diagonales */}
-        {variant !== 'bn' && (
+        {/* Leyenda de colores solo cuando se muestra la lámina en color */}
+        {(variant === 'color' || (variant === 'diagonales' && diagSource === 'color')) && (
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[11px] bg-[#FBF9F5] border border-stone-200 rounded px-3.5 py-2">
             <span className="font-semibold text-[#163832]">Forma 1 (fijos):</span>
             {(
@@ -734,10 +740,12 @@ export function DualCubeMatrixView() {
             <div className="flex items-center justify-between gap-2 text-xs">
               <span className="font-semibold text-[#163832]">
                 {variant === 'color'
-                  ? 'Figura 2 en color (PDF p. 13)'
-                  : 'Lámina B&N del autor (5 dic.)'}
+                  ? 'Figura 2 anterior en color (archivada)'
+                  : 'Figura 2 vigente · B&N (PDF p. 13)'}
               </span>
-              <span className="font-mono text-[11px] text-stone-500">5 dic. 2026</span>
+              <span className="font-mono text-[11px] text-stone-500">
+                {variant === 'color' ? '5 dic. 2026 (previa)' : 'dic. 2026 (vigente)'}
+              </span>
             </div>
             <div className="bg-[#161918] border border-stone-200 rounded p-2 max-h-[820px] overflow-y-auto flex justify-center">
               {variant === 'color' ? (
@@ -776,85 +784,182 @@ export function DualCubeMatrixView() {
           </figure>
         </div>
       ) : (
-        /* Vista 3: Tabla auditada de las 16 celdas diagonales 2×2 (PDF p. 14) */
+        /* Vista 3: Tabla auditada de las 16 celdas diagonales 2×2 (corregida B&N vs anterior p. 14) */
         <div className="bg-white border border-stone-200 rounded-md overflow-hidden">
-          <div className="bg-[#163832] text-[#FBF9F5] px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
-            <h3 className="font-serif text-base font-medium">
-              Transcripción auditada de las 16 celdas diagonales 2×2 (PDF p. 14)
-            </h3>
-            <span className="font-mono text-xs text-[#E5D7B8] tabular-nums">
-              Espejo vertical c ↔ 17−c · 8 continuas · 8 punteadas
-            </span>
+          <div className="bg-[#163832] text-[#FBF9F5] px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 className="font-serif text-base font-medium">
+                {diagSource === 'bn'
+                  ? 'Transcripción corregida de las 16 celdas diagonales · Fig. 2 vigente (PDF p. 13)'
+                  : 'Transcripción de PDF p. 14 · Fig. 2 anterior en color (archivada)'}
+              </h3>
+              <p className="text-[11px] text-stone-300 mt-0.5">
+                {diagSource === 'bn'
+                  ? 'Corrige B2 y B4 respecto a la tabla sin actualizar de la p. 14 del PDF (errata E-1).'
+                  : 'Orden heredado de la lámina anterior en color (B4 invertido: IA, universo, internet, cuerpo).'}
+              </p>
+            </div>
+            <div className="flex items-center gap-1.5 text-[11px]">
+              <button
+                type="button"
+                onClick={() => setDiagSource('bn')}
+                aria-pressed={diagSource === 'bn'}
+                className={`px-2.5 py-1 font-mono rounded border cursor-pointer ${
+                  diagSource === 'bn'
+                    ? 'bg-[#E5D7B8] text-[#163832] border-[#E5D7B8] font-semibold'
+                    : 'bg-transparent text-stone-200 border-stone-500 hover:bg-white/10'
+                }`}
+              >
+                Vigente (B&amp;N)
+              </button>
+              <button
+                type="button"
+                onClick={() => setDiagSource('color')}
+                aria-pressed={diagSource === 'color'}
+                className={`px-2.5 py-1 font-mono rounded border cursor-pointer ${
+                  diagSource === 'color'
+                    ? 'bg-[#E5D7B8] text-[#163832] border-[#E5D7B8] font-semibold'
+                    : 'bg-transparent text-stone-200 border-stone-500 hover:bg-white/10'
+                }`}
+              >
+                Anterior (p. 14)
+              </button>
+            </div>
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr className="border-b border-stone-200 bg-[#F3EFE6] font-semibold text-stone-700">
-                  <th className="py-2.5 px-4">Celda</th>
-                  <th className="py-2.5 px-4">Bloque / Forma</th>
-                  <th className="py-2.5 px-4">Línea recta (flecha · término)</th>
-                  <th className="py-2.5 px-4">Línea en bucle (flecha · término)</th>
-                  <th className="py-2.5 px-4">Estilo</th>
-                  <th className="py-2.5 px-4">Colores (recta / bucle)</th>
-                  <th className="py-2.5 px-4">Espejo (17−c)</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-stone-200 font-mono">
-                {COLOR_TABLE_DIAGONAL_CELLS.map((cell) => {
-                  const hit =
-                    activeTerm !== 'todos' &&
-                    (cell.recta.term === activeTerm || cell.bucle.term === activeTerm);
-                  const dimmed = activeTerm !== 'todos' && !hit;
-                  return (
-                    <tr
-                      key={cell.id}
-                      className={`${hit ? 'bg-[#E5D7B8]/35' : 'hover:bg-stone-50'} ${
-                        dimmed ? 'opacity-35' : 'opacity-100'
-                      }`}
-                    >
-                      <td className="py-2 px-4 font-semibold text-[#163832] tabular-nums">
-                        C{cell.id}
-                      </td>
-                      <td className="py-2 px-4 font-sans text-stone-600">
-                        B{cell.blockId} · {cell.form === 'forma-1' ? 'Forma 1' : 'Forma 2'}
-                      </td>
-                      <td className="py-2 px-4">
-                        <span className={COLOR_TEXT_CLASS[cell.recta.arrowColor]}>
-                          {cell.recta.dir}
-                        </span>{' '}
-                        <span className={`font-semibold ${COLOR_TEXT_CLASS[cell.recta.termColor]}`}>
-                          {cell.recta.term}
-                        </span>
-                      </td>
-                      <td className="py-2 px-4">
-                        <span className={COLOR_TEXT_CLASS[cell.bucle.arrowColor]}>
-                          {cell.bucle.dir}
-                        </span>{' '}
-                        <span className={`font-semibold ${COLOR_TEXT_CLASS[cell.bucle.termColor]}`}>
-                          {cell.bucle.term}
-                        </span>
-                      </td>
-                      <td className="py-2 px-4 font-sans text-stone-800">
-                        <span className="inline-flex items-center gap-1.5">
-                          <StyleGlyph estilo={cell.estilo} />
-                          {cell.estilo === 'continuo' ? 'continua' : 'punteada'}
-                        </span>
-                      </td>
-                      <td className="py-2 px-4 text-stone-700">{cell.colorPair}</td>
-                      <td className="py-2 px-4 text-[#8C6A1C] tabular-nums">
-                        ↔ C{cell.mirrorCellId}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+            {diagSource === 'bn' ? (
+              <table className="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr className="border-b border-stone-200 bg-[#F3EFE6] font-semibold text-stone-700">
+                    <th className="py-2.5 px-4">Celda</th>
+                    <th className="py-2.5 px-4">Bloque / Forma</th>
+                    <th className="py-2.5 px-4">Línea recta (flecha · término)</th>
+                    <th className="py-2.5 px-4">Línea en bucle (flecha · término)</th>
+                    <th className="py-2.5 px-4">Estilo</th>
+                    <th className="py-2.5 px-4">Contraparte (B1↔B4 / B2↔B3)</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-stone-200 font-mono">
+                  {BW_TABLE_DIAGONAL_CELLS.map((cell) => {
+                    const hit =
+                      activeTerm !== 'todos' &&
+                      (cell.recta.term === activeTerm || cell.bucle.term === activeTerm);
+                    const dimmed = activeTerm !== 'todos' && !hit;
+                    const changedVsP14 = cell.blockId === 2 || cell.blockId === 4;
+                    return (
+                      <tr
+                        key={cell.id}
+                        className={`${hit ? 'bg-[#E5D7B8]/35' : 'hover:bg-stone-50'} ${
+                          dimmed ? 'opacity-35' : 'opacity-100'
+                        }`}
+                      >
+                        <td className="py-2 px-4 font-semibold text-[#163832] tabular-nums">
+                          C{cell.id}
+                          {changedVsP14 ? (
+                            <span className="text-[#8C6A1C] ml-0.5" title="Difiere de p. 14 (E-1)">
+                              *
+                            </span>
+                          ) : null}
+                        </td>
+                        <td className="py-2 px-4 font-sans text-stone-600">
+                          B{cell.blockId} · {cell.form === 'forma-1' ? 'Forma 1' : 'Forma 2'}
+                        </td>
+                        <td className="py-2 px-4 text-stone-900">
+                          {cell.recta.dir} <span className="font-semibold">{cell.recta.term}</span>
+                        </td>
+                        <td className="py-2 px-4 text-stone-900">
+                          {cell.bucle.dir} <span className="font-semibold">{cell.bucle.term}</span>
+                        </td>
+                        <td className="py-2 px-4 font-sans text-stone-800">
+                          <span className="inline-flex items-center gap-1.5">
+                            <StyleGlyph estilo={cell.estilo} />
+                            {cell.estilo === 'continuo' ? 'continua' : 'punteada'}
+                          </span>
+                        </td>
+                        <td className="py-2 px-4 text-[#8C6A1C] tabular-nums">
+                          ↔ C{cell.counterpartCellId}{' '}
+                          <span className="font-sans text-[10.5px] text-stone-500">
+                            {cell.form === 'forma-2' ? '(estilo flip)' : '(sentido inv.)'}
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            ) : (
+              <table className="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr className="border-b border-stone-200 bg-[#F3EFE6] font-semibold text-stone-700">
+                    <th className="py-2.5 px-4">Celda</th>
+                    <th className="py-2.5 px-4">Bloque / Forma</th>
+                    <th className="py-2.5 px-4">Línea recta (flecha · término)</th>
+                    <th className="py-2.5 px-4">Línea en bucle (flecha · término)</th>
+                    <th className="py-2.5 px-4">Estilo</th>
+                    <th className="py-2.5 px-4">Colores (recta / bucle)</th>
+                    <th className="py-2.5 px-4">Espejo (17−c)</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-stone-200 font-mono">
+                  {COLOR_TABLE_DIAGONAL_CELLS.map((cell) => {
+                    const hit =
+                      activeTerm !== 'todos' &&
+                      (cell.recta.term === activeTerm || cell.bucle.term === activeTerm);
+                    const dimmed = activeTerm !== 'todos' && !hit;
+                    return (
+                      <tr
+                        key={cell.id}
+                        className={`${hit ? 'bg-[#E5D7B8]/35' : 'hover:bg-stone-50'} ${
+                          dimmed ? 'opacity-35' : 'opacity-100'
+                        }`}
+                      >
+                        <td className="py-2 px-4 font-semibold text-[#163832] tabular-nums">
+                          C{cell.id}
+                        </td>
+                        <td className="py-2 px-4 font-sans text-stone-600">
+                          B{cell.blockId} · {cell.form === 'forma-1' ? 'Forma 1' : 'Forma 2'}
+                        </td>
+                        <td className="py-2 px-4">
+                          <span className={COLOR_TEXT_CLASS[cell.recta.arrowColor]}>
+                            {cell.recta.dir}
+                          </span>{' '}
+                          <span
+                            className={`font-semibold ${COLOR_TEXT_CLASS[cell.recta.termColor]}`}
+                          >
+                            {cell.recta.term}
+                          </span>
+                        </td>
+                        <td className="py-2 px-4">
+                          <span className={COLOR_TEXT_CLASS[cell.bucle.arrowColor]}>
+                            {cell.bucle.dir}
+                          </span>{' '}
+                          <span
+                            className={`font-semibold ${COLOR_TEXT_CLASS[cell.bucle.termColor]}`}
+                          >
+                            {cell.bucle.term}
+                          </span>
+                        </td>
+                        <td className="py-2 px-4 font-sans text-stone-800">
+                          <span className="inline-flex items-center gap-1.5">
+                            <StyleGlyph estilo={cell.estilo} />
+                            {cell.estilo === 'continuo' ? 'continua' : 'punteada'}
+                          </span>
+                        </td>
+                        <td className="py-2 px-4 text-stone-700">{cell.colorPair}</td>
+                        <td className="py-2 px-4 text-[#8C6A1C] tabular-nums">
+                          ↔ C{cell.mirrorCellId}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            )}
           </div>
           <p className="px-6 py-3 bg-[#FBF9F5] border-t border-stone-200 text-[11px] text-stone-600">
-            Nota verificada (E-2): en todas las parejas C(c) ↔ C(17−c) se conservan los sentidos
-            (→/←, ↻/↺), se invierte el estilo (<StyleGlyph estilo="continuo" /> ↔{' '}
-            <StyleGlyph estilo="superpuesto" />) tanto en Forma 2 como en Forma 1, y se alterna el
-            par de colores (azul/amarillo ↔ verde/rojo).
+            {diagSource === 'bn'
+              ? 'Celdas marcadas con * (B2 y B4) corrigen el orden de la tabla impresa en la p. 14 del PDF para reflejar fielmente la Figura 2 vigente en la p. 13 (errata E-1).'
+              : 'Nota verificada (E-2): en la versión anterior en color, C(c) ↔ C(17−c) conserva sentidos, invierte el estilo en ambas formas y alterna el par de colores (azul/amarillo ↔ verde/rojo).'}
           </p>
         </div>
       )}

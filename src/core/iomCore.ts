@@ -2300,6 +2300,47 @@ export const COLOR_TABLE_DIAGONAL_CELLS: readonly ColorDiagonalCell[] = Array.fr
   }
 );
 
+export interface BwDiagonalCell {
+  id: number; // 1..16 en orden de lectura de la Figura 2 vigente (B&N, p. 13)
+  blockId: TwoLinesBlockId;
+  form: 'forma-1' | 'forma-2';
+  estilo: TwoLinesStyle;
+  counterpartCellId: number; // B1↔B4 (id±12), B2↔B3 (id±4)
+  recta: { term: TwoLinesLabel; dir: '→' | '←' };
+  bucle: { term: TwoLinesLabel; dir: '↻' | '↺' };
+}
+
+export const BW_TABLE_DIAGONAL_CELLS: readonly BwDiagonalCell[] = (() => {
+  const result: BwDiagonalCell[] = [];
+  for (let pair = 0; pair < 8; pair++) {
+    const rA = DUAL_CUBE_MATRIX_ROWS[pair * 2];
+    const rB = DUAL_CUBE_MATRIX_ROWS[pair * 2 + 1];
+    // Diagonal 1: (rA.left, rB.right); Diagonal 2: (rA.right, rB.left)
+    const diagonals = [
+      [rA.left, rB.right],
+      [rA.right, rB.left],
+    ] as const;
+    for (const [e1, e2] of diagonals) {
+      const id = result.length + 1;
+      const blockId = rA.blockId;
+      const recta = e1.lineType === 'recta' ? e1 : e2;
+      const bucle = e1.lineType === 'bucle' ? e1 : e2;
+      const counterpartCellId =
+        blockId === 1 ? id + 12 : blockId === 4 ? id - 12 : blockId === 2 ? id + 4 : id - 4;
+      result.push({
+        id,
+        blockId,
+        form: blockId === 1 || blockId === 4 ? 'forma-2' : 'forma-1',
+        estilo: recta.estilo,
+        counterpartCellId,
+        recta: { term: recta.term, dir: recta.dir as '→' | '←' },
+        bucle: { term: bucle.term, dir: bucle.dir as '↻' | '↺' },
+      });
+    }
+  }
+  return result;
+})();
+
 function serializeDiagonalCell(
   recta: { term: string; dir: string; estilo: string },
   bucle: { term: string; dir: string; estilo: string }

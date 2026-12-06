@@ -153,19 +153,18 @@ export const DOCUMENT_META = {
   doiLabel: '10.5281/zenodo.24664551',
   doiUrl: 'https://doi.org/10.5281/zenodo.24664551',
   editionNote:
-    'Edición integrada v1.10.0 · revisión auditada (5 de diciembre de 2026) · Incorpora la «Edición de la tabla» (41 pp., Fig. 2 en color) junto con su fe de erratas verificada (E-1 a E-10), la lámina dual B&N 16×2, estatus [V] / [R] / [A], formato canónico C-1, protocolo T0–T4 y rectificaciones R-1 a R-10.',
+    'Edición integrada v1.10.0 · revisión auditada (6 de diciembre de 2026) · Incorpora el PDF actualizado con la Figura 2 vigente en B&N (p. 13, 16×2), archiva la versión anterior en color y el HTML autónomo, y mantiene la fe de erratas (E-1 a E-10), estatus [V] / [R] / [A], C-1, T0–T4 y rectificaciones R-1 a R-10.',
   epigraph:
     'Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.',
   synthesisQuote:
     'La teoría completa, en una frase: no hay exterior; hay distinciones trazadas desde dentro que se sostienen por no consumarse, y cuyo límite no es un afuera, sino el punto en que dejan de poder trazarse.',
   tcdSynthesisQuote:
     'No hay exterior; hay parejas (entorno, habitante) trazadas desde dentro, cuyo sentido y cuyo registro se voltean independientemente, que se sostienen por no consumarse, cuya creación es siempre mediada, cuyo límite no es un afuera sino el punto en que la distinción deja de poder trazarse, y cuya identidad es reconteo.',
-  specVersion: 'IOM v1.10.0 · TCD rev. auditada · 5 dic. 2026 · C-1 / E-1..E-10',
-  pdfUrl:
-    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_de_la_tabla_6b9dbf46.pdf',
-  pdfDownloadName: 'Teoria_completa_TCAAU_edicion_de_la_tabla_5dic2026.pdf',
+  specVersion: 'IOM v1.10.0 · TCD rev. auditada · 6 dic. 2026 · Fig. 2 vigente',
+  pdfUrl: '/assets/aistudio/teoria-completa-tcaau_1f44ae1d.pdf',
+  pdfDownloadName: 'teoria-completa-tcaau_fig2_actualizada_dic2026.pdf',
   pdfPages: 41,
-  pdfSizeBytes: '1.228.547 bytes',
+  pdfSizeBytes: '1.222.284 bytes',
   pdfSizeLabel: '1,17 MB',
   twoLinesPdfUrl:
     '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf',
@@ -203,9 +202,9 @@ export const DOCUMENT_META = {
   tcdLatexSizeBytes: '43.788 bytes',
   tcdLatexSizeLabel: '43 KB',
   dualCubeColorImageUrl: '/assets/aistudio/figura_2_tabla_color_5dic2026.png',
-  dualCubeColorDownloadName: 'Figura_2_tabla_color_5dic2026.png',
+  dualCubeColorDownloadName: 'Figura_2_tabla_color_anterior_5dic2026.png',
   dualCubeMatrixImageUrl: '/assets/aistudio/1796507028106_21cb82f4.png',
-  dualCubeMatrixDownloadName: 'Lamina_dual_teseractos_matriz_16x2_BN_5dic2026.png',
+  dualCubeMatrixDownloadName: 'Figura_2_vigente_matriz_16x2_BN_dic2026.png',
   teseractoMixtoImageUrl: '/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png',
   hipercuboImageUrl: '/assets/aistudio/Hipercubo_be164766.jpg',
   figura3ImageUrl: '/assets/aistudio/LR_e59ef9ae.jpg',
@@ -215,15 +214,38 @@ export const DOCUMENT_META = {
 
 export const COMPANION_DOCUMENTS: CompanionDocument[] = [
   {
+    id: 'monografia-tabla-v2',
+    title: 'Teoría completa de la Creación Autónoma Absoluta del Universo (Fig. 2 actualizada · dic. 2026)',
+    shortTitle: 'Monografía TCAAU (vigente)',
+    pages: 41,
+    sizeBytes: '1.222.284 bytes',
+    sizeLabel: '1,17 MB',
+    url: '/assets/aistudio/teoria-completa-tcaau_1f44ae1d.pdf',
+    downloadName: 'teoria-completa-tcaau_fig2_actualizada_dic2026.pdf',
+    scope: 'Edición vigente: incorpora en p. 13 la Figura 2 actualizada (B&N, recta-bucle-bucle-recta en los 4 bloques); ver fe de erratas E-1..E-10 respecto a la transcripción de p. 14.',
+  },
+  {
     id: 'monografia-tabla',
-    title: 'Teoría completa de la Creación Autónoma Absoluta del Universo (Edición de la tabla · 5 dic. 2026)',
-    shortTitle: 'Monografía TCAAU (Ed. tabla)',
+    title: 'Teoría completa TCAAU — Edición de la tabla anterior (Fig. 2 en color · 5 dic. 2026)',
+    shortTitle: 'Ed. tabla anterior (color)',
     pages: 41,
     sizeBytes: '1.228.547 bytes',
     sizeLabel: '1,17 MB',
     url: '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_de_la_tabla_6b9dbf46.pdf',
-    downloadName: 'Teoria_completa_TCAAU_edicion_de_la_tabla_5dic2026.pdf',
-    scope: 'Edición más reciente con Figura 2 en color (5 dic., 16 celdas diagonales y código de 4 colores); integrada con fe de erratas auditada E-1..E-10.',
+    downloadName: 'Teoria_completa_TCAAU_edicion_tabla_color_anterior_5dic2026.pdf',
+    scope: 'Versión archivada con la Figura 2 anterior en color (4 colores relacionales; B2 y B4 en orden previo).',
+  },
+  {
+    id: 'monografia-html',
+    title: 'Copia HTML autónoma del sitio TCAAU (archivo de referencia · 5 dic. 2026)',
+    shortTitle: 'Sitio TCAAU (HTML autónomo)',
+    pages: 1,
+    unitLabel: 'HTML · 1.033 lín.',
+    sizeBytes: '2.161.036 bytes',
+    sizeLabel: '2,06 MB',
+    url: '/assets/aistudio/TCAAU___Teor_a_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_5161916a.html',
+    downloadName: 'TCAAU_sitio_autonomo_referencia_5dic2026.html',
+    scope: 'Snapshot HTML de un solo archivo con recursos embebidos (corresponde a la edición previa en color).',
   },
   {
     id: 'monografia',
@@ -924,14 +946,14 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
       'Dieciséis celdas en cuatro bloques con polaridad fija: recta para entorno {universo, internet, vacío, materia} y bucle para habitante {cuerpo, IA, virtual, real}. El estilo es función de (pareja, bloque); d es local a cada bloque y s = (1 14)(4 15)(2 13)(3 16) es parcial sobre portadores.',
   },
   {
-    term: 'Matriz dual 16×2 y cubos invertidos (5 dic 2026)',
+    term: 'Matriz dual 16×2 y cubos invertidos (Fig. 2 vigente)',
     usage:
-      'Láminas del autor en color (Fig. 2, p. 13) y B&N que enmarcan 16 filas × 2 columnas (32 entradas, 1 ⧠ + 1 ⿻ por fila) entre dos teseractos invertidos. Comparten el mismo multiconjunto de 16 celdas diagonales 2×2, pero difieren en 8 filas (B2: 5–8 y B4: 13–16; errata E-1).',
+      'Lámina vigente en B&N (PDF p. 13) con 16 filas × 2 columnas (32 entradas, 1 ⧠ + 1 ⿻ por fila, patrón recta-bucle-bucle-recta en los 4 bloques) entre dos teseractos invertidos. Comparte el multiconjunto de 16 celdas diagonales con la versión anterior en color, pero difiere en 8 filas (B2: 5–8 y B4: 13–16; errata E-1).',
   },
   {
-    term: 'Código de colores relacional (Fig. 2, 5 dic 2026)',
+    term: 'Código de colores relacional (Fig. 2 anterior, archivada)',
     usage:
-      'En la tabla en color, los colores solo señalan la forma de relacionarse: en Forma 1 son fijos (vacío=azul, virtual=amarillo, materia=verde, real=rojo); en Forma 2 cada portador aparece en los 4 colores. Celdas impares {azul, amarillo}, pares {verde, rojo}, con la flecha en el color contrario.',
+      'En la lámina anterior en color (archivada), los colores señalan la forma de relacionarse: en Forma 1 son fijos (vacío=azul, virtual=amarillo, materia=verde, real=rojo); en Forma 2 cada portador aparece en los 4 colores. Celdas impares {azul, amarillo}, pares {verde, rojo}, con la flecha en el color contrario.',
   },
   {
     term: 'Polaridad fija (entorno, habitante)',
@@ -1500,11 +1522,11 @@ export const PDF_TABLE_EDITION_ERRATA_E1_TO_E10: readonly PdfErrataItem[] = [
   {
     code: 'E-1',
     severity: 'Crítica',
-    location: 'pp. 13 y 16 (§7.6.5)',
+    location: 'pp. 13, 14 y 16 (§7.6.5)',
     pdfClaim:
-      '«La versión sin color es la misma tabla» y «se comprobó celda por celda contra la transcripción (p. 14) y coincide en las dieciséis celdas.»',
+      'El PDF actualizado reemplaza la Figura 2 (p. 13) por la lámina vigente en B&N, pero deja sin actualizar la tabla de p. 14 (celdas 13–16 = IA, universo, internet, cuerpo; colores azul/amarillo y verde/rojo).',
     verifiedCorrection:
-      'Solo coinciden como multiconjunto no ordenado de 16 celdas diagonales {recta, bucle} [V]. Como matriz 16×2 difieren en 8 de las 16 filas: en B2 (filas 5–8) la versión en color tiene orden (bucle, recta, recta, bucle) frente a (recta, bucle, bucle, recta) en B&N; en B4 (filas 13–16) la versión en color invierte las celdas (IA, universo, internet, cuerpo) frente a B&N (cuerpo, internet, universo, IA).',
+      'La p. 13 y la p. 14 quedaron desincronizadas en 8 de las 16 filas [V]: en la Figura 2 vigente (p. 13, B&N) los cuatro bloques tienen orden (recta, bucle, bucle, recta) y B4 sigue el orden (cuerpo, internet, universo, IA). La tabla de p. 14 aún transcribe la lámina anterior en color (B2: bucle, recta, recta, bucle; B4 invertido: IA, universo, internet, cuerpo). En este sitio la vista interactiva muestra por defecto la Figura 2 vigente y ofrece la transcripción corregida.',
   },
   {
     code: 'E-2',
@@ -1513,7 +1535,7 @@ export const PDF_TABLE_EDITION_ERRATA_E1_TO_E10: readonly PdfErrataItem[] = [
     pdfClaim:
       '«El espejo ya no invierte las direcciones: las conserva; en la forma 2 conserva el par y cambia el estilo, y en la forma 1 intercambia (vacío, virtual) con (materia, real)» y «El patrón de colores de la parte superior es exactamente igual al de la inferior, fila por fila.»',
     verifiedCorrection:
-      'El PDF mezcla dos involuciones distintas sin explicitar su mapa de índices: (a) reflexión vertical c ↔ 17−c (espejo de p. 14 en color): conserva direcciones, voltea el estilo (⧠ ↔ ⿻) en AMBAS formas (p. 14 omitió decirlo para Forma 1) y voltea el par de colores ({azul, amarillo} ↔ {verde, rojo}); (b) traslación f ↔ f+8 (p. 17): conserva el patrón visual de colores fila por fila. En B2↔B3 por traslación (5↔9..8↔12), los sentidos sí se invierten.',
+      'Dos correcciones: (1) En la Figura 2 vigente (B&N, p. 13), el espejo por fila B2↔B3 (5↔9..8↔12) intercambia columnas y SÍ invierte direcciones, y B1↔B4 conserva posición/sentido vía traslación f↔f+12 (no reflexión c↔17−c). (2) En la lámina anterior en color (de la que proviene la prosa de pp. 14 y 17), el texto mezclaba dos mapas: reflexión c↔17−c (conserva sentidos, voltea estilo en AMBAS formas y voltea colores) y traslación f↔f+8 (conserva colores fila por fila).',
   },
   {
     code: 'E-3',

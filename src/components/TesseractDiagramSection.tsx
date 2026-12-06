@@ -996,20 +996,20 @@ export function TesseractDiagramSection() {
                     Abrir explorador interactivo 16×2
                   </button>
                   <a
-                    href={DOCUMENT_META.dualCubeColorImageUrl}
-                    download={DOCUMENT_META.dualCubeColorDownloadName}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#163832] underline underline-offset-4 hover:text-[#1E4A42]"
-                  >
-                    <Download className="w-3.5 h-3.5 shrink-0" />
-                    Color (Fig. 2)
-                  </a>
-                  <a
                     href={DOCUMENT_META.dualCubeMatrixImageUrl}
                     download={DOCUMENT_META.dualCubeMatrixDownloadName}
                     className="inline-flex items-center gap-1.5 text-xs font-medium text-[#163832] underline underline-offset-4 hover:text-[#1E4A42]"
                   >
                     <Download className="w-3.5 h-3.5 shrink-0" />
-                    B&amp;N
+                    Fig. 2 vigente (B&amp;N)
+                  </a>
+                  <a
+                    href={DOCUMENT_META.dualCubeColorImageUrl}
+                    download={DOCUMENT_META.dualCubeColorDownloadName}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#163832] underline underline-offset-4 hover:text-[#1E4A42]"
+                  >
+                    <Download className="w-3.5 h-3.5 shrink-0" />
+                    Color anterior
                   </a>
                 </div>
               </div>
@@ -1017,35 +1017,35 @@ export function TesseractDiagramSection() {
               <div className="md:col-span-6 grid grid-cols-2 gap-3">
                 <figure className="space-y-2">
                   <div className="bg-[#161918] border border-stone-200 rounded p-1.5 max-h-[500px] overflow-y-auto flex justify-center">
-                    <img
-                      src={DOCUMENT_META.dualCubeColorImageUrl}
-                      alt="Figura 2 del PDF: diagrama en tabla en color del 5 de diciembre de 2026"
-                      referrerPolicy="no-referrer"
-                      className="w-full h-auto rounded block"
-                    />
-                  </div>
-                  <figcaption className="text-[11px] font-serif italic text-stone-600 leading-snug">
-                    Figura 2 en color (PDF p. 13 · 840×3152 px).
-                  </figcaption>
-                </figure>
-                <figure className="space-y-2">
-                  <div className="bg-[#161918] border border-stone-200 rounded p-1.5 max-h-[500px] overflow-y-auto flex justify-center">
                     {!dualCubeError ? (
                       <img
                         src={DOCUMENT_META.dualCubeMatrixImageUrl}
-                        alt="Lámina B&N dual de teseractos y matriz 16×2 del 5 de diciembre de 2026"
+                        alt="Figura 2 vigente del PDF: matriz 16×2 en B&N con teseractos invertidos"
                         referrerPolicy="no-referrer"
                         onError={() => setDualCubeError(true)}
                         className="w-full h-auto rounded block"
                       />
                     ) : (
                       <div className="py-16 text-center text-xs text-stone-300">
-                        Lámina B&amp;N (5 dic. 2026).
+                        Figura 2 vigente · B&amp;N (PDF p. 13).
                       </div>
                     )}
                   </div>
                   <figcaption className="text-[11px] font-serif italic text-stone-600 leading-snug">
-                    Lámina B&amp;N (1080×4154 px; difiere en B2 y B4, E-1).
+                    Figura 2 vigente · B&amp;N (PDF p. 13 · 1080×4154 px).
+                  </figcaption>
+                </figure>
+                <figure className="space-y-2">
+                  <div className="bg-[#161918] border border-stone-200 rounded p-1.5 max-h-[500px] overflow-y-auto flex justify-center">
+                    <img
+                      src={DOCUMENT_META.dualCubeColorImageUrl}
+                      alt="Figura 2 anterior en color (archivada, 5 de diciembre de 2026)"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-auto rounded block"
+                    />
+                  </div>
+                  <figcaption className="text-[11px] font-serif italic text-stone-600 leading-snug">
+                    Color anterior · archivada (840×3152 px; difiere en B2 y B4, E-1).
                   </figcaption>
                 </figure>
               </div>

@@ -11,6 +11,7 @@ import {
   buildMirrorPairs,
   buildNodes,
   buildReproducibleInventoryPayload,
+  BW_TABLE_DIAGONAL_CELLS,
   CANONICAL_FORMAT_C1_RULES,
   CANONICAL_HASHES,
   CANONICAL_TRIADS,
@@ -265,6 +266,16 @@ test('5 dic 2026 (PDF Fig. 2 color) — Ley de 4 colores, reflexión c↔17−c 
   assert.equal(audit.verticalMirrorPreservesDirsAndFlipsStyleAndColors, true);
   assert.equal(audit.sameDiagonalMultisetAsBW, true);
   assert.deepEqual(audit.differingRowIndices, [5, 6, 7, 8, 13, 14, 15, 16]);
+  // Orden de lectura de las 16 celdas diagonales en la Figura 2 vigente (B&N, p. 13)
+  assert.equal(BW_TABLE_DIAGONAL_CELLS.length, 16);
+  assert.deepEqual(
+    BW_TABLE_DIAGONAL_CELLS.slice(4, 8).map((c) => c.recta.term),
+    ['materia', 'vacío', 'materia', 'vacío']
+  );
+  assert.deepEqual(
+    BW_TABLE_DIAGONAL_CELLS.slice(12, 16).map((c) => c.recta.term),
+    ['cuerpo', 'internet', 'universo', 'IA']
+  );
 });
 
 
