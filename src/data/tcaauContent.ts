@@ -153,20 +153,26 @@ export const DOCUMENT_META = {
   doiLabel: '10.5281/zenodo.24664551',
   doiUrl: 'https://doi.org/10.5281/zenodo.24664551',
   editionNote:
-    'Edición integrada v1.10.0 · revisión auditada (5 de diciembre de 2026) · Incorpora la lámina dual de teseractos y matriz 16×2 (5 dic.), distingue estatus [V] / [R] / [A], fija el formato canónico C-1, el protocolo T0–T4 y diez rectificaciones de auditoría (R-1 a R-10).',
+    'Edición integrada v1.10.0 · revisión auditada (5 de diciembre de 2026) · Incorpora la «Edición de la tabla» (41 pp., Fig. 2 en color) junto con su fe de erratas verificada (E-1 a E-10), la lámina dual B&N 16×2, estatus [V] / [R] / [A], formato canónico C-1, protocolo T0–T4 y rectificaciones R-1 a R-10.',
   epigraph:
     'Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.',
   synthesisQuote:
     'La teoría completa, en una frase: no hay exterior; hay distinciones trazadas desde dentro que se sostienen por no consumarse, y cuyo límite no es un afuera, sino el punto en que dejan de poder trazarse.',
   tcdSynthesisQuote:
     'No hay exterior; hay parejas (entorno, habitante) trazadas desde dentro, cuyo sentido y cuyo registro se voltean independientemente, que se sostienen por no consumarse, cuya creación es siempre mediada, cuyo límite no es un afuera sino el punto en que la distinción deja de poder trazarse, y cuya identidad es reconteo.',
-  specVersion: 'IOM v1.10.0 · TCD rev. auditada · 5 dic. 2026 · C-1 / R-1..R-10',
+  specVersion: 'IOM v1.10.0 · TCD rev. auditada · 5 dic. 2026 · C-1 / E-1..E-10',
   pdfUrl:
-    '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf',
-  pdfDownloadName: 'Teoria_completa_TCAAU_edicion_dos_lineas_1dic2026.pdf',
+    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_de_la_tabla_6b9dbf46.pdf',
+  pdfDownloadName: 'Teoria_completa_TCAAU_edicion_de_la_tabla_5dic2026.pdf',
   pdfPages: 41,
-  pdfSizeBytes: '1.409.872 bytes',
-  pdfSizeLabel: '1,41 MB',
+  pdfSizeBytes: '1.228.547 bytes',
+  pdfSizeLabel: '1,17 MB',
+  twoLinesPdfUrl:
+    '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf',
+  twoLinesPdfDownloadName: 'Teoria_completa_TCAAU_edicion_dos_lineas_1dic2026.pdf',
+  twoLinesPdfPages: 41,
+  twoLinesPdfSizeBytes: '1.409.872 bytes',
+  twoLinesPdfSizeLabel: '1,41 MB',
   specPdfUrl:
     '/assets/aistudio/ESPECIFICACI_N_T_CNICA-_VERIFICABILIDAD_COMPUTACIONAL_Y_L_GICA_DEL_N_CLEO_INFORMACIONAL_IOM_v1.10.0_-_TCD_410d3133.pdf',
   specPdfDownloadName: 'Especificacion_Tecnica_Verificabilidad_IOM_v1.10.0_TCD.pdf',
@@ -196,8 +202,10 @@ export const DOCUMENT_META = {
   tcdLatexLines: 799,
   tcdLatexSizeBytes: '43.788 bytes',
   tcdLatexSizeLabel: '43 KB',
+  dualCubeColorImageUrl: '/assets/aistudio/figura_2_tabla_color_5dic2026.png',
+  dualCubeColorDownloadName: 'Figura_2_tabla_color_5dic2026.png',
   dualCubeMatrixImageUrl: '/assets/aistudio/1796507028106_21cb82f4.png',
-  dualCubeMatrixDownloadName: 'Lamina_dual_teseractos_matriz_16x2_5dic2026.png',
+  dualCubeMatrixDownloadName: 'Lamina_dual_teseractos_matriz_16x2_BN_5dic2026.png',
   teseractoMixtoImageUrl: '/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png',
   hipercuboImageUrl: '/assets/aistudio/Hipercubo_be164766.jpg',
   figura3ImageUrl: '/assets/aistudio/LR_e59ef9ae.jpg',
@@ -207,15 +215,26 @@ export const DOCUMENT_META = {
 
 export const COMPANION_DOCUMENTS: CompanionDocument[] = [
   {
+    id: 'monografia-tabla',
+    title: 'Teoría completa de la Creación Autónoma Absoluta del Universo (Edición de la tabla · 5 dic. 2026)',
+    shortTitle: 'Monografía TCAAU (Ed. tabla)',
+    pages: 41,
+    sizeBytes: '1.228.547 bytes',
+    sizeLabel: '1,17 MB',
+    url: '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_de_la_tabla_6b9dbf46.pdf',
+    downloadName: 'Teoria_completa_TCAAU_edicion_de_la_tabla_5dic2026.pdf',
+    scope: 'Edición más reciente con Figura 2 en color (5 dic., 16 celdas diagonales y código de 4 colores); integrada con fe de erratas auditada E-1..E-10.',
+  },
+  {
     id: 'monografia',
-    title: 'Teoría completa de la Creación Autónoma Absoluta del Universo (Edición de las dos líneas)',
-    shortTitle: 'Monografía canónica TCAAU',
+    title: 'Teoría completa de la Creación Autónoma Absoluta del Universo (Edición de las dos líneas · 1 dic. 2026)',
+    shortTitle: 'Monografía TCAAU (1 dic.)',
     pages: 41,
     sizeBytes: '1.409.872 bytes',
     sizeLabel: '1,41 MB',
-    url: DOCUMENT_META.pdfUrl,
-    downloadName: DOCUMENT_META.pdfDownloadName,
-    scope: 'Núcleo A1–R8, D10–D13, diagramas 2×4 y dos líneas, superposición 2×2 (§7.7) y programa §§11–19.',
+    url: '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf',
+    downloadName: 'Teoria_completa_TCAAU_edicion_dos_lineas_1dic2026.pdf',
+    scope: 'Edición previa archivada: diagrama de las dos líneas del 1 de diciembre como Figura 2, núcleo A1–R8 y programa §§11–19.',
   },
   {
     id: 'especificacion-tecnica',
@@ -664,7 +683,7 @@ export const IDEAS_I1_TO_I8: IdeaItem[] = [
     section: '§14',
     title: 'Eigenforma de centro',
     description:
-      'Los 13 nodos de los pares mirrorOf de centro donde verse coincide con permanecer el mismo, cambiando solo de fase.',
+      'Los 13 pares mirrorOf de centro (26 nodos en 2 fases; errata E-5) donde verse coincide con permanecer con la misma etiqueta, cambiando solo de fase.',
     status: 'Incorporada al canon',
   },
   {
@@ -907,7 +926,12 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
   {
     term: 'Matriz dual 16×2 y cubos invertidos (5 dic 2026)',
     usage:
-      'Lámina del autor que enmarca 16 filas × 2 columnas (32 entradas, 1 ⧠ + 1 ⿻ por fila) entre dos teseractos de Schlegel invertidos (exterior ⧠ / interior ⿻ arriba; exterior ⿻ / interior ⧠ abajo). Los portadores alternan 2 recta + 2 bucle, mientras los dominios conservan polaridad y estilo fijos e invierten sentido a través del espejo B2 ↔ B3.',
+      'Láminas del autor en color (Fig. 2, p. 13) y B&N que enmarcan 16 filas × 2 columnas (32 entradas, 1 ⧠ + 1 ⿻ por fila) entre dos teseractos invertidos. Comparten el mismo multiconjunto de 16 celdas diagonales 2×2, pero difieren en 8 filas (B2: 5–8 y B4: 13–16; errata E-1).',
+  },
+  {
+    term: 'Código de colores relacional (Fig. 2, 5 dic 2026)',
+    usage:
+      'En la tabla en color, los colores solo señalan la forma de relacionarse: en Forma 1 son fijos (vacío=azul, virtual=amarillo, materia=verde, real=rojo); en Forma 2 cada portador aparece en los 4 colores. Celdas impares {azul, amarillo}, pares {verde, rojo}, con la flecha en el color contrario.',
   },
   {
     term: 'Polaridad fija (entorno, habitante)',
@@ -1453,16 +1477,117 @@ export const DUAL_CUBE_COMPARISON_ROWS = [
     tcdTwoLines: 'Idéntica polaridad y estilo fijos: (materia, real) siempre ⧠ y (vacío, virtual) siempre ⿻.',
   },
   {
-    aspect: 'Espejo central (B2 ↔ B3)',
-    dualCube: 'Intercambia columnas (materia ↔ vacío, real ↔ virtual) e invierte sentidos (→ ↔ ←, ↻ ↔ ↺).',
+    aspect: 'Espejo central y traslación',
+    dualCube: 'Dos mapas distintos (E-2): en color, reflexión c ↔ 17−c conserva sentidos y voltea estilo + par de colores en ambas formas; traslación f ↔ f+8 conserva colores fila por fila. En B&N, B2↔B3 por fila cruza columnas e invierte sentidos.',
     tcdTwoLines: 'Duplicación idéntica celda a celda de B2 en B3 (invirtiendo solo orden espacial).',
   },
   {
     aspect: 'Extremos portadores (B1 ↔ B4)',
-    dualCube: 'Conserva posiciones y sentidos; invierte estilo (⧠ ↔ ⿻) y orden de lectura (hacia centro ↔ fuera).',
+    dualCube: 'En color (Fig. 2), B4 invierte el orden de celdas (IA, universo, internet, cuerpo; espejo c ↔ 17−c). En B&N, B4 mantiene el orden (cuerpo, internet, universo, IA; mapa f ↔ f+12). Discrepancia de 8 filas (E-1).',
     tcdTwoLines: 'Intercambia bloques 1 ↔ 4 por s = (1 14)(4 15)(2 13)(3 16) volteando estilo.',
   },
 ] as const;
+
+export interface PdfErrataItem {
+  code: string;
+  severity: 'Crítica' | 'Alta' | 'Media';
+  location: string;
+  pdfClaim: string;
+  verifiedCorrection: string;
+}
+
+export const PDF_TABLE_EDITION_ERRATA_E1_TO_E10: readonly PdfErrataItem[] = [
+  {
+    code: 'E-1',
+    severity: 'Crítica',
+    location: 'pp. 13 y 16 (§7.6.5)',
+    pdfClaim:
+      '«La versión sin color es la misma tabla» y «se comprobó celda por celda contra la transcripción (p. 14) y coincide en las dieciséis celdas.»',
+    verifiedCorrection:
+      'Solo coinciden como multiconjunto no ordenado de 16 celdas diagonales {recta, bucle} [V]. Como matriz 16×2 difieren en 8 de las 16 filas: en B2 (filas 5–8) la versión en color tiene orden (bucle, recta, recta, bucle) frente a (recta, bucle, bucle, recta) en B&N; en B4 (filas 13–16) la versión en color invierte las celdas (IA, universo, internet, cuerpo) frente a B&N (cuerpo, internet, universo, IA).',
+  },
+  {
+    code: 'E-2',
+    severity: 'Crítica',
+    location: 'pp. 14 y 17',
+    pdfClaim:
+      '«El espejo ya no invierte las direcciones: las conserva; en la forma 2 conserva el par y cambia el estilo, y en la forma 1 intercambia (vacío, virtual) con (materia, real)» y «El patrón de colores de la parte superior es exactamente igual al de la inferior, fila por fila.»',
+    verifiedCorrection:
+      'El PDF mezcla dos involuciones distintas sin explicitar su mapa de índices: (a) reflexión vertical c ↔ 17−c (espejo de p. 14 en color): conserva direcciones, voltea el estilo (⧠ ↔ ⿻) en AMBAS formas (p. 14 omitió decirlo para Forma 1) y voltea el par de colores ({azul, amarillo} ↔ {verde, rojo}); (b) traslación f ↔ f+8 (p. 17): conserva el patrón visual de colores fila por fila. En B2↔B3 por traslación (5↔9..8↔12), los sentidos sí se invierten.',
+  },
+  {
+    code: 'E-3',
+    severity: 'Crítica',
+    location: 'pp. 24–25 (§11.4)',
+    pdfClaim:
+      '«La invariancia bajo la acción de G definida en §11.1 conserva los 390 candidatos.»',
+    verifiedCorrection:
+      'Error de tipo de acción: G = ⟨σ, τ, ρ⟩ ≅ (Z₂)³ (§11.1) actúa libre y transitivamente sobre las 8 configuraciones T1..T8 (torsor). Sobre los 390 candidatos intra-tríada actúa un grupo isomorfo H = ⟨φ, μ, ι⟩ ≅ (Z₂)³ (volteo de fase, espejo de posición y reversión de par), cuya acción NO es libre: los 26 candidatos mirrorOf de centro tienen estabilizador {e, φι} de orden 2 [V].',
+  },
+  {
+    code: 'E-4',
+    severity: 'Alta',
+    location: 'pp. 2, 4 y 38',
+    pdfClaim:
+      'Afirma conservar «axiomas A1–A8, definiciones D10–D11», pero la tabla de §2 (p. 4) solo lista A1, A3, A4, A5 y el texto solo enuncia D11.',
+    verifiedCorrection:
+      'Documentar que §2 (p. 4) presenta una selección expositiva (omite A2, A6, A7, A8 y D10) y remitir al corpus completo IOM v1.10.0 / TCD para el enunciado íntegro.',
+  },
+  {
+    code: 'E-5',
+    severity: 'Alta',
+    location: 'pp. 31, 35 y 37 (I3)',
+    pdfClaim:
+      '«Llámese eigenforma de IOM a todo nodo de un par mirrorOf de centro… Hay 13» / «Los 13 nodos de los pares de centro».',
+    verifiedCorrection:
+      'Error aritmético: hay 13 pares mirrorOf de centro (uno por tríada T01–T13), equivalentes a 26 nodos (13 × 2 fases: evolución e involución) y 26 entradas dirigidas en el inventario de 390 [V]. Son 13 pares/etiquetas, no 13 nodos.',
+  },
+  {
+    code: 'E-6',
+    severity: 'Alta',
+    location: 'pp. 2, 11–22 (Índice)',
+    pdfClaim:
+      'El índice (p. 2) numera 9 capítulos («7. Prisión… y colmena», «8. El diagrama», «9. Síntesis…»).',
+    verifiedCorrection:
+      'Numeración desincronizada respecto a los encabezados reales: p. 11 ya es «8 · Autonomía absoluta», pp. 13–20 son «9 · La tabla / El diagrama», p. 21 es «10 · Síntesis» y pp. 22–27 son «11 · Consecuencias / Integración». Además persisten remisiones heredadas (§5.2, §7.5, §7.6, §7.7) sin tabla de equivalencias.',
+  },
+  {
+    code: 'E-7',
+    severity: 'Media',
+    location: 'pp. 14, 15 y 22',
+    pdfClaim:
+      'P. 22 (ítem 4) cita «Figura 2 (5 de diciembre de 2026; p. 14)»; p. 15 muestra ambos teseractos invertidos respecto a arriba/abajo.',
+    verifiedCorrection:
+      'La Figura 2 está en la p. 13 (la p. 14 es su transcripción en tabla). En p. 15, el cubo izquierdo corresponde al inferior (ext. punteado / int. continuo) y el derecho al superior (ext. continuo / int. punteado). Confirmado: los 12 centros listados en p. 14 coinciden exactamente con T02–T13, faltando solo humano (T01) [V].',
+  },
+  {
+    code: 'E-8',
+    severity: 'Media',
+    location: 'p. 29 (§12, Spencer-Brown)',
+    pdfClaim:
+      '«La marca separa un interior —el estado no marcado— de un exterior —el estado marcado—.»',
+    verifiedCorrection:
+      'Inversión exacta respecto a Laws of Form (1969, cap. 1): en el cálculo de indicaciones, el interior (bajo la marca) es el estado marcado (indicado) y el exterior es el estado no marcado (vacío).',
+  },
+  {
+    code: 'E-9',
+    severity: 'Media',
+    location: 'pp. 30 y 35 (T12 e I8)',
+    pdfClaim:
+      'T12 invoca el teorema de Lawvere sobre Dep → Eq sin verificar si son cartesianas cerradas; el recuadro «Estatus de las ideas» (p. 35) clasifica I1–I7.',
+    verifiedCorrection:
+      'T12 permanece como conjetura abierta [A] (falta construir objetos A, B y comprobar cierre cartesiano; R-6/R-9). En p. 35 se omitió incluir I8 (21 categorías L0–L4, fuera del canon, P7) dentro del recuadro resumen de estatus.',
+  },
+  {
+    code: 'E-10',
+    severity: 'Media',
+    location: 'pp. 10, 25 y 37',
+    pdfClaim:
+      'Verbo «se prisionan mutuamente» (p. 10); hash truncado a58d6c8e… sin anexo ejecutable (p. 25); glosario «Virtual: por la leyenda de cada celda» (p. 37).',
+    verifiedCorrection:
+      'Sustituir «se prisionan» por «se aprisionan». Mantener a58d6c8e… como cifra reportada [R] hasta adjuntar los artefactos completos bajo C-1 (R-10). Actualizar la entrada «Virtual» del glosario: la tabla del 5 dic. ya no usa leyenda de celda sino estilo ⿻ + color fijo amarillo.',
+  },
+];
 
 export interface AuditRectificationItem {
   code: string;

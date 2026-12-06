@@ -13,6 +13,7 @@ import {
   INVESTIGATIONS,
   LAWVERE_YONEDA_MAPPING,
   NAHUA_EXAMPLES,
+  PDF_TABLE_EDITION_ERRATA_E1_TO_E10,
   PROGRAM_FINAL_DIRECTIVES,
   RESEARCH_PROBLEMS,
   SEPARATE_STRATUM_CATEGORIES,
@@ -428,6 +429,59 @@ export function ResearchAndStrataSection() {
                   ))}
                 </tbody>
               </table>
+            </div>
+          </div>
+
+          {/* Fe de erratas auditada del PDF «Edición de la tabla» (5 dic. 2026, E-1 a E-10) */}
+          <div
+            id="fe-de-erratas"
+            className="bg-white border border-stone-200 rounded-md overflow-hidden"
+          >
+            <div className="bg-[#163832] text-[#FBF9F5] px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 className="font-serif text-lg font-medium">
+                  Auditoría y fe de erratas del PDF «Edición de la tabla» (E-1 a E-10 · 5 dic. 2026)
+                </h3>
+                <p className="text-xs text-stone-300 mt-0.5">
+                  Diez hallazgos verificados antes de integrar la monografía de 41 pp. (3 críticas, 3
+                  altas, 4 medias); las correcciones ya rigen en las vistas interactivas del sitio.
+                </p>
+              </div>
+              <span className="font-mono text-xs text-[#E5D7B8] tabular-nums">
+                10 erratas · E-1 a E-10
+              </span>
+            </div>
+
+            <div className="divide-y divide-stone-200">
+              {PDF_TABLE_EDITION_ERRATA_E1_TO_E10.map((err) => (
+                <div
+                  key={err.code}
+                  className="px-6 py-3.5 grid grid-cols-1 lg:grid-cols-12 gap-2 lg:gap-5 items-start text-xs"
+                >
+                  <div className="lg:col-span-2 flex lg:flex-col items-baseline lg:items-start gap-2">
+                    <span className="font-mono font-semibold text-[#163832]">{err.code}</span>
+                    <span
+                      className={`font-mono text-[10.5px] font-semibold ${
+                        err.severity === 'Crítica'
+                          ? 'text-[#B91C1C]'
+                          : err.severity === 'Alta'
+                            ? 'text-[#8C6A1C]'
+                            : 'text-stone-500'
+                      }`}
+                    >
+                      {err.severity} · {err.location}
+                    </span>
+                  </div>
+                  <div className="lg:col-span-4 text-stone-600 leading-relaxed">
+                    <span className="font-semibold text-stone-800">En el PDF: </span>
+                    <TcdText text={err.pdfClaim} />
+                  </div>
+                  <div className="lg:col-span-6 text-stone-800 leading-relaxed">
+                    <span className="font-semibold text-[#163832]">Corrección verificada: </span>
+                    <TcdText text={err.verifiedCorrection} />
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
 

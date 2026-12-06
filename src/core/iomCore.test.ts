@@ -14,10 +14,12 @@ import {
   CANONICAL_FORMAT_C1_RULES,
   CANONICAL_HASHES,
   CANONICAL_TRIADS,
+  COLOR_TABLE_DIAGONAL_CELLS,
   canonicalizeJsonC1,
   computeCanonicalManifestDigest,
   computeTwoPassFixedPointDigest,
   DIAGRAM_2X4_CELLS,
+  DUAL_CUBE_COLOR_MATRIX_ROWS,
   DUAL_CUBE_MATRIX_ROWS,
   evaluateCreationRule,
   evaluateFormalRulePredicates,
@@ -28,6 +30,7 @@ import {
   summarizeInventory,
   TWO_LINES_CELLS,
   VECTORIAL_CIRCUIT_20_STEPS,
+  verifyColorTableAndCompareWithBW,
   verifyDiagram2x4Invariants,
   verifyDualCubeMatrixInvariants,
   verifyGroupProperties,
@@ -250,5 +253,19 @@ test('5 dic 2026 — Lámina dual de teseractos y matriz 16×2: 32 entradas, 2 r
   assert.equal(inv.carriersFlipStyleB1ToB4, true);
   assert.equal(inv.domainsSwapAndInvertAcrossMirror, true);
 });
+
+test('5 dic 2026 (PDF Fig. 2 color) — Ley de 4 colores, reflexión c↔17−c vs traslación f↔f+8 y discrepancia exacta de 8 filas vs B&N (E-1, E-2)', () => {
+  assert.equal(DUAL_CUBE_COLOR_MATRIX_ROWS.length, 16);
+  assert.equal(COLOR_TABLE_DIAGONAL_CELLS.length, 16);
+  const audit = verifyColorTableAndCompareWithBW();
+  assert.equal(audit.form1ColorsFixed, true);
+  assert.equal(audit.everyCarrierHasAllFourColors, true);
+  assert.equal(audit.parityColorLawHolds, true);
+  assert.equal(audit.translationPreservesColorPattern, true);
+  assert.equal(audit.verticalMirrorPreservesDirsAndFlipsStyleAndColors, true);
+  assert.equal(audit.sameDiagonalMultisetAsBW, true);
+  assert.deepEqual(audit.differingRowIndices, [5, 6, 7, 8, 13, 14, 15, 16]);
+});
+
 
 

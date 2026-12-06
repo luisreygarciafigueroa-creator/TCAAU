@@ -2119,3 +2119,332 @@ export function verifyDualCubeMatrixInvariants() {
   };
 }
 
+/**
+ * Figura 2 del PDF «Edición de la tabla» (5 de diciembre de 2026, p. 13):
+ * Matriz 16×2 en color con código relacional de 4 colores:
+ * - Forma 1 (fijos): vacío=azul, virtual=amarillo, materia=verde, real=rojo.
+ * - Forma 2 (portadores): cada término aparece en los 4 colores según el término de Forma 1 con que se relaciona.
+ * - Cada celda diagonal 2×2 empareja recta + bucle del mismo estilo con flechas en el color contrario de su par.
+ */
+export type TableRelationColor = 'azul' | 'amarillo' | 'verde' | 'rojo';
+
+export interface DualCubeColorEntry extends DualCubeEntry {
+  termColor: TableRelationColor;
+  arrowColor: TableRelationColor;
+  diagonalCellId: number; // 1..16 (según transcripción de p. 14)
+}
+
+export interface DualCubeColorRow {
+  row: number; // 1..16
+  blockId: TwoLinesBlockId;
+  rowInBlock: 1 | 2 | 3 | 4;
+  rowKind: 'recta' | 'bucle';
+  arrowFacing: 'hacia-centro' | 'hacia-fuera';
+  mirrorRow: number; // Reflexión vertical 17 - row (espejo p. 14)
+  translationRow: number; // Traslación row ± 8 (conserva patrón de colores p. 17)
+  left: DualCubeColorEntry;
+  right: DualCubeColorEntry;
+}
+
+export const DUAL_CUBE_COLOR_MATRIX_ROWS: readonly DualCubeColorRow[] = [
+  // Bloque 1 · Portadores (Forma 2) — idéntico en estructura a lámina B&N
+  {
+    row: 1, blockId: 1, rowInBlock: 1, rowKind: 'recta', arrowFacing: 'hacia-centro',
+    mirrorRow: 16, translationRow: 9,
+    left: { term: 'cuerpo', estilo: 'continuo', lineType: 'recta', dir: '→', tokenOrder: 'label-glyph-arrow', termColor: 'azul', arrowColor: 'amarillo', diagonalCellId: 1 },
+    right: { term: 'internet', estilo: 'superpuesto', lineType: 'recta', dir: '←', tokenOrder: 'arrow-glyph-label', termColor: 'verde', arrowColor: 'rojo', diagonalCellId: 2 },
+  },
+  {
+    row: 2, blockId: 1, rowInBlock: 2, rowKind: 'bucle', arrowFacing: 'hacia-fuera',
+    mirrorRow: 15, translationRow: 10,
+    left: { term: 'internet', estilo: 'superpuesto', lineType: 'bucle', dir: '↺', tokenOrder: 'arrow-glyph-label', termColor: 'rojo', arrowColor: 'verde', diagonalCellId: 2 },
+    right: { term: 'cuerpo', estilo: 'continuo', lineType: 'bucle', dir: '↻', tokenOrder: 'label-glyph-arrow', termColor: 'amarillo', arrowColor: 'azul', diagonalCellId: 1 },
+  },
+  {
+    row: 3, blockId: 1, rowInBlock: 3, rowKind: 'bucle', arrowFacing: 'hacia-fuera',
+    mirrorRow: 14, translationRow: 11,
+    left: { term: 'universo', estilo: 'continuo', lineType: 'bucle', dir: '↻', tokenOrder: 'arrow-glyph-label', termColor: 'amarillo', arrowColor: 'azul', diagonalCellId: 3 },
+    right: { term: 'IA', estilo: 'superpuesto', lineType: 'bucle', dir: '↺', tokenOrder: 'label-glyph-arrow', termColor: 'rojo', arrowColor: 'verde', diagonalCellId: 4 },
+  },
+  {
+    row: 4, blockId: 1, rowInBlock: 4, rowKind: 'recta', arrowFacing: 'hacia-centro',
+    mirrorRow: 13, translationRow: 12,
+    left: { term: 'IA', estilo: 'superpuesto', lineType: 'recta', dir: '←', tokenOrder: 'label-glyph-arrow', termColor: 'verde', arrowColor: 'rojo', diagonalCellId: 4 },
+    right: { term: 'universo', estilo: 'continuo', lineType: 'recta', dir: '→', tokenOrder: 'arrow-glyph-label', termColor: 'azul', arrowColor: 'amarillo', diagonalCellId: 3 },
+  },
+
+  // Bloque 2 · Dominios fijos (Forma 1) — DIFIERE DE B&N (pares 5↔6 y 7↔8 permutados: bucle, recta, recta, bucle)
+  {
+    row: 5, blockId: 2, rowInBlock: 1, rowKind: 'bucle', arrowFacing: 'hacia-fuera',
+    mirrorRow: 12, translationRow: 13,
+    left: { term: 'virtual', estilo: 'superpuesto', lineType: 'bucle', dir: '↺', tokenOrder: 'arrow-glyph-label', termColor: 'amarillo', arrowColor: 'azul', diagonalCellId: 5 },
+    right: { term: 'real', estilo: 'continuo', lineType: 'bucle', dir: '↻', tokenOrder: 'label-glyph-arrow', termColor: 'rojo', arrowColor: 'verde', diagonalCellId: 6 },
+  },
+  {
+    row: 6, blockId: 2, rowInBlock: 2, rowKind: 'recta', arrowFacing: 'hacia-centro',
+    mirrorRow: 11, translationRow: 14,
+    left: { term: 'materia', estilo: 'continuo', lineType: 'recta', dir: '→', tokenOrder: 'label-glyph-arrow', termColor: 'verde', arrowColor: 'rojo', diagonalCellId: 6 },
+    right: { term: 'vacío', estilo: 'superpuesto', lineType: 'recta', dir: '←', tokenOrder: 'arrow-glyph-label', termColor: 'azul', arrowColor: 'amarillo', diagonalCellId: 5 },
+  },
+  {
+    row: 7, blockId: 2, rowInBlock: 3, rowKind: 'recta', arrowFacing: 'hacia-centro',
+    mirrorRow: 10, translationRow: 15,
+    left: { term: 'vacío', estilo: 'superpuesto', lineType: 'recta', dir: '←', tokenOrder: 'label-glyph-arrow', termColor: 'azul', arrowColor: 'amarillo', diagonalCellId: 7 },
+    right: { term: 'materia', estilo: 'continuo', lineType: 'recta', dir: '→', tokenOrder: 'arrow-glyph-label', termColor: 'verde', arrowColor: 'rojo', diagonalCellId: 8 },
+  },
+  {
+    row: 8, blockId: 2, rowInBlock: 4, rowKind: 'bucle', arrowFacing: 'hacia-fuera',
+    mirrorRow: 9, translationRow: 16,
+    left: { term: 'real', estilo: 'continuo', lineType: 'bucle', dir: '↻', tokenOrder: 'arrow-glyph-label', termColor: 'rojo', arrowColor: 'verde', diagonalCellId: 8 },
+    right: { term: 'virtual', estilo: 'superpuesto', lineType: 'bucle', dir: '↺', tokenOrder: 'label-glyph-arrow', termColor: 'amarillo', arrowColor: 'azul', diagonalCellId: 7 },
+  },
+
+  // --- espejo (línea discontinua horizontal) ---
+
+  // Bloque 3 · Dominios fijos (Forma 1) — idéntico en estructura a lámina B&N
+  {
+    row: 9, blockId: 3, rowInBlock: 1, rowKind: 'recta', arrowFacing: 'hacia-centro',
+    mirrorRow: 8, translationRow: 1,
+    left: { term: 'vacío', estilo: 'superpuesto', lineType: 'recta', dir: '→', tokenOrder: 'label-glyph-arrow', termColor: 'azul', arrowColor: 'amarillo', diagonalCellId: 9 },
+    right: { term: 'materia', estilo: 'continuo', lineType: 'recta', dir: '←', tokenOrder: 'arrow-glyph-label', termColor: 'verde', arrowColor: 'rojo', diagonalCellId: 10 },
+  },
+  {
+    row: 10, blockId: 3, rowInBlock: 2, rowKind: 'bucle', arrowFacing: 'hacia-fuera',
+    mirrorRow: 7, translationRow: 2,
+    left: { term: 'real', estilo: 'continuo', lineType: 'bucle', dir: '↺', tokenOrder: 'arrow-glyph-label', termColor: 'rojo', arrowColor: 'verde', diagonalCellId: 10 },
+    right: { term: 'virtual', estilo: 'superpuesto', lineType: 'bucle', dir: '↻', tokenOrder: 'label-glyph-arrow', termColor: 'amarillo', arrowColor: 'azul', diagonalCellId: 9 },
+  },
+  {
+    row: 11, blockId: 3, rowInBlock: 3, rowKind: 'bucle', arrowFacing: 'hacia-fuera',
+    mirrorRow: 6, translationRow: 3,
+    left: { term: 'virtual', estilo: 'superpuesto', lineType: 'bucle', dir: '↻', tokenOrder: 'arrow-glyph-label', termColor: 'amarillo', arrowColor: 'azul', diagonalCellId: 11 },
+    right: { term: 'real', estilo: 'continuo', lineType: 'bucle', dir: '↺', tokenOrder: 'label-glyph-arrow', termColor: 'rojo', arrowColor: 'verde', diagonalCellId: 12 },
+  },
+  {
+    row: 12, blockId: 3, rowInBlock: 4, rowKind: 'recta', arrowFacing: 'hacia-centro',
+    mirrorRow: 5, translationRow: 4,
+    left: { term: 'materia', estilo: 'continuo', lineType: 'recta', dir: '←', tokenOrder: 'label-glyph-arrow', termColor: 'verde', arrowColor: 'rojo', diagonalCellId: 12 },
+    right: { term: 'vacío', estilo: 'superpuesto', lineType: 'recta', dir: '→', tokenOrder: 'arrow-glyph-label', termColor: 'azul', arrowColor: 'amarillo', diagonalCellId: 11 },
+  },
+
+  // Bloque 4 · Portadores (Forma 2) — DIFIERE DE B&N (orden invertido IA, universo, internet, cuerpo: bucle, recta, recta, bucle)
+  {
+    row: 13, blockId: 4, rowInBlock: 1, rowKind: 'bucle', arrowFacing: 'hacia-fuera',
+    mirrorRow: 4, translationRow: 5,
+    left: { term: 'IA', estilo: 'continuo', lineType: 'bucle', dir: '↺', tokenOrder: 'arrow-glyph-label', termColor: 'amarillo', arrowColor: 'azul', diagonalCellId: 13 },
+    right: { term: 'universo', estilo: 'superpuesto', lineType: 'bucle', dir: '↻', tokenOrder: 'label-glyph-arrow', termColor: 'rojo', arrowColor: 'verde', diagonalCellId: 14 },
+  },
+  {
+    row: 14, blockId: 4, rowInBlock: 2, rowKind: 'recta', arrowFacing: 'hacia-centro',
+    mirrorRow: 3, translationRow: 6,
+    left: { term: 'universo', estilo: 'superpuesto', lineType: 'recta', dir: '→', tokenOrder: 'label-glyph-arrow', termColor: 'verde', arrowColor: 'rojo', diagonalCellId: 14 },
+    right: { term: 'IA', estilo: 'continuo', lineType: 'recta', dir: '←', tokenOrder: 'arrow-glyph-label', termColor: 'azul', arrowColor: 'amarillo', diagonalCellId: 13 },
+  },
+  {
+    row: 15, blockId: 4, rowInBlock: 3, rowKind: 'recta', arrowFacing: 'hacia-centro',
+    mirrorRow: 2, translationRow: 7,
+    left: { term: 'internet', estilo: 'continuo', lineType: 'recta', dir: '←', tokenOrder: 'label-glyph-arrow', termColor: 'azul', arrowColor: 'amarillo', diagonalCellId: 15 },
+    right: { term: 'cuerpo', estilo: 'superpuesto', lineType: 'recta', dir: '→', tokenOrder: 'arrow-glyph-label', termColor: 'verde', arrowColor: 'rojo', diagonalCellId: 16 },
+  },
+  {
+    row: 16, blockId: 4, rowInBlock: 4, rowKind: 'bucle', arrowFacing: 'hacia-fuera',
+    mirrorRow: 1, translationRow: 8,
+    left: { term: 'cuerpo', estilo: 'superpuesto', lineType: 'bucle', dir: '↻', tokenOrder: 'arrow-glyph-label', termColor: 'rojo', arrowColor: 'verde', diagonalCellId: 16 },
+    right: { term: 'internet', estilo: 'continuo', lineType: 'bucle', dir: '↺', tokenOrder: 'label-glyph-arrow', termColor: 'amarillo', arrowColor: 'azul', diagonalCellId: 15 },
+  },
+];
+
+export interface ColorDiagonalCell {
+  id: number; // 1..16
+  blockId: TwoLinesBlockId;
+  form: 'forma-1' | 'forma-2';
+  estilo: TwoLinesStyle;
+  colorPair: 'azul / amarillo' | 'verde / rojo';
+  mirrorCellId: number; // 17 - id
+  recta: { term: TwoLinesLabel; dir: '→' | '←'; termColor: TableRelationColor; arrowColor: TableRelationColor };
+  bucle: { term: TwoLinesLabel; dir: '↻' | '↺'; termColor: TableRelationColor; arrowColor: TableRelationColor };
+}
+
+export const COLOR_TABLE_DIAGONAL_CELLS: readonly ColorDiagonalCell[] = Array.from(
+  { length: 16 },
+  (_, i) => {
+    const id = i + 1;
+    const entries: { blockId: TwoLinesBlockId; entry: DualCubeColorEntry }[] = [];
+    for (const r of DUAL_CUBE_COLOR_MATRIX_ROWS) {
+      if (r.left.diagonalCellId === id) entries.push({ blockId: r.blockId, entry: r.left });
+      if (r.right.diagonalCellId === id) entries.push({ blockId: r.blockId, entry: r.right });
+    }
+    const rectaItem = entries.find((x) => x.entry.lineType === 'recta')!;
+    const bucleItem = entries.find((x) => x.entry.lineType === 'bucle')!;
+    const blockId = rectaItem.blockId;
+    return {
+      id,
+      blockId,
+      form: blockId === 1 || blockId === 4 ? 'forma-2' : 'forma-1',
+      estilo: rectaItem.entry.estilo,
+      colorPair: id % 2 === 1 ? 'azul / amarillo' : 'verde / rojo',
+      mirrorCellId: 17 - id,
+      recta: {
+        term: rectaItem.entry.term,
+        dir: rectaItem.entry.dir as '→' | '←',
+        termColor: rectaItem.entry.termColor,
+        arrowColor: rectaItem.entry.arrowColor,
+      },
+      bucle: {
+        term: bucleItem.entry.term,
+        dir: bucleItem.entry.dir as '↻' | '↺',
+        termColor: bucleItem.entry.termColor,
+        arrowColor: bucleItem.entry.arrowColor,
+      },
+    };
+  }
+);
+
+function serializeDiagonalCell(
+  recta: { term: string; dir: string; estilo: string },
+  bucle: { term: string; dir: string; estilo: string }
+): string {
+  return `${recta.dir}:${recta.term}:${recta.estilo}|${bucle.dir}:${bucle.term}:${bucle.estilo}`;
+}
+
+export function verifyColorTableAndCompareWithBW() {
+  // 1. Verificar regla de colores en Forma 1 (fijos) y Forma 2 (4 colores distintos por portador)
+  const expectedForm1Color: Record<'vacío' | 'virtual' | 'materia' | 'real', TableRelationColor> = {
+    vacío: 'azul',
+    virtual: 'amarillo',
+    materia: 'verde',
+    real: 'rojo',
+  };
+  let form1ColorsFixed = true;
+  const carrierColors: Record<'cuerpo' | 'universo' | 'internet' | 'IA', Set<TableRelationColor>> = {
+    cuerpo: new Set(),
+    universo: new Set(),
+    internet: new Set(),
+    IA: new Set(),
+  };
+
+  for (const r of DUAL_CUBE_COLOR_MATRIX_ROWS) {
+    for (const e of [r.left, r.right]) {
+      if (e.term in expectedForm1Color) {
+        if (e.termColor !== expectedForm1Color[e.term as keyof typeof expectedForm1Color]) {
+          form1ColorsFixed = false;
+        }
+      } else {
+        carrierColors[e.term as keyof typeof carrierColors].add(e.termColor);
+      }
+    }
+  }
+  const everyCarrierHasAllFourColors = Object.values(carrierColors).every((s) => s.size === 4);
+
+  // 2. Verificar paridad de colores y flecha en color contrario en las 16 celdas diagonales
+  const parityColorLawHolds = COLOR_TABLE_DIAGONAL_CELLS.every((c) => {
+    if (c.id % 2 === 1) {
+      return (
+        c.recta.termColor === 'azul' &&
+        c.recta.arrowColor === 'amarillo' &&
+        c.bucle.termColor === 'amarillo' &&
+        c.bucle.arrowColor === 'azul'
+      );
+    }
+    return (
+      c.recta.termColor === 'verde' &&
+      c.recta.arrowColor === 'rojo' &&
+      c.bucle.termColor === 'rojo' &&
+      c.bucle.arrowColor === 'verde'
+    );
+  });
+
+  // 3. Traslación fila ↔ fila + 8 conserva exactamente el patrón visual de colores (izquierda/derecha, token por token)
+  const translationPreservesColorPattern = [0, 1, 2, 3, 4, 5, 6, 7].every((i) => {
+    const top = DUAL_CUBE_COLOR_MATRIX_ROWS[i];
+    const bot = DUAL_CUBE_COLOR_MATRIX_ROWS[i + 8];
+    const topLeftColors =
+      top.left.tokenOrder === 'label-glyph-arrow'
+        ? `${top.left.termColor},${top.left.arrowColor}`
+        : `${top.left.arrowColor},${top.left.termColor}`;
+    const botLeftColors =
+      bot.left.tokenOrder === 'label-glyph-arrow'
+        ? `${bot.left.termColor},${bot.left.arrowColor}`
+        : `${bot.left.arrowColor},${bot.left.termColor}`;
+    const topRightColors =
+      top.right.tokenOrder === 'label-glyph-arrow'
+        ? `${top.right.termColor},${top.right.arrowColor}`
+        : `${top.right.arrowColor},${top.right.termColor}`;
+    const botRightColors =
+      bot.right.tokenOrder === 'label-glyph-arrow'
+        ? `${bot.right.termColor},${bot.right.arrowColor}`
+        : `${bot.right.arrowColor},${bot.right.termColor}`;
+    return topLeftColors === botLeftColors && topRightColors === botRightColors;
+  });
+
+  // 4. Reflexión vertical c ↔ 17 - c (espejo de p. 14): conserva direcciones, VOLTEA estilo en AMBAS formas y voltea par de colores
+  const verticalMirrorPreservesDirsAndFlipsStyleAndColors = COLOR_TABLE_DIAGONAL_CELLS.every((c) => {
+    const m = COLOR_TABLE_DIAGONAL_CELLS[16 - c.id];
+    const sameDirs = c.recta.dir === m.recta.dir && c.bucle.dir === m.bucle.dir;
+    const flippedStyle = c.estilo !== m.estilo;
+    const flippedColorPair = c.colorPair !== m.colorPair;
+    const termRule =
+      c.form === 'forma-2'
+        ? c.recta.term === m.recta.term && c.bucle.term === m.bucle.term
+        : c.recta.term !== m.recta.term && c.bucle.term !== m.bucle.term;
+    return sameDirs && flippedStyle && flippedColorPair && termRule;
+  });
+
+  // 5. Comparación rigurosa Color (p. 13) vs B&N (1796507028106):
+  //    - Mismo multiconjunto de 16 celdas diagonales
+  //    - Pero 8 filas distintas (B2: filas 5–8; B4: filas 13–16)
+  const differingRowIndices: number[] = [];
+  for (let i = 0; i < 16; i++) {
+    const cRow = DUAL_CUBE_COLOR_MATRIX_ROWS[i];
+    const bwRow = DUAL_CUBE_MATRIX_ROWS[i];
+    const sameRow =
+      cRow.left.term === bwRow.left.term &&
+      cRow.left.dir === bwRow.left.dir &&
+      cRow.left.estilo === bwRow.left.estilo &&
+      cRow.right.term === bwRow.right.term &&
+      cRow.right.dir === bwRow.right.dir &&
+      cRow.right.estilo === bwRow.right.estilo;
+    if (!sameRow) differingRowIndices.push(i + 1);
+  }
+
+  // Extraer las 16 celdas diagonales 2×2 de la lámina B&N
+  const bwDiagonalKeys: string[] = [];
+  for (let pair = 0; pair < 8; pair++) {
+    const rA = DUAL_CUBE_MATRIX_ROWS[pair * 2];
+    const rB = DUAL_CUBE_MATRIX_ROWS[pair * 2 + 1];
+    // Diagonal 1: rA.left + rB.right; Diagonal 2: rA.right + rB.left
+    for (const [e1, e2] of [
+      [rA.left, rB.right],
+      [rA.right, rB.left],
+    ] as const) {
+      const recta = e1.lineType === 'recta' ? e1 : e2;
+      const bucle = e1.lineType === 'bucle' ? e1 : e2;
+      bwDiagonalKeys.push(serializeDiagonalCell(recta, bucle));
+    }
+  }
+  const colorDiagonalKeys = COLOR_TABLE_DIAGONAL_CELLS.map((c) =>
+    serializeDiagonalCell(
+      { term: c.recta.term, dir: c.recta.dir, estilo: c.estilo },
+      { term: c.bucle.term, dir: c.bucle.dir, estilo: c.estilo }
+    )
+  );
+  bwDiagonalKeys.sort();
+  const colorSorted = [...colorDiagonalKeys].sort();
+  const sameDiagonalMultisetAsBW =
+    bwDiagonalKeys.length === colorSorted.length &&
+    bwDiagonalKeys.every((k, idx) => k === colorSorted[idx]);
+
+  return {
+    totalRows: DUAL_CUBE_COLOR_MATRIX_ROWS.length,
+    totalDiagonalCells: COLOR_TABLE_DIAGONAL_CELLS.length,
+    form1ColorsFixed,
+    everyCarrierHasAllFourColors,
+    parityColorLawHolds,
+    translationPreservesColorPattern,
+    verticalMirrorPreservesDirsAndFlipsStyleAndColors,
+    sameDiagonalMultisetAsBW,
+    differingRowIndices,
+  };
+}
+
+
