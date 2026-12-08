@@ -1,68 +1,100 @@
-# TCAAU — Teoría completa de la Creación Autónoma Absoluta del Universo
+# TCAAU / TCD — Teoría completa de la Creación Autónoma Absoluta del Universo
 
-**IOM Studio · Edición canónica**  
-Construcción formal de la unidad informativa y Teoría Completa de la Creación Autónoma Absoluta del Universo (TCAAU) de Luis Rey García Figueroa.
+**IOM Studio · Edición integrada v1.10.0 (revisión auditada)**  
+Construcción formal de la unidad informativa, **Teoría Completa de la Creación Autónoma Absoluta del Universo (TCAAU)** y **Teoría de la Clausura Distincional (TCD)** de **Luis Rey García Figueroa**.
 
 > Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.
 
-**Versión de especificación:** IOM v1.10.0 · Esquema 1.1.0  
-**Actualización gráfica canónica:** 28 de noviembre de 2026 (16:57)  
-**Sitio de referencia:** [iom-studio-1.ai.studio](https://iom-studio-1.ai.studio)
+- **Versión de especificación:** `IOM v1.10.0 · TCD rev. auditada · 7 dic. 2026`
+- **Actualización gráfica vigente:** Lámina de **8 tarjetas triádicas 3×3** (7 dic. 2026) + **Figura 2 B&N 16×2** (p. 13 del PDF actualizado)
+- **DOI:** [10.5281/zenodo.24664551](https://doi.org/10.5281/zenodo.24664551)
+- **Sitio de referencia:** [iom-studio-1.ai.studio](https://iom-studio-1.ai.studio)
 
 ---
 
-## ¿Qué es este repositorio?
+## ¿Qué incluye esta aplicación?
 
-Aplicación web interactiva que presenta y **verifica computacionalmente** el núcleo formal de la TCAAU / IOM:
+Aplicación web interactiva que documenta, visualiza y **verifica computacionalmente** el núcleo formal del sistema **IOM / TCAAU / TCD**:
 
-- Exploración del canon (axiomas, definiciones, proposiciones, corolarios y rectificaciones R1–R8)
-- Diagrama del teseracto / proyección 2×4 canónica
-- Sección de superposición (R8)
-- **Verificador combinatorio en vivo** del núcleo (78 nodos, 390 candidatos, 39 pares `mirrorOf`)
-- Acción del grupo $G \cong (\mathbb{Z}_2)^3$ sobre las 8 configuraciones
-- Auditoría de invariancia y control negativo
+- **Explorador del canon (`#canon`)**: axiomas (A1–A8), definiciones (D10–D13), proposición P11, corolarios (C15–C17), teoremas, canon ampliado (R1–R8), fundamentos TCD, diez rectificaciones (R-1 a R-10) y estatus epistemológico `[V]` / `[R]` / `[A]`.
+- **Visualizaciones e invariantes (`#teseracto`)**: seis vistas interactivas:
+  1. **8 tarjetas 3×3 (7 dic.)** — vista por defecto con cubos 3D en alambre SVG, filtros por fase/línea/familia, inspector de involución espejo `k ↔ k+4`, lámina original desplazable y tabla de invariantes verificados.
+  2. **Matriz dual 16×2 (5 dic.)** — comparación interactiva entre la **Figura 2 vigente en B&N** y la edición previa en **4 colores relacionales**, con diagonales y discrepancias documentadas (`E-1`, `E-2`).
+  3. **Dos líneas (TCD §3)** — polaridad fija `(entorno, habitante)`, modalidad continua/superpuesta (`⧠` / `⿻`), operadores `d` (dirección), `s` (estilo), `espejo` y `reflejo`.
+  4. **Teseracto 2×4 (Fig. 3) y grupo `G`** — proyección 2×4 del 28 de noviembre de 2026 y acción explícita de $G \cong (\mathbb{Z}_2)^3$.
+  5. **Láminas del autor** — galería de láminas originales y versiones archivadas.
+  6. **Tabla y trazabilidad** — correspondencias entre notaciones, bloques y fuentes.
+- **Superposición (`#superposicion`)**: análisis interactivo 2×2 (R8), 32 trazos, 8 flechas equilibradas y quiasmo del mediador.
+- **Verificador combinatorio en vivo (`#nucleo`)**: ejecución en navegador de los conteos `78 / 390`, `FormalRules` (4 predicados), acción de $\langle \varphi, \mu, \iota \rangle \cong (\mathbb{Z}_2)^3$, auditoría de invariancia (`390/390`), control negativo (`389/390`), serialización canónica **C-1** (JCS + NFC), huellas SHA-256 con punto fijo de doble pasada y suite de protocolo **T0–T4**, además de exportación reproducible.
+- **Investigación, estratos y fe de erratas (`#investigacion` / `#fe-de-erratas`)**: estratificación L0–L4 (`1+4+6+6+4 = 21`), investigaciones (§§12–19), problemas abiertos P1–P7, glosario, **fe de erratas E-1 a E-10** del PDF «edición de la tabla» y biblioteca de **9 documentos descargables**.
 
-El corpus se organiza en dos estratos canónicos + investigaciones, sin contenedor exterior.
+---
 
-### Núcleo formal (resumen)
+## Resumen del núcleo formal
 
 | Elemento | Cantidad / estructura |
-|----------|-----------------------|
-| Nodos | 78 (13 tríadas × 2 fases × 3 posiciones) |
-| Candidatos dirigidos | 390 |
-| Pares `mirrorOf` | 39 (26 laterales + 13 de centro / eigenformas) |
-| Relaciones | `mirrorOf` · `creates` · `none` |
-| Grupo operativo | $G \cong (\mathbb{Z}_2)^3$ (orden 8) |
-| Configuraciones | T1 … T8 |
+| --- | --- |
+| Nodos | **78** (13 tríadas `T01–T13` × 2 fases × 3 posiciones `P0, P1, P2`) |
+| Candidatos dirigidos | **390** (`78 mirrorOf` + `104 creates` + `208 none`) |
+| Pares `mirrorOf` | **39** (26 laterales + 13 pares de centro / eigenformas) |
+| Grupo operativo | $G \cong (\mathbb{Z}_2)^3$ (orden 8) sobre `{T1…T8}` |
+| Circuito de trayectoria | **20 pasos** (`4 × 5`, Documento de Posición §1.1) |
+| Niveles categóricos | **21 categorías** en `L0–L4` (`1 + 4 + 6 + 6 + 4`) |
+| Lámina dual 16×2 (Fig. 2) | **32 entradas** (16 filas × 2 columnas, 4 bloques) |
+| Tarjetas triádicas (7 dic.) | **8 tarjetas 3×3** con involución `k ↔ k+4` |
 
 Cadena de constitución de la unidad informativa:
 
-```
+```text
 vacío informativo → distinción → relación → integración → transformación → unidad informativa autocontenida
 ```
 
 Cinco perspectivas internas: **Individualidad · Dualidad · Totalidad · Evolución · Involución**.
 
+> *Síntesis TCD:* «No hay exterior; hay parejas (entorno, habitante) trazadas desde dentro, cuyo sentido y cuyo registro se voltean independientemente, que se sostienen por no consumarse, cuya creación es siempre mediada, cuyo límite no es un afuera sino el punto en que la distinción deja de poder trazarse, y cuya identidad es reconteo.»
+
+---
+
+## Corpus documental incluido (9 archivos)
+
+Disponibles para descarga directa desde la aplicación (`public/assets/aistudio/`):
+
+1. **Monografía TCAAU (vigente · dic. 2026)** — PDF, 41 págs., 1,17 MB *(con Figura 2 actualizada en B&N en p. 13)*.
+2. **Edición de la tabla anterior (color · 5 dic. 2026)** — PDF archivado, 41 págs., 1,17 MB.
+3. **Sitio TCAAU autónomo (5 dic. 2026)** — HTML de archivo único, 1.033 líneas, 2,06 MB.
+4. **Monografía TCAAU — Edición de las dos líneas (1 dic. 2026)** — PDF archivado, 41 págs., 1,41 MB.
+5. **Especificación Técnica IOM v1.10.0 / TCD** — PDF, 10 págs., 248 KB.
+6. **Documento de Posición TCD** — PDF, 8 págs., 207 KB.
+7. **Dictamen de Verificación Ontológica TCD / TCAAU** — PDF, 8 págs., 210 KB.
+8. **Dictamen Académico y Evaluación Crítica (IOM v1.10.0)** — PDF, 8 págs., 207 KB.
+9. **TCD — Edición integrada v1.10.0 (fuente LaTeX auditada)** — `.tex`, 799 líneas, 43 KB *(C-1, R-1 a R-10, T0–T4)*.
+
 ---
 
 ## Estructura del proyecto
 
-```
+```text
 TCAAU/
-├── public/                 # Assets estáticos
+├── public/
+│   └── assets/aistudio/                # Monografías PDF, fuente TeX, snapshot HTML y láminas
 ├── src/
-│   ├── components/         # UI de las secciones
-│   │   ├── CanonExplorer.tsx
-│   │   ├── CombinatorialVerifierSection.tsx
+│   ├── components/
+│   │   ├── CanonExplorer.tsx           # Explorador del canon, TCD y rectificaciones
+│   │   ├── CombinatorialVerifierSection.tsx  # Verificador en vivo, C-1, SHA-256 y T0–T4
+│   │   ├── DualCubeMatrixView.tsx      # Matriz dual 16×2 (Fig. 2 B&N vigente vs color)
+│   │   ├── Footer.tsx
+│   │   ├── Header.tsx
 │   │   ├── HeroSection.tsx
-│   │   ├── SuperpositionSection.tsx
-│   │   ├── TesseractDiagramSection.tsx
-│   │   └── ...
+│   │   ├── ResearchAndStrataSection.tsx # Estratos, P1–P7, glosario, descargas y erratas E-1..E-10
+│   │   ├── StyleGlyph.tsx              # Glifos vectoriales para modalidad continua/superpuesta
+│   │   ├── SuperpositionSection.tsx    # Superposición 2×2 (R8) y quiasmo
+│   │   ├── TesseractDiagramSection.tsx # Hub de 6 pestañas de diagramas y láminas
+│   │   └── TriadicCardsDec7View.tsx    # 8 tarjetas triádicas 3×3 (7 dic. 2026)
 │   ├── core/
-│   │   ├── iomCore.ts      # Núcleo formal verificable (nodos, reglas, grupo G, auditoría)
-│   │   └── iomCore.test.ts
+│   │   ├── iomCore.ts                  # Núcleo formal verificable e invariantes
+│   │   └── iomCore.test.ts             # Suite de 15 pruebas unitarias (node:test)
 │   ├── data/
-│   │   └── tcaauContent.ts # Contenido canónico (axiomas, R1–R8, investigaciones…)
+│   │   └── tcaauContent.ts             # Contenido canónico, metadatos, documentos y erratas
 │   ├── App.tsx
 │   ├── main.tsx
 │   └── index.css
@@ -78,22 +110,22 @@ TCAAU/
 
 ## Requisitos
 
-- Node.js 18+ (recomendado 20+)
-- npm / pnpm / yarn
+- **Node.js** 18+ (recomendado 20+)
+- **npm** (o compatible: pnpm / yarn / bun)
 
 ---
 
-## Instalación y ejecución
+## Instalación, ejecución y pruebas
 
 ```bash
-# Clonar
+# Clonar el repositorio
 git clone https://github.com/luisreygarciafigueroa-creator/TCAAU.git
 cd TCAAU
 
 # Instalar dependencias
 npm install
 
-# Desarrollo (http://localhost:3000)
+# Servidor de desarrollo (http://localhost:3000)
 npm run dev
 
 # Build de producción
@@ -102,13 +134,19 @@ npm run build
 # Vista previa del build
 npm run preview
 
-# Comprobación de tipos
+# Verificación de tipos TypeScript
 npm run lint
+
+# Suite de pruebas unitarias del núcleo formal (15 pruebas)
+npx tsx --test src/core/iomCore.test.ts
+
+# Limpiar artefactos de compilación
+npm run clean
 ```
 
 ### Variables de entorno
 
-Copia `.env.example` a `.env` si necesitas claves (p. ej. Gemini API para capacidades de servidor):
+Si necesitas configurar variables de entorno, copia la plantilla:
 
 ```bash
 cp .env.example .env
@@ -116,30 +154,30 @@ cp .env.example .env
 
 ---
 
-## Núcleo verificable (`src/core/iomCore.ts`)
+## Núcleo verificable y pruebas (`src/core/`)
 
-Implementación ejecutable de la especificación canónica:
+`src/core/iomCore.ts` implementa la especificación ejecutable sin dependencias de UI, cubierta por **15 pruebas unitarias** en `src/core/iomCore.test.ts`:
 
-- Construcción de los 78 nodos
-- Evaluador de `creation_rules` (Teorema 3)
-- 39 pares `mirrorOf`
-- Acción explícita del grupo $G \cong (\mathbb{Z}_2)^3$ sobre {T1…T8}
-- Acto **Ver** equivariante e idempotente (D12)
-- Equivalencia hexágono–celda (D13)
-- Auditoría de invariancia (390/390) y control negativo (389/390)
-
-La sección **CombinatorialVerifier** permite disparar la verificación desde la interfaz.
+- Inventario canónico (`78` nodos, `13` tríadas, `390 = 78 + 104 + 208` candidatos).
+- `FormalRules` y Teorema 3 (evaluación de predicados y `creates` mediado).
+- Circuito vectorial de `20` pasos (`4 × 5`).
+- Acción libre, transitiva e involutiva de $G \cong (\mathbb{Z}_2)^3$ sobre `{T1…T8}` y equivariancia de `Ver` (D12).
+- Auditoría de invariancia bajo $\langle \varphi, \mu, \iota \rangle$ (`390/390`) y control negativo (`389/390`).
+- Invariantes del **diagrama de las dos líneas** (polaridad fija, estilo por bloque, `d` local, órbitas).
+- Invariantes del **teseracto 2×4** (Fig. 3, 28 nov. 2026) y de la **superposición 2×2** (R8).
+- Huella **SHA-256** determinista, punto fijo de doble pasada, exportación reproducible, serialización canónica **C-1** (JCS + NFC) y protocolo **T0–T4**.
+- Invariantes de la **matriz dual 16×2** en B&N (5 dic. 2026) y comparación exacta con la versión en **4 colores** (`E-1`, `E-2`).
+- Invariantes de las **8 tarjetas triádicas 3×3** (7 dic. 2026): acoplamiento fase ↔ cubo ↔ dominio, involución `k ↔ k+4` y quiasmo R8.
 
 ---
 
-## Contenido canónico principal
+## Historial reciente de actualizaciones
 
-- **Núcleo:** Axiomas A1–A8, definiciones D10–D11, proposición P11, corolarios C15–C17, Teoremas 1–11
-- **Canon ampliado:** R1–R8 (no-consumación, inversión al consumarse, asimetría del ver, prisión mutua, libertad como nombre, colmena anidada, autonomía absoluta como nombre, coincidencia del mediador)
-- **Definiciones nuevas:** D12 (Ver equivariante), D13 (hexágono–celda)
-- **Investigaciones e ideas** (§§12–19)
-
-Monografía PDF de referencia disponible en la aplicación (41 páginas).
+- **7 dic. 2026** — Integración de la lámina de **8 tarjetas triádicas 3×3** (`TriadicCardsDec7View`), modelado formal y prueba unitaria #15.
+- **6 dic. 2026** — Promoción del PDF actualizado con la **Figura 2 vigente en B&N** (p. 13), archivo de la versión previa en color y snapshot HTML autónomo; actualización de erratas `E-1`/`E-2`.
+- **5 dic. 2026** — Matriz dual **16×2** (`DualCubeMatrixView`), auditoría de la «edición de la tabla» y sección de **fe de erratas `E-1` a `E-10`**.
+- **1–4 dic. 2026** — Integración de **TCD v1.10.0** (diagrama de las dos líneas, fuente LaTeX auditada, `C-1`, `T0–T4`, `R-1` a `R-10`, dictámenes de verificación y evaluación crítica).
+- **28 nov. 2026** — Restitución de la proyección 2×4 (Figura 3) con juegos directo e inverso en damero.
 
 ---
 
@@ -149,33 +187,19 @@ Monografía PDF de referencia disponible en la aplicación (41 páginas).
 - **Vite 8**
 - **Tailwind CSS 4**
 - **Motion** (animaciones)
-- **Lucide React** (iconos)
-- Plantilla base: Google AI Studio repository template
+- **Lucide React** (iconografía)
+- **tsx** + `node:test` (ejecución de pruebas unitarias)
 
 ---
 
-## Relación con el ecosistema IOM
+## Ecosistema IOM
 
-Este repositorio es la presentación interactiva y el verificador del núcleo de la **TCAAU**.  
-El marco más amplio (especificación formal, experimentos, cosmología del Mictlán, etc.) se desarrolla en:
-
-- [IOM](https://github.com/luisreygarciafigueroa-creator/IOM) — repositorio principal del marco
-- Documentos canónicos: `docs/TCAAU.md`, `docs/TCAAU_RECONSTRUCCION_ACADEMICA.md`, `docs/COSMOLOGIA_DEL_MICTLAN.md`
+- [IOM](https://github.com/luisreygarciafigueroa-creator/IOM) — repositorio principal del marco (`docs/TCAAU.md`, `docs/TCAAU_RECONSTRUCCION_ACADEMICA.md`, `docs/COSMOLOGIA_DEL_MICTLAN.md`).
 
 ---
 
-## Autor
+## Autor y licencia
 
-**Luis Rey García Figueroa**  
-Cuernavaca, Morelos, México
+**Luis Rey García Figueroa** — Cuernavaca, Morelos, México.
 
----
-
-## Licencia
-
-El código de la aplicación sigue la licencia de la plantilla de origen (Apache-2.0 en archivos de la UI).  
-El contenido filosófico-formal de la TCAAU es obra del autor.
-
----
-
-*Edición que restituye la imagen del teseracto del 28 de noviembre de 2026 (16:57) — diagrama 2×4 con los juegos directo e inverso en damero y una identidad fija por flecha.*
+El código de la interfaz se distribuye bajo licencia **Apache-2.0**. El contenido filosófico-formal de la TCAAU / TCD / IOM es obra del autor.
