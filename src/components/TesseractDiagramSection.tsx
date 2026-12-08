@@ -26,8 +26,15 @@ import {
 } from '../data/tcaauContent';
 import { DualCubeMatrixView } from './DualCubeMatrixView';
 import { StyleGlyph, TcdText } from './StyleGlyph';
+import { TriadicCardsDec7View } from './TriadicCardsDec7View';
 
-type DiagramView = 'matriz-dual' | 'dos-lineas' | 'teseracto-2x4' | 'laminas' | 'tabla';
+type DiagramView =
+  | 'tarjetas-3x3'
+  | 'matriz-dual'
+  | 'dos-lineas'
+  | 'teseracto-2x4'
+  | 'laminas'
+  | 'tabla';
 type TwoLinesOp = 'd' | 's' | 'espejo' | 'reflejo';
 
 const PAIR_LABEL: Record<MinimalPairId, string> = {
@@ -235,7 +242,7 @@ function SchlegelCubeSvg({
 }
 
 export function TesseractDiagramSection() {
-  const [view, setView] = useState<DiagramView>('matriz-dual');
+  const [view, setView] = useState<DiagramView>('tarjetas-3x3');
 
   // Estado del modelo finito revisado TCD §3 (16 celdas en 4 bloques)
   const [selectedTwoLinesId, setSelectedTwoLinesId] = useState<number>(1);
@@ -413,6 +420,7 @@ export function TesseractDiagramSection() {
             className="inline-flex flex-wrap max-w-full items-center gap-1 p-1 bg-stone-200/70 rounded-lg self-start lg:self-auto"
           >
             {[
+              { id: 'tarjetas-3x3', label: '8 tarjetas 3×3 (7 dic)' },
               { id: 'matriz-dual', label: 'Matriz dual 16×2 (5 dic)' },
               { id: 'dos-lineas', label: 'Dos líneas (TCD §3)' },
               { id: 'teseracto-2x4', label: 'Teseracto 2×4 (Fig. 3) y G' },
@@ -434,6 +442,9 @@ export function TesseractDiagramSection() {
             ))}
           </div>
         </div>
+
+        {/* Vista nueva: 8 tarjetas triádicas 3×3 (7 dic 2026) */}
+        {view === 'tarjetas-3x3' && <TriadicCardsDec7View />}
 
         {/* Vista 0: Lámina dual de teseractos y matriz 16×2 (5 dic 2026) */}
         {view === 'matriz-dual' && <DualCubeMatrixView />}
@@ -969,7 +980,62 @@ export function TesseractDiagramSection() {
               <div className="md:col-span-6 space-y-3 text-xs">
                 <div className="space-y-1.5">
                   <span className="font-mono text-[11px] font-semibold text-[#8C6A1C]">
-                    Nueva lámina · 5 de diciembre de 2026
+                    Nueva lámina · 7 de diciembre de 2026
+                  </span>
+                  <p className="font-semibold text-[#163832] text-sm">
+                    8 tarjetas triádicas 3×3 entre teseractos invertidos
+                  </p>
+                  <p className="text-stone-600 leading-relaxed">
+                    Enlaza las perspectivas extremas (individualidad, totalidad, involución,
+                    evolución) con los cuatro pares ordenados de portadores, el cubo 3D central
+                    (continuo o punteado, en el lugar de la <em>dualidad</em>), los dominios y el
+                    sentido.
+                  </p>
+                </div>
+                <ul className="space-y-1.5 text-stone-700 bg-white border border-stone-200 rounded p-3.5 font-mono text-[11px]">
+                  <li>• Involución ↔ cubo continuo ↔ materia / real (T1, T4, T6, T7)</li>
+                  <li>• Evolución ↔ cubo punteado ↔ vacío / virtual (T2, T3, T5, T8)</li>
+                  <li>• Espejo k ↔ k+4: conserva par y flecha; invierte todo lo demás</li>
+                  <li>• Quiasmo R8 exacto entre mitad superior e inferior</li>
+                </ul>
+                <div className="flex flex-wrap items-center gap-4 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setView('tarjetas-3x3')}
+                    className="px-3 py-1.5 text-xs font-medium bg-[#163832] text-[#FBF9F5] rounded hover:bg-[#1E4A42] cursor-pointer"
+                  >
+                    Abrir explorador interactivo 3×3
+                  </button>
+                  <a
+                    href={DOCUMENT_META.triadicCardsDec7ImageUrl}
+                    download={DOCUMENT_META.triadicCardsDec7DownloadName}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#163832] underline underline-offset-4 hover:text-[#1E4A42]"
+                  >
+                    <Download className="w-3.5 h-3.5 shrink-0" />
+                    Descargar lámina (1080×5898)
+                  </a>
+                </div>
+              </div>
+              <figure className="md:col-span-6 space-y-2">
+                <div className="bg-[#161918] border border-stone-200 rounded p-2 max-h-[500px] overflow-y-auto flex justify-center">
+                  <img
+                    src={DOCUMENT_META.triadicCardsDec7ImageUrl}
+                    alt="Lámina del 7 de diciembre de 2026: 8 tarjetas triádicas 3×3 entre dos teseractos invertidos"
+                    referrerPolicy="no-referrer"
+                    className="w-full max-w-[260px] h-auto rounded block"
+                  />
+                </div>
+                <figcaption className="text-[11px] font-serif italic text-stone-600 leading-snug">
+                  Lámina del autor (7 de diciembre de 2026 · 1080×5898 px, desplazable).
+                </figcaption>
+              </figure>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start bg-[#FBF9F5] border border-stone-200 rounded p-4 sm:p-5">
+              <div className="md:col-span-6 space-y-3 text-xs">
+                <div className="space-y-1.5">
+                  <span className="font-mono text-[11px] font-semibold text-[#8C6A1C]">
+                    Lámina · 5 / 6 de diciembre de 2026 (Figura 2 del PDF)
                   </span>
                   <p className="font-semibold text-[#163832] text-sm">
                     Teseractos duales invertidos y matriz 16×2 (32 entradas)
@@ -1368,6 +1434,36 @@ export function TesseractDiagramSection() {
                 </div>
               );
             })}
+          </div>
+        ) : view === 'tarjetas-3x3' ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C] tabular-nums">
+                8 tarjetas 3×3 · 4 sup. + 4 inf.
+              </p>
+              <p className="text-sm font-semibold text-stone-900 mt-1 inline-flex items-center gap-1 flex-wrap">
+                4 <StyleGlyph estilo="continuo" /> involución · 4{' '}
+                <StyleGlyph estilo="superpuesto" /> evolución
+              </p>
+            </div>
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C]">Línea ↔ Dominio [V]</p>
+              <p className="text-sm font-semibold text-stone-900 mt-1">
+                Recta: materia/vacío · Bucle: real/virtual
+              </p>
+            </div>
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C]">Espejo central (k ↔ k+4)</p>
+              <p className="text-sm font-semibold text-stone-900 mt-1">
+                Conserva par y flecha · voltea cubo y fase
+              </p>
+            </div>
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C]">Quiasmo R8 [V]</p>
+              <p className="text-sm font-semibold text-stone-900 mt-1">
+                Cruce exacto de estilo arriba / abajo
+              </p>
+            </div>
           </div>
         ) : view === 'matriz-dual' ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

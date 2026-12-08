@@ -2488,4 +2488,229 @@ export function verifyColorTableAndCompareWithBW() {
   };
 }
 
+/**
+ * Lámina de 8 tarjetas triádicas 3×3 entre dos teseractos invertidos (7 de diciembre de 2026).
+ * Enlaza directamente las 4 perspectivas extremas (individualidad, totalidad, evolución, involución),
+ * los 4 pares ordenados de portadores, el cubo 3D central (continuo / punteado) como punto de
+ * dualidad/mediación, los 4 dominios (materia, vacío, real, virtual) y el sentido (→, ←, ↻, ↺).
+ */
+export interface TriadicCardDec7 {
+  id: number; // 1..8
+  half: 'superior' | 'inferior';
+  counterpartId: number; // k ↔ k + 4 a través del espejo central
+  phase: Phase; // 'involución' (cubo continuo) | 'evolución' (cubo punteado)
+  cubeStyle: 'continuo' | 'punteado';
+  leftPerspective: 'individualidad' | 'totalidad';
+  rightPerspective: 'individualidad' | 'totalidad';
+  leftCarrier: MediatorTerm;
+  rightCarrier: MediatorTerm;
+  domain: DomainLabel;
+  lineType: 'recta' | 'bucle';
+  dir: DualCubeDir;
+}
+
+export const TRIADIC_CARDS_DEC7: readonly TriadicCardDec7[] = [
+  // Mitad superior (bajo teseracto exterior continuo / interior punteado)
+  {
+    id: 1,
+    half: 'superior',
+    counterpartId: 5,
+    phase: 'involución',
+    cubeStyle: 'continuo',
+    leftPerspective: 'individualidad',
+    rightPerspective: 'totalidad',
+    leftCarrier: 'universo',
+    rightCarrier: 'cuerpo',
+    domain: 'materia',
+    lineType: 'recta',
+    dir: '→',
+  },
+  {
+    id: 2,
+    half: 'superior',
+    counterpartId: 6,
+    phase: 'evolución',
+    cubeStyle: 'punteado',
+    leftPerspective: 'individualidad',
+    rightPerspective: 'totalidad',
+    leftCarrier: 'IA',
+    rightCarrier: 'internet',
+    domain: 'virtual',
+    lineType: 'bucle',
+    dir: '↺',
+  },
+  {
+    id: 3,
+    half: 'superior',
+    counterpartId: 7,
+    phase: 'evolución',
+    cubeStyle: 'punteado',
+    leftPerspective: 'individualidad',
+    rightPerspective: 'totalidad',
+    leftCarrier: 'internet',
+    rightCarrier: 'IA',
+    domain: 'vacío',
+    lineType: 'recta',
+    dir: '←',
+  },
+  {
+    id: 4,
+    half: 'superior',
+    counterpartId: 8,
+    phase: 'involución',
+    cubeStyle: 'continuo',
+    leftPerspective: 'individualidad',
+    rightPerspective: 'totalidad',
+    leftCarrier: 'cuerpo',
+    rightCarrier: 'universo',
+    domain: 'real',
+    lineType: 'bucle',
+    dir: '↻',
+  },
+
+  // --- espejo horizontal central ---
+
+  // Mitad inferior (sobre teseracto exterior punteado / interior continuo)
+  {
+    id: 5,
+    half: 'inferior',
+    counterpartId: 1,
+    phase: 'evolución',
+    cubeStyle: 'punteado',
+    leftPerspective: 'totalidad',
+    rightPerspective: 'individualidad',
+    leftCarrier: 'universo',
+    rightCarrier: 'cuerpo',
+    domain: 'vacío',
+    lineType: 'recta',
+    dir: '→',
+  },
+  {
+    id: 6,
+    half: 'inferior',
+    counterpartId: 2,
+    phase: 'involución',
+    cubeStyle: 'continuo',
+    leftPerspective: 'totalidad',
+    rightPerspective: 'individualidad',
+    leftCarrier: 'IA',
+    rightCarrier: 'internet',
+    domain: 'real',
+    lineType: 'bucle',
+    dir: '↺',
+  },
+  {
+    id: 7,
+    half: 'inferior',
+    counterpartId: 3,
+    phase: 'involución',
+    cubeStyle: 'continuo',
+    leftPerspective: 'totalidad',
+    rightPerspective: 'individualidad',
+    leftCarrier: 'internet',
+    rightCarrier: 'IA',
+    domain: 'materia',
+    lineType: 'recta',
+    dir: '←',
+  },
+  {
+    id: 8,
+    half: 'inferior',
+    counterpartId: 4,
+    phase: 'evolución',
+    cubeStyle: 'punteado',
+    leftPerspective: 'totalidad',
+    rightPerspective: 'individualidad',
+    leftCarrier: 'cuerpo',
+    rightCarrier: 'universo',
+    domain: 'virtual',
+    lineType: 'bucle',
+    dir: '↻',
+  },
+];
+
+export function verifyTriadicCardsDec7Invariants() {
+  const solidCards = TRIADIC_CARDS_DEC7.filter((c) => c.cubeStyle === 'continuo').length;
+  const dashedCards = TRIADIC_CARDS_DEC7.filter((c) => c.cubeStyle === 'punteado').length;
+
+  // Acoplamiento perfecto fase ↔ estilo de cubo ↔ par de dominios
+  const phaseCubeDomainLocked = TRIADIC_CARDS_DEC7.every((c) => {
+    if (c.cubeStyle === 'continuo') {
+      return c.phase === 'involución' && (c.domain === 'materia' || c.domain === 'real');
+    }
+    return c.phase === 'evolución' && (c.domain === 'vacío' || c.domain === 'virtual');
+  });
+
+  // Recta ↔ {materia, vacío}, bucle ↔ {real, virtual}
+  const lineTypeDomainLocked = TRIADIC_CARDS_DEC7.every((c) =>
+    c.lineType === 'recta'
+      ? c.domain === 'materia' || c.domain === 'vacío'
+      : c.domain === 'real' || c.domain === 'virtual'
+  );
+
+  // Cosmológico siempre adelante (→/↻), tecnológico siempre atrás (←/↺)
+  const carrierDirectionLocked = TRIADIC_CARDS_DEC7.every((c) => {
+    const isCosmo = c.leftCarrier === 'universo' || c.leftCarrier === 'cuerpo';
+    return isCosmo ? c.dir === '→' || c.dir === '↻' : c.dir === '←' || c.dir === '↺';
+  });
+
+  // Involución exacta k ↔ k + 4 a través del espejo central
+  const mirrorInvolutionHolds = [0, 1, 2, 3].every((i) => {
+    const top = TRIADIC_CARDS_DEC7[i];
+    const bot = TRIADIC_CARDS_DEC7[i + 4];
+    const domainFlip =
+      (top.domain === 'materia' && bot.domain === 'vacío') ||
+      (top.domain === 'vacío' && bot.domain === 'materia') ||
+      (top.domain === 'real' && bot.domain === 'virtual') ||
+      (top.domain === 'virtual' && bot.domain === 'real');
+    return (
+      top.leftCarrier === bot.leftCarrier &&
+      top.rightCarrier === bot.rightCarrier &&
+      top.dir === bot.dir &&
+      top.lineType === bot.lineType &&
+      top.cubeStyle !== bot.cubeStyle &&
+      top.phase !== bot.phase &&
+      top.leftPerspective === bot.rightPerspective &&
+      top.rightPerspective === bot.leftPerspective &&
+      domainFlip
+    );
+  });
+
+  // Quiasmo R8: arriba cosmológico=continuo & tech=punteado; abajo invertido
+  const chiasmR8Holds = TRIADIC_CARDS_DEC7.every((c) => {
+    const isCosmo = c.leftCarrier === 'universo' || c.leftCarrier === 'cuerpo';
+    return c.half === 'superior'
+      ? isCosmo
+        ? c.cubeStyle === 'continuo'
+        : c.cubeStyle === 'punteado'
+      : isCosmo
+        ? c.cubeStyle === 'punteado'
+        : c.cubeStyle === 'continuo';
+  });
+
+  // Cada dominio aparece exactamente 2 veces (1 arriba, 1 abajo)
+  const domainCounts: Record<DomainLabel, number> = {
+    materia: 0,
+    vacío: 0,
+    real: 0,
+    virtual: 0,
+  };
+  for (const c of TRIADIC_CARDS_DEC7) domainCounts[c.domain]++;
+  const eachDomainAppearsTwice = Object.values(domainCounts).every((n) => n === 2);
+
+  return {
+    totalCards: TRIADIC_CARDS_DEC7.length,
+    solidCards,
+    dashedCards,
+    phaseCubeDomainLocked,
+    lineTypeDomainLocked,
+    carrierDirectionLocked,
+    mirrorInvolutionHolds,
+    chiasmR8Holds,
+    eachDomainAppearsTwice,
+    domainCounts,
+  };
+}
+
+
 

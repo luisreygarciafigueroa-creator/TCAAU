@@ -153,14 +153,14 @@ export const DOCUMENT_META = {
   doiLabel: '10.5281/zenodo.24664551',
   doiUrl: 'https://doi.org/10.5281/zenodo.24664551',
   editionNote:
-    'Edición integrada v1.10.0 · revisión auditada (6 de diciembre de 2026) · Incorpora el PDF actualizado con la Figura 2 vigente en B&N (p. 13, 16×2), archiva la versión anterior en color y el HTML autónomo, y mantiene la fe de erratas (E-1 a E-10), estatus [V] / [R] / [A], C-1, T0–T4 y rectificaciones R-1 a R-10.',
+    'Edición integrada v1.10.0 · revisión auditada (7 de diciembre de 2026) · Incorpora la lámina de 8 tarjetas triádicas 3×3 (7 dic.), el PDF actualizado con la Figura 2 vigente en B&N (p. 13, 16×2), fe de erratas (E-1 a E-10), estatus [V] / [R] / [A], C-1, T0–T4 y rectificaciones R-1 a R-10.',
   epigraph:
     'Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.',
   synthesisQuote:
     'La teoría completa, en una frase: no hay exterior; hay distinciones trazadas desde dentro que se sostienen por no consumarse, y cuyo límite no es un afuera, sino el punto en que dejan de poder trazarse.',
   tcdSynthesisQuote:
     'No hay exterior; hay parejas (entorno, habitante) trazadas desde dentro, cuyo sentido y cuyo registro se voltean independientemente, que se sostienen por no consumarse, cuya creación es siempre mediada, cuyo límite no es un afuera sino el punto en que la distinción deja de poder trazarse, y cuya identidad es reconteo.',
-  specVersion: 'IOM v1.10.0 · TCD rev. auditada · 6 dic. 2026 · Fig. 2 vigente',
+  specVersion: 'IOM v1.10.0 · TCD rev. auditada · 7 dic. 2026 · 8 tarjetas 3×3',
   pdfUrl: '/assets/aistudio/teoria-completa-tcaau_1f44ae1d.pdf',
   pdfDownloadName: 'teoria-completa-tcaau_fig2_actualizada_dic2026.pdf',
   pdfPages: 41,
@@ -201,6 +201,8 @@ export const DOCUMENT_META = {
   tcdLatexLines: 799,
   tcdLatexSizeBytes: '43.788 bytes',
   tcdLatexSizeLabel: '43 KB',
+  triadicCardsDec7ImageUrl: '/assets/aistudio/IMG_20261207_144142_778e4253.jpg',
+  triadicCardsDec7DownloadName: 'Lamina_8_tarjetas_triadicas_3x3_7dic2026.jpg',
   dualCubeColorImageUrl: '/assets/aistudio/figura_2_tabla_color_5dic2026.png',
   dualCubeColorDownloadName: 'Figura_2_tabla_color_anterior_5dic2026.png',
   dualCubeMatrixImageUrl: '/assets/aistudio/1796507028106_21cb82f4.png',
@@ -944,6 +946,11 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     term: 'Diagrama de las dos líneas (§5 / versión vigente)',
     usage:
       'Dieciséis celdas en cuatro bloques con polaridad fija: recta para entorno {universo, internet, vacío, materia} y bucle para habitante {cuerpo, IA, virtual, real}. El estilo es función de (pareja, bloque); d es local a cada bloque y s = (1 14)(4 15)(2 13)(3 16) es parcial sobre portadores.',
+  },
+  {
+    term: 'Tarjetas triádicas 3×3 (7 dic 2026)',
+    usage:
+      'Lámina del autor con 8 tarjetas 3×3 entre dos teseractos invertidos (4 arriba + 4 abajo del espejo). Fija involución ↔ cubo continuo ↔ {materia, real} y evolución ↔ cubo punteado ↔ {vacío, virtual}; el espejo k ↔ k+4 conserva par y flecha e invierte fase, cubo, dominio y (individualidad ↔ totalidad), reproduciendo el quiasmo R8.',
   },
   {
     term: 'Matriz dual 16×2 y cubos invertidos (Fig. 2 vigente)',

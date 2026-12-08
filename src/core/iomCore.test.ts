@@ -29,6 +29,7 @@ import {
   runInvarianceAudit,
   runVerificationProtocolSuite,
   summarizeInventory,
+  TRIADIC_CARDS_DEC7,
   TWO_LINES_CELLS,
   VECTORIAL_CIRCUIT_20_STEPS,
   verifyColorTableAndCompareWithBW,
@@ -36,6 +37,7 @@ import {
   verifyDualCubeMatrixInvariants,
   verifyGroupProperties,
   verifySuperpositionInvariants,
+  verifyTriadicCardsDec7Invariants,
   verifyTwoLinesInvariants,
   verifyVerEquivariance,
   type GeneratorName,
@@ -277,6 +279,20 @@ test('5 dic 2026 (PDF Fig. 2 color) — Ley de 4 colores, reflexión c↔17−c 
     ['cuerpo', 'internet', 'universo', 'IA']
   );
 });
+
+test('7 dic 2026 — 8 tarjetas triádicas 3×3: acoplamiento fase↔cubo↔dominio, involución k↔k+4 y quiasmo R8', () => {
+  assert.equal(TRIADIC_CARDS_DEC7.length, 8);
+  const inv = verifyTriadicCardsDec7Invariants();
+  assert.equal(inv.solidCards, 4);
+  assert.equal(inv.dashedCards, 4);
+  assert.equal(inv.phaseCubeDomainLocked, true);
+  assert.equal(inv.lineTypeDomainLocked, true);
+  assert.equal(inv.carrierDirectionLocked, true);
+  assert.equal(inv.mirrorInvolutionHolds, true);
+  assert.equal(inv.chiasmR8Holds, true);
+  assert.equal(inv.eachDomainAppearsTwice, true);
+});
+
 
 
 
