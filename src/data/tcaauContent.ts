@@ -159,7 +159,7 @@ export const DOCUMENT_META = {
   doiLabel: '10.5281/zenodo.24664551',
   doiUrl: 'https://doi.org/10.5281/zenodo.24664551',
   editionNote:
-    'Edición integrada v1.10.0 · revisión auditada (7 de diciembre de 2026) · Incorpora la lámina de 8 tarjetas triádicas 3×3 (7 dic.), el PDF actualizado con la Figura 2 vigente en B&N (p. 13, 16×2), fe de erratas (E-1 a E-10), estatus [V] / [R] / [C], C-1, T0–T4, rectificaciones R-1 a R-10 y cierre por cancelación de todas las líneas de investigación pendientes.',
+    'Edición integrada v1.10.0 · revisión auditada (7 de diciembre de 2026) · Incorpora el Informe de Auditoría Técnica e Integral (9 pp., huella C-1 6f34ce3e…), la lámina de 8 tarjetas triádicas 3×3 (7 dic.), el PDF actualizado con la Figura 2 vigente en B&N (p. 13, 16×2), fe de erratas (E-1 a E-10), estatus [V] / [R] / [C], C-1, T0–T4, rectificaciones R-1 a R-10 y cierre por cancelación de todas las líneas de investigación pendientes.',
   epigraph:
     'Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.',
   synthesisQuote:
@@ -202,6 +202,12 @@ export const DOCUMENT_META = {
   dictamenAcademicoPdfPages: 8,
   dictamenAcademicoPdfSizeBytes: '211.930 bytes',
   dictamenAcademicoPdfSizeLabel: '207 KB',
+  auditReportPdfUrl:
+    '/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA_E_INTEGRAL-_SISTEMA_IOM_v1.10.0_Y_TEOR_A_DE_LA_CLAUSURA_DISTINCIONAL__TCD__2a47a3f1.pdf',
+  auditReportPdfDownloadName: 'Informe_Auditoria_Tecnica_Integral_IOM_v1.10.0_TCD_7dic2026.pdf',
+  auditReportPdfPages: 9,
+  auditReportPdfSizeBytes: '201.012 bytes',
+  auditReportPdfSizeLabel: '196 KB',
   tcdLatexUrl: '/assets/aistudio/TCD_533bc746.txt',
   tcdLatexDownloadName: 'TCD_edicion_integrada_v1.10.0_R1-R10.tex',
   tcdLatexLines: 799,
@@ -231,6 +237,17 @@ export const COMPANION_DOCUMENTS: CompanionDocument[] = [
     url: '/assets/aistudio/teoria-completa-tcaau_1f44ae1d.pdf',
     downloadName: 'teoria-completa-tcaau_fig2_actualizada_dic2026.pdf',
     scope: 'Edición vigente: incorpora en p. 13 la Figura 2 actualizada (B&N, recta-bucle-bucle-recta en los 4 bloques); ver fe de erratas E-1..E-10 respecto a la transcripción de p. 14.',
+  },
+  {
+    id: 'informe-auditoria-integral-7dic',
+    title: 'Informe de Auditoría Técnica e Integral: Sistema IOM v1.10.0 y TCD (corte 7 dic. 2026)',
+    shortTitle: 'Auditoría Técnica Integral (7 dic.)',
+    pages: 9,
+    sizeBytes: '201.012 bytes',
+    sizeLabel: '196 KB',
+    url: '/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA_E_INTEGRAL-_SISTEMA_IOM_v1.10.0_Y_TEOR_A_DE_LA_CLAUSURA_DISTINCIONAL__TCD__2a47a3f1.pdf',
+    downloadName: 'Informe_Auditoria_Tecnica_Integral_IOM_v1.10.0_TCD_7dic2026.pdf',
+    scope: 'Dictamen integral de cierre (7 dic. 2026): núcleo 78/390, FormalRules, T0–T4, C-1 (huella local 6f34ce3e…), grupo H, 8 tarjetas 3×3, erratas E-1..E-10 y cuadro definitivo [V]/[R]/[C].',
   },
   {
     id: 'monografia-tabla',
@@ -1706,6 +1723,93 @@ export const AUDIT_RECTIFICATIONS_R1_TO_R10: readonly AuditRectificationItem[] =
       'La auditoría de las ocho versiones históricas del manifiesto del repositorio no halla 78c241d0… (actual: 334965f8…), y las fuentes difieren sobre a58d6c8e… (measure_invariance.py en §11.4 vs pass1=pass2 en Espec. §5.1). Toda huella [R] debe declarar objeto, formato C-1 y versión; línea de anclaje externo cancelada el 7 dic. 2026 [C].',
   },
 ];
+
+export interface IntegralAuditSectionSummary {
+  code: string;
+  title: string;
+  summary: string;
+}
+
+export interface IntegralAuditStatusRow {
+  category: string;
+  components: string;
+  statusTag: '[V]' | '[R]' | '[C]';
+  statusLabel: string;
+  justification: string;
+}
+
+export const INTEGRAL_AUDIT_REPORT_DEC7 = {
+  title: 'Informe de Auditoría Técnica e Integral: Sistema IOM v1.10.0 y TCD',
+  cutoffDate: '7 de diciembre de 2026',
+  pages: 9,
+  sizeBytes: '201.012 bytes',
+  sizeLabel: '196 KB',
+  url: '/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA_E_INTEGRAL-_SISTEMA_IOM_v1.10.0_Y_TEOR_A_DE_LA_CLAUSURA_DISTINCIONAL__TCD__2a47a3f1.pdf',
+  downloadName: 'Informe_Auditoria_Tecnica_Integral_IOM_v1.10.0_TCD_7dic2026.pdf',
+  localC1DigestPrefix: '6f34ce3e…',
+  localC1DigestFull: '6f34ce3e48b8c6ee08566e7a14f49dd2907dbe84480bd8eedf782d1fa8f8cb9f',
+  localC1Bytes: 13252,
+  summary:
+    'Dictamen formal de cierre con fecha de corte al 7 de diciembre de 2026. Audita la consistencia del inventario 78/390, la ejecutabilidad de FormalRules, el protocolo T0–T4 bajo estándar C-1, las rectificaciones R-1 a R-10, la lámina de 8 tarjetas triádicas 3×3, las erratas E-1 a E-10 y el cierre definitivo por cancelación [C] de todas las líneas pendientes.',
+  editorialNote:
+    'Verificación cruzada: la huella C-1 local citada en §4.3 (6f34ce3e…) coincide byte a byte con el cómputo en vivo de este verificador (13.252 B, pass1 = pass2). El PDF fuente conserva delimitadores LaTeX en texto plano ($…$); aquí se presenta en notación limpia.',
+  sections: [
+    {
+      code: '§1',
+      title: 'Núcleo combinatorio y R-3',
+      summary: '13 tríadas × 2 fases × 3 posiciones = 78 nodos; filtro sameTriad acota 6.006 pares a 390 candidatos (78 + 104 + 208).',
+    },
+    {
+      code: '§2',
+      title: 'FormalRules y Teorema 3',
+      summary: 'Cuatro predicados booleanos (Lean 4 / TypeScript), prohibición de enlace directo P₀ ↔ P₂ (104/104 mediados) y 39 pares (26 lat. + 13 de centro, E-5).',
+    },
+    {
+      code: '§3',
+      title: 'Estándar C-1 y protocolo T0–T4',
+      summary: 'RFC 8785 JCS + UTF-8 NFC + enteros seguros + exclusión R-4. Aceptación: T0, T2, T4 [V] y T1, T3 [R].',
+    },
+    {
+      code: '§4',
+      title: 'Rectificaciones R-1..R-10 y grupo H',
+      summary: 'Distinción entre torsor G sobre T1..T8 y grupo H = ⟨φ, μ, ι⟩ sobre 390 candidatos (estabilizador {e, φι}, control negativo 389/390).',
+    },
+    {
+      code: '§5',
+      title: '8 tarjetas 3×3 y quiasmo R8',
+      summary: 'Acoplamiento fase ↔ cubo ↔ dominio, involución espejo k ↔ k+4 y ciclo cerrado internet → universo → IA → cuerpo → internet.',
+    },
+    {
+      code: '§6',
+      title: 'Epistemología y dictamen final',
+      summary: 'Cortafuegos inmanente, 4 reglas de desambiguación, 3 estratos incomunicados, fe de erratas E-1..E-10 y estatus definitivo [V]/[R]/[C].',
+    },
+  ] as readonly IntegralAuditSectionSummary[],
+  statusMatrix: [
+    {
+      category: 'Inventario y Núcleo Combinatorio',
+      components: '78 nodos, 390 candidatos, creation_rules, Teorema 3, grupo H = ⟨φ, μ, ι⟩',
+      statusTag: '[V]',
+      statusLabel: 'VERIFICADO [V]',
+      justification: 'Consistencia comprobada por reconteo determinista e invariancia total bajo (Z₂)³ (390/390; control negativo 389/390).',
+    },
+    {
+      category: 'Métrica de Verificación y Huellas',
+      components: 'Protocolo T0–T4, huella C-1 local 6f34ce3e… (13.252 B, idempotente [V]), κ de Fleiss (0,6871)',
+      statusTag: '[R]',
+      statusLabel: 'REPORTADO [R]',
+      justification: 'Acuerdo sustancial reportado e idempotencia local probada; huellas históricas externas no re-ejecutadas.',
+    },
+    {
+      category: 'Programa de Investigación y Líneas Pendientes',
+      components: 'Conjetura T12 (P1), formalización R8 (P6), P2–P5, P7, 16 ↔ 8, anclaje R-10',
+      statusTag: '[C]',
+      statusLabel: 'CANCELADO [C]',
+      justification: 'Cierre definitivo por cancelación formal el 7 dic. 2026; sin líneas activas pendientes.',
+    },
+  ] as readonly IntegralAuditStatusRow[],
+} as const;
+
 
 
 

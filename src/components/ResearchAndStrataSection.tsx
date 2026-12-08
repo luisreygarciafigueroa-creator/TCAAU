@@ -9,6 +9,7 @@ import {
   EPISTEMIC_FIREWALL_RULE,
   GLOSSARY_ENTRIES,
   IDEAS_I1_TO_I8,
+  INTEGRAL_AUDIT_REPORT_DEC7,
   INTEGRATION_SCOPE_TABLE,
   INVESTIGATIONS,
   LAWVERE_YONEDA_MAPPING,
@@ -602,6 +603,107 @@ export function ResearchAndStrataSection() {
               ))}
             </div>
           </div>
+
+          {/* Informe de Auditoría Técnica e Integral (corte 7 dic. 2026, 9 pp.) */}
+          <div
+            id="auditoria-integral"
+            className="bg-white border border-stone-200 rounded-md overflow-hidden"
+          >
+            <div className="bg-[#163832] text-[#FBF9F5] px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+              <div className="space-y-1 max-w-3xl">
+                <p className="font-mono text-[11px] text-[#E5D7B8]">
+                  Corte {INTEGRAL_AUDIT_REPORT_DEC7.cutoffDate} · {INTEGRAL_AUDIT_REPORT_DEC7.pages}{' '}
+                  pp. · {INTEGRAL_AUDIT_REPORT_DEC7.sizeBytes}
+                </p>
+                <h3 className="font-serif text-lg font-medium">
+                  {INTEGRAL_AUDIT_REPORT_DEC7.title}
+                </h3>
+                <p className="text-xs text-stone-300 leading-relaxed">
+                  {INTEGRAL_AUDIT_REPORT_DEC7.summary}
+                </p>
+              </div>
+              <a
+                href={INTEGRAL_AUDIT_REPORT_DEC7.url}
+                download={INTEGRAL_AUDIT_REPORT_DEC7.downloadName}
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-[#163832] bg-[#FBF9F5] rounded-md hover:bg-stone-100 transition-colors whitespace-nowrap shrink-0"
+              >
+                <Download className="w-3.5 h-3.5 shrink-0" />
+                Descargar informe ({INTEGRAL_AUDIT_REPORT_DEC7.sizeLabel})
+              </a>
+            </div>
+
+            <div className="p-6 space-y-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+                {INTEGRAL_AUDIT_REPORT_DEC7.sections.map((sec) => (
+                  <div
+                    key={sec.code}
+                    className="bg-[#FBF9F5] border border-stone-200 rounded p-3.5 space-y-1"
+                  >
+                    <p className="font-semibold text-[#163832]">
+                      <span className="font-mono text-[#8C6A1C] mr-1.5">{sec.code}</span>
+                      {sec.title}
+                    </p>
+                    <p className="text-stone-700 leading-relaxed">{sec.summary}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="border border-stone-200 rounded overflow-hidden">
+                <div className="bg-[#F3EFE6] px-4 py-2.5 border-b border-stone-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span className="font-serif font-semibold text-[#163832]">
+                    Cuadro de estatus operacional definitivo (§6.3, pp. 8–9)
+                  </span>
+                  <span className="font-mono text-[11px] text-stone-600 tabular-nums">
+                    Huella C-1 local: {INTEGRAL_AUDIT_REPORT_DEC7.localC1DigestPrefix} (
+                    {INTEGRAL_AUDIT_REPORT_DEC7.localC1Bytes.toLocaleString('es-MX')} B)
+                  </span>
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr className="border-b border-stone-200 bg-white font-semibold text-stone-700">
+                        <th className="py-2.5 px-4">Categoría de evaluación</th>
+                        <th className="py-2.5 px-4">Componentes incluidos</th>
+                        <th className="py-2.5 px-4">Estatus</th>
+                        <th className="py-2.5 px-4">Justificación formal</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-stone-200">
+                      {INTEGRAL_AUDIT_REPORT_DEC7.statusMatrix.map((row) => (
+                        <tr key={row.category} className="align-top">
+                          <td className="py-3 px-4 font-semibold text-stone-900">{row.category}</td>
+                          <td className="py-3 px-4 text-stone-700 leading-relaxed">
+                            {row.components}
+                          </td>
+                          <td className="py-3 px-4 whitespace-nowrap">
+                            <span
+                              className={`font-mono text-[11px] font-semibold px-2 py-0.5 rounded border ${
+                                row.statusTag === '[V]'
+                                  ? 'text-[#163832] bg-[#F3EFE6] border-stone-300'
+                                  : row.statusTag === '[R]'
+                                    ? 'text-[#8C6A1C] bg-[#FBF9F5] border-stone-300'
+                                    : 'text-stone-700 bg-stone-100 border-stone-300'
+                              }`}
+                            >
+                              {row.statusLabel}
+                            </span>
+                          </td>
+                          <td className="py-3 px-4 text-stone-700 leading-relaxed">
+                            {row.justification}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <p className="text-[11px] leading-relaxed text-stone-600 bg-[#F3EFE6] border border-stone-200 rounded p-3">
+                <strong className="font-semibold text-[#163832]">Nota de verificación:</strong>{' '}
+                {INTEGRAL_AUDIT_REPORT_DEC7.editorialNote}
+              </p>
+            </div>
+          </div>
         </div>
 
         {/* Glosario ampliado */}
@@ -672,7 +774,7 @@ export function ResearchAndStrataSection() {
               </a>
             </span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {COMPANION_DOCUMENTS.map((doc) => (
               <div
                 key={doc.id}
