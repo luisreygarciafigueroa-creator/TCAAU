@@ -1022,7 +1022,7 @@ export const CANONICAL_HASHES = {
   pass2Hash: 'a58d6c8e8eb8e655fd0da025af2e02808b9007f6f3318d31d8d074b36561693e',
   repoHistoricalCurrentPrefix: '334965f8...',
   canonicalProfile: 'C-1 (RFC 8785 JCS + NFC + exclusión R-4)',
-  anchorStatus: 'Referente no corroborado · anclaje pendiente (R-10)',
+  anchorStatus: 'Referente no corroborado · anclaje externo cancelado (R-10 · 7 dic. 2026)',
 } as const;
 
 async function sha256Hex(payload: string): Promise<string> {
@@ -1769,7 +1769,7 @@ export async function runVerificationProtocolSuite(): Promise<{
       title: 'Trazabilidad por huella C-1',
       statusTag: '[R]',
       passed: twoPass.idempotent,
-      summary: `Doble pasada C-1 idempotente (${twoPass.c1CanonicalBytes} B); anclaje externo pendiente (R-10).`,
+      summary: `Doble pasada C-1 idempotente (${twoPass.c1CanonicalBytes} B); anclaje externo cancelado (R-10).`,
     },
     {
       code: 'T2',
@@ -1797,7 +1797,7 @@ export async function runVerificationProtocolSuite(): Promise<{
   return {
     checks,
     acceptancePassed: t0Passed && twoPass.idempotent && t2Passed && t4Passed,
-    openAnchorsNote: 'T12 (P1), formalización R8 (P6), P2–P5, P7 y anclaje de huellas (R-10) siguen [A].',
+    openAnchorsNote: 'T12 (P1), formalización R8 (P6), P2–P5, P7, 16 ↔ 8 y anclaje de huellas (R-10) fueron canceladas el 7 dic. 2026 [C].',
   };
 }
 

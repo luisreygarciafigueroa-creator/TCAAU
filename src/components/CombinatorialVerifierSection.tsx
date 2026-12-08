@@ -477,10 +477,11 @@ export function CombinatorialVerifierSection({
               </div>
 
               <p className="text-[11px] leading-relaxed text-stone-600 bg-[#F3EFE6] border border-stone-200 rounded p-3">
-                <strong className="font-semibold text-[#163832]">Lo que el protocolo no cierra:</strong>{' '}
-                la conjetura categórica T12 (P1), la formalización axiomática de R8 (P6), P2–P5, P7
-                y el anclaje de las huellas históricas (R-10) siguen abiertos [A]. Fallar T0–T4
-                localiza desde dentro dónde el inventario dejó de ser el afirmado (D11).
+                <strong className="font-semibold text-[#163832]">Alcance del protocolo (líneas canceladas):</strong>{' '}
+                la conjetura categórica T12 (P1), la formalización axiomática de R8 (P6), P2–P5, P7,
+                la correspondencia 16 ↔ 8 y el anclaje externo de huellas históricas (R-10) fueron
+                canceladas el 7 dic. 2026 [C] sin demostración ni continuidad. Fallar T0–T4 localiza
+                desde dentro dónde el inventario dejó de ser el afirmado (D11).
               </p>
             </div>
           </div>

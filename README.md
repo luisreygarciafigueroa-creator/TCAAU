@@ -16,7 +16,7 @@ Construcción formal de la unidad informativa, **Teoría Completa de la Creació
 
 Aplicación web interactiva que documenta, visualiza y **verifica computacionalmente** el núcleo formal del sistema **IOM / TCAAU / TCD**:
 
-- **Explorador del canon (`#canon`)**: axiomas (A1–A8), definiciones (D10–D13), proposición P11, corolarios (C15–C17), teoremas, canon ampliado (R1–R8), fundamentos TCD, diez rectificaciones (R-1 a R-10) y estatus epistemológico `[V]` / `[R]` / `[A]`.
+- **Explorador del canon (`#canon`)**: axiomas (A1–A8), definiciones (D10–D13), proposición P11, corolarios (C15–C17), teoremas, canon ampliado (R1–R8), fundamentos TCD, diez rectificaciones (R-1 a R-10) y estatus epistemológico `[V]` / `[R]` / `[C]`.
 - **Visualizaciones e invariantes (`#teseracto`)**: seis vistas interactivas:
   1. **8 tarjetas 3×3 (7 dic.)** — vista por defecto con cubos 3D en alambre SVG, filtros por fase/línea/familia, inspector de involución espejo `k ↔ k+4`, lámina original desplazable y tabla de invariantes verificados.
   2. **Matriz dual 16×2 (5 dic.)** — comparación interactiva entre la **Figura 2 vigente en B&N** y la edición previa en **4 colores relacionales**, con diagonales y discrepancias documentadas (`E-1`, `E-2`).
@@ -26,7 +26,7 @@ Aplicación web interactiva que documenta, visualiza y **verifica computacionalm
   6. **Tabla y trazabilidad** — correspondencias entre notaciones, bloques y fuentes.
 - **Superposición (`#superposicion`)**: análisis interactivo 2×2 (R8), 32 trazos, 8 flechas equilibradas y quiasmo del mediador.
 - **Verificador combinatorio en vivo (`#nucleo`)**: ejecución en navegador de los conteos `78 / 390`, `FormalRules` (4 predicados), acción de $\langle \varphi, \mu, \iota \rangle \cong (\mathbb{Z}_2)^3$, auditoría de invariancia (`390/390`), control negativo (`389/390`), serialización canónica **C-1** (JCS + NFC), huellas SHA-256 con punto fijo de doble pasada y suite de protocolo **T0–T4**, además de exportación reproducible.
-- **Investigación, estratos y fe de erratas (`#investigacion` / `#fe-de-erratas`)**: estratificación L0–L4 (`1+4+6+6+4 = 21`), investigaciones (§§12–19), problemas abiertos P1–P7, glosario, **fe de erratas E-1 a E-10** del PDF «edición de la tabla» y biblioteca de **9 documentos descargables**.
+- **Investigación, estratos y fe de erratas (`#investigacion` / `#fe-de-erratas`)**: estratificación L0–L4 (`1+4+6+6+4 = 21`), investigaciones (§§12–19), archivo cancelado de **P1–P7** (`0` líneas pendientes activas), glosario, **fe de erratas E-1 a E-10** del PDF «edición de la tabla» y biblioteca de **9 documentos descargables**.
 
 ---
 
@@ -85,7 +85,7 @@ TCAAU/
 │   │   ├── Footer.tsx
 │   │   ├── Header.tsx
 │   │   ├── HeroSection.tsx
-│   │   ├── ResearchAndStrataSection.tsx # Estratos, P1–P7, glosario, descargas y erratas E-1..E-10
+│   │   ├── ResearchAndStrataSection.tsx # Estratos, archivo cancelado P1–P7, glosario, descargas y erratas E-1..E-10
 │   │   ├── StyleGlyph.tsx              # Glifos vectoriales para modalidad continua/superpuesta
 │   │   ├── SuperpositionSection.tsx    # Superposición 2×2 (R8) y quiasmo
 │   │   ├── TesseractDiagramSection.tsx # Hub de 6 pestañas de diagramas y láminas
@@ -173,7 +173,7 @@ cp .env.example .env
 
 ## Historial reciente de actualizaciones
 
-- **7 dic. 2026** — Integración de la lámina de **8 tarjetas triádicas 3×3** (`TriadicCardsDec7View`), modelado formal y prueba unitaria #15.
+- **7 dic. 2026** — Cancelación de todas las líneas de investigación pendientes (`P1–P7`, `T12`, axiomatización de `R8`, `16 ↔ 8` y anclaje externo `R-10`, estatus `[C]`). Integración de la lámina de **8 tarjetas triádicas 3×3** (`TriadicCardsDec7View`), modelado formal y prueba unitaria #15.
 - **6 dic. 2026** — Promoción del PDF actualizado con la **Figura 2 vigente en B&N** (p. 13), archivo de la versión previa en color y snapshot HTML autónomo; actualización de erratas `E-1`/`E-2`.
 - **5 dic. 2026** — Matriz dual **16×2** (`DualCubeMatrixView`), auditoría de la «edición de la tabla» y sección de **fe de erratas `E-1` a `E-10`**.
 - **1–4 dic. 2026** — Integración de **TCD v1.10.0** (diagrama de las dos líneas, fuente LaTeX auditada, `C-1`, `T0–T4`, `R-1` a `R-10`, dictámenes de verificación y evaluación crítica).

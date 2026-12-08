@@ -53,7 +53,7 @@ export function Footer() {
             </li>
             <li>
               <a href="#investigacion" className="hover:underline">
-                Investigaciones, P1–P7 y glosario
+                Investigaciones y glosario
               </a>
             </li>
           </ul>

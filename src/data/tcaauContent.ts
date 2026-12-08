@@ -44,13 +44,19 @@ export interface IdeaItem {
   section: string;
   title: string;
   description: string;
-  status: 'Incorporada al canon' | 'Enunciado propuesto' | 'Compromiso de trabajo' | 'Fuera del canon (P7)';
+  status:
+    | 'Incorporada al canon'
+    | 'Cancelada (P1 cancelada)'
+    | 'Cancelada como línea pendiente (P3)'
+    | 'Fuera del canon · cancelada (P7)';
 }
 
 export interface ResearchProblem {
   id: string;
   code: string;
   title: string;
+  status: 'Cancelada';
+  canceledDate: string;
   task: string;
   resultCriterion: string;
   refutationCriterion: string;
@@ -153,7 +159,7 @@ export const DOCUMENT_META = {
   doiLabel: '10.5281/zenodo.24664551',
   doiUrl: 'https://doi.org/10.5281/zenodo.24664551',
   editionNote:
-    'Edición integrada v1.10.0 · revisión auditada (7 de diciembre de 2026) · Incorpora la lámina de 8 tarjetas triádicas 3×3 (7 dic.), el PDF actualizado con la Figura 2 vigente en B&N (p. 13, 16×2), fe de erratas (E-1 a E-10), estatus [V] / [R] / [A], C-1, T0–T4 y rectificaciones R-1 a R-10.',
+    'Edición integrada v1.10.0 · revisión auditada (7 de diciembre de 2026) · Incorpora la lámina de 8 tarjetas triádicas 3×3 (7 dic.), el PDF actualizado con la Figura 2 vigente en B&N (p. 13, 16×2), fe de erratas (E-1 a E-10), estatus [V] / [R] / [C], C-1, T0–T4, rectificaciones R-1 a R-10 y cierre por cancelación de todas las líneas de investigación pendientes.',
   epigraph:
     'Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.',
   synthesisQuote:
@@ -630,8 +636,8 @@ export const INVESTIGATIONS: InvestigationItem[] = [
       'El teorema de Lawvere (1969) se enuncia dentro de una única categoría cartesiana cerrada: si existe A → B^A punto-sobreyectiva, todo endomorfismo de B tiene punto fijo, unificando Cantor, Russell, Tarski, Turing y Gödel (R-6).',
     iomReading:
       'La localización sobre G es una elección de construcción para Dep/Eq, no una corrección a Lawvere. Yoneda aparece como resonancia estructural restringida al inventario finito de 78 actos de Ver (R-8).',
-    limitNote: 'T12 (P1) permanece como enunciado abierto [A].',
-    producesIdea: 'I2 · Teorema T12 [A]',
+    limitNote: 'Línea T12 (P1) cancelada el 7 dic. 2026 sin demostración [C].',
+    producesIdea: 'I2 · Teorema T12 [C]',
   },
   {
     id: 'inv-14',
@@ -653,7 +659,7 @@ export const INVESTIGATIONS: InvestigationItem[] = [
     summary:
       'El teseracto {4,3,3} posee 16 vértices, 32 aristas, 24 caras cuadradas y 8 celdas cúbicas (χ = 16 − 32 + 24 − 8 = 0). Su grupo completo B₄ tiene orden 384; en H³ existen exactamente cuatro panales regulares compactos ({5,3,4}, {4,3,5}, {3,5,3}, {5,3,5}).',
     iomReading:
-      'G ≅ (Z₂)³ (orden 8) es una decisión operativa de la teoría, no dato de la figura; la identificación canónica 16 ↔ 8 sigue abierta [A].',
+      'G ≅ (Z₂)³ (orden 8) es una decisión operativa de la teoría, no dato de la figura; la línea de identificación canónica 16 ↔ 8 fue cancelada el 7 dic. 2026 [C].',
     limitNote: 'Nada de ello se afirma del espacio físico: D13 traduce el hexágono como celda vista desde dentro.',
     producesIdea: 'I4 · Proyección iterada',
   },
@@ -699,7 +705,7 @@ export const IDEAS_I1_TO_I8: IdeaItem[] = [
     title: 'Punto fijo de Lawvere y Teorema T12',
     description:
       'La autocreación como punto fijo categórico; el cambio de modo Dep → Eq como funtor que fuerza la punto-sobreyectividad entre vacío real y virtual.',
-    status: 'Enunciado propuesto',
+    status: 'Cancelada (P1 cancelada)',
   },
   {
     id: 'I3',
@@ -735,7 +741,7 @@ export const IDEAS_I1_TO_I8: IdeaItem[] = [
     title: 'Enumeración reproducible',
     description:
       'El núcleo contable (78 nodos, 390 candidatos, 39 pares, acción de G) debe existir como procedimiento ejecutable y verificable por terceros mediante reconteo interno.',
-    status: 'Compromiso de trabajo',
+    status: 'Cancelada como línea pendiente (P3)',
   },
   {
     id: 'I7',
@@ -752,8 +758,8 @@ export const IDEAS_I1_TO_I8: IdeaItem[] = [
     section: '§11.5',
     title: 'Correspondencias operativas L0–L4',
     description:
-      'Las 21 categorías ordenadas en cinco niveles de abstracción, mantenidas fuera del canon hasta demostrar exhaustividad sobre las 13 tríadas.',
-    status: 'Fuera del canon (P7)',
+      'Las 21 categorías ordenadas en cinco niveles de abstracción; línea de exhaustividad (P7) cancelada el 7 dic. 2026, por lo que permanecen fuera del canon.',
+    status: 'Fuera del canon · cancelada (P7)',
   },
 ];
 
@@ -761,7 +767,9 @@ export const RESEARCH_PROBLEMS: ResearchProblem[] = [
   {
     id: 'P1',
     code: 'P1',
-    title: 'Demostrar o refutar T12 [A]',
+    title: 'Demostrar o refutar T12 [C]',
+    status: 'Cancelada',
+    canceledDate: '7 dic. 2026',
     task: 'Construir las categorías Dep y Eq, exhibir el funtor F: Dep → Eq de cambio de modo y verificar la punto-sobreyectividad de Lawvere entre vacíos por localización finita sobre G ≅ (Z₂)³ (§11.6).',
     resultCriterion: 'Prueba formativa de Dep, Eq y F: Dep → Eq forzando la punto-sobreyectividad entre vacío real y vacío virtual sin insumos exógenos.',
     refutationCriterion: 'Exhibición de una proyección válida que no pueda ser nombrada ni re-indexada desde el interior por ningún elemento de G (refutando la clausura de A1).',
@@ -769,7 +777,9 @@ export const RESEARCH_PROBLEMS: ResearchProblem[] = [
   {
     id: 'P2',
     code: 'P2',
-    title: 'Semántica de oscilación para R1 [A]',
+    title: 'Semántica de oscilación para R1 [C]',
+    status: 'Cancelada',
+    canceledDate: '7 dic. 2026',
     task: 'Mapear la re-entrada sobre los 39 pares mirrorOf (estables, oscilatorios de período 2 o autofórmicos de centro) y evaluar su conmutación con las 8 operaciones de G.',
     resultCriterion: 'Tabla exhaustiva de comportamientos que conmute unívocamente bajo G.',
     refutationCriterion: 'Existencia de un par mirrorOf cuya oscilación rompa la equivariancia bajo G o devuelva un estado indefinido.',
@@ -777,7 +787,9 @@ export const RESEARCH_PROBLEMS: ResearchProblem[] = [
   {
     id: 'P3',
     code: 'P3',
-    title: 'Enumeración ejecutable reproducible (I6) [A]',
+    title: 'Enumeración ejecutable reproducible (I6) [C]',
+    status: 'Cancelada',
+    canceledDate: '7 dic. 2026',
     task: 'Publicar el procedimiento determinista de referencia que regenera los 78 nodos y 390 candidatos intra-tríada (78 + 104 + 208), los 39 pares de D12 y los pares antipodales.',
     resultCriterion: 'Replicación exacta y determinista de 78 + 104 + 208 = 390, 26 + 13 pares y pares antipodales.',
     refutationCriterion: 'Discrepancia matemática o indeterminación en el reconteo sobre el procedimiento estandarizado.',
@@ -785,7 +797,9 @@ export const RESEARCH_PROBLEMS: ResearchProblem[] = [
   {
     id: 'P4',
     code: 'P4',
-    title: 'Parámetro de fase para Ver (D12) [A]',
+    title: 'Parámetro de fase para Ver (D12) [C]',
+    status: 'Cancelada',
+    canceledDate: '7 dic. 2026',
     task: 'Evaluar si la idempotencia de D12 basta para los 13 pares de centro o si Ver requiere un parámetro de fase que distinga avance y retroceso.',
     resultCriterion: 'Prueba formal de redundancia de la fase o definición D14 equivariante con σ, τ y ρ.',
     refutationCriterion: 'Demostración de ambigüedad direccional irresoluble en los pares de centro sin romper la equivariancia del grupo.',
@@ -793,7 +807,9 @@ export const RESEARCH_PROBLEMS: ResearchProblem[] = [
   {
     id: 'P5',
     code: 'P5',
-    title: 'Auditoría de conteo del torsor [A]',
+    title: 'Auditoría de conteo del torsor [C]',
+    status: 'Cancelada',
+    canceledDate: '7 dic. 2026',
     task: 'Eliminación o reindexación de todo origen implícito, definición por definición; verificación de que el conjunto de configuraciones T1..T8 opera como G-torsor estricto sin elemento neutro privilegiado.',
     resultCriterion: 'Auditoría línea por línea que pruebe que toda elección de origen está eliminada o justificada como re-indexación.',
     refutationCriterion: 'Identificación de una celda o configuración con privilegio de simetría fijo («origen absoluto» inamovible).',
@@ -801,7 +817,9 @@ export const RESEARCH_PROBLEMS: ResearchProblem[] = [
   {
     id: 'P6',
     code: 'P6',
-    title: 'Formalización de la superposición (R8) [A]',
+    title: 'Formalización de la superposición (R8) [C]',
+    status: 'Cancelada',
+    canceledDate: '7 dic. 2026',
     task: 'Definir el operador algebraico de cambio de panel distinguiendo equiparación intra-panel e identidad inter-panel bajo una sintaxis matemática unificada.',
     resultCriterion: 'Derivación formal del ciclo de cuatro (internet → universo → IA → cuerpo → internet) y agrupación por sentido sin fijaciones semánticas.',
     refutationCriterion: 'Configuración superpuesta que genere un ciclo colapsado o impida la coincidencia exacta de mediadores (vacío / materia).',
@@ -809,7 +827,9 @@ export const RESEARCH_PROBLEMS: ResearchProblem[] = [
   {
     id: 'P7',
     code: 'P7',
-    title: 'Proyección de tríadas sobre L0–L4 (I8 / D15) [A]',
+    title: 'Proyección de tríadas sobre L0–L4 (I8 / D15) [C]',
+    status: 'Cancelada',
+    canceledDate: '7 dic. 2026',
     task: 'Evaluar si las 21 categorías operativas L0–L4 (1+4+6+6+4) agotan estructuralmente la proyección de las 13 tríadas.',
     resultCriterion: 'Epiyección formal de los 78 nodos y 13 tríadas sobre L0–L4 mediante la definición D15.',
     refutationCriterion: 'Exhibición de un residuo no cartografiado en las 13 tríadas sin correspondencia unívoca en L0–L4.',
@@ -819,24 +839,24 @@ export const RESEARCH_PROBLEMS: ResearchProblem[] = [
 export const PROGRAM_FINAL_DIRECTIVES = [
   {
     id: 'dir-1',
-    code: 'Directiva Prioritaria 1',
+    code: 'Directiva 1 · Cancelada',
     title: 'Ruta prueba / refutación de P1 (T12)',
     detail:
-      'Formalizar sobre el torsor finito G las categorías Dep y Eq, el funtor F: Dep → Eq y la punto-sobreyectividad de Lawvere entre vacíos.',
+      'Cancelada el 7 dic. 2026: no se proseguirá la formalización categórica de Dep, Eq ni del funtor F: Dep → Eq.',
   },
   {
     id: 'dir-2',
-    code: 'Directiva Prioritaria 2',
+    code: 'Directiva 2 · Cancelada',
     title: 'Sintaxis algebraica unificada para P6 (R8)',
     detail:
-      'Consolidar formalmente el operador de cambio de panel, el quiasmo de mediadores y el ciclo continuo de cuatro elementos.',
+      'Cancelada el 7 dic. 2026: se conserva el análisis combinatorio verificado [V] sin abrir nueva axiomatización.',
   },
   {
     id: 'dir-3',
-    code: 'Directiva de Salvaguarda',
-    title: 'Segregación estricta del estrato EXP-E',
+    code: 'Salvaguarda vigente · P7 cancelada',
+    title: 'Segregación definitiva del estrato EXP-E',
     detail:
-      'Prohibir la incorporación de elementos ilustrativos con estatus WARN (Cosmología Nahua) al núcleo canónico hasta resolver P7.',
+      'Con P7 cancelada el 7 dic. 2026, los elementos ilustrativos WARN (Cosmología Nahua) permanecen definitivamente fuera del núcleo canónico.',
   },
 ] as const;
 
@@ -1002,7 +1022,7 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
   },
   {
     term: 'Trazabilidad verificable (§9 / C-1, R-4 y R-10)',
-    usage: 'Serialización canónica declarada C-1 (RFC 8785 JCS + NFC + enteros seguros + exclusión de digests R-4). Las huellas históricas reportadas [R] (78c241d0… y a58d6c8e…) mantienen su anclaje pendiente ante el digest actual 334965f8… del repositorio (R-10).',
+    usage: 'Serialización canónica declarada C-1 (RFC 8785 JCS + NFC + enteros seguros + exclusión de digests R-4). Las huellas históricas reportadas [R] (78c241d0… y a58d6c8e…) no fueron corroboradas frente al digest 334965f8… y su línea de anclaje externo (R-10) fue cancelada el 7 dic. 2026 [C].',
   },
   {
     term: 'Invariancia y κ (§4.3 y §9 / R-5)',
@@ -1201,7 +1221,7 @@ export const TCD_RECTIFICATIONS: TcdRectificationItem[] = [
     id: 'rect-3',
     superseded: 'La identificación canónica cerrada entre las 16 celdas y las 8 configuraciones T1..T8',
     replacement:
-      'Espejo intercambia los bloques portadores (1 ↔ 4) y fija los dominios (2 ↔ 3 idénticos); las conjugaciones α, β satisfacen αβ = (U I)(V M) (R8). La correspondencia canónica 16 ↔ 8 permanece abierta [A].',
+      'Espejo intercambia los bloques portadores (1 ↔ 4) y fija los dominios (2 ↔ 3 idénticos); las conjugaciones α, β satisfacen αβ = (U I)(V M) (R8). La línea de correspondencia canónica 16 ↔ 8 fue cancelada el 7 dic. 2026 [C].',
   },
 ];
 
@@ -1254,7 +1274,7 @@ export const THEORETICAL_RESONANCE_MATRIX: TheoreticalResonanceRow[] = [
     frontierOrDivergence:
       'Se enuncia dentro de una única CCC (sin meta-categorías, R-6); Yoneda queda como resonancia finita de 78 actos (R-8).',
     canonicalTranslation:
-      'A1, D12, C15 y T12 [A]: Localización sobre G como elección constructiva de Dep/Eq.',
+      'A1, D12, C15 y T12 [C]: Localización sobre G (línea T12 cancelada el 7 dic. 2026).',
   },
   {
     framework: 'Heinz von Foerster (Cibernética 2° Orden)',
@@ -1351,7 +1371,7 @@ export const LAWVERE_YONEDA_MAPPING = [
   {
     concept: 'Punto-sobreyectividad en una única CCC (A → B^A)',
     tcdEquivalent: 'Axioma A1 y elección constructiva (R-6)',
-    impact: 'No requiere meta-categorías; localizar Dep/Eq sobre G es decisión interna mientras T12 sigue abierto [A].',
+    impact: 'No requiere meta-categorías; la línea de formalización categórica T12 (P1) fue cancelada el 7 dic. 2026 [C].',
   },
   {
     concept: 'Punto fijo (f(b) = b)',
@@ -1412,9 +1432,9 @@ export const TRIPARTITE_CORPUS_STRATA = [
 
 export const ONTOLOGICAL_VERIFICATION_VERDICT = {
   title: 'Síntesis y Veredicto Auditado (TCD §12 · Rectificaciones R-9 y R-10)',
-  verdict: 'CLAUSURA DE INVENTARIO [V] · CLAUSURA CATEGÓRICA Y ANCLAJE ABIERTOS [A]',
+  verdict: 'CLAUSURA DE INVENTARIO [V] · LÍNEAS PENDIENTES CANCELADAS [C]',
   subtitle:
-    'El dictamen de «ontología operacional cerrada» se sostiene en el nivel del inventario recontable [V]; la clausura categórica (T12 / P1), R8 (P6), P2–P7 y el anclaje de huellas (R-10) permanecen abiertos [A].',
+    'El dictamen de «ontología operacional cerrada» se sostiene en el nivel del inventario recontable [V]. Todas las líneas de investigación pendientes (P1–P7, T12, R8 axiomática, 16 ↔ 8 y anclaje externo R-10) fueron canceladas el 7 de diciembre de 2026 [C].',
   clauses: [
     {
       code: '1',
@@ -1432,10 +1452,10 @@ export const ONTOLOGICAL_VERIFICATION_VERDICT = {
     },
     {
       code: '3',
-      title: 'Abierto o propuesto [A]',
-      badge: 'ABIERTO [A]',
+      title: 'Cancelado sin continuidad [C]',
+      badge: 'CANCELADO [C]',
       detail:
-        'La clausura categórica (T12 / P1), la formalización axiomática del cambio de panel R8 (P6), los problemas P2–P5 y P7, la identificación canónica 16 ↔ 8 y el anclaje verificable de huellas bajo formato C-1 (R-10) siguen abiertos.',
+        'Cerrado el 7 dic. 2026 sin nuevas líneas activas: clausura categórica (T12 / P1), formalización axiomática de R8 (P6), problemas P2–P5 y P7, identificación canónica 16 ↔ 8 y anclaje externo de huellas históricas (R-10).',
     },
   ],
 } as const;
@@ -1452,9 +1472,9 @@ export const EPISTEMIC_STATUS_LEGEND = [
     detail: 'Cifras registradas de origen (MANIFEST.sha256, tasas de auditoría, κ de Fleiss = 0,6871).',
   },
   {
-    tag: '[A]',
-    label: 'Abierto o propuesto',
-    detail: 'Conjetura o programa pendiente: clausura categórica T12, P1–P7 y biyección canónica 16 ↔ 8.',
+    tag: '[C]',
+    label: 'Cancelado (antes [A])',
+    detail: 'Líneas de investigación canceladas el 7 dic. 2026 sin demostración ni continuidad: T12, P1–P7, 16 ↔ 8 y anclaje externo R-10.',
   },
 ] as const;
 
@@ -1605,7 +1625,7 @@ export const PDF_TABLE_EDITION_ERRATA_E1_TO_E10: readonly PdfErrataItem[] = [
     pdfClaim:
       'T12 invoca el teorema de Lawvere sobre Dep → Eq sin verificar si son cartesianas cerradas; el recuadro «Estatus de las ideas» (p. 35) clasifica I1–I7.',
     verifiedCorrection:
-      'T12 permanece como conjetura abierta [A] (falta construir objetos A, B y comprobar cierre cartesiano; R-6/R-9). En p. 35 se omitió incluir I8 (21 categorías L0–L4, fuera del canon, P7) dentro del recuadro resumen de estatus.',
+      'T12 no fue demostrada y su línea (P1) fue cancelada el 7 dic. 2026 [C] (no se construyeron objetos A, B ni cierre cartesiano; R-6/R-9). En p. 35 se omitió incluir I8 (21 categorías L0–L4, fuera del canon; P7 cancelada) dentro del recuadro resumen de estatus.',
   },
   {
     code: 'E-10',
@@ -1677,13 +1697,13 @@ export const AUDIT_RECTIFICATIONS_R1_TO_R10: readonly AuditRectificationItem[] =
     code: 'R-9',
     supersededClaim: 'Veredicto único de clausura sin distinguir inventario y clausura categórica (Dictamen §6).',
     auditedRectification:
-      'Veredicto en tres niveles: (a) núcleo combinatorio consistente y recontable — establecido [V]; (b) clausura formal en el inventario y la proyección — establecida modulo R-3 y R-4; (c) clausura categórica T12 (P1) y formalización de R8 (P6) — abiertas [A].',
+      'Veredicto en tres niveles: (a) núcleo combinatorio consistente y recontable — establecido [V]; (b) clausura formal en el inventario y la proyección — establecida modulo R-3 y R-4; (c) clausura categórica T12 (P1) y formalización de R8 (P6) — canceladas el 7 dic. 2026 sin continuidad [C].',
   },
   {
     code: 'R-10',
     supersededClaim: 'Reportar 78c241d0… como huella de MANIFEST.sha256 y atribuir a58d6c8e… de forma ambigua.',
     auditedRectification:
-      'La auditoría de las ocho versiones históricas del manifiesto del repositorio no halla 78c241d0… (actual: 334965f8…), y las fuentes difieren sobre a58d6c8e… (measure_invariance.py en §11.4 vs pass1=pass2 en Espec. §5.1). Toda huella [R] debe declarar objeto, formato C-1 y versión; anclaje pendiente [A].',
+      'La auditoría de las ocho versiones históricas del manifiesto del repositorio no halla 78c241d0… (actual: 334965f8…), y las fuentes difieren sobre a58d6c8e… (measure_invariance.py en §11.4 vs pass1=pass2 en Espec. §5.1). Toda huella [R] debe declarar objeto, formato C-1 y versión; línea de anclaje externo cancelada el 7 dic. 2026 [C].',
   },
 ];
 

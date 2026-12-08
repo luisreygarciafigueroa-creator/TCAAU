@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Download, Search } from 'lucide-react';
+import { ChevronDown, ChevronUp, Download, Search } from 'lucide-react';
 import {
   AUDIT_RECTIFICATIONS_R1_TO_R10,
   COMPANION_DOCUMENTS,
@@ -26,6 +26,7 @@ import { TcdText } from './StyleGlyph';
 
 export function ResearchAndStrataSection() {
   const [glossaryQuery, setGlossaryQuery] = useState('');
+  const [showCanceledProgram, setShowCanceledProgram] = useState(false);
 
   const filteredGlossary = useMemo(() => {
     const q = glossaryQuery.trim().toLowerCase();
@@ -218,82 +219,148 @@ export function ResearchAndStrataSection() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {IDEAS_I1_TO_I8.map((idea) => (
-              <div
-                key={idea.id}
-                className="bg-white border border-stone-200 rounded-md p-5 space-y-2"
-              >
-                <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="font-mono font-semibold text-[#163832]">
-                    {idea.code} · {idea.section}
-                  </span>
-                  <span className="text-stone-500">{idea.status}</span>
+            {IDEAS_I1_TO_I8.map((idea) => {
+              const isCanceled = idea.status !== 'Incorporada al canon';
+              return (
+                <div
+                  key={idea.id}
+                  className={`border rounded-md p-5 space-y-2 ${
+                    isCanceled
+                      ? 'bg-[#F7F4EE] border-stone-200/90 opacity-85'
+                      : 'bg-white border-stone-200'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="font-mono font-semibold text-[#163832]">
+                      {idea.code} · {idea.section}
+                    </span>
+                    <span
+                      className={
+                        isCanceled ? 'font-mono text-[11px] font-semibold text-stone-500' : 'text-stone-500'
+                      }
+                    >
+                      {idea.status}
+                    </span>
+                  </div>
+                  <h3
+                    className={`font-serif text-base font-semibold ${
+                      isCanceled ? 'text-stone-600 line-through decoration-stone-400' : 'text-stone-900'
+                    }`}
+                  >
+                    {idea.title}
+                  </h3>
+                  <p className="text-xs leading-relaxed text-stone-700">{idea.description}</p>
                 </div>
-                <h3 className="font-serif text-base font-semibold text-stone-900">{idea.title}</h3>
-                <p className="text-xs leading-relaxed text-stone-700">{idea.description}</p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 
-        {/* Programa de investigación P1–P7 (§19, §11.6 y Dictamen Académico §5–§6.2) */}
-        <div className="bg-white border border-stone-200 rounded-md overflow-hidden">
-          <div className="bg-[#163832] text-[#FBF9F5] px-6 py-4 flex flex-wrap items-center justify-between gap-4">
-            <div>
+        {/* Programa de investigación P1–P7 — Cancelado el 7 dic. 2026 */}
+        <div
+          id="programa-cancelado"
+          className="bg-white border border-stone-200 rounded-md overflow-hidden"
+        >
+          <div className="bg-stone-800 text-[#FBF9F5] px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div className="space-y-1">
               <h2 className="font-serif text-xl font-medium">
-                07. Programa de investigación: siete problemas comprobables (P1–P7 · [A])
+                07. Programa de investigación (P1–P7) — Cancelado [C]
               </h2>
-              <p className="text-xs text-stone-300 mt-1">
-                Hoja de ruta de prueba y refutación (Dictamen Académico §5): localización finita
-                sobre G para T12; la ruta de nombres infinitos queda apartada mientras el núcleo
-                permanezca finito.
+              <p className="text-xs text-stone-300">
+                Todas las líneas de investigación pendientes (P1–P7, clausura categórica T12,
+                axiomatización de R8, correspondencia 16 ↔ 8 y anclaje externo R-10) fueron
+                canceladas el 7 de diciembre de 2026. No quedan líneas activas; el corpus permanece
+                cerrado en lo verificado [V] y lo reportado [R].
               </p>
             </div>
-          </div>
-          <div className="divide-y divide-stone-200">
-            {RESEARCH_PROBLEMS.map((p) => (
-              <div
-                key={p.id}
-                className="px-6 py-4 grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-5 items-start"
-              >
-                <div className="lg:col-span-3 space-y-0.5">
-                  <span className="font-mono text-xs font-semibold text-[#8C6A1C]">{p.code}</span>
-                  <h3 className="font-serif text-base font-semibold text-[#163832]">{p.title}</h3>
-                  <p className="text-xs leading-relaxed text-stone-600 pt-1">{p.task}</p>
-                </div>
-                <p className="lg:col-span-5 text-xs leading-relaxed text-stone-700 bg-[#FBF9F5] border border-stone-200 rounded p-3">
-                  <strong className="font-semibold text-[#163832]">Criterio de prueba:</strong>{' '}
-                  {p.resultCriterion}
-                </p>
-                <p className="lg:col-span-4 text-xs leading-relaxed text-stone-700 bg-[#F3EFE6] border border-stone-200 rounded p-3">
-                  <strong className="font-semibold text-[#8C6A1C]">
-                    Criterio de refutación:
-                  </strong>{' '}
-                  {p.refutationCriterion}
-                </p>
-              </div>
-            ))}
+            <span className="font-mono text-xs text-stone-200 border border-stone-600 rounded px-3 py-1.5 whitespace-nowrap tabular-nums">
+              0 activas · {RESEARCH_PROBLEMS.length} canceladas
+            </span>
           </div>
 
-          <div className="bg-[#F3EFE6] border-t border-stone-200 px-6 py-4 space-y-3">
-            <p className="text-xs font-semibold text-[#163832]">
-              Directivas de ejecución y salvaguarda del programa (Dictamen Académico §6.2)
+          <div className="px-6 py-4 bg-[#F3EFE6] flex flex-wrap items-center justify-between gap-3 text-xs text-stone-700">
+            <p className="leading-relaxed">
+              <strong className="font-semibold text-stone-900">Registro histórico archivado:</strong>{' '}
+              los siete problemas y las directivas §6.2 se conservan únicamente como referencia
+              documental sin continuidad.
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-              {PROGRAM_FINAL_DIRECTIVES.map((dir) => (
-                <div
-                  key={dir.id}
-                  className="bg-white border border-stone-200 rounded p-3.5 space-y-1"
-                >
-                  <span className="font-mono text-[11px] font-semibold text-[#8C6A1C]">
-                    {dir.code}
-                  </span>
-                  <p className="font-serif text-sm font-semibold text-[#163832]">{dir.title}</p>
-                  <p className="text-stone-600 leading-relaxed">{dir.detail}</p>
-                </div>
-              ))}
-            </div>
+            <button
+              type="button"
+              onClick={() => setShowCanceledProgram((prev) => !prev)}
+              aria-expanded={showCanceledProgram}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-stone-800 bg-white border border-stone-300 rounded-md hover:bg-stone-50 transition-colors cursor-pointer whitespace-nowrap"
+            >
+              {showCanceledProgram ? (
+                <>
+                  <ChevronUp className="w-3.5 h-3.5" />
+                  Ocultar archivo cancelado
+                </>
+              ) : (
+                <>
+                  <ChevronDown className="w-3.5 h-3.5" />
+                  Ver archivo cancelado (P1–P7)
+                </>
+              )}
+            </button>
           </div>
+
+          {showCanceledProgram && (
+            <>
+              <div className="divide-y divide-stone-200 border-t border-stone-200">
+                {RESEARCH_PROBLEMS.map((p) => (
+                  <div
+                    key={p.id}
+                    className="px-6 py-4 grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-5 items-start bg-[#FBF9F5]/60 opacity-85"
+                  >
+                    <div className="lg:col-span-3 space-y-0.5">
+                      <div className="flex items-center gap-2 font-mono text-[11px]">
+                        <span className="font-semibold text-stone-600">{p.code}</span>
+                        <span className="text-stone-500">
+                          · {p.status.toUpperCase()} ({p.canceledDate})
+                        </span>
+                      </div>
+                      <h3 className="font-serif text-base font-semibold text-stone-600 line-through decoration-stone-400">
+                        {p.title}
+                      </h3>
+                      <p className="text-xs leading-relaxed text-stone-600 pt-1">{p.task}</p>
+                    </div>
+                    <p className="lg:col-span-5 text-xs leading-relaxed text-stone-600 bg-white border border-stone-200 rounded p-3">
+                      <strong className="font-semibold text-stone-700">
+                        Criterio de prueba (archivado):
+                      </strong>{' '}
+                      {p.resultCriterion}
+                    </p>
+                    <p className="lg:col-span-4 text-xs leading-relaxed text-stone-600 bg-[#F3EFE6] border border-stone-200 rounded p-3">
+                      <strong className="font-semibold text-stone-700">
+                        Criterio de refutación (archivado):
+                      </strong>{' '}
+                      {p.refutationCriterion}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="bg-[#F3EFE6] border-t border-stone-200 px-6 py-4 space-y-3">
+                <p className="text-xs font-semibold text-stone-800">
+                  Directivas del programa (Dictamen Académico §6.2 — archivo cancelado)
+                </p>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                  {PROGRAM_FINAL_DIRECTIVES.map((dir) => (
+                    <div
+                      key={dir.id}
+                      className="bg-white border border-stone-200 rounded p-3.5 space-y-1"
+                    >
+                      <span className="font-mono text-[11px] font-semibold text-stone-500">
+                        {dir.code}
+                      </span>
+                      <p className="font-serif text-sm font-semibold text-stone-700">{dir.title}</p>
+                      <p className="text-stone-600 leading-relaxed">{dir.detail}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </>
+          )}
         </div>
 
         {/* §11.5 — Estrato separado: 21 categorías L0–L4 y 5 ejemplos nahuas EXP-E */}
@@ -346,7 +413,7 @@ export function ResearchAndStrataSection() {
             <div className="lg:col-span-6 bg-white border border-stone-200 rounded-md p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-serif text-lg font-semibold text-[#163832]">
-                  21 categorías operativas L0–L4 (Idea I8 · Problema P7)
+                  21 categorías operativas L0–L4 (Idea I8 · P7 cancelada)
                 </h3>
                 <span className="font-mono text-xs text-[#8C6A1C] tabular-nums">
                   1 + 4 + 6 + 6 + 4 = 21
@@ -490,7 +557,7 @@ export function ResearchAndStrataSection() {
             <div className="bg-[#163832] text-[#FBF9F5] px-6 py-4 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className="font-serif text-lg font-medium">
-                  Apéndice de auditoría: diez rectificaciones (R-1 a R-10) y estatus [V] / [R] / [A]
+                  Apéndice de auditoría: diez rectificaciones (R-1 a R-10) y estatus [V] / [R] / [C]
                 </h3>
                 <p className="text-xs text-stone-300 mt-0.5">
                   Revisión auditada v1.10.0 · rectifica diez formulaciones o anclajes de fuentes
