@@ -509,15 +509,16 @@ export function ResearchAndStrataSection() {
             <div className="bg-[#163832] text-[#FBF9F5] px-6 py-4 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className="font-serif text-lg font-medium">
-                  Auditoría y fe de erratas del PDF «Edición de la tabla» (E-1 a E-10 · 5 dic. 2026)
+                  Auditoría y fe de erratas de las ediciones PDF (E-1 a E-11 · act. 8 dic. 2026)
                 </h3>
                 <p className="text-xs text-stone-300 mt-0.5">
-                  Diez hallazgos verificados antes de integrar la monografía de 41 pp. (3 críticas, 3
-                  altas, 4 medias); las correcciones ya rigen en las vistas interactivas del sitio.
+                  Diez hallazgos de la edición de la tabla (5–6 dic.) más la verificación E-11 del
+                  PDF vigente del 8 dic. (4 críticas, 3 altas, 4 medias); las correcciones rigen en
+                  el sitio.
                 </p>
               </div>
               <span className="font-mono text-xs text-[#E5D7B8] tabular-nums">
-                10 erratas · E-1 a E-10
+                11 erratas · E-1 a E-11
               </span>
             </div>
 

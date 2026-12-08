@@ -107,7 +107,7 @@ export function HeroSection() {
               <div className="py-2.5 flex justify-between items-baseline gap-4">
                 <dt className="text-stone-500 sm:whitespace-nowrap">Actualización</dt>
                 <dd className="font-medium text-stone-900 text-right sm:whitespace-nowrap">
-                  7 dic. 2026 (3×3 · auditoría integral)
+                  8 dic. 2026 (PDF 3×3 · cierre [C])
                 </dd>
               </div>
               <div className="py-2.5 flex justify-between items-baseline gap-4">

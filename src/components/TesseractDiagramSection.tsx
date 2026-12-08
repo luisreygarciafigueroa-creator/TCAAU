@@ -1262,9 +1262,10 @@ export function TesseractDiagramSection() {
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-stone-200">
               <p className="text-xs text-stone-600 leading-relaxed max-w-3xl">
-                La edición PDF del 1 de diciembre ({DOCUMENT_META.pdfPages} pp.) recoge la base
-                editorial sobre la que la revisión TCD explicita la polaridad fija (entorno,
-                habitante) y la modalidad superpuesta <StyleGlyph estilo="superpuesto" />.
+                La edición PDF vigente del 8 de diciembre ({DOCUMENT_META.pdfPages} pp.) promueve la
+                lámina 3×3 como Figura 2 (p. 13), traslada la tabla B&N 16×2 a Figura 3 (p. 15) y
+                conserva la base de polaridad fija y modalidad superpuesta{' '}
+                <StyleGlyph estilo="superpuesto" />.
               </p>
               <a
                 href={DOCUMENT_META.pdfUrl}
