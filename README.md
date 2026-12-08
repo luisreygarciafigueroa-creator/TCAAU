@@ -26,7 +26,7 @@ Aplicación web interactiva que documenta, visualiza y **verifica computacionalm
   6. **Tabla y trazabilidad** — correspondencias entre notaciones, bloques y fuentes.
 - **Superposición (`#superposicion`)**: análisis interactivo 2×2 (R8), 32 trazos, 8 flechas equilibradas y quiasmo del mediador.
 - **Verificador combinatorio en vivo (`#nucleo`)**: ejecución en navegador de los conteos `78 / 390`, `FormalRules` (4 predicados), acción de $\langle \varphi, \mu, \iota \rangle \cong (\mathbb{Z}_2)^3$, auditoría de invariancia (`390/390`), control negativo (`389/390`), serialización canónica **C-1** (JCS + NFC), huellas SHA-256 con punto fijo de doble pasada y suite de protocolo **T0–T4**, además de exportación reproducible.
-- **Investigación, estratos y fe de erratas (`#investigacion` / `#fe-de-erratas` / `#auditoria-integral`)**: estratificación L0–L4 (`1+4+6+6+4 = 21`), investigaciones (§§12–19), archivo cancelado de **P1–P7** (`0` líneas pendientes activas), glosario, **fe de erratas E-1 a E-10**, **Informe de Auditoría Técnica e Integral (7 dic. 2026)** y biblioteca de **10 documentos descargables**.
+- **Investigación, estratos y fe de erratas (`#investigacion` / `#fe-de-erratas` / `#auditoria-integral`)**: estratificación L0–L4 (`1+4+6+6+4 = 21`), investigaciones (§§12–19), archivo cancelado de **P1–P7** (`0` líneas pendientes activas), glosario, **fe de erratas E-1 a E-10**, **Informe de Auditoría Técnica e Integral (7 dic. 2026)**, **suite Python ejecutable `v1.10.1`** y biblioteca de **11 documentos y artefactos descargables**.
 
 ---
 
@@ -55,20 +55,21 @@ Cinco perspectivas internas: **Individualidad · Dualidad · Totalidad · Evoluc
 
 ---
 
-## Corpus documental incluido (10 archivos)
+## Corpus documental y artefactos incluidos (11 archivos)
 
 Disponibles para descarga directa desde la aplicación (`public/assets/aistudio/`):
 
 1. **Monografía TCAAU (vigente · dic. 2026)** — PDF, 41 págs., 1,17 MB *(con Figura 2 actualizada en B&N en p. 13)*.
 2. **Informe de Auditoría Técnica e Integral IOM v1.10.0 / TCD (7 dic. 2026)** — PDF, 9 págs., 196 KB *(cierre integral, huella C-1 local `6f34ce3e…`, cuadro `[V]/[R]/[C]`)*.
-3. **Edición de la tabla anterior (color · 5 dic. 2026)** — PDF archivado, 41 págs., 1,17 MB.
-4. **Sitio TCAAU autónomo (5 dic. 2026)** — HTML de archivo único, 1.033 líneas, 2,06 MB.
-5. **Monografía TCAAU — Edición de las dos líneas (1 dic. 2026)** — PDF archivado, 41 págs., 1,41 MB.
-6. **Especificación Técnica IOM v1.10.0 / TCD** — PDF, 10 págs., 248 KB.
-7. **Documento de Posición TCD** — PDF, 8 págs., 207 KB.
-8. **Dictamen de Verificación Ontológica TCD / TCAAU** — PDF, 8 págs., 210 KB.
-9. **Dictamen Académico y Evaluación Crítica (IOM v1.10.0)** — PDF, 8 págs., 207 KB.
-10. **TCD — Edición integrada v1.10.0 (fuente LaTeX auditada)** — `.tex`, 799 líneas, 43 KB *(C-1, R-1 a R-10, T0–T4)*.
+3. **Suite de Validación y Auditoría Determinista (`v1.10.1`)** — Python 3, 443 líneas, 18 KB *(sin dependencias externas; re-deriva T0, T2, R-2 y doble pasada C-1 real, digest resumen `9b882f5a…`)*.
+4. **Edición de la tabla anterior (color · 5 dic. 2026)** — PDF archivado, 41 págs., 1,17 MB.
+5. **Sitio TCAAU autónomo (5 dic. 2026)** — HTML de archivo único, 1.033 líneas, 2,06 MB.
+6. **Monografía TCAAU — Edición de las dos líneas (1 dic. 2026)** — PDF archivado, 41 págs., 1,41 MB.
+7. **Especificación Técnica IOM v1.10.0 / TCD** — PDF, 10 págs., 248 KB.
+8. **Documento de Posición TCD** — PDF, 8 págs., 207 KB.
+9. **Dictamen de Verificación Ontológica TCD / TCAAU** — PDF, 8 págs., 210 KB.
+10. **Dictamen Académico y Evaluación Crítica (IOM v1.10.0)** — PDF, 8 págs., 207 KB.
+11. **TCD — Edición integrada v1.10.0 (fuente LaTeX auditada)** — `.tex`, 799 líneas, 43 KB *(C-1, R-1 a R-10, T0–T4)*.
 
 ---
 
@@ -141,6 +142,9 @@ npm run lint
 # Suite de pruebas unitarias del núcleo formal (15 pruebas)
 npx tsx --test src/core/iomCore.test.ts
 
+# Verificación independiente en Python 3 (suite v1.10.1, sin dependencias externas)
+python3 public/assets/aistudio/Suite-de-Validaci_n-y-Auditor_a-Determinista-IOM-v1.10.0-TCD-corregida_25a919bc.py
+
 # Limpiar artefactos de compilación
 npm run clean
 ```
@@ -174,7 +178,7 @@ cp .env.example .env
 
 ## Historial reciente de actualizaciones
 
-- **7 dic. 2026** — Integración del **Informe de Auditoría Técnica e Integral** (PDF, 9 págs., 196 KB, huella C-1 local `6f34ce3e…` verificada byte a byte), cancelación de todas las líneas de investigación pendientes (`P1–P7`, `T12`, axiomatización de `R8`, `16 ↔ 8` y anclaje externo `R-10`, estatus `[C]`), e integración de la lámina de **8 tarjetas triádicas 3×3** (`TriadicCardsDec7View`) con prueba unitaria #15.
+- **7 dic. 2026** — Integración de la **suite Python ejecutable `v1.10.1`** (443 líneas, 18 KB, digest resumen `9b882f5a…`), del **Informe de Auditoría Técnica e Integral** (PDF, 9 págs., 196 KB, huella C-1 local `6f34ce3e…` verificada byte a byte), cancelación de todas las líneas de investigación pendientes (`P1–P7`, `T12`, axiomatización de `R8`, `16 ↔ 8` y anclaje externo `R-10`, estatus `[C]`), e integración de la lámina de **8 tarjetas triádicas 3×3** (`TriadicCardsDec7View`) con prueba unitaria #15.
 - **6 dic. 2026** — Promoción del PDF actualizado con la **Figura 2 vigente en B&N** (p. 13), archivo de la versión previa en color y snapshot HTML autónomo; actualización de erratas `E-1`/`E-2`.
 - **5 dic. 2026** — Matriz dual **16×2** (`DualCubeMatrixView`), auditoría de la «edición de la tabla» y sección de **fe de erratas `E-1` a `E-10`**.
 - **1–4 dic. 2026** — Integración de **TCD v1.10.0** (diagrama de las dos líneas, fuente LaTeX auditada, `C-1`, `T0–T4`, `R-1` a `R-10`, dictámenes de verificación y evaluación crítica).

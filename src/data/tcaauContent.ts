@@ -159,7 +159,7 @@ export const DOCUMENT_META = {
   doiLabel: '10.5281/zenodo.24664551',
   doiUrl: 'https://doi.org/10.5281/zenodo.24664551',
   editionNote:
-    'Edición integrada v1.10.0 · revisión auditada (7 de diciembre de 2026) · Incorpora el Informe de Auditoría Técnica e Integral (9 pp., huella C-1 6f34ce3e…), la lámina de 8 tarjetas triádicas 3×3 (7 dic.), el PDF actualizado con la Figura 2 vigente en B&N (p. 13, 16×2), fe de erratas (E-1 a E-10), estatus [V] / [R] / [C], C-1, T0–T4, rectificaciones R-1 a R-10 y cierre por cancelación de todas las líneas de investigación pendientes.',
+    'Edición integrada v1.10.0 · revisión auditada (7 de diciembre de 2026) · Incorpora el Informe de Auditoría Técnica e Integral (9 pp., huella C-1 6f34ce3e…), la suite Python ejecutable v1.10.1 (443 lín.), la lámina de 8 tarjetas triádicas 3×3 (7 dic.), el PDF actualizado con la Figura 2 vigente en B&N (p. 13, 16×2), fe de erratas (E-1 a E-10), estatus [V] / [R] / [C], C-1, T0–T4, rectificaciones R-1 a R-10 y cierre por cancelación de todas las líneas pendientes.',
   epigraph:
     'Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.',
   synthesisQuote:
@@ -208,6 +208,12 @@ export const DOCUMENT_META = {
   auditReportPdfPages: 9,
   auditReportPdfSizeBytes: '201.012 bytes',
   auditReportPdfSizeLabel: '196 KB',
+  pythonSuiteUrl:
+    '/assets/aistudio/Suite-de-Validaci_n-y-Auditor_a-Determinista-IOM-v1.10.0-TCD-corregida_25a919bc.py',
+  pythonSuiteDownloadName: 'suite_validacion_iom_v1.10.1_tcd.py',
+  pythonSuiteLines: 443,
+  pythonSuiteSizeBytes: '18.657 bytes',
+  pythonSuiteSizeLabel: '18 KB',
   tcdLatexUrl: '/assets/aistudio/TCD_533bc746.txt',
   tcdLatexDownloadName: 'TCD_edicion_integrada_v1.10.0_R1-R10.tex',
   tcdLatexLines: 799,
@@ -248,6 +254,18 @@ export const COMPANION_DOCUMENTS: CompanionDocument[] = [
     url: '/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA_E_INTEGRAL-_SISTEMA_IOM_v1.10.0_Y_TEOR_A_DE_LA_CLAUSURA_DISTINCIONAL__TCD__2a47a3f1.pdf',
     downloadName: 'Informe_Auditoria_Tecnica_Integral_IOM_v1.10.0_TCD_7dic2026.pdf',
     scope: 'Dictamen integral de cierre (7 dic. 2026): núcleo 78/390, FormalRules, T0–T4, C-1 (huella local 6f34ce3e…), grupo H, 8 tarjetas 3×3, erratas E-1..E-10 y cuadro definitivo [V]/[R]/[C].',
+  },
+  {
+    id: 'suite-python-auditoria-v1-10-1',
+    title: 'Suite de Validación y Auditoría Determinista IOM v1.10.0 / TCD (Python · v1.10.1)',
+    shortTitle: 'Suite Python auditoría (v1.10.1)',
+    pages: 1,
+    unitLabel: '443 lín. Py',
+    sizeBytes: '18.657 bytes',
+    sizeLabel: '18 KB',
+    url: '/assets/aistudio/Suite-de-Validaci_n-y-Auditor_a-Determinista-IOM-v1.10.0-TCD-corregida_25a919bc.py',
+    downloadName: 'suite_validacion_iom_v1.10.1_tcd.py',
+    scope: 'Script Python 3 sin dependencias externas: re-deriva T0 (78/390, Teorema 3 104/104), T2 (3.120/3.120, control negativo 389/390), órbitas Klein R-2 y doble pasada C-1 real (digest resumen 9b882f5a…).',
   },
   {
     id: 'monografia-tabla',
@@ -1808,6 +1826,51 @@ export const INTEGRAL_AUDIT_REPORT_DEC7 = {
       justification: 'Cierre definitivo por cancelación formal el 7 dic. 2026; sin líneas activas pendientes.',
     },
   ] as readonly IntegralAuditStatusRow[],
+} as const;
+
+export const PYTHON_AUDIT_SUITE_V1_10_1 = {
+  title: 'Suite Python de Validación y Auditoría Determinista (v1.10.1)',
+  version: 'v1.10.1',
+  runtime: 'Python 3 (biblioteca estándar)',
+  lines: 443,
+  sizeBytes: '18.657 bytes',
+  sizeLabel: '18 KB',
+  url: '/assets/aistudio/Suite-de-Validaci_n-y-Auditor_a-Determinista-IOM-v1.10.0-TCD-corregida_25a919bc.py',
+  downloadName: 'suite_validacion_iom_v1.10.1_tcd.py',
+  summaryPayload: '{"candidates":390,"nodes":78,"system":"IOM","triads":13,"version":"1.10.0"}',
+  summarySha256: '9b882f5a6698c3c7377754466c18983a2ab17798f8ea63c6c0ca3fae7b6b6896',
+  summarySha256Prefix: '9b882f5a…6b6896',
+  corrections: [
+    'Todos los resultados impresos se derivan del cómputo real (sin salidas fijas).',
+    'Idempotencia C-1 comprobada por doble pasada real (serializar → re-parsear → re-serializar).',
+    'Teorema 3 con fuerza real: 0 violaciones polares P₀↔P₂ y 0 creates sin mediación en P₁.',
+    'Control negativo re-ejecuta eval_relation sobre la matriz completa tras corromper 1 arista (idx 3 → 389/390).',
+    'El digest C-1 se imprime junto al payload serializado que lo origina (trazabilidad bajo R-10).',
+  ],
+  phases: [
+    {
+      code: 'T0',
+      label: 'Reconteo y Teorema 3',
+      result: '78 nodos · 390 cand. (78+104+208) · 39 pares (26+13) · T3 104/104 [V]',
+    },
+    {
+      code: 'T2',
+      label: 'Invariancia H ≅ (Z₂)³',
+      result: '3.120/3.120 (100,0%) · control negativo 389/390 (idx 3) [V]',
+    },
+    {
+      code: 'R-2',
+      label: 'Órbitas de Klein ⟨d, s⟩',
+      result: 'U = {1, 4, 14, 15} · I = {2, 3, 13, 16} · libre y no transitiva [V]',
+    },
+    {
+      code: 'T1',
+      label: 'Doble pasada C-1 (resumen)',
+      result: '9b882f5a…6b6896 · pass1 == pass2 (True) [V]',
+    },
+  ],
+  r10Note:
+    'Conforme a R-10, el digest 9b882f5a… corresponde únicamente al payload resumen de 73 bytes emitido por este script; no es comparable byte a byte con la huella C-1 del inventario completo en navegador (6f34ce3e…, 13.252 B) ni con huellas históricas externas.',
 } as const;
 
 

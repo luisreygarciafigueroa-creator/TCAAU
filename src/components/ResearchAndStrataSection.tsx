@@ -16,6 +16,7 @@ import {
   NAHUA_EXAMPLES,
   PDF_TABLE_EDITION_ERRATA_E1_TO_E10,
   PROGRAM_FINAL_DIRECTIVES,
+  PYTHON_AUDIT_SUITE_V1_10_1,
   RESEARCH_PROBLEMS,
   SEPARATE_STRATUM_CATEGORIES,
   SPENCER_BROWN_FRONTIERS,
@@ -702,6 +703,73 @@ export function ResearchAndStrataSection() {
                 <strong className="font-semibold text-[#163832]">Nota de verificación:</strong>{' '}
                 {INTEGRAL_AUDIT_REPORT_DEC7.editorialNote}
               </p>
+
+              {/* Suite Python ejecutable v1.10.1 */}
+              <div className="border border-stone-200 rounded-md bg-[#FBF9F5] p-5 space-y-4">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="space-y-1">
+                    <p className="font-mono text-[11px] text-[#8C6A1C] tabular-nums">
+                      {PYTHON_AUDIT_SUITE_V1_10_1.runtime} · {PYTHON_AUDIT_SUITE_V1_10_1.lines} lín. ·{' '}
+                      {PYTHON_AUDIT_SUITE_V1_10_1.sizeBytes} · exit code 0
+                    </p>
+                    <h4 className="font-serif text-base font-semibold text-[#163832]">
+                      {PYTHON_AUDIT_SUITE_V1_10_1.title}
+                    </h4>
+                  </div>
+                  <a
+                    href={PYTHON_AUDIT_SUITE_V1_10_1.url}
+                    download={PYTHON_AUDIT_SUITE_V1_10_1.downloadName}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#FBF9F5] bg-[#163832] rounded-md hover:bg-[#1E4A42] transition-colors whitespace-nowrap shrink-0"
+                  >
+                    <Download className="w-3.5 h-3.5 shrink-0" />
+                    Descargar .py ({PYTHON_AUDIT_SUITE_V1_10_1.sizeLabel})
+                  </a>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                  {PYTHON_AUDIT_SUITE_V1_10_1.phases.map((phase) => (
+                    <div
+                      key={phase.code}
+                      className="bg-white border border-stone-200 rounded p-3 space-y-1"
+                    >
+                      <p className="font-semibold text-[#163832]">
+                        <span className="font-mono text-[#8C6A1C] mr-1.5">{phase.code}</span>
+                        {phase.label}
+                      </p>
+                      <p className="font-mono text-[11px] text-stone-700 leading-relaxed tabular-nums">
+                        {phase.result}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 text-[11px] text-stone-700">
+                  <div className="lg:col-span-7 space-y-1">
+                    <p className="font-semibold text-[#163832]">
+                      Correcciones de auditoría ({PYTHON_AUDIT_SUITE_V1_10_1.version}):
+                    </p>
+                    <ul className="list-disc pl-4 space-y-0.5 leading-relaxed">
+                      {PYTHON_AUDIT_SUITE_V1_10_1.corrections.map((c) => (
+                        <li key={c}>{c}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="lg:col-span-5 bg-white border border-stone-200 rounded p-3 space-y-1.5">
+                    <p className="font-semibold text-[#163832]">
+                      Payload y huella C-1 local (subconjunto):
+                    </p>
+                    <p className="font-mono text-[10.5px] text-stone-800 break-all bg-[#F3EFE6] px-2 py-1 rounded">
+                      {PYTHON_AUDIT_SUITE_V1_10_1.summaryPayload}
+                    </p>
+                    <p className="font-mono text-[10.5px] text-[#163832] break-all">
+                      SHA-256: {PYTHON_AUDIT_SUITE_V1_10_1.summarySha256}
+                    </p>
+                    <p className="text-stone-600 leading-relaxed">
+                      {PYTHON_AUDIT_SUITE_V1_10_1.r10Note}
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
