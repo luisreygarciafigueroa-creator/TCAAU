@@ -59,7 +59,7 @@ Cinco perspectivas internas: **Individualidad · Dualidad · Totalidad · Evoluc
 
 Disponibles para descarga directa desde la aplicación (`public/assets/aistudio/`):
 
-1. **Monografía TCAAU (vigente · 8 dic. 2026)** — PDF, 41 págs., 1,07 MB *(Fig. 2 = lámina 3×3 en p. 13, Fig. 3 = tabla B&N 16×2 en p. 15, cierre formal `[C]`; ver errata `E-11`)*.
+1. **Monografía TCAAU (vigente · reemisión 8 dic. 2026)** — PDF, 41 págs., 1,07 MB *(Fig. 2 = lámina 3×3 en p. 13, p. 14 corregida [`E-11` cerrada], Fig. 3 = tabla B&N 16×2 en p. 15, cierre formal `[C]`)*.
 2. **Monografía TCAAU (archivada · 6 dic. 2026)** — PDF, 41 págs., 1,17 MB *(tabla B&N 16×2 como Figura 2 en p. 13)*.
 3. **Informe de Auditoría Técnica e Integral IOM v1.10.0 / TCD (7 dic. 2026)** — PDF, 9 págs., 196 KB *(cierre integral, huella C-1 local `6f34ce3e…`, cuadro `[V]/[R]/[C]`)*.
 4. **Suite de Validación y Auditoría Determinista (`v1.10.1`)** — Python 3, 443 líneas, 18 KB *(sin dependencias externas; re-deriva T0, T2, R-2 y doble pasada C-1 real, digest resumen `9b882f5a…`)*.
@@ -179,7 +179,7 @@ cp .env.example .env
 
 ## Historial reciente de actualizaciones
 
-- **8 dic. 2026** — Promoción de la nueva **monografía PDF (41 págs., 1,07 MB)**: lámina 3×3 como Figura 2 (p. 13), tabla B&N 16×2 trasladada a Figura 3 (p. 15) y registro del cierre formal `[C]` de `P1–P7`, `T12` y `16 ↔ 8`. Archivo de la edición del 6 dic. (`12` artefactos descargables) y adición de la errata **`E-11`** (flechas de bloques 3 y 7 `internet · IA` en p. 14: `→` en la tabla frente a `←` en la lámina de p. 13, más residuales `E-5`, `E-8`, `E-9`, `E-10`).
+- **8 dic. 2026** — Promoción de la **monografía PDF reemitida (41 págs., 1,07 MB)**: lámina 3×3 como Figura 2 (p. 13), transcripción de p. 14 corregida (bloques 3 y 7 `internet · IA` con `← ×2`, errata **`E-11`** cerrada), tabla B&N 16×2 trasladada a Figura 3 (p. 15) y registro del cierre formal `[C]` de `P1–P7`, `T12` y `16 ↔ 8`. Archivo de la edición del 6 dic. (`12` artefactos descargables).
 - **7 dic. 2026** — Integración de la **suite Python ejecutable `v1.10.1`** (443 líneas, 18 KB, digest resumen `9b882f5a…`), del **Informe de Auditoría Técnica e Integral** (PDF, 9 págs., 196 KB, huella C-1 local `6f34ce3e…` verificada byte a byte), cancelación de todas las líneas de investigación pendientes (`P1–P7`, `T12`, axiomatización de `R8`, `16 ↔ 8` y anclaje externo `R-10`, estatus `[C]`), e integración de la lámina de **8 tarjetas triádicas 3×3** (`TriadicCardsDec7View`) con prueba unitaria #15.
 - **6 dic. 2026** — Promoción del PDF actualizado con la **Figura 2 vigente en B&N** (p. 13), archivo de la versión previa en color y snapshot HTML autónomo; actualización de erratas `E-1`/`E-2`.
 - **5 dic. 2026** — Matriz dual **16×2** (`DualCubeMatrixView`), auditoría de la «edición de la tabla» y sección de **fe de erratas `E-1` a `E-10`**.

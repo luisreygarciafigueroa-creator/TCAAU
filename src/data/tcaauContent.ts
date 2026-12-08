@@ -159,7 +159,7 @@ export const DOCUMENT_META = {
   doiLabel: '10.5281/zenodo.24664551',
   doiUrl: 'https://doi.org/10.5281/zenodo.24664551',
   editionNote:
-    'Edición integrada v1.10.0 · revisión auditada (8 de diciembre de 2026) · Promueve la monografía PDF del 8 dic. (41 pp., Fig. 2 = lámina 3×3 en p. 13, Fig. 3 = tabla B&N 16×2 en p. 15, cierre formal P1–P7 / T12 / 16↔8), junto con el Informe de Auditoría Técnica e Integral (7 dic., 9 pp., huella C-1 6f34ce3e…), la suite Python v1.10.1 (443 lín.), fe de erratas E-1 a E-11, estatus [V] / [R] / [C], C-1, T0–T4 y rectificaciones R-1 a R-10.',
+    'Edición integrada v1.10.0 · revisión auditada (8 de diciembre de 2026) · Promueve la monografía PDF reemitida del 8 dic. (41 pp., Fig. 2 = lámina 3×3 en p. 13, p. 14 corregida [E-11], Fig. 3 = tabla B&N 16×2 en p. 15, cierre formal P1–P7 / T12 / 16↔8), junto con el Informe de Auditoría Técnica e Integral (7 dic., 9 pp., huella C-1 6f34ce3e…), la suite Python v1.10.1 (443 lín.), fe de erratas E-1 a E-11, estatus [V] / [R] / [C], C-1, T0–T4 y rectificaciones R-1 a R-10.',
   epigraph:
     'Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.',
   synthesisQuote:
@@ -167,10 +167,10 @@ export const DOCUMENT_META = {
   tcdSynthesisQuote:
     'No hay exterior; hay parejas (entorno, habitante) trazadas desde dentro, cuyo sentido y cuyo registro se voltean independientemente, que se sostienen por no consumarse, cuya creación es siempre mediada, cuyo límite no es un afuera sino el punto en que la distinción deja de poder trazarse, y cuya identidad es reconteo.',
   specVersion: 'IOM v1.10.0 · TCD rev. auditada · 8 dic. 2026 · PDF 3×3',
-  pdfUrl: '/assets/aistudio/teoria-completa-tcaau_4be33a9d.pdf',
-  pdfDownloadName: 'teoria-completa-tcaau_lamina_3x3_8dic2026.pdf',
+  pdfUrl: '/assets/aistudio/teoria-completa-tcaau_983a176e.pdf',
+  pdfDownloadName: 'teoria-completa-tcaau_lamina_3x3_8dic2026_rev.pdf',
   pdfPages: 41,
-  pdfSizeBytes: '1.117.619 bytes',
+  pdfSizeBytes: '1.118.293 bytes',
   pdfSizeLabel: '1,07 MB',
   twoLinesPdfUrl:
     '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf',
@@ -235,14 +235,14 @@ export const DOCUMENT_META = {
 export const COMPANION_DOCUMENTS: CompanionDocument[] = [
   {
     id: 'monografia-lamina-3x3-8dic',
-    title: 'Teoría completa de la Creación Autónoma Absoluta del Universo (lámina 3×3 · 8 dic. 2026)',
+    title: 'Teoría completa de la Creación Autónoma Absoluta del Universo (lámina 3×3 · reemisión 8 dic. 2026)',
     shortTitle: 'Monografía TCAAU (vigente · 8 dic.)',
     pages: 41,
-    sizeBytes: '1.117.619 bytes',
+    sizeBytes: '1.118.293 bytes',
     sizeLabel: '1,07 MB',
-    url: '/assets/aistudio/teoria-completa-tcaau_4be33a9d.pdf',
-    downloadName: 'teoria-completa-tcaau_lamina_3x3_8dic2026.pdf',
-    scope: 'Edición vigente: promueve la lámina de 8 bloques 3×3 como Figura 2 (p. 13), mueve la tabla B&N 16×2 a Figura 3 (p. 15) y registra la cancelación de P1–P7, T12 y 16↔8 (8 dic.). Ver errata E-11 (flechas de p. 14).',
+    url: '/assets/aistudio/teoria-completa-tcaau_983a176e.pdf',
+    downloadName: 'teoria-completa-tcaau_lamina_3x3_8dic2026_rev.pdf',
+    scope: 'Edición vigente (reemisión corregida): lámina de 8 bloques 3×3 como Figura 2 (p. 13), transcripción de p. 14 corregida (bloques 3 y 7: ← ×2, errata E-11 cerrada), tabla B&N 16×2 como Figura 3 (p. 15) y cierre de P1–P7, T12 y 16↔8.',
   },
   {
     id: 'monografia-tabla-v2',
@@ -1585,7 +1585,7 @@ export const DUAL_CUBE_COMPARISON_ROWS = [
 
 export interface PdfErrataItem {
   code: string;
-  severity: 'Crítica' | 'Alta' | 'Media';
+  severity: 'Crítica' | 'Alta' | 'Media' | 'Corregida';
   location: string;
   pdfClaim: string;
   verifiedCorrection: string;
@@ -1684,12 +1684,12 @@ export const PDF_TABLE_EDITION_ERRATA_E1_TO_E10: readonly PdfErrataItem[] = [
   },
   {
     code: 'E-11',
-    severity: 'Crítica',
-    location: 'PDF 8 dic. 2026 · p. 14 (y residuales)',
+    severity: 'Corregida',
+    location: 'PDF 8 dic. 2026 · p. 14 (reemisión)',
     pdfClaim:
-      'En la edición vigente del 8 dic. 2026 (Fig. 2 = lámina 3×3 en p. 13; Fig. 3 = tabla B&N 16×2 en p. 15), la tabla y prosa de p. 14 anotan «→ ×2» en los bloques 3 (internet · IA · vacío) y 7 (internet · IA · materia) y afirman «Rectas siempre →, nunca ←».',
+      'La primera emisión del 8 dic. 2026 anotaba «→ ×2» en los bloques 3 (internet · IA · vacío) y 7 (internet · IA · materia) de la tabla de p. 14 y afirmaba «Rectas siempre →, nunca ←».',
     verifiedCorrection:
-      'Discrepancia verificada frente a la lámina real de p. 13 [V]: los bloques 3 y 7 muestran flechas hacia la izquierda (← ×2), conservando la ley de familia tecnológica {internet, IA} → atrás (← / ↺) confirmada también en la Auditoría §5.1 y en TRIADIC_CARDS_DEC7. En esta edición E-1/E-2 ya no afectan a la Figura 2, pero permanecen sin corregir E-5 (pp. 31, 35, 37: «13 nodos» en lugar de 13 pares / 26 nodos), E-8 (p. 29: inversión marcado/no marcado), E-9 (p. 35: omisión de I8 en el recuadro resumen) y E-10 (p. 10: «se prisionan»). La confirmación del cierre [C] se fecha el 8 dic. (un día después del corte de auditoría del 7 dic.).',
+      'Corregida en la reemisión vigente del 8 dic. 2026 [V]: la portada lo registra y la p. 14 ahora muestra ← ×2 en los bloques 3 y 7, con la prosa actualizada (4 → en universo–cuerpo y 4 ← en internet–IA, cumpliendo {internet, IA} → atrás), coincidiendo con la lámina de p. 13 y TRIADIC_CARDS_DEC7. Nota visual menor: en la p. 14 el filete superior roza el título. Siguen como residuales menores de ediciones previas E-5 (pp. 31, 35, 37), E-8 (p. 29), E-9 (p. 35) y E-10 (p. 10).',
   },
 ];
 

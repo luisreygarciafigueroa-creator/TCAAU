@@ -512,9 +512,8 @@ export function ResearchAndStrataSection() {
                   Auditoría y fe de erratas de las ediciones PDF (E-1 a E-11 · act. 8 dic. 2026)
                 </h3>
                 <p className="text-xs text-stone-300 mt-0.5">
-                  Diez hallazgos de la edición de la tabla (5–6 dic.) más la verificación E-11 del
-                  PDF vigente del 8 dic. (4 críticas, 3 altas, 4 medias); las correcciones rigen en
-                  el sitio.
+                  Diez hallazgos de la edición de la tabla (5–6 dic.) más la verificación E-11
+                  corregida en la reemisión del 8 dic. (3 críticas, 3 altas, 4 medias, 1 corregida).
                 </p>
               </div>
               <span className="font-mono text-xs text-[#E5D7B8] tabular-nums">
@@ -536,7 +535,9 @@ export function ResearchAndStrataSection() {
                           ? 'text-[#B91C1C]'
                           : err.severity === 'Alta'
                             ? 'text-[#8C6A1C]'
-                            : 'text-stone-500'
+                            : err.severity === 'Corregida'
+                              ? 'text-[#163832]'
+                              : 'text-stone-500'
                       }`}
                     >
                       {err.severity} · {err.location}
