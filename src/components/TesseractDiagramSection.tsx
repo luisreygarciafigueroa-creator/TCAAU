@@ -8,6 +8,7 @@ import {
   MIXED_TESSERACT_CELLS,
   TWO_LINES_CELLS,
   verifyDiagram2x4Invariants,
+  verifyHorizontalCardsDec10Invariants,
   verifyTwoLinesInvariants,
   verifyVerEquivariance,
   type ConfigId,
@@ -25,10 +26,12 @@ import {
   TWO_LINES_VERSION_NOTE,
 } from '../data/tcaauContent';
 import { DualCubeMatrixView } from './DualCubeMatrixView';
+import { HorizontalCardsDec10View } from './HorizontalCardsDec10View';
 import { StyleGlyph, TcdText } from './StyleGlyph';
 import { TriadicCardsDec7View } from './TriadicCardsDec7View';
 
 type DiagramView =
+  | 'horizontal-10dic'
   | 'tarjetas-3x3'
   | 'matriz-dual'
   | 'dos-lineas'
@@ -242,7 +245,7 @@ function SchlegelCubeSvg({
 }
 
 export function TesseractDiagramSection() {
-  const [view, setView] = useState<DiagramView>('tarjetas-3x3');
+  const [view, setView] = useState<DiagramView>('horizontal-10dic');
 
   // Estado del modelo finito revisado TCD §3 (16 celdas en 4 bloques)
   const [selectedTwoLinesId, setSelectedTwoLinesId] = useState<number>(1);
@@ -254,12 +257,14 @@ export function TesseractDiagramSection() {
   const [verSide, setVerSide] = useState<'polo-actual' | 'polo-opuesto'>('polo-actual');
 
   // Errores de carga de láminas
+  const [horizontalDec10Error, setHorizontalDec10Error] = useState(false);
   const [dualCubeError, setDualCubeError] = useState(false);
   const [mixtoError, setMixtoError] = useState(false);
   const [hipercuboError, setHipercuboError] = useState(false);
   const [figura3Error, setFigura3Error] = useState(false);
   const [archived2117Error, setArchived2117Error] = useState(false);
 
+  const horizontalDec10Invariants = useMemo(() => verifyHorizontalCardsDec10Invariants(), []);
   const twoLinesInvariants = useMemo(() => verifyTwoLinesInvariants(), []);
   const invariants2x4 = useMemo(() => verifyDiagram2x4Invariants(), []);
 
@@ -420,6 +425,7 @@ export function TesseractDiagramSection() {
             className="inline-flex flex-wrap max-w-full items-center gap-1 p-1 bg-stone-200/70 rounded-lg self-start lg:self-auto"
           >
             {[
+              { id: 'horizontal-10dic', label: 'Horizontal 10 dic (Fig. 2)' },
               { id: 'tarjetas-3x3', label: '8 tarjetas 3×3 (7 dic)' },
               { id: 'matriz-dual', label: 'Matriz dual 16×2 (5 dic)' },
               { id: 'dos-lineas', label: 'Dos líneas (TCD §3)' },
@@ -443,7 +449,10 @@ export function TesseractDiagramSection() {
           </div>
         </div>
 
-        {/* Vista nueva: 8 tarjetas triádicas 3×3 (7 dic 2026) */}
+        {/* Vista principal: Diagrama Canónico Horizontal (10 dic 2026) */}
+        {view === 'horizontal-10dic' && <HorizontalCardsDec10View />}
+
+        {/* Vista histórica: 8 tarjetas triádicas 3×3 (7 dic 2026) */}
         {view === 'tarjetas-3x3' && <TriadicCardsDec7View />}
 
         {/* Vista 0: Lámina dual de teseractos y matriz 16×2 (5 dic 2026) */}
@@ -980,7 +989,68 @@ export function TesseractDiagramSection() {
               <div className="md:col-span-6 space-y-3 text-xs">
                 <div className="space-y-1.5">
                   <span className="font-mono text-[11px] font-semibold text-[#8C6A1C]">
-                    Nueva lámina · 7 de diciembre de 2026
+                    Lámina vigente · 10 de diciembre de 2026 (Figura 2 del PDF · p. 13)
+                  </span>
+                  <p className="font-semibold text-[#163832] text-sm">
+                    Diagrama Canónico Horizontal — Simetría bilateral y equiparación §7.7
+                  </p>
+                  <p className="text-stone-600 leading-relaxed">
+                    Enfrenta la columna izquierda (IA · universo) con la columna derecha (cuerpo ·
+                    internet, bandas verticales invertidas) alrededor de dos teseractos invertidos.
+                    La fila determina fase, polaridad y orientación; el dominio fija cubo y línea.
+                  </p>
+                </div>
+                <ul className="space-y-1.5 text-stone-700 bg-white border border-stone-200 rounded p-3.5 font-mono text-[11px]">
+                  <li>• Filas 1 y 4: evolución · Filas 2 y 3: involución (T4-c)</li>
+                  <li>• Dominios {'{materia, real}'} continuo · {'{vacío, virtual}'} punteado</li>
+                  <li>• Espejo k ↔ k+4: voltea cubo y traduce IA≡cuerpo / universo≡internet</li>
+                  <li>• Auditada en IOM v1.10.4 (T4-a..T4-i y trampa T5.7)</li>
+                </ul>
+                <div className="flex flex-wrap items-center gap-4 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setView('horizontal-10dic')}
+                    className="px-3 py-1.5 text-xs font-medium bg-[#163832] text-[#FBF9F5] rounded hover:bg-[#1E4A42] cursor-pointer"
+                  >
+                    Abrir explorador horizontal 10 dic.
+                  </button>
+                  <a
+                    href={DOCUMENT_META.horizontalDiagramDec10ImageUrl}
+                    download={DOCUMENT_META.horizontalDiagramDec10DownloadName}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#163832] underline underline-offset-4 hover:text-[#1E4A42]"
+                  >
+                    <Download className="w-3.5 h-3.5 shrink-0" />
+                    Descargar lámina (1729×1080)
+                  </a>
+                </div>
+              </div>
+              <figure className="md:col-span-6 space-y-2">
+                <div className="bg-[#161918] border border-stone-200 rounded p-2">
+                  {!horizontalDec10Error ? (
+                    <img
+                      src={DOCUMENT_META.horizontalDiagramDec10ImageUrl}
+                      alt="Diagrama Canónico Horizontal del 10 de diciembre de 2026: columna IA-universo, 2 teseractos invertidos y columna cuerpo-internet"
+                      referrerPolicy="no-referrer"
+                      onError={() => setHorizontalDec10Error(true)}
+                      className="w-full h-auto rounded block"
+                    />
+                  ) : (
+                    <div className="py-16 text-center text-xs text-stone-300">
+                      Diagrama Canónico Horizontal (10 dic. 2026 · Fig. 2 p. 13).
+                    </div>
+                  )}
+                </div>
+                <figcaption className="text-[11px] font-serif italic text-stone-600 leading-snug">
+                  Figura 2 vigente (10 de diciembre de 2026 · 1729×1080 px).
+                </figcaption>
+              </figure>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start bg-[#FBF9F5] border border-stone-200 rounded p-4 sm:p-5">
+              <div className="md:col-span-6 space-y-3 text-xs">
+                <div className="space-y-1.5">
+                  <span className="font-mono text-[11px] font-semibold text-[#8C6A1C]">
+                    Lámina archivada · 7 de diciembre de 2026 (§7.6.5 · precursora de Fig. 3)
                   </span>
                   <p className="font-semibold text-[#163832] text-sm">
                     8 tarjetas triádicas 3×3 entre teseractos invertidos
@@ -989,7 +1059,8 @@ export function TesseractDiagramSection() {
                     Enlaza las perspectivas extremas (individualidad, totalidad, involución,
                     evolución) con los cuatro pares ordenados de portadores, el cubo 3D central
                     (continuo o punteado, en el lugar de la <em>dualidad</em>), los dominios y el
-                    sentido.
+                    sentido. La revisión del 9 dic. pasa a Figura 3 (p. 15) y la versión del 7 dic.
+                    se archiva en §7.6.5 (p. 16).
                   </p>
                 </div>
                 <ul className="space-y-1.5 text-stone-700 bg-white border border-stone-200 rounded p-3.5 font-mono text-[11px]">
@@ -1262,9 +1333,10 @@ export function TesseractDiagramSection() {
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-stone-200">
               <p className="text-xs text-stone-600 leading-relaxed max-w-3xl">
-                La edición PDF vigente del 8 de diciembre ({DOCUMENT_META.pdfPages} pp.) promueve la
-                lámina 3×3 como Figura 2 (p. 13), traslada la tabla B&N 16×2 a Figura 3 (p. 15) y
-                conserva la base de polaridad fija y modalidad superpuesta{' '}
+                La edición PDF vigente del 10 de diciembre ({DOCUMENT_META.pdfPages} pp.) promueve el
+                Diagrama Canónico Horizontal como Figura 2 (p. 13), traslada la lámina 3×3 del 9 de
+                diciembre a Figura 3 (p. 15), archiva la lámina del 7 de diciembre y la tabla B&amp;N
+                16×2 en §7.6.5 (p. 16) y conserva la base de polaridad fija y modalidad superpuesta{' '}
                 <StyleGlyph estilo="superpuesto" />.
               </p>
               <a
@@ -1435,6 +1507,37 @@ export function TesseractDiagramSection() {
                 </div>
               );
             })}
+          </div>
+        ) : view === 'horizontal-10dic' ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C] tabular-nums">
+                {horizontalDec10Invariants.totalCards} tarjetas bilaterales · 4 filas × 2 col.
+              </p>
+              <p className="text-sm font-semibold text-stone-900 mt-1 inline-flex items-center gap-1 flex-wrap">
+                {horizontalDec10Invariants.solidCards} <StyleGlyph estilo="continuo" /> +{' '}
+                {horizontalDec10Invariants.dashedCards} <StyleGlyph estilo="superpuesto" /> (eje 2
+                teseractos)
+              </p>
+            </div>
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C]">Fase y polaridad por fila [V]</p>
+              <p className="text-sm font-semibold text-stone-900 mt-1">
+                F1(→), F4(←) evol. · F2(↻), F3(↺) invol.
+              </p>
+            </div>
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C]">Equiparación §7.7 (k ↔ k+4)</p>
+              <p className="text-sm font-semibold text-stone-900 mt-1">
+                IA ≡ cuerpo · universo ≡ internet
+              </p>
+            </div>
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C]">Suite T4-a..T4-i (v1.10.4)</p>
+              <p className="text-sm font-semibold text-stone-900 mt-1">
+                Quiasmo R8 · 2 por dominio · 0 fallos
+              </p>
+            </div>
           </div>
         ) : view === 'tarjetas-3x3' ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

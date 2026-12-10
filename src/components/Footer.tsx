@@ -37,8 +37,8 @@ export function Footer() {
             </li>
             <li>
               <a href="#teseracto" className="hover:underline inline-flex items-center gap-1 flex-wrap">
-                Dos líneas TCD (<StyleGlyph estilo="continuo" />/<StyleGlyph estilo="superpuesto" />),
-                Fig. 3 y G
+                Diagrama horizontal 10 dic., dos líneas (<StyleGlyph estilo="continuo" />/
+                <StyleGlyph estilo="superpuesto" />) y G
               </a>
             </li>
             <li>
@@ -65,10 +65,10 @@ export function Footer() {
           </h3>
           <p className="text-xs text-stone-300 leading-relaxed">
             {DOCUMENT_META.specVersion}. Artefactos integrados: núcleo FormalRules, catálogo
-            T01–T13, formato C-1, protocolo T0–T4, protocolo κ y Dictamen §6.
+            T01–T13, formato C-1, protocolo T0–T5, suite horizontal T4 y Dictamen §6.
           </p>
           <ul className="space-y-1.5 pt-1">
-            {COMPANION_DOCUMENTS.map((doc) => (
+            {COMPANION_DOCUMENTS.slice(0, 6).map((doc) => (
               <li key={doc.id}>
                 <a
                   href={doc.url}
@@ -80,6 +80,14 @@ export function Footer() {
                 </a>
               </li>
             ))}
+            <li>
+              <a
+                href="#descargas"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#E5D7B8] underline underline-offset-4 hover:text-white transition-colors"
+              >
+                Biblioteca completa ({COMPANION_DOCUMENTS.length} archivos descargables) →
+              </a>
+            </li>
           </ul>
         </div>
       </div>

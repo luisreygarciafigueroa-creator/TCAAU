@@ -25,6 +25,7 @@ import {
   evaluateCreationRule,
   evaluateFormalRulePredicates,
   findConnectingElement,
+  HORIZONTAL_CARDS_DEC10,
   MIXED_TESSERACT_CELLS,
   runInvarianceAudit,
   runVerificationProtocolSuite,
@@ -36,6 +37,7 @@ import {
   verifyDiagram2x4Invariants,
   verifyDualCubeMatrixInvariants,
   verifyGroupProperties,
+  verifyHorizontalCardsDec10Invariants,
   verifySuperpositionInvariants,
   verifyTriadicCardsDec7Invariants,
   verifyTwoLinesInvariants,
@@ -291,6 +293,22 @@ test('7 dic 2026 — 8 tarjetas triádicas 3×3: acoplamiento fase↔cubo↔domi
   assert.equal(inv.mirrorInvolutionHolds, true);
   assert.equal(inv.chiasmR8Holds, true);
   assert.equal(inv.eachDomainAppearsTwice, true);
+});
+
+test('10 dic 2026 — Diagrama Canónico Horizontal (Fig. 2 · T4-a..T4-i): simetría bilateral, equiparación §7.7 y quiasmo R8', () => {
+  assert.equal(HORIZONTAL_CARDS_DEC10.length, 8);
+  const inv = verifyHorizontalCardsDec10Invariants();
+  assert.equal(inv.totalCards, 8);
+  assert.equal(inv.solidCards, 4);
+  assert.equal(inv.dashedCards, 4);
+  assert.equal(inv.eachDomainAppearsTwice, true);
+  assert.equal(inv.phaseByRowLocked, true);
+  assert.equal(inv.columnPhaseDomainLocked, true);
+  assert.equal(inv.cubeStyleByDomainLocked, true);
+  assert.equal(inv.lineTypeByDomainLocked, true);
+  assert.equal(inv.polarityOrientationByRowLocked, true);
+  assert.equal(inv.bilateralMirrorHolds, true);
+  assert.equal(inv.allRulesPass, true);
 });
 
 

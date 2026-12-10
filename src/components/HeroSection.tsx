@@ -36,7 +36,7 @@ export function HeroSection() {
                 href="#teseracto"
                 className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[#FBF9F5] bg-[#163832] rounded-md hover:bg-[#1E4A42] transition-colors whitespace-nowrap"
               >
-                Explorar 8 tarjetas 3×3 y matriz 16×2
+                Explorar diagrama horizontal 10 dic.
                 <ArrowRight className="w-4 h-4" />
               </a>
               <a
@@ -107,7 +107,7 @@ export function HeroSection() {
               <div className="py-2.5 flex justify-between items-baseline gap-4">
                 <dt className="text-stone-500 sm:whitespace-nowrap">Actualización</dt>
                 <dd className="font-medium text-stone-900 text-right sm:whitespace-nowrap">
-                  8 dic. 2026 (PDF 3×3 · cierre [C])
+                  10 dic. 2026 (IOM v1.10.4 · Horizontal)
                 </dd>
               </div>
               <div className="py-2.5 flex justify-between items-baseline gap-4">
@@ -124,9 +124,17 @@ export function HeroSection() {
                 </dd>
               </div>
               <div className="py-2.5 flex justify-between items-start gap-4">
-                <dt className="text-stone-500 sm:whitespace-nowrap">Anexos y fuente</dt>
+                <dt className="text-stone-500 sm:whitespace-nowrap">Anexos clave</dt>
                 <dd className="font-mono text-[11px] text-[#163832] text-right space-y-1.5">
-                  {COMPANION_DOCUMENTS.slice(1).map((doc) => (
+                  {COMPANION_DOCUMENTS.filter((d) =>
+                    [
+                      'informe-auditoria-v1-10-4',
+                      'suite-python-horizontal-v1-10-4',
+                      'informe-auditoria-integral-7dic',
+                      'especificacion-tecnica',
+                      'tcd-latex-audit',
+                    ].includes(d.id)
+                  ).map((doc) => (
                     <div key={doc.id}>
                       <a
                         href={doc.url}
@@ -140,6 +148,14 @@ export function HeroSection() {
                       </a>
                     </div>
                   ))}
+                  <div>
+                    <a
+                      href="#descargas"
+                      className="inline-flex items-center justify-end gap-1 text-[#8C6A1C] font-medium underline underline-offset-4 hover:text-[#163832]"
+                    >
+                      Ver los {COMPANION_DOCUMENTS.length} archivos y ediciones →
+                    </a>
+                  </div>
                 </dd>
               </div>
             </dl>

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { ChevronDown, ChevronUp, Download, Search } from 'lucide-react';
 import {
   AUDIT_RECTIFICATIONS_R1_TO_R10,
+  AUDIT_REPORT_V1_10_4_DEC10,
   COMPANION_DOCUMENTS,
   DISAMBIGUATION_RULES_I5,
   DOCUMENT_META,
@@ -17,6 +18,7 @@ import {
   PDF_TABLE_EDITION_ERRATA_E1_TO_E10,
   PROGRAM_FINAL_DIRECTIVES,
   PYTHON_AUDIT_SUITE_V1_10_1,
+  PYTHON_AUDIT_SUITE_V1_10_4,
   RESEARCH_PROBLEMS,
   SEPARATE_STRATUM_CATEGORIES,
   SPENCER_BROWN_FRONTIERS,
@@ -29,6 +31,7 @@ import { TcdText } from './StyleGlyph';
 export function ResearchAndStrataSection() {
   const [glossaryQuery, setGlossaryQuery] = useState('');
   const [showCanceledProgram, setShowCanceledProgram] = useState(false);
+  const [showCiNotes, setShowCiNotes] = useState(false);
 
   const filteredGlossary = useMemo(() => {
     const q = glossaryQuery.trim().toLowerCase();
@@ -509,15 +512,16 @@ export function ResearchAndStrataSection() {
             <div className="bg-[#163832] text-[#FBF9F5] px-6 py-4 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className="font-serif text-lg font-medium">
-                  Auditoría y fe de erratas de las ediciones PDF (E-1 a E-11 · act. 8 dic. 2026)
+                  Auditoría y fe de erratas de las ediciones PDF (E-1 a E-12 · act. 10 dic. 2026)
                 </h3>
                 <p className="text-xs text-stone-300 mt-0.5">
-                  Diez hallazgos de la edición de la tabla (5–6 dic.) más la verificación E-11
-                  corregida en la reemisión del 8 dic. (3 críticas, 3 altas, 4 medias, 1 corregida).
+                  Diez hallazgos de la edición de la tabla (5–6 dic.), E-11 corregida (8 dic.) y
+                  E-12 sobre el eje central del informe IOM v1.10.4 frente a la imagen vigente (10
+                  dic.).
                 </p>
               </div>
               <span className="font-mono text-xs text-[#E5D7B8] tabular-nums">
-                11 erratas · E-1 a E-11
+                12 erratas · E-1 a E-12
               </span>
             </div>
 
@@ -604,6 +608,187 @@ export function ResearchAndStrataSection() {
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+
+          {/* Informe de Auditoría Técnica IOM v1.10.4 (10 dic. 2026, 7 pp.) + Suite Python v1.10.4 */}
+          <div
+            id="auditoria-v1-10-4"
+            className="bg-white border border-stone-200 rounded-md overflow-hidden"
+          >
+            <div className="bg-[#163832] text-[#FBF9F5] px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+              <div className="space-y-1 max-w-3xl">
+                <p className="font-mono text-[11px] text-[#E5D7B8]">
+                  Auditoría vigente · Corte {AUDIT_REPORT_V1_10_4_DEC10.cutoffDate} ·{' '}
+                  {AUDIT_REPORT_V1_10_4_DEC10.pages} pp. · {AUDIT_REPORT_V1_10_4_DEC10.sizeBytes}
+                </p>
+                <h3 className="font-serif text-lg font-medium">
+                  {AUDIT_REPORT_V1_10_4_DEC10.title}
+                </h3>
+                <p className="text-xs text-stone-300 leading-relaxed">
+                  {AUDIT_REPORT_V1_10_4_DEC10.summary}
+                </p>
+              </div>
+              <a
+                href={AUDIT_REPORT_V1_10_4_DEC10.url}
+                download={AUDIT_REPORT_V1_10_4_DEC10.downloadName}
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-[#163832] bg-[#FBF9F5] rounded-md hover:bg-stone-100 transition-colors whitespace-nowrap shrink-0"
+              >
+                <Download className="w-3.5 h-3.5 shrink-0" />
+                Descargar informe v1.10.4 ({AUDIT_REPORT_V1_10_4_DEC10.sizeLabel})
+              </a>
+            </div>
+
+            <div className="p-6 space-y-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                {AUDIT_REPORT_V1_10_4_DEC10.sections.map((sec) => (
+                  <div
+                    key={sec.code}
+                    className="bg-[#FBF9F5] border border-stone-200 rounded p-3.5 space-y-1"
+                  >
+                    <p className="font-semibold text-[#163832]">
+                      <span className="font-mono text-[#8C6A1C] mr-1.5">{sec.code}</span>
+                      {sec.title}
+                    </p>
+                    <p className="text-stone-700 leading-relaxed">{sec.summary}</p>
+                  </div>
+                ))}
+              </div>
+
+              <p className="text-[11px] leading-relaxed text-stone-700 bg-[#F3EFE6] border border-stone-200 rounded p-3.5">
+                <strong className="font-semibold text-[#8C6A1C]">Nota E-12 (Eje central):</strong>{' '}
+                {AUDIT_REPORT_V1_10_4_DEC10.centralAxisNote}
+              </p>
+
+              {/* Suite Python ejecutable v1.10.4 */}
+              <div className="border border-stone-200 rounded-md bg-[#FBF9F5] p-5 space-y-4">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="space-y-1">
+                    <p className="font-mono text-[11px] text-[#8C6A1C] tabular-nums">
+                      {PYTHON_AUDIT_SUITE_V1_10_4.runtime} · {PYTHON_AUDIT_SUITE_V1_10_4.lines} lín. ·{' '}
+                      {PYTHON_AUDIT_SUITE_V1_10_4.sizeBytes} · exit code 0
+                    </p>
+                    <h4 className="font-serif text-base font-semibold text-[#163832]">
+                      {PYTHON_AUDIT_SUITE_V1_10_4.title}
+                    </h4>
+                  </div>
+                  <a
+                    href={PYTHON_AUDIT_SUITE_V1_10_4.url}
+                    download={PYTHON_AUDIT_SUITE_V1_10_4.downloadName}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#FBF9F5] bg-[#163832] rounded-md hover:bg-[#1E4A42] transition-colors whitespace-nowrap shrink-0"
+                  >
+                    <Download className="w-3.5 h-3.5 shrink-0" />
+                    Descargar .py v1.10.4 ({PYTHON_AUDIT_SUITE_V1_10_4.sizeLabel})
+                  </a>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                  {PYTHON_AUDIT_SUITE_V1_10_4.phases.map((phase) => (
+                    <div
+                      key={phase.code}
+                      className="bg-white border border-stone-200 rounded p-3 space-y-1"
+                    >
+                      <p className="font-semibold text-[#163832]">
+                        <span className="font-mono text-[#8C6A1C] mr-1.5">{phase.code}</span>
+                        {phase.label}
+                      </p>
+                      <p className="font-mono text-[11px] text-stone-700 leading-relaxed tabular-nums">
+                        {phase.result}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 text-[11px] text-stone-700">
+                  <div className="lg:col-span-7 bg-white border border-stone-200 rounded p-3.5 space-y-2">
+                    <p className="font-semibold text-[#163832]">
+                      Pruebas de frontera, fuzzing y regresión (T5.1–T5.7):
+                    </p>
+                    <div className="space-y-1.5 font-mono text-[11px]">
+                      {PYTHON_AUDIT_SUITE_V1_10_4.t5Tests.map((t) => (
+                        <div key={t.code} className="flex items-start justify-between gap-3">
+                          <span className="text-stone-700 leading-snug">
+                            <strong className="text-[#163832]">{t.code}</strong> · {t.label}
+                          </span>
+                          <span className="text-[#15803D] font-semibold shrink-0">{t.status}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="lg:col-span-5 bg-white border border-stone-200 rounded p-3.5 space-y-1.5">
+                    <p className="font-semibold text-[#163832]">
+                      Huella C-1 de payload completo ({PYTHON_AUDIT_SUITE_V1_10_4.fullPayloadBytes.toLocaleString('es-MX')} B):
+                    </p>
+                    <p className="font-mono text-[10.5px] text-[#163832] break-all bg-[#F3EFE6] px-2 py-1.5 rounded">
+                      SHA-256: {PYTHON_AUDIT_SUITE_V1_10_4.fullPayloadSha256}
+                    </p>
+                    <p className="text-stone-600 leading-relaxed">
+                      Notas de automatización CI adjuntas:{' '}
+                      <span className="font-mono text-stone-800">test_iom.py</span> y{' '}
+                      <span className="font-mono text-stone-800">iom_audit_horizontal.yml</span>.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="pt-1 flex flex-wrap items-center justify-between gap-3 border-t border-stone-200">
+                  <div className="flex flex-wrap items-center gap-4 text-[11px] font-mono">
+                    {PYTHON_AUDIT_SUITE_V1_10_4.ciCompanionNotes.map((note) => (
+                      <a
+                        key={note.id}
+                        href={note.url}
+                        download={note.downloadName}
+                        className="inline-flex items-center gap-1.5 text-[#163832] underline underline-offset-4 hover:text-[#1E4A42]"
+                      >
+                        <Download className="w-3 h-3 shrink-0" />
+                        {note.filename}
+                      </a>
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowCiNotes((prev) => !prev)}
+                    aria-expanded={showCiNotes}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#163832] bg-white border border-stone-300 rounded hover:bg-stone-50 cursor-pointer"
+                  >
+                    {showCiNotes ? (
+                      <>
+                        Ocultar capturas CI <ChevronUp className="w-3.5 h-3.5" />
+                      </>
+                    ) : (
+                      <>
+                        Ver capturas CI (pytest + GitHub Actions){' '}
+                        <ChevronDown className="w-3.5 h-3.5" />
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                {showCiNotes && (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                    {PYTHON_AUDIT_SUITE_V1_10_4.ciCompanionNotes.map((note) => (
+                      <figure
+                        key={note.id}
+                        className="bg-white border border-stone-200 rounded p-3 space-y-2"
+                      >
+                        <div className="bg-[#161918] border border-stone-200 rounded p-2 max-h-[420px] overflow-y-auto flex justify-center">
+                          <img
+                            src={note.url}
+                            alt={`${note.filename}: ${note.subtitle}`}
+                            referrerPolicy="no-referrer"
+                            className="w-full max-w-[340px] h-auto rounded block"
+                          />
+                        </div>
+                        <figcaption className="text-[11px] font-serif italic text-stone-600">
+                          <span className="font-mono not-italic font-semibold text-[#163832]">
+                            {note.filename}
+                          </span>{' '}
+                          — {note.subtitle}
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
 
@@ -827,7 +1012,7 @@ export function ResearchAndStrataSection() {
         </div>
 
         {/* Documentos oficiales descargables */}
-        <div className="bg-white border border-stone-200 rounded-md p-6 space-y-4">
+        <div id="descargas" className="bg-white border border-stone-200 rounded-md p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-serif text-xl font-semibold text-[#163832]">
               Documentos canónicos, anexos PDF y fuente TCD
@@ -844,7 +1029,7 @@ export function ResearchAndStrataSection() {
               </a>
             </span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {COMPANION_DOCUMENTS.map((doc) => (
               <div
                 key={doc.id}

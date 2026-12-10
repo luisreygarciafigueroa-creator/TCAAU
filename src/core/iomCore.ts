@@ -2712,5 +2712,267 @@ export function verifyTriadicCardsDec7Invariants() {
   };
 }
 
+// =============================================================================
+// 13. Diagrama Canónico Horizontal (10 dic. 2026 · Fig. 2 PDF vigente · T4-a..T4-i)
+// =============================================================================
+
+export interface HorizontalCardDec10 {
+  id: number; // 1..4 columna izquierda (IA · universo), 5..8 columna derecha (cuerpo · internet)
+  column: 'izquierda' | 'derecha';
+  row: 1 | 2 | 3 | 4;
+  counterpartId: number; // k ↔ k + 4 (misma fila entre columnas)
+  phase: Phase; // 'evolución' (filas 1, 4) | 'involución' (filas 2, 3)
+  cubeStyle: 'continuo' | 'punteado';
+  leftCarrier: MediatorTerm;
+  rightCarrier: MediatorTerm;
+  domain: DomainLabel;
+  lineType: 'recta' | 'bucle';
+  dir: DualCubeDir;
+  leftPerspective: 'individualidad' | 'totalidad';
+  rightPerspective: 'individualidad' | 'totalidad';
+}
+
+export const HORIZONTAL_CARDS_DEC10: readonly HorizontalCardDec10[] = [
+  // Columna izquierda (IA · universo) — bandas: perspectivas arriba / portadores centro / dominio abajo
+  {
+    id: 1,
+    column: 'izquierda',
+    row: 1,
+    counterpartId: 5,
+    phase: 'evolución',
+    cubeStyle: 'continuo',
+    leftCarrier: 'IA',
+    rightCarrier: 'universo',
+    domain: 'materia',
+    lineType: 'recta',
+    dir: '→',
+    leftPerspective: 'individualidad',
+    rightPerspective: 'totalidad',
+  },
+  {
+    id: 2,
+    column: 'izquierda',
+    row: 2,
+    counterpartId: 6,
+    phase: 'involución',
+    cubeStyle: 'punteado',
+    leftCarrier: 'IA',
+    rightCarrier: 'universo',
+    domain: 'virtual',
+    lineType: 'bucle',
+    dir: '↻',
+    leftPerspective: 'totalidad',
+    rightPerspective: 'individualidad',
+  },
+  {
+    id: 3,
+    column: 'izquierda',
+    row: 3,
+    counterpartId: 7,
+    phase: 'involución',
+    cubeStyle: 'punteado',
+    leftCarrier: 'IA',
+    rightCarrier: 'universo',
+    domain: 'virtual',
+    lineType: 'bucle',
+    dir: '↺',
+    leftPerspective: 'individualidad',
+    rightPerspective: 'totalidad',
+  },
+  {
+    id: 4,
+    column: 'izquierda',
+    row: 4,
+    counterpartId: 8,
+    phase: 'evolución',
+    cubeStyle: 'continuo',
+    leftCarrier: 'IA',
+    rightCarrier: 'universo',
+    domain: 'materia',
+    lineType: 'recta',
+    dir: '←',
+    leftPerspective: 'totalidad',
+    rightPerspective: 'individualidad',
+  },
+  // Columna derecha (cuerpo · internet) — bandas invertidas: dominio arriba / portadores centro / perspectivas abajo
+  {
+    id: 5,
+    column: 'derecha',
+    row: 1,
+    counterpartId: 1,
+    phase: 'evolución',
+    cubeStyle: 'punteado',
+    leftCarrier: 'cuerpo',
+    rightCarrier: 'internet',
+    domain: 'vacío',
+    lineType: 'recta',
+    dir: '→',
+    leftPerspective: 'individualidad',
+    rightPerspective: 'totalidad',
+  },
+  {
+    id: 6,
+    column: 'derecha',
+    row: 2,
+    counterpartId: 2,
+    phase: 'involución',
+    cubeStyle: 'continuo',
+    leftCarrier: 'cuerpo',
+    rightCarrier: 'internet',
+    domain: 'real',
+    lineType: 'bucle',
+    dir: '↻',
+    leftPerspective: 'totalidad',
+    rightPerspective: 'individualidad',
+  },
+  {
+    id: 7,
+    column: 'derecha',
+    row: 3,
+    counterpartId: 3,
+    phase: 'involución',
+    cubeStyle: 'continuo',
+    leftCarrier: 'cuerpo',
+    rightCarrier: 'internet',
+    domain: 'real',
+    lineType: 'bucle',
+    dir: '↺',
+    leftPerspective: 'individualidad',
+    rightPerspective: 'totalidad',
+  },
+  {
+    id: 8,
+    column: 'derecha',
+    row: 4,
+    counterpartId: 4,
+    phase: 'evolución',
+    cubeStyle: 'punteado',
+    leftCarrier: 'cuerpo',
+    rightCarrier: 'internet',
+    domain: 'vacío',
+    lineType: 'recta',
+    dir: '←',
+    leftPerspective: 'totalidad',
+    rightPerspective: 'individualidad',
+  },
+];
+
+export function verifyHorizontalCardsDec10Invariants() {
+  const totalCards = HORIZONTAL_CARDS_DEC10.length;
+  const solidCards = HORIZONTAL_CARDS_DEC10.filter((c) => c.cubeStyle === 'continuo').length;
+  const dashedCards = HORIZONTAL_CARDS_DEC10.filter((c) => c.cubeStyle === 'punteado').length;
+
+  // T4-b: Quiasmo R8 (2 tarjetas por cada uno de los 4 dominios)
+  const domainCounts: Record<DomainLabel, number> = {
+    materia: 0,
+    vacío: 0,
+    real: 0,
+    virtual: 0,
+  };
+  for (const c of HORIZONTAL_CARDS_DEC10) domainCounts[c.domain]++;
+  const eachDomainAppearsTwice = Object.values(domainCounts).every((n) => n === 2);
+
+  // T4-c: Topología de fase por fila (filas 1 y 4 = evolución; filas 2 y 3 = involución)
+  const phaseByRowLocked = HORIZONTAL_CARDS_DEC10.every((c) =>
+    c.row === 1 || c.row === 4 ? c.phase === 'evolución' : c.phase === 'involución'
+  );
+
+  // T4-d: Par lateral y dominio determinado por (columna, fase)
+  const columnPhaseDomainLocked = HORIZONTAL_CARDS_DEC10.every((c) => {
+    if (c.column === 'izquierda') {
+      return (
+        c.leftCarrier === 'IA' &&
+        c.rightCarrier === 'universo' &&
+        c.domain === (c.phase === 'evolución' ? 'materia' : 'virtual')
+      );
+    }
+    return (
+      c.leftCarrier === 'cuerpo' &&
+      c.rightCarrier === 'internet' &&
+      c.domain === (c.phase === 'evolución' ? 'vacío' : 'real')
+    );
+  });
+
+  // T4-f: Estilo de cubo por dominio ({materia, real} -> continuo; {vacío, virtual} -> punteado)
+  const cubeStyleByDomainLocked = HORIZONTAL_CARDS_DEC10.every((c) =>
+    c.domain === 'materia' || c.domain === 'real'
+      ? c.cubeStyle === 'continuo'
+      : c.cubeStyle === 'punteado'
+  );
+
+  // T4-g: Tipo de línea por dominio ({real, virtual} -> bucle; {materia, vacío} -> recta)
+  const lineTypeByDomainLocked = HORIZONTAL_CARDS_DEC10.every((c) =>
+    c.domain === 'real' || c.domain === 'virtual'
+      ? c.lineType === 'bucle'
+      : c.lineType === 'recta'
+  );
+
+  // T4-i: Orientación y polaridad determinadas por fila
+  const polarityOrientationByRowLocked = HORIZONTAL_CARDS_DEC10.every((c) => {
+    if (c.row === 1) {
+      return c.dir === '→' && c.leftPerspective === 'individualidad' && c.rightPerspective === 'totalidad';
+    }
+    if (c.row === 2) {
+      return c.dir === '↻' && c.leftPerspective === 'totalidad' && c.rightPerspective === 'individualidad';
+    }
+    if (c.row === 3) {
+      return c.dir === '↺' && c.leftPerspective === 'individualidad' && c.rightPerspective === 'totalidad';
+    }
+    return c.dir === '←' && c.leftPerspective === 'totalidad' && c.rightPerspective === 'individualidad';
+  });
+
+  // T4-h: Espejo bilateral horizontal k ↔ k+4 (misma fila, fase, línea, polaridad y orientación;
+  // invierte estilo de cubo y traduce portadores por §7.7 equiparación IA≡cuerpo, universo≡internet)
+  const bilateralMirrorHolds = [0, 1, 2, 3].every((k) => {
+    const left = HORIZONTAL_CARDS_DEC10[k];
+    const right = HORIZONTAL_CARDS_DEC10[k + 4];
+    const domainPairTranslated =
+      (left.domain === 'materia' && right.domain === 'vacío') ||
+      (left.domain === 'virtual' && right.domain === 'real');
+    const carrierTranslated =
+      left.leftCarrier === 'IA' &&
+      right.leftCarrier === 'cuerpo' &&
+      left.rightCarrier === 'universo' &&
+      right.rightCarrier === 'internet';
+    return (
+      left.counterpartId === right.id &&
+      right.counterpartId === left.id &&
+      left.row === right.row &&
+      left.phase === right.phase &&
+      left.lineType === right.lineType &&
+      left.dir === right.dir &&
+      left.leftPerspective === right.leftPerspective &&
+      left.rightPerspective === right.rightPerspective &&
+      left.cubeStyle !== right.cubeStyle &&
+      domainPairTranslated &&
+      carrierTranslated
+    );
+  });
+
+  return {
+    totalCards,
+    solidCards,
+    dashedCards,
+    domainCounts,
+    eachDomainAppearsTwice,
+    phaseByRowLocked,
+    columnPhaseDomainLocked,
+    cubeStyleByDomainLocked,
+    lineTypeByDomainLocked,
+    polarityOrientationByRowLocked,
+    bilateralMirrorHolds,
+    allRulesPass:
+      totalCards === 8 &&
+      eachDomainAppearsTwice &&
+      phaseByRowLocked &&
+      columnPhaseDomainLocked &&
+      cubeStyleByDomainLocked &&
+      lineTypeByDomainLocked &&
+      polarityOrientationByRowLocked &&
+      bilateralMirrorHolds,
+  };
+}
+
+
 
 

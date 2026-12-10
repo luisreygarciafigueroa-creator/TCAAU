@@ -159,19 +159,19 @@ export const DOCUMENT_META = {
   doiLabel: '10.5281/zenodo.24664551',
   doiUrl: 'https://doi.org/10.5281/zenodo.24664551',
   editionNote:
-    'Edición integrada v1.10.0 · revisión auditada (8 de diciembre de 2026) · Promueve la monografía PDF reemitida del 8 dic. (41 pp., Fig. 2 = lámina 3×3 en p. 13, p. 14 corregida [E-11], Fig. 3 = tabla B&N 16×2 en p. 15, cierre formal P1–P7 / T12 / 16↔8), junto con el Informe de Auditoría Técnica e Integral (7 dic., 9 pp., huella C-1 6f34ce3e…), la suite Python v1.10.1 (443 lín.), fe de erratas E-1 a E-11, estatus [V] / [R] / [C], C-1, T0–T4 y rectificaciones R-1 a R-10.',
+    'Edición integrada v1.10.4 · revisión auditada (10 de diciembre de 2026) · Promueve la monografía PDF del 10 dic. (41 pp., Fig. 2 = Diagrama Canónico Horizontal en p. 13, Fig. 3 = lámina 3×3 del 9 dic. en p. 15, cierre formal P1–P7 / T12 / 16↔8), junto con el Informe de Auditoría Técnica IOM v1.10.4 (10 dic., 7 pp., fases T0–T5), la suite Python v1.10.4 (426 lín., digest C-1 b68ae55c…), las notas CI (test_iom.py / iom_audit_horizontal.yml), fe de erratas E-1 a E-12, estatus [V] / [R] / [C] y rectificaciones R-1 a R-10.',
   epigraph:
     'Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.',
   synthesisQuote:
     'La teoría completa, en una frase: no hay exterior; hay distinciones trazadas desde dentro que se sostienen por no consumarse, y cuyo límite no es un afuera, sino el punto en que dejan de poder trazarse.',
   tcdSynthesisQuote:
     'No hay exterior; hay parejas (entorno, habitante) trazadas desde dentro, cuyo sentido y cuyo registro se voltean independientemente, que se sostienen por no consumarse, cuya creación es siempre mediada, cuyo límite no es un afuera sino el punto en que la distinción deja de poder trazarse, y cuya identidad es reconteo.',
-  specVersion: 'IOM v1.10.0 · TCD rev. auditada · 8 dic. 2026 · PDF 3×3',
-  pdfUrl: '/assets/aistudio/teoria-completa-tcaau_983a176e.pdf',
-  pdfDownloadName: 'teoria-completa-tcaau_lamina_3x3_8dic2026_rev.pdf',
+  specVersion: 'IOM v1.10.4 · TCD rev. auditada · 10 dic. 2026 · Horizontal',
+  pdfUrl: '/assets/aistudio/teoria-completa-tcaau_405ca50f.pdf',
+  pdfDownloadName: 'teoria-completa-tcaau_diagrama_horizontal_10dic2026.pdf',
   pdfPages: 41,
-  pdfSizeBytes: '1.118.293 bytes',
-  pdfSizeLabel: '1,07 MB',
+  pdfSizeBytes: '1.195.332 bytes',
+  pdfSizeLabel: '1,14 MB',
   twoLinesPdfUrl:
     '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf',
   twoLinesPdfDownloadName: 'Teoria_completa_TCAAU_edicion_dos_lineas_1dic2026.pdf',
@@ -202,6 +202,17 @@ export const DOCUMENT_META = {
   dictamenAcademicoPdfPages: 8,
   dictamenAcademicoPdfSizeBytes: '211.930 bytes',
   dictamenAcademicoPdfSizeLabel: '207 KB',
+  auditReportV1104PdfUrl:
+    '/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA-_VALIDACI_N_DETERMINISTA_Y_EVALUACI_N_DE_INVARIANTES_DEL_SISTEMA_IOM_v1.10.4_e49e1913.pdf',
+  auditReportV1104PdfDownloadName: 'Informe_Auditoria_Tecnica_IOM_v1.10.4_10dic2026.pdf',
+  auditReportV1104PdfPages: 7,
+  auditReportV1104PdfSizeBytes: '191.465 bytes',
+  auditReportV1104PdfSizeLabel: '187 KB',
+  pythonSuiteV1104Url: '/assets/aistudio/suite_validaci_n_horizontal_dc4f35ad.py',
+  pythonSuiteV1104DownloadName: 'suite_validacion_horizontal_v1.10.4.py',
+  pythonSuiteV1104Lines: 426,
+  pythonSuiteV1104SizeBytes: '21.028 bytes',
+  pythonSuiteV1104SizeLabel: '21 KB',
   auditReportPdfUrl:
     '/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA_E_INTEGRAL-_SISTEMA_IOM_v1.10.0_Y_TEOR_A_DE_LA_CLAUSURA_DISTINCIONAL__TCD__2a47a3f1.pdf',
   auditReportPdfDownloadName: 'Informe_Auditoria_Tecnica_Integral_IOM_v1.10.0_TCD_7dic2026.pdf',
@@ -219,6 +230,12 @@ export const DOCUMENT_META = {
   tcdLatexLines: 799,
   tcdLatexSizeBytes: '43.788 bytes',
   tcdLatexSizeLabel: '43 KB',
+  horizontalDiagramDec10ImageUrl: '/assets/aistudio/IMG_20261210_020127_bd6fd9c8.jpg',
+  horizontalDiagramDec10DownloadName: 'Diagrama_Canonico_Horizontal_10dic2026.jpg',
+  pytestNoteImageUrl: '/assets/aistudio/note_1210_024826362_ea5a938f.png',
+  pytestNoteDownloadName: 'Nota_pytest_test_iom_py_10dic2026.png',
+  ciWorkflowNoteImageUrl: '/assets/aistudio/note_1210_024443934_56e4a3db.png',
+  ciWorkflowNoteDownloadName: 'Nota_CI_iom_audit_horizontal_yml_10dic2026.png',
   triadicCardsDec7ImageUrl: '/assets/aistudio/IMG_20261207_144142_778e4253.jpg',
   triadicCardsDec7DownloadName: 'Lamina_8_tarjetas_triadicas_3x3_7dic2026.jpg',
   dualCubeColorImageUrl: '/assets/aistudio/figura_2_tabla_color_5dic2026.png',
@@ -234,15 +251,49 @@ export const DOCUMENT_META = {
 
 export const COMPANION_DOCUMENTS: CompanionDocument[] = [
   {
+    id: 'monografia-horizontal-10dic',
+    title: 'Teoría completa de la Creación Autónoma Absoluta del Universo (Diagrama Horizontal · 10 dic. 2026)',
+    shortTitle: 'Monografía TCAAU (vigente · 10 dic.)',
+    pages: 41,
+    sizeBytes: '1.195.332 bytes',
+    sizeLabel: '1,14 MB',
+    url: '/assets/aistudio/teoria-completa-tcaau_405ca50f.pdf',
+    downloadName: 'teoria-completa-tcaau_diagrama_horizontal_10dic2026.pdf',
+    scope: 'Edición vigente (10 dic. 2026): promueve el Diagrama Canónico Horizontal como Figura 2 (p. 13), traslada la lámina 3×3 del 9 dic. a Figura 3 (p. 15), archiva las láminas del 7 dic. y la tabla 16×2 en §7.6.5 (p. 16) y mantiene cerradas P1–P7, T12 y 16↔8.',
+  },
+  {
+    id: 'informe-auditoria-v1-10-4',
+    title: 'Informe de Auditoría Técnica: Validación Determinista y Evaluación de Invariantes IOM v1.10.4 (10 dic. 2026)',
+    shortTitle: 'Auditoría Técnica IOM v1.10.4 (10 dic.)',
+    pages: 7,
+    sizeBytes: '191.465 bytes',
+    sizeLabel: '187 KB',
+    url: '/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA-_VALIDACI_N_DETERMINISTA_Y_EVALUACI_N_DE_INVARIANTES_DEL_SISTEMA_IOM_v1.10.4_e49e1913.pdf',
+    downloadName: 'Informe_Auditoria_Tecnica_IOM_v1.10.4_10dic2026.pdf',
+    scope: 'Certificación formal IOM v1.10.4: fases T0–T5, R-2, serialización C-1 de payload completo, reglas T4-a..T4-i del Diagrama Horizontal y trampas límite T5.1–T5.7 (ver E-12 sobre eje central de 2 teseractos).',
+  },
+  {
+    id: 'suite-python-horizontal-v1-10-4',
+    title: 'Suite Python Determinista IOM v1.10.4 + Diagrama Horizontal (T0–T5)',
+    shortTitle: 'Suite Python Horizontal (v1.10.4)',
+    pages: 1,
+    unitLabel: '426 lín. Py',
+    sizeBytes: '21.028 bytes',
+    sizeLabel: '21 KB',
+    url: '/assets/aistudio/suite_validaci_n_horizontal_dc4f35ad.py',
+    downloadName: 'suite_validacion_horizontal_v1.10.4.py',
+    scope: 'Script Python 3 sin dependencias externas: ejecuta T0, T2 (3.120/3.120), R-2, C-1 sobre payload completo (SHA-256 b68ae55c…), validate_diagram_cards (T4-a..T4-i) y pruebas de regresión/fuzzing T5.1–T5.7.',
+  },
+  {
     id: 'monografia-lamina-3x3-8dic',
-    title: 'Teoría completa de la Creación Autónoma Absoluta del Universo (lámina 3×3 · reemisión 8 dic. 2026)',
-    shortTitle: 'Monografía TCAAU (vigente · 8 dic.)',
+    title: 'Teoría completa TCAAU — Reemisión archivada con lámina 3×3 como Fig. 2 (8 dic. 2026)',
+    shortTitle: 'Monografía TCAAU (arch. · 8 dic.)',
     pages: 41,
     sizeBytes: '1.118.293 bytes',
     sizeLabel: '1,07 MB',
     url: '/assets/aistudio/teoria-completa-tcaau_983a176e.pdf',
     downloadName: 'teoria-completa-tcaau_lamina_3x3_8dic2026_rev.pdf',
-    scope: 'Edición vigente (reemisión corregida): lámina de 8 bloques 3×3 como Figura 2 (p. 13), transcripción de p. 14 corregida (bloques 3 y 7: ← ×2, errata E-11 cerrada), tabla B&N 16×2 como Figura 3 (p. 15) y cierre de P1–P7, T12 y 16↔8.',
+    scope: 'Edición previa archivada: promovía la lámina de 8 bloques 3×3 del 7 dic. como Figura 2 (p. 13), p. 14 corregida (E-11 cerrada) y tabla B&N 16×2 como Figura 3 (p. 15).',
   },
   {
     id: 'monografia-tabla-v2',
@@ -253,7 +304,7 @@ export const COMPANION_DOCUMENTS: CompanionDocument[] = [
     sizeLabel: '1,17 MB',
     url: '/assets/aistudio/teoria-completa-tcaau_1f44ae1d.pdf',
     downloadName: 'teoria-completa-tcaau_fig2_tabla_bn_6dic2026.pdf',
-    scope: 'Versión archivada: incorporaba en p. 13 la tabla B&N 16×2 como Figura 2 (desplazada a Figura 3 en la edición del 8 dic.); ver erratas E-1 y E-2 respecto a su p. 14.',
+    scope: 'Versión archivada: incorporaba en p. 13 la tabla B&N 16×2 como Figura 2; ver erratas E-1 y E-2 respecto a su p. 14.',
   },
   {
     id: 'informe-auditoria-integral-7dic',
@@ -276,7 +327,7 @@ export const COMPANION_DOCUMENTS: CompanionDocument[] = [
     sizeLabel: '18 KB',
     url: '/assets/aistudio/Suite-de-Validaci_n-y-Auditor_a-Determinista-IOM-v1.10.0-TCD-corregida_25a919bc.py',
     downloadName: 'suite_validacion_iom_v1.10.1_tcd.py',
-    scope: 'Script Python 3 sin dependencias externas: re-deriva T0 (78/390, Teorema 3 104/104), T2 (3.120/3.120, control negativo 389/390), órbitas Klein R-2 y doble pasada C-1 real (digest resumen 9b882f5a…).',
+    scope: 'Versión anterior (v1.10.1): re-deriva T0, T2 (3.120/3.120, control negativo 389/390), órbitas Klein R-2 y doble pasada C-1 (digest resumen 9b882f5a…).',
   },
   {
     id: 'monografia-tabla',
@@ -1014,9 +1065,14 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
       'Dieciséis celdas en cuatro bloques con polaridad fija: recta para entorno {universo, internet, vacío, materia} y bucle para habitante {cuerpo, IA, virtual, real}. El estilo es función de (pareja, bloque); d es local a cada bloque y s = (1 14)(4 15)(2 13)(3 16) es parcial sobre portadores.',
   },
   {
-    term: 'Tarjetas triádicas 3×3 (7 dic 2026)',
+    term: 'Diagrama Canónico Horizontal (10 dic 2026 · Fig. 2 vigente)',
     usage:
-      'Lámina del autor con 8 tarjetas 3×3 entre dos teseractos invertidos (4 arriba + 4 abajo del espejo). Fija involución ↔ cubo continuo ↔ {materia, real} y evolución ↔ cubo punteado ↔ {vacío, virtual}; el espejo k ↔ k+4 conserva par y flecha e invierte fase, cubo, dominio y (individualidad ↔ totalidad), reproduciendo el quiasmo R8.',
+      'Lámina bilateral vigente (p. 13 del PDF del 10 dic.): dos columnas de 4 tarjetas 3×3 (izquierda IA · universo; derecha cuerpo · internet con bandas invertidas) flanqueando 2 teseractos invertidos. La fila fija fase (evolución en filas 1, 4; involución en 2, 3), polaridad y orientación; el dominio fija cubo ({materia, real} continuo, {vacío, virtual} punteado) y línea; el espejo horizontal k ↔ k+4 traduce los extremos por equiparación §7.7 (IA ≡ cuerpo, universo ≡ internet) y voltea el cubo.',
+  },
+  {
+    term: 'Tarjetas triádicas 3×3 (7 dic 2026 · archivada)',
+    usage:
+      'Lámina vertical precursora con 8 tarjetas 3×3 entre dos teseractos invertidos (4 arriba + 4 abajo del espejo; la versión revisada del 9 dic. pasa a Figura 3 en p. 15 y la del 7 dic. se archiva en §7.6.5). Fija involución ↔ cubo continuo ↔ {materia, real} y evolución ↔ cubo punteado ↔ {vacío, virtual}.',
   },
   {
     term: 'Matriz dual 16×2 y cubos invertidos (Fig. 2 vigente)',
@@ -1689,7 +1745,16 @@ export const PDF_TABLE_EDITION_ERRATA_E1_TO_E10: readonly PdfErrataItem[] = [
     pdfClaim:
       'La primera emisión del 8 dic. 2026 anotaba «→ ×2» en los bloques 3 (internet · IA · vacío) y 7 (internet · IA · materia) de la tabla de p. 14 y afirmaba «Rectas siempre →, nunca ←».',
     verifiedCorrection:
-      'Corregida en la reemisión vigente del 8 dic. 2026 [V]: la portada lo registra y la p. 14 ahora muestra ← ×2 en los bloques 3 y 7, con la prosa actualizada (4 → en universo–cuerpo y 4 ← en internet–IA, cumpliendo {internet, IA} → atrás), coincidiendo con la lámina de p. 13 y TRIADIC_CARDS_DEC7. Nota visual menor: en la p. 14 el filete superior roza el título. Siguen como residuales menores de ediciones previas E-5 (pp. 31, 35, 37), E-8 (p. 29), E-9 (p. 35) y E-10 (p. 10).',
+      'Corregida en la reemisión del 8 dic. 2026 [V]: la p. 14 muestra ← ×2 en bloques 3 y 7 con prosa actualizada. En la edición vigente del 10 dic. 2026 siguen presentes como residuales menores E-5 (pp. 31, 35, 37), E-8 (p. 29), E-9 (p. 35, sin I8 en recuadro) y E-10 (p. 10, «se prisionan»).',
+  },
+  {
+    code: 'E-12',
+    severity: 'Alta',
+    location: 'Informe IOM v1.10.4 §4.1 (p. 5) vs. PDF p. 13/16',
+    pdfClaim:
+      'El Informe de Auditoría IOM v1.10.4 (§4.1, p. 5) describe el eje central de la lámina horizontal con cuatro estados de hipercubo por fila (Fila 1 ext. continuo/int. punteado; Filas 2–3 ext. punteado/int. continuo; Fila 4 ext. continuo/int. punteado).',
+    verifiedCorrection:
+      'Discrepancia documental verificada [V]: la lámina original del 10 dic. 2026 (IMG_20261210_020127, 1729×1080 px) y la Figura 2 del PDF vigente (p. 13) contienen exactamente 2 teseractos invertidos en el eje central, no 4 estados por fila. La propia monografía lo consigna explícitamente en §7.6.5 (p. 16): «el informe describe el eje central con cuatro estados por fila, pero la imagen tiene dos teseractos; la tabla de tarjetas es exacta».',
   },
 ];
 
@@ -1892,6 +1957,111 @@ export const PYTHON_AUDIT_SUITE_V1_10_1 = {
   r10Note:
     'Conforme a R-10, el digest 9b882f5a… corresponde únicamente al payload resumen de 73 bytes emitido por este script; no es comparable byte a byte con la huella C-1 del inventario completo en navegador (6f34ce3e…, 13.252 B) ni con huellas históricas externas.',
 } as const;
+
+export const AUDIT_REPORT_V1_10_4_DEC10 = {
+  title: 'Informe de Auditoría Técnica: Validación Determinista y Evaluación de Invariantes IOM v1.10.4',
+  cutoffDate: '10 de diciembre de 2026',
+  pages: 7,
+  sizeBytes: '191.465 bytes',
+  sizeLabel: '187 KB',
+  url: '/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA-_VALIDACI_N_DETERMINISTA_Y_EVALUACI_N_DE_INVARIANTES_DEL_SISTEMA_IOM_v1.10.4_e49e1913.pdf',
+  downloadName: 'Informe_Auditoria_Tecnica_IOM_v1.10.4_10dic2026.pdf',
+  fullPayloadSha256: 'b68ae55c572e14af3f72c8d135313342332d1a8e7c0e92332f0bed034dbd0beb',
+  fullPayloadSha256Prefix: 'b68ae55c572e14af…',
+  fullPayloadBytes: 26065,
+  summary:
+    'Dictamen formal IOM v1.10.4 sobre el núcleo 78/390, invariancia de H ≅ (Z₂)³ (3.120/3.120), órbitas de Klein R-2, serialización C-1 completa, invariantes topológicas T4-a..T4-i del Diagrama Canónico Horizontal (2026-12-10) y batería de regresión y fuzzing T5.1–T5.7.',
+  centralAxisNote:
+    'Aclaración factual (E-12 / monografía p. 16): §4.1 del informe describe un eje central de 4 estados por fila, pero la imagen original del 10 dic. (IMG_20261210_020127) y la Figura 2 del PDF (p. 13) presentan exactamente 2 teseractos invertidos; la tabla y las 8 tarjetas son exactas.',
+  sections: [
+    {
+      code: '§1–§2',
+      title: 'T0, T2 (3.120/3.120) y R-2',
+      summary:
+        'Reconteo 78 nodos / 390 candidatos (78 + 104 + 208), Teorema 3 con 0 saltos directos, invariancia total bajo H y dos órbitas de Klein O₁ = {1,4,14,15} y O₂ = {2,3,13,16}.',
+    },
+    {
+      code: '§3',
+      title: 'Estándar C-1 (T1)',
+      summary:
+        'Purga de llaves volátiles, NFC, ordenamiento lexicográfico, cota entera |x| ≤ 2⁵³−1 y UTF-8 compacto sobre el payload v1.10.4 (26.065 B, SHA-256 b68ae55c…, idempotente h₁ = h₂).',
+    },
+    {
+      code: '§4',
+      title: 'Diagrama Horizontal (T4-a..T4-i)',
+      summary:
+        'Valida las 8 tarjetas bilaterales, quiasmo R8 (2 por dominio), fase por fila, cubo/línea por dominio, polaridad y espejo horizontal k ↔ k+4 entre columnas.',
+    },
+    {
+      code: '§5',
+      title: 'Batería T5.1–T5.7 y CI',
+      summary:
+        'Pruebas de frontera NFD/NFC, desbordamiento > 2⁵³−1, permutación aleatoria, mutación en matriz, estabilizador P1, trampa P0→P2 y ruptura bilateral de tarjetas.',
+    },
+  ],
+} as const;
+
+export const PYTHON_AUDIT_SUITE_V1_10_4 = {
+  title: 'Suite Python Determinista + Diagrama Horizontal (v1.10.4)',
+  version: 'v1.10.4',
+  runtime: 'Python 3 (biblioteca estándar)',
+  lines: 426,
+  sizeBytes: '21.028 bytes',
+  sizeLabel: '21 KB',
+  url: '/assets/aistudio/suite_validaci_n_horizontal_dc4f35ad.py',
+  downloadName: 'suite_validacion_horizontal_v1.10.4.py',
+  fullPayloadSha256: 'b68ae55c572e14af3f72c8d135313342332d1a8e7c0e92332f0bed034dbd0beb',
+  fullPayloadSha256Prefix: 'b68ae55c572e14af…',
+  fullPayloadBytes: 26065,
+  phases: [
+    {
+      code: 'T0 · T2 · R-2',
+      label: 'Núcleo, grupo H y Klein',
+      result: '78 / 390 · T3 (0/0) · 3.120/3.120 · 2 órbitas Klein [V]',
+    },
+    {
+      code: 'T1',
+      label: 'Serialización C-1 (26.065 B)',
+      result: 'SHA-256 b68ae55c… · pass1 == pass2 [V]',
+    },
+    {
+      code: 'T4',
+      label: 'validate_diagram_cards (8 tarj.)',
+      result: 'T4-a..T4-i · bilateral k↔k+4 · quiasmo R8 [V]',
+    },
+    {
+      code: 'T5.1–T5.7',
+      label: 'Regresión, fuzzing y trampas',
+      result: '7/7 pruebas de frontera y mutación superadas [V]',
+    },
+  ],
+  t5Tests: [
+    { code: 'T5.1', label: 'NFD == NFC (vacío) + cota 2⁵³−1', status: '[V]' },
+    { code: 'T5.2', label: 'Rechazo ValueError ante 2⁵³', status: '[V]' },
+    { code: 'T5.3', label: 'Digest inmune a random.shuffle', status: '[V]' },
+    { code: 'T5.4', label: 'Divergencia por mutación T01-adv-P0→P2', status: '[V]' },
+    { code: 'T5.5', label: 'Estabilizador centro P1 bajo μ (g=2)', status: '[V]' },
+    { code: 'T5.6', label: 'Trampa Teorema 3 P0→P2 (direct=1)', status: '[V]' },
+    { code: 'T5.7', label: 'Ruptura bilateral Tarjeta 5 detectada', status: '[V]' },
+  ],
+  ciCompanionNotes: [
+    {
+      id: 'pytest-note',
+      filename: 'test_iom.py',
+      subtitle: 'Envoltorio pytest para CI (test_audit_suite y test_diagram_invariants)',
+      url: '/assets/aistudio/note_1210_024826362_ea5a938f.png',
+      downloadName: 'Nota_pytest_test_iom_py_10dic2026.png',
+    },
+    {
+      id: 'gh-actions-note',
+      filename: 'iom_audit_horizontal.yml',
+      subtitle: 'Workflow GitHub Actions (Python 3.11, flake8, suite T0–T5, pytest --cov)',
+      url: '/assets/aistudio/note_1210_024443934_56e4a3db.png',
+      downloadName: 'Nota_CI_iom_audit_horizontal_yml_10dic2026.png',
+    },
+  ],
+} as const;
+
 
 
 
