@@ -12,6 +12,7 @@ import {
   buildNodes,
   buildReproducibleInventoryPayload,
   BW_TABLE_DIAGONAL_CELLS,
+  CANONICAL_CARDS_DEC12_V1_1,
   CANONICAL_FORMAT_C1_RULES,
   CANONICAL_HASHES,
   CANONICAL_TRIADS,
@@ -33,6 +34,7 @@ import {
   TRIADIC_CARDS_DEC7,
   TWO_LINES_CELLS,
   VECTORIAL_CIRCUIT_20_STEPS,
+  verifyCanonicalCardsDec12V11Invariants,
   verifyColorTableAndCompareWithBW,
   verifyDiagram2x4Invariants,
   verifyDualCubeMatrixInvariants,
@@ -310,6 +312,42 @@ test('10 dic 2026 — Diagrama Canónico Horizontal (Fig. 2 · T4-a..T4-i): sime
   assert.equal(inv.bilateralMirrorHolds, true);
   assert.equal(inv.allRulesPass, true);
 });
+
+test('12 dic 2026 — 16 Tarjetas Canónicas IOM/TCD v1.1.0 (T4-a..T4-c): clausura, geometría y 8 pares inversos exactos', () => {
+  assert.equal(CANONICAL_CARDS_DEC12_V1_1.length, 16);
+  const inv = verifyCanonicalCardsDec12V11Invariants();
+  assert.equal(inv.totalCards, 16);
+  assert.equal(inv.image1Count, 8);
+  assert.equal(inv.image2Count, 8);
+  assert.equal(inv.solidCards, 8);
+  assert.equal(inv.dottedCards, 8);
+  assert.equal(inv.t4aClosureOk, true);
+  assert.equal(inv.t4bGeometryOk, true);
+  assert.equal(inv.t4cSymmetryOk, true);
+  assert.deepEqual(inv.inversePairs, [
+    [1, 8],
+    [2, 7],
+    [3, 6],
+    [4, 5],
+    [9, 16],
+    [10, 15],
+    [11, 14],
+    [12, 13],
+  ]);
+  assert.equal(inv.visualDualsHold, true);
+  assert.equal(inv.eachDomainAppearsFourTimes, true);
+  assert.equal(inv.allChecksPass, true);
+
+  // Control negativo: mutar una tarjeta rompe T4-a / T4-c
+  const mutated = CANONICAL_CARDS_DEC12_V1_1.map((c) =>
+    c.cardId === 1 ? { ...c, phase: 'evolución' as const } : c
+  );
+  const neg = verifyCanonicalCardsDec12V11Invariants(mutated);
+  assert.equal(neg.t4aClosureOk, false);
+  assert.equal(neg.t4cSymmetryOk, false);
+  assert.equal(neg.allChecksPass, false);
+});
+
 
 
 

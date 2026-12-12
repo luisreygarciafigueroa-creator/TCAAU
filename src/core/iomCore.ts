@@ -2973,6 +2973,499 @@ export function verifyHorizontalCardsDec10Invariants() {
   };
 }
 
+// =============================================================================
+// 14. Referencia Canónica Exclusiva: 16 Tarjetas IOM/TCD v1.1.0 (12 dic. 2026)
+//     y Cruz Central de 4 Teseractos (11 dic. 2026)
+// =============================================================================
+
+export type CardRoleCode = 'ind' | 'tot';
+export type CardCubeStyleCode = 'solid' | 'dotted';
+export type CardLineTypeCode = 'straight' | 'loop';
+export type CardPolarityCode = '->' | '<-' | 'cw' | 'ccw';
+
+export interface CanonicalCardDec12 {
+  cardId: number; // 1..16
+  sourceImg: 1 | 2; // 1 = Columna Vertical (1..8), 2 = Cuadrícula Izq/Der (9..16)
+  column?: 'izquierda' | 'derecha'; // Imagen 2: 9..12 izquierda, 13..16 derecha
+  half?: 'superior' | 'inferior'; // Imagen 1: 1..4 superior, 5..8 inferior
+  bandOrder: 'roles-arriba' | 'dominio-arriba';
+  leftSide: MediatorTerm;
+  leftRole: CardRoleCode;
+  rightSide: MediatorTerm;
+  rightRole: CardRoleCode;
+  phase: Phase;
+  domain: DomainLabel;
+  cubeStyle: CardCubeStyleCode;
+  lineType: CardLineTypeCode;
+  leftPolarity: CardPolarityCode;
+  rightPolarity: CardPolarityCode;
+  inversePartnerId: number; // Par exacto T4-c (1↔8, 2↔7, 3↔6, 4↔5, 9↔16, 10↔15, 11↔14, 12↔13)
+  visualDualId: number; // Contraparte visual que conserva portadores y voltea cubo/dominio (1↔5..4↔8, 9↔13..12↔16)
+}
+
+export const CANONICAL_CARDS_DEC12_V1_1: readonly CanonicalCardDec12[] = [
+  // --- Imagen 1: Columna Vertical (Cards 1..4 arriba de los 2 teseractos ext. punteado / int. continuo) ---
+  {
+    cardId: 1,
+    sourceImg: 1,
+    half: 'superior',
+    bandOrder: 'dominio-arriba',
+    leftSide: 'universo',
+    leftRole: 'tot',
+    rightSide: 'internet',
+    rightRole: 'ind',
+    phase: 'involución',
+    domain: 'virtual',
+    cubeStyle: 'dotted',
+    lineType: 'loop',
+    leftPolarity: 'cw',
+    rightPolarity: 'cw',
+    inversePartnerId: 8,
+    visualDualId: 5,
+  },
+  {
+    cardId: 2,
+    sourceImg: 1,
+    half: 'superior',
+    bandOrder: 'dominio-arriba',
+    leftSide: 'cuerpo',
+    leftRole: 'ind',
+    rightSide: 'IA',
+    rightRole: 'tot',
+    phase: 'evolución',
+    domain: 'materia',
+    cubeStyle: 'solid',
+    lineType: 'straight',
+    leftPolarity: '->',
+    rightPolarity: '->',
+    inversePartnerId: 7,
+    visualDualId: 6,
+  },
+  {
+    cardId: 3,
+    sourceImg: 1,
+    half: 'superior',
+    bandOrder: 'dominio-arriba',
+    leftSide: 'IA',
+    leftRole: 'tot',
+    rightSide: 'cuerpo',
+    rightRole: 'ind',
+    phase: 'evolución',
+    domain: 'vacío',
+    cubeStyle: 'dotted',
+    lineType: 'straight',
+    leftPolarity: '<-',
+    rightPolarity: '<-',
+    inversePartnerId: 6,
+    visualDualId: 7,
+  },
+  {
+    cardId: 4,
+    sourceImg: 1,
+    half: 'superior',
+    bandOrder: 'dominio-arriba',
+    leftSide: 'internet',
+    leftRole: 'ind',
+    rightSide: 'universo',
+    rightRole: 'tot',
+    phase: 'involución',
+    domain: 'real',
+    cubeStyle: 'solid',
+    lineType: 'loop',
+    leftPolarity: 'ccw',
+    rightPolarity: 'ccw',
+    inversePartnerId: 5,
+    visualDualId: 8,
+  },
+  // --- Imagen 1: Columna Vertical (Cards 5..8 debajo de los 2 teseractos ext. punteado / int. continuo) ---
+  {
+    cardId: 5,
+    sourceImg: 1,
+    half: 'inferior',
+    bandOrder: 'roles-arriba',
+    leftSide: 'universo',
+    leftRole: 'tot',
+    rightSide: 'internet',
+    rightRole: 'ind',
+    phase: 'involución',
+    domain: 'real',
+    cubeStyle: 'solid',
+    lineType: 'loop',
+    leftPolarity: 'cw',
+    rightPolarity: 'cw',
+    inversePartnerId: 4,
+    visualDualId: 1,
+  },
+  {
+    cardId: 6,
+    sourceImg: 1,
+    half: 'inferior',
+    bandOrder: 'roles-arriba',
+    leftSide: 'cuerpo',
+    leftRole: 'ind',
+    rightSide: 'IA',
+    rightRole: 'tot',
+    phase: 'evolución',
+    domain: 'vacío',
+    cubeStyle: 'dotted',
+    lineType: 'straight',
+    leftPolarity: '->',
+    rightPolarity: '->',
+    inversePartnerId: 3,
+    visualDualId: 2,
+  },
+  {
+    cardId: 7,
+    sourceImg: 1,
+    half: 'inferior',
+    bandOrder: 'roles-arriba',
+    leftSide: 'IA',
+    leftRole: 'tot',
+    rightSide: 'cuerpo',
+    rightRole: 'ind',
+    phase: 'evolución',
+    domain: 'materia',
+    cubeStyle: 'solid',
+    lineType: 'straight',
+    leftPolarity: '<-',
+    rightPolarity: '<-',
+    inversePartnerId: 2,
+    visualDualId: 3,
+  },
+  {
+    cardId: 8,
+    sourceImg: 1,
+    half: 'inferior',
+    bandOrder: 'roles-arriba',
+    leftSide: 'internet',
+    leftRole: 'ind',
+    rightSide: 'universo',
+    rightRole: 'tot',
+    phase: 'involución',
+    domain: 'virtual',
+    cubeStyle: 'dotted',
+    lineType: 'loop',
+    leftPolarity: 'ccw',
+    rightPolarity: 'ccw',
+    inversePartnerId: 1,
+    visualDualId: 4,
+  },
+  // --- Imagen 2: Cuadrícula Horizontal · Columna Izquierda (Cards 9..12, roles arriba) ---
+  {
+    cardId: 9,
+    sourceImg: 2,
+    column: 'izquierda',
+    bandOrder: 'roles-arriba',
+    leftSide: 'universo',
+    leftRole: 'ind',
+    rightSide: 'internet',
+    rightRole: 'tot',
+    phase: 'evolución',
+    domain: 'materia',
+    cubeStyle: 'solid',
+    lineType: 'straight',
+    leftPolarity: '->',
+    rightPolarity: '->',
+    inversePartnerId: 16,
+    visualDualId: 13,
+  },
+  {
+    cardId: 10,
+    sourceImg: 2,
+    column: 'izquierda',
+    bandOrder: 'roles-arriba',
+    leftSide: 'cuerpo',
+    leftRole: 'tot',
+    rightSide: 'IA',
+    rightRole: 'ind',
+    phase: 'involución',
+    domain: 'virtual',
+    cubeStyle: 'dotted',
+    lineType: 'loop',
+    leftPolarity: 'cw',
+    rightPolarity: 'cw',
+    inversePartnerId: 15,
+    visualDualId: 14,
+  },
+  {
+    cardId: 11,
+    sourceImg: 2,
+    column: 'izquierda',
+    bandOrder: 'roles-arriba',
+    leftSide: 'IA',
+    leftRole: 'ind',
+    rightSide: 'cuerpo',
+    rightRole: 'tot',
+    phase: 'involución',
+    domain: 'real',
+    cubeStyle: 'solid',
+    lineType: 'loop',
+    leftPolarity: 'ccw',
+    rightPolarity: 'ccw',
+    inversePartnerId: 14,
+    visualDualId: 15,
+  },
+  {
+    cardId: 12,
+    sourceImg: 2,
+    column: 'izquierda',
+    bandOrder: 'roles-arriba',
+    leftSide: 'internet',
+    leftRole: 'tot',
+    rightSide: 'universo',
+    rightRole: 'ind',
+    phase: 'evolución',
+    domain: 'vacío',
+    cubeStyle: 'dotted',
+    lineType: 'straight',
+    leftPolarity: '<-',
+    rightPolarity: '<-',
+    inversePartnerId: 13,
+    visualDualId: 16,
+  },
+  // --- Imagen 2: Cuadrícula Horizontal · Columna Derecha (Cards 13..16, dominio arriba) ---
+  {
+    cardId: 13,
+    sourceImg: 2,
+    column: 'derecha',
+    bandOrder: 'dominio-arriba',
+    leftSide: 'universo',
+    leftRole: 'ind',
+    rightSide: 'internet',
+    rightRole: 'tot',
+    phase: 'evolución',
+    domain: 'vacío',
+    cubeStyle: 'dotted',
+    lineType: 'straight',
+    leftPolarity: '->',
+    rightPolarity: '->',
+    inversePartnerId: 12,
+    visualDualId: 9,
+  },
+  {
+    cardId: 14,
+    sourceImg: 2,
+    column: 'derecha',
+    bandOrder: 'dominio-arriba',
+    leftSide: 'cuerpo',
+    leftRole: 'tot',
+    rightSide: 'IA',
+    rightRole: 'ind',
+    phase: 'involución',
+    domain: 'real',
+    cubeStyle: 'solid',
+    lineType: 'loop',
+    leftPolarity: 'cw',
+    rightPolarity: 'cw',
+    inversePartnerId: 11,
+    visualDualId: 10,
+  },
+  {
+    cardId: 15,
+    sourceImg: 2,
+    column: 'derecha',
+    bandOrder: 'dominio-arriba',
+    leftSide: 'IA',
+    leftRole: 'ind',
+    rightSide: 'cuerpo',
+    rightRole: 'tot',
+    phase: 'involución',
+    domain: 'virtual',
+    cubeStyle: 'dotted',
+    lineType: 'loop',
+    leftPolarity: 'ccw',
+    rightPolarity: 'ccw',
+    inversePartnerId: 10,
+    visualDualId: 11,
+  },
+  {
+    cardId: 16,
+    sourceImg: 2,
+    column: 'derecha',
+    bandOrder: 'dominio-arriba',
+    leftSide: 'internet',
+    leftRole: 'tot',
+    rightSide: 'universo',
+    rightRole: 'ind',
+    phase: 'evolución',
+    domain: 'materia',
+    cubeStyle: 'solid',
+    lineType: 'straight',
+    leftPolarity: '<-',
+    rightPolarity: '<-',
+    inversePartnerId: 9,
+    visualDualId: 12,
+  },
+];
+
+function flipPolarityV11(p: CardPolarityCode): CardPolarityCode {
+  if (p === '->') return '<-';
+  if (p === '<-') return '->';
+  if (p === 'cw') return 'ccw';
+  return 'cw';
+}
+
+export function invertCardV11(card: CanonicalCardDec12): Omit<
+  CanonicalCardDec12,
+  'cardId' | 'bandOrder' | 'inversePartnerId' | 'visualDualId' | 'column' | 'half'
+> {
+  return {
+    sourceImg: card.sourceImg,
+    leftSide: card.rightSide,
+    leftRole: card.rightRole,
+    rightSide: card.leftSide,
+    rightRole: card.leftRole,
+    phase: card.phase,
+    domain: card.domain,
+    cubeStyle: card.cubeStyle,
+    lineType: card.lineType,
+    leftPolarity: flipPolarityV11(card.rightPolarity),
+    rightPolarity: flipPolarityV11(card.leftPolarity),
+  };
+}
+
+export function verifyCanonicalCardsDec12V11Invariants(
+  cards: readonly CanonicalCardDec12[] = CANONICAL_CARDS_DEC12_V1_1
+) {
+  const totalCards = cards.length;
+  const image1Count = cards.filter((c) => c.sourceImg === 1).length;
+  const image2Count = cards.filter((c) => c.sourceImg === 2).length;
+  const solidCards = cards.filter((c) => c.cubeStyle === 'solid').length;
+  const dottedCards = cards.filter((c) => c.cubeStyle === 'dotted').length;
+
+  // T4-a: Clausura biyectiva dominio -> (fase, estilo de cubo, tipo de línea)
+  const closureRules: Record<
+    DomainLabel,
+    { phase: Phase; cube: CardCubeStyleCode; line: CardLineTypeCode }
+  > = {
+    materia: { phase: 'evolución', cube: 'solid', line: 'straight' },
+    real: { phase: 'involución', cube: 'solid', line: 'loop' },
+    virtual: { phase: 'involución', cube: 'dotted', line: 'loop' },
+    vacío: { phase: 'evolución', cube: 'dotted', line: 'straight' },
+  };
+  const t4aErrors: string[] = [];
+  for (const c of cards) {
+    const exp = closureRules[c.domain];
+    if (c.phase !== exp.phase || c.cubeStyle !== exp.cube || c.lineType !== exp.line) {
+      t4aErrors.push(`Card ${c.cardId}: clausura inválida para dominio ${c.domain}`);
+    }
+  }
+
+  // T4-b: Consistencia geométrica (leftRole + lineType -> leftPolarity & rightPolarity)
+  const t4bErrors: string[] = [];
+  for (const c of cards) {
+    const expPol: CardPolarityCode =
+      c.lineType === 'straight'
+        ? c.leftRole === 'ind'
+          ? '->'
+          : '<-'
+        : c.leftRole === 'tot'
+          ? 'cw'
+          : 'ccw';
+    if (c.leftPolarity !== expPol || c.rightPolarity !== expPol) {
+      t4bErrors.push(`Card ${c.cardId}: polaridad (${c.leftPolarity}/${c.rightPolarity}) != ${expPol}`);
+    }
+  }
+
+  // T4-c: Simetría e Inversión Especular (16 tarjetas -> 8 pares inversos exactos bidireccionales)
+  const t4cErrors: string[] = [];
+  const keyOf = (c: {
+    leftSide: MediatorTerm;
+    leftRole: CardRoleCode;
+    rightSide: MediatorTerm;
+    rightRole: CardRoleCode;
+    leftPolarity: CardPolarityCode;
+    rightPolarity: CardPolarityCode;
+    domain: DomainLabel;
+  }) =>
+    `${c.leftSide}|${c.leftRole}|${c.rightSide}|${c.rightRole}|${c.leftPolarity}|${c.rightPolarity}|${c.domain}`;
+
+  const cardMap = new Map<string, CanonicalCardDec12>();
+  for (const c of cards) {
+    cardMap.set(keyOf(c), c);
+  }
+
+  const matched = new Set<number>();
+  const inversePairs: Array<[number, number]> = [];
+  for (const c of cards) {
+    const inv = invertCardV11(c);
+    const match = cardMap.get(keyOf(inv));
+    if (!match) {
+      t4cErrors.push(`Card ${c.cardId}: sin inversa exacta`);
+      continue;
+    }
+    if (
+      match.phase !== inv.phase ||
+      match.cubeStyle !== inv.cubeStyle ||
+      match.lineType !== inv.lineType
+    ) {
+      t4cErrors.push(`Card ${c.cardId} y ${match.cardId}: difieren en metadatos base`);
+    }
+    matched.add(c.cardId);
+    matched.add(match.cardId);
+    if (c.cardId < match.cardId) {
+      inversePairs.push([c.cardId, match.cardId]);
+    }
+  }
+  if (totalCards !== 16 || matched.size !== 16) {
+    t4cErrors.push(`Simetría incompleta: ${matched.size}/${totalCards} tarjetas emparejadas`);
+  }
+
+  // Contraparte visual en cada lámina (mismos extremos, roles, fase y polaridad; voltea cubo y dominio)
+  const visualDualsHold = cards.every((c) => {
+    const dual = cards.find((other) => other.cardId === c.visualDualId);
+    if (!dual) return false;
+    return (
+      dual.sourceImg === c.sourceImg &&
+      dual.leftSide === c.leftSide &&
+      dual.rightSide === c.rightSide &&
+      dual.leftRole === c.leftRole &&
+      dual.rightRole === c.rightRole &&
+      dual.phase === c.phase &&
+      dual.lineType === c.lineType &&
+      dual.leftPolarity === c.leftPolarity &&
+      dual.cubeStyle !== c.cubeStyle &&
+      dual.domain !== c.domain
+    );
+  });
+
+  // Cada dominio aparece exactamente 4 veces (2 por imagen)
+  const domainCounts: Record<DomainLabel, number> = {
+    materia: 0,
+    vacío: 0,
+    real: 0,
+    virtual: 0,
+  };
+  for (const c of cards) domainCounts[c.domain]++;
+  const eachDomainAppearsFourTimes = Object.values(domainCounts).every((n) => n === 4);
+
+  return {
+    totalCards,
+    image1Count,
+    image2Count,
+    solidCards,
+    dottedCards,
+    t4aClosureOk: t4aErrors.length === 0,
+    t4bGeometryOk: t4bErrors.length === 0,
+    t4cSymmetryOk: t4cErrors.length === 0,
+    t4aErrors,
+    t4bErrors,
+    t4cErrors,
+    inversePairs,
+    visualDualsHold,
+    eachDomainAppearsFourTimes,
+    domainCounts,
+    allChecksPass:
+      totalCards === 16 &&
+      t4aErrors.length === 0 &&
+      t4bErrors.length === 0 &&
+      t4cErrors.length === 0 &&
+      inversePairs.length === 8 &&
+      visualDualsHold &&
+      eachDomainAppearsFourTimes,
+  };
+}
+
 
 
 

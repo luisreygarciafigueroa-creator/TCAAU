@@ -37,7 +37,7 @@ export function Footer() {
             </li>
             <li>
               <a href="#teseracto" className="hover:underline inline-flex items-center gap-1 flex-wrap">
-                Diagrama horizontal 10 dic., dos líneas (<StyleGlyph estilo="continuo" />/
+                16 tarjetas (v1.1.0), dos líneas (<StyleGlyph estilo="continuo" />/
                 <StyleGlyph estilo="superpuesto" />) y G
               </a>
             </li>
@@ -64,8 +64,8 @@ export function Footer() {
             Especificación, PDFs y fuente
           </h3>
           <p className="text-xs text-stone-300 leading-relaxed">
-            {DOCUMENT_META.specVersion}. Artefactos integrados: núcleo FormalRules, catálogo
-            T01–T13, formato C-1, protocolo T0–T5, suite horizontal T4 y Dictamen §6.
+            {DOCUMENT_META.specVersion}. Artefactos integrados: 16 tarjetas T4-a..T4-c (v1.1.0),
+            núcleo FormalRules, catálogo T01–T13, formato C-1, protocolo T0–T5 y Dictamen §6.
           </p>
           <ul className="space-y-1.5 pt-1">
             {COMPANION_DOCUMENTS.slice(0, 6).map((doc) => (

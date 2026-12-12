@@ -7,6 +7,7 @@ import {
   DIAGRAM_2X4_CELLS,
   MIXED_TESSERACT_CELLS,
   TWO_LINES_CELLS,
+  verifyCanonicalCardsDec12V11Invariants,
   verifyDiagram2x4Invariants,
   verifyHorizontalCardsDec10Invariants,
   verifyTwoLinesInvariants,
@@ -25,12 +26,14 @@ import {
   TCD_TRACEABILITY_TABLE,
   TWO_LINES_VERSION_NOTE,
 } from '../data/tcaauContent';
+import { Canonical16CardsDec12View } from './Canonical16CardsDec12View';
 import { DualCubeMatrixView } from './DualCubeMatrixView';
 import { HorizontalCardsDec10View } from './HorizontalCardsDec10View';
 import { StyleGlyph, TcdText } from './StyleGlyph';
 import { TriadicCardsDec7View } from './TriadicCardsDec7View';
 
 type DiagramView =
+  | 'canon-16-12dic'
   | 'horizontal-10dic'
   | 'tarjetas-3x3'
   | 'matriz-dual'
@@ -245,7 +248,7 @@ function SchlegelCubeSvg({
 }
 
 export function TesseractDiagramSection() {
-  const [view, setView] = useState<DiagramView>('horizontal-10dic');
+  const [view, setView] = useState<DiagramView>('canon-16-12dic');
 
   // Estado del modelo finito revisado TCD §3 (16 celdas en 4 bloques)
   const [selectedTwoLinesId, setSelectedTwoLinesId] = useState<number>(1);
@@ -257,6 +260,7 @@ export function TesseractDiagramSection() {
   const [verSide, setVerSide] = useState<'polo-actual' | 'polo-opuesto'>('polo-actual');
 
   // Errores de carga de láminas
+  const [canon16Dec12Error, setCanon16Dec12Error] = useState(false);
   const [horizontalDec10Error, setHorizontalDec10Error] = useState(false);
   const [dualCubeError, setDualCubeError] = useState(false);
   const [mixtoError, setMixtoError] = useState(false);
@@ -264,6 +268,7 @@ export function TesseractDiagramSection() {
   const [figura3Error, setFigura3Error] = useState(false);
   const [archived2117Error, setArchived2117Error] = useState(false);
 
+  const canon16Dec12Invariants = useMemo(() => verifyCanonicalCardsDec12V11Invariants(), []);
   const horizontalDec10Invariants = useMemo(() => verifyHorizontalCardsDec10Invariants(), []);
   const twoLinesInvariants = useMemo(() => verifyTwoLinesInvariants(), []);
   const invariants2x4 = useMemo(() => verifyDiagram2x4Invariants(), []);
@@ -425,6 +430,7 @@ export function TesseractDiagramSection() {
             className="inline-flex flex-wrap max-w-full items-center gap-1 p-1 bg-stone-200/70 rounded-lg self-start lg:self-auto"
           >
             {[
+              { id: 'canon-16-12dic', label: '16 tarjetas 12 dic (v1.1.0)' },
               { id: 'horizontal-10dic', label: 'Horizontal 10 dic (Fig. 2)' },
               { id: 'tarjetas-3x3', label: '8 tarjetas 3×3 (7 dic)' },
               { id: 'matriz-dual', label: 'Matriz dual 16×2 (5 dic)' },
@@ -449,7 +455,10 @@ export function TesseractDiagramSection() {
           </div>
         </div>
 
-        {/* Vista principal: Diagrama Canónico Horizontal (10 dic 2026) */}
+        {/* Vista principal: 16 Tarjetas Canónicas IOM/TCD v1.1.0 (11–12 dic 2026) */}
+        {view === 'canon-16-12dic' && <Canonical16CardsDec12View />}
+
+        {/* Vista anterior: Diagrama Canónico Horizontal (10 dic 2026) */}
         {view === 'horizontal-10dic' && <HorizontalCardsDec10View />}
 
         {/* Vista histórica: 8 tarjetas triádicas 3×3 (7 dic 2026) */}
@@ -985,6 +994,104 @@ export function TesseractDiagramSection() {
         {/* Vista 3: Láminas del autor */}
         {view === 'laminas' && (
           <div className="bg-white border border-stone-200 rounded-md p-6 space-y-8">
+            <div className="bg-[#FBF9F5] border border-stone-200 rounded p-4 sm:p-5 space-y-5">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="space-y-1.5 max-w-3xl text-xs">
+                  <span className="font-mono text-[11px] font-semibold text-[#8C6A1C]">
+                    Referencia Canónica Exclusiva · 11–12 de diciembre de 2026 (IOM/TCD v1.1.0)
+                  </span>
+                  <p className="font-semibold text-[#163832] text-sm">
+                    16 Tarjetas Canónicas (Imagen 1 vertical + Imagen 2 horizontal) y Cruz de 4 Teseractos
+                  </p>
+                  <p className="text-stone-600 leading-relaxed">
+                    Integra las 8 tarjetas de la columna vertical (Imagen 1: Cards 1–8), las 8
+                    tarjetas en cuadrícula izquierda/derecha (Imagen 2: Cards 9–16) y la Cruz
+                    Central de 4 Teseractos del 11 dic. Verificadas sin discrepancias bajo T4-a,
+                    T4-b y T4-c (8 pares inversos exactos).
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setView('canon-16-12dic')}
+                  className="px-3.5 py-2 text-xs font-medium bg-[#163832] text-[#FBF9F5] rounded hover:bg-[#1E4A42] cursor-pointer whitespace-nowrap self-start md:self-auto"
+                >
+                  Abrir explorador 16 tarjetas (v1.1.0)
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                <figure className="lg:col-span-5 space-y-2">
+                  <div className="bg-[#161918] border border-stone-200 rounded p-2">
+                    {!canon16Dec12Error ? (
+                      <img
+                        src={DOCUMENT_META.horizontalCardsDec12ImageUrl}
+                        alt="Imagen 2 del 12 dic. 2026: cuadrícula horizontal (Cards 9–16)"
+                        referrerPolicy="no-referrer"
+                        onError={() => setCanon16Dec12Error(true)}
+                        className="w-full h-auto rounded block"
+                      />
+                    ) : (
+                      <div className="py-12 text-center text-xs text-stone-300">
+                        Imagen 2 · Cuadrícula Horizontal (12 dic. 2026).
+                      </div>
+                    )}
+                  </div>
+                  <figcaption className="text-[11px] font-serif italic text-stone-600 flex items-center justify-between gap-2">
+                    <span>Imagen 2 · Cuadrícula Horizontal (2503×1303 px)</span>
+                    <a
+                      href={DOCUMENT_META.horizontalCardsDec12ImageUrl}
+                      download={DOCUMENT_META.horizontalCardsDec12DownloadName}
+                      className="not-italic font-mono text-[#163832] underline underline-offset-4"
+                    >
+                      Descargar
+                    </a>
+                  </figcaption>
+                </figure>
+
+                <figure className="lg:col-span-4 space-y-2">
+                  <div className="bg-[#161918] border border-stone-200 rounded p-2 flex justify-center">
+                    <img
+                      src={DOCUMENT_META.tesseractCrossDec11ImageUrl}
+                      alt="Cruz de 4 Teseractos del 11 dic. 2026"
+                      referrerPolicy="no-referrer"
+                      className="w-full max-w-[240px] h-auto rounded block"
+                    />
+                  </div>
+                  <figcaption className="text-[11px] font-serif italic text-stone-600 flex items-center justify-between gap-2">
+                    <span>Cruz de 4 Teseractos · 11 dic. (1813×1716 px)</span>
+                    <a
+                      href={DOCUMENT_META.tesseractCrossDec11ImageUrl}
+                      download={DOCUMENT_META.tesseractCrossDec11DownloadName}
+                      className="not-italic font-mono text-[#163832] underline underline-offset-4"
+                    >
+                      Descargar
+                    </a>
+                  </figcaption>
+                </figure>
+
+                <figure className="lg:col-span-3 space-y-2">
+                  <div className="bg-[#161918] border border-stone-200 rounded p-2 max-h-[260px] overflow-y-auto flex justify-center">
+                    <img
+                      src={DOCUMENT_META.verticalCardsDec12ImageUrl}
+                      alt="Imagen 1 del 12 dic. 2026: columna vertical (Cards 1–8)"
+                      referrerPolicy="no-referrer"
+                      className="w-full max-w-[130px] h-auto rounded block"
+                    />
+                  </div>
+                  <figcaption className="text-[11px] font-serif italic text-stone-600 flex items-center justify-between gap-2">
+                    <span>Imagen 1 · Vertical (591×2503 px)</span>
+                    <a
+                      href={DOCUMENT_META.verticalCardsDec12ImageUrl}
+                      download={DOCUMENT_META.verticalCardsDec12DownloadName}
+                      className="not-italic font-mono text-[#163832] underline underline-offset-4"
+                    >
+                      Descargar
+                    </a>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start bg-[#FBF9F5] border border-stone-200 rounded p-4 sm:p-5">
               <div className="md:col-span-6 space-y-3 text-xs">
                 <div className="space-y-1.5">
@@ -1507,6 +1614,36 @@ export function TesseractDiagramSection() {
                 </div>
               );
             })}
+          </div>
+        ) : view === 'canon-16-12dic' ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C] tabular-nums">
+                {canon16Dec12Invariants.totalCards} tarjetas canónicas · Img 1 (8) + Img 2 (8)
+              </p>
+              <p className="text-sm font-semibold text-stone-900 mt-1 inline-flex items-center gap-1 flex-wrap">
+                {canon16Dec12Invariants.solidCards} <StyleGlyph estilo="continuo" /> +{' '}
+                {canon16Dec12Invariants.dottedCards} <StyleGlyph estilo="superpuesto" /> (Cruz 2+2)
+              </p>
+            </div>
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C]">Clausura T4-a (16/16 [V])</p>
+              <p className="text-sm font-semibold text-stone-900 mt-1">
+                materia/vacío (evol) · real/virtual (invol)
+              </p>
+            </div>
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C]">Geometría T4-b (16/16 [V])</p>
+              <p className="text-sm font-semibold text-stone-900 mt-1">
+                recta: ind→ / tot← · bucle: tot↻ / ind↺
+              </p>
+            </div>
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C]">Simetría T4-c (v1.1.0)</p>
+              <p className="text-sm font-semibold text-stone-900 mt-1">
+                8 pares inversos exactos · 0 fallos
+              </p>
+            </div>
           </div>
         ) : view === 'horizontal-10dic' ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

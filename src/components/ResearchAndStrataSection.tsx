@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { ChevronDown, ChevronUp, Download, Search } from 'lucide-react';
 import {
   AUDIT_RECTIFICATIONS_R1_TO_R10,
+  AUDIT_REPORT_DEC12_V1_1_0,
   AUDIT_REPORT_V1_10_4_DEC10,
   COMPANION_DOCUMENTS,
   DISAMBIGUATION_RULES_I5,
@@ -17,6 +18,7 @@ import {
   NAHUA_EXAMPLES,
   PDF_TABLE_EDITION_ERRATA_E1_TO_E10,
   PROGRAM_FINAL_DIRECTIVES,
+  PYTHON_AUDIT_SUITE_DEC12_V1_1_0,
   PYTHON_AUDIT_SUITE_V1_10_1,
   PYTHON_AUDIT_SUITE_V1_10_4,
   RESEARCH_PROBLEMS,
@@ -611,6 +613,122 @@ export function ResearchAndStrataSection() {
             </div>
           </div>
 
+          {/* Informe de Auditoría Determinista IOM/TCD v1.1.0 (12 dic. 2026, 7 pp.) + Suite Python 16 Tarjetas */}
+          <div
+            id="auditoria-v1-1-0"
+            className="bg-white border border-stone-200 rounded-md overflow-hidden"
+          >
+            <div className="bg-[#163832] text-[#FBF9F5] px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+              <div className="space-y-1 max-w-3xl">
+                <p className="font-mono text-[11px] text-[#E5D7B8]">
+                  Auditoría vigente · Corte {AUDIT_REPORT_DEC12_V1_1_0.cutoffDate} ·{' '}
+                  {AUDIT_REPORT_DEC12_V1_1_0.pages} pp. · {AUDIT_REPORT_DEC12_V1_1_0.sizeBytes}
+                </p>
+                <h3 className="font-serif text-lg font-medium">
+                  {AUDIT_REPORT_DEC12_V1_1_0.title}
+                </h3>
+                <p className="text-xs text-stone-300 leading-relaxed">
+                  {AUDIT_REPORT_DEC12_V1_1_0.summary}
+                </p>
+              </div>
+              <a
+                href={AUDIT_REPORT_DEC12_V1_1_0.url}
+                download={AUDIT_REPORT_DEC12_V1_1_0.downloadName}
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-[#163832] bg-[#FBF9F5] rounded-md hover:bg-stone-100 transition-colors whitespace-nowrap shrink-0"
+              >
+                <Download className="w-3.5 h-3.5 shrink-0" />
+                Descargar informe v1.1.0 ({AUDIT_REPORT_DEC12_V1_1_0.sizeLabel})
+              </a>
+            </div>
+
+            <div className="p-6 space-y-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                {AUDIT_REPORT_DEC12_V1_1_0.sections.map((sec) => (
+                  <div
+                    key={sec.code}
+                    className="bg-[#FBF9F5] border border-stone-200 rounded p-3.5 space-y-1"
+                  >
+                    <p className="font-semibold text-[#163832]">
+                      <span className="font-mono text-[#8C6A1C] mr-1.5">{sec.code}</span>
+                      {sec.title}
+                    </p>
+                    <p className="text-stone-700 leading-relaxed">{sec.summary}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="border border-stone-200 rounded overflow-hidden">
+                <div className="bg-[#F3EFE6] px-4 py-2.5 border-b border-stone-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span className="font-serif font-semibold text-[#163832]">
+                    8 Pares Inversos Exactos (T4-c · invert_card)
+                  </span>
+                  <span className="font-mono text-[11px] text-[#15803D] font-semibold">
+                    0 discrepancias · 16/16 emparejadas bidireccionalmente [V]
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:gap-px bg-stone-200 text-xs">
+                  {AUDIT_REPORT_DEC12_V1_1_0.inversePairs.map((row) => (
+                    <div
+                      key={row.pair}
+                      className="bg-white px-4 py-2.5 flex flex-col gap-1"
+                    >
+                      <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
+                        <span className="font-semibold text-[#8C6A1C]">
+                          {row.pair} · {row.img}
+                        </span>
+                        <span className="text-[#15803D] font-semibold">[V]</span>
+                      </div>
+                      <p className="font-mono text-[11px] text-stone-800 leading-snug">
+                        {row.a} ↔ {row.b}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Suite Python ejecutable v1.1.0 */}
+              <div className="border border-stone-200 rounded-md bg-[#FBF9F5] p-5 space-y-4">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="space-y-1">
+                    <p className="font-mono text-[11px] text-[#8C6A1C] tabular-nums">
+                      {PYTHON_AUDIT_SUITE_DEC12_V1_1_0.runtime} ·{' '}
+                      {PYTHON_AUDIT_SUITE_DEC12_V1_1_0.lines} lín. ·{' '}
+                      {PYTHON_AUDIT_SUITE_DEC12_V1_1_0.sizeBytes} · exit code 0
+                    </p>
+                    <h4 className="font-serif text-base font-semibold text-[#163832]">
+                      {PYTHON_AUDIT_SUITE_DEC12_V1_1_0.title}
+                    </h4>
+                  </div>
+                  <a
+                    href={PYTHON_AUDIT_SUITE_DEC12_V1_1_0.url}
+                    download={PYTHON_AUDIT_SUITE_DEC12_V1_1_0.downloadName}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#FBF9F5] bg-[#163832] rounded-md hover:bg-[#1E4A42] transition-colors whitespace-nowrap shrink-0"
+                  >
+                    <Download className="w-3.5 h-3.5 shrink-0" />
+                    Descargar .py v1.1.0 ({PYTHON_AUDIT_SUITE_DEC12_V1_1_0.sizeLabel})
+                  </a>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                  {PYTHON_AUDIT_SUITE_DEC12_V1_1_0.phases.map((phase) => (
+                    <div
+                      key={phase.code}
+                      className="bg-white border border-stone-200 rounded p-3 space-y-1"
+                    >
+                      <p className="font-semibold text-[#163832]">
+                        <span className="font-mono text-[#8C6A1C] mr-1.5">{phase.code}</span>
+                        {phase.label}
+                      </p>
+                      <p className="font-mono text-[11px] text-stone-700 leading-relaxed tabular-nums">
+                        {phase.result}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
           {/* Informe de Auditoría Técnica IOM v1.10.4 (10 dic. 2026, 7 pp.) + Suite Python v1.10.4 */}
           <div
             id="auditoria-v1-10-4"
@@ -619,7 +737,7 @@ export function ResearchAndStrataSection() {
             <div className="bg-[#163832] text-[#FBF9F5] px-6 py-4 flex flex-wrap items-center justify-between gap-4">
               <div className="space-y-1 max-w-3xl">
                 <p className="font-mono text-[11px] text-[#E5D7B8]">
-                  Auditoría vigente · Corte {AUDIT_REPORT_V1_10_4_DEC10.cutoffDate} ·{' '}
+                  Auditoría v1.10.4 · Corte {AUDIT_REPORT_V1_10_4_DEC10.cutoffDate} ·{' '}
                   {AUDIT_REPORT_V1_10_4_DEC10.pages} pp. · {AUDIT_REPORT_V1_10_4_DEC10.sizeBytes}
                 </p>
                 <h3 className="font-serif text-lg font-medium">
