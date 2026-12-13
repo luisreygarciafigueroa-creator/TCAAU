@@ -1,12 +1,12 @@
 # TCAAU / TCD — Teoría completa de la Creación Autónoma Absoluta del Universo
 
-**IOM Studio · Edición integrada IOM/TCD v1.1.0 (16 Tarjetas Canónicas · corte 12 dic. 2026)**  
+**IOM Studio · Edición Principal en Cruz IOM/TCD v1.1.0 (corte 13 de diciembre de 2026)**  
 Construcción formal de la unidad informativa, **Teoría Completa de la Creación Autónoma Absoluta del Universo (TCAAU)** y **Teoría de la Clausura Distincional (TCD)** de **Luis Rey García Figueroa**.
 
 > Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.
 
-- **Versión de especificación:** `IOM/TCD v1.1.0 · 16 Tarjetas Canónicas · 12 dic. 2026`
-- **Actualización gráfica vigente:** **Referencia Canónica de 16 Tarjetas (`IOM/TCD v1.1.0`)**: **Imagen 1 Vertical (`Cards 1–8`)** + **Imagen 2 Cuadrícula Horizontal (`Cards 9–16`)** + **Cruz Central de 4 Teseractos (11 dic. 2026)**, junto con el **Diagrama Horizontal del 10 dic.** (Fig. 2, p. 13) y el archivo de láminas en §7.6.5 (p. 16).
+- **Versión de especificación:** `IOM/TCD v1.1.0 · Composición Principal en Cruz · 13 dic. 2026`
+- **Actualización gráfica vigente:** **Diagrama Canónico v1.1.0 — Composición Principal en Cruz (Figura 2, p. 13)** y **Disposición Vertical (`Cards 1–8`, Figura 3, p. 15)**, junto con el archivo de láminas previas del 11 dic. (borrador no publicado), 10 dic. y 7 dic. en **§7.6.5 (p. 16)**.
 - **DOI:** [10.5281/zenodo.24664551](https://doi.org/10.5281/zenodo.24664551)
 - **Sitio de referencia:** [iom-studio-1.ai.studio](https://iom-studio-1.ai.studio)
 
@@ -17,18 +17,19 @@ Construcción formal de la unidad informativa, **Teoría Completa de la Creació
 Aplicación web interactiva que documenta, visualiza y **verifica computacionalmente** el núcleo formal del sistema **IOM / TCAAU / TCD**:
 
 - **Explorador del canon (`#canon`)**: axiomas (A1–A8), definiciones (D10–D13), proposición P11, corolarios (C15–C17), teoremas, canon ampliado (R1–R8), fundamentos TCD, diez rectificaciones (R-1 a R-10) y estatus epistemológico `[V]` / `[R]` / `[C]`.
-- **Visualizaciones e invariantes (`#teseracto`)**: ocho vistas interactivas:
-  1. **16 tarjetas 12 dic (`IOM/TCD v1.1.0`)** — vista por defecto que integra **Imagen 2 (Cuadrícula Horizontal, Cards `9–16` + 2 teseractos exteriores continuos)**, **Imagen 1 (Columna Vertical, Cards `1–8` + 2 teseractos exteriores punteados)** y la **Cruz Central de 4 Teseractos (11 dic. 2026)**, con filtros por dominio/fase/cubo/polaridad, inspector interactivo `T4-c` de los **8 pares inversos exactos**, duales visuales (`Img. 1 ↔ Img. 2`), láminas originales y verificación en vivo de `T4-a`, `T4-b` y `T4-c`.
-  2. **Horizontal 10 dic (Fig. 2)** — disposición bilateral del 10 dic. (`IA · universo` vs `cuerpo · internet`), filtros por fase/columna/cubo, inspector espejo bilateral `k ↔ k+4` con equiparación §7.7 y verificación `T4-a..T4-i`.
-  3. **8 tarjetas 3×3 (7 dic.)** — lámina vertical precursora con cubos 3D en alambre SVG, inspector de involución espejo `k ↔ k+4` y tabla de invariantes.
-  4. **Matriz dual 16×2 (5 dic.)** — comparación interactiva entre la versión en B&N y la edición previa en **4 colores relacionales**, con diagonales y discrepancias documentadas (`E-1`, `E-2`).
-  5. **Dos líneas (TCD §3)** — polaridad fija `(entorno, habitante)`, modalidad continua/superpuesta (`⧠` / `⿻`), operadores `d` (dirección), `s` (estilo), `espejo` y `reflejo`.
-  6. **Teseracto 2×4 (Fig. 3) y grupo `G`** — proyección 2×4 del 28 de noviembre de 2026 y acción explícita de $G \cong (\mathbb{Z}_2)^3$.
-  7. **Láminas del autor** — galería completa de láminas vigentes (11–12 dic. y 10 dic.) y archivadas.
-  8. **Tabla y trazabilidad** — correspondencias entre notaciones, bloques y fuentes.
+- **Visualizaciones e invariantes (`#teseracto`)**: nueve vistas interactivas:
+  1. **Composición 13 dic (`IOM/TCD v1.1.0`)** — vista principal por defecto que presenta la **Composición Principal en Cruz (Fig. 2, p. 13)**: 4 ramas de 4 tarjetas (`1–4` arriba, `5–8` abajo en el eje vertical **Fig. 3, p. 15**; `9–12` izquierda, `13–16` derecha en el eje horizontal) alrededor de la cruz central de 4 teseractos, con polaridad uniforme (`→/→` en recta, `↺/↺` en bucle), filtros, inspector interactivo de **8 pares inversos `T4-c`** (`1↔6..12↔15`), antípoda vecina y traducción cruzada entre disposiciones (`materia↔real`, `vacío↔virtual`).
+  2. **16 tarjetas 12 dic (arch.)** — versión previa archivada en §7.6.5 (Imagen 1 vertical `1–8` + Imagen 2 cuadrícula `9–16` + Cruz del 11 dic., polaridad dependiente de rol).
+  3. **Horizontal 10 dic (arch.)** — disposición bilateral previa (`IA · universo` vs `cuerpo · internet`), inspector espejo `k ↔ k+4` con equiparación §7.7 y verificación `T4-a..T4-i`.
+  4. **8 tarjetas 3×3 (7 dic.)** — lámina vertical precursora con cubos 3D en alambre SVG, inspector de involución espejo `k ↔ k+4` y tabla de invariantes.
+  5. **Matriz dual 16×2 (5 dic.)** — comparación interactiva entre la versión en B&N y la edición previa en **4 colores relacionales**, con diagonales y discrepancias documentadas (`E-1`, `E-2`).
+  6. **Dos líneas (TCD §3)** — polaridad fija `(entorno, habitante)`, modalidad continua/superpuesta (`⧠` / `⿻`), operadores `d` (dirección), `s` (estilo), `espejo` y `reflejo`.
+  7. **Teseracto 2×4 (Fig. 3) y grupo `G`** — proyección 2×4 del 28 de noviembre de 2026 y acción explícita de $G \cong (\mathbb{Z}_2)^3$.
+  8. **Láminas del autor** — galería completa de láminas vigentes (13 dic. 2026) y archivadas.
+  9. **Tabla y trazabilidad** — correspondencias entre notaciones, bloques y fuentes.
 - **Superposición (`#superposicion`)**: análisis interactivo 2×2 (R8), 32 trazos, 8 flechas equilibradas y quiasmo del mediador.
 - **Verificador combinatorio en vivo (`#nucleo`)**: ejecución en navegador de los conteos `78 / 390`, `FormalRules` (4 predicados), acción de $\langle \varphi, \mu, \iota \rangle \cong (\mathbb{Z}_2)^3$, auditoría de invariancia (`390/390`), control negativo (`389/390`), serialización canónica **C-1** (JCS + NFC), huellas SHA-256 con punto fijo de doble pasada y suite de protocolo **T0–T4**, además de exportación reproducible.
-- **Investigación, estratos y fe de erratas (`#investigacion` / `#fe-de-erratas` / `#auditoria-v1-1-0` / `#auditoria-v1-10-4` / `#auditoria-integral`)**: estratificación L0–L4 (`1+4+6+6+4 = 21`), investigaciones (§§12–17), archivo cancelado de **P1–P7** (`0` líneas pendientes activas), glosario (`26` términos), **fe de erratas E-1 a E-12**, **Informe de Auditoría Determinista IOM/TCD v1.1.0 (12 dic. 2026)** y **suite Python de 16 Tarjetas (`v1.1.0`, 222 líneas)**, **Informe de Auditoría Técnica IOM v1.10.4 (10 dic. 2026)** con **suite Python horizontal (`T0–T5`)** y capturas CI, **Informe de Auditoría Integral (7 dic. 2026)**, **suite Python `v1.10.1`** y biblioteca de **17 documentos y artefactos descargables**.
+- **Investigación, estratos y fe de erratas (`#investigacion` / `#fe-de-erratas` / `#auditoria-v1-1-0-13dic`)**: estratificación L0–L4 (`1+4+6+6+4 = 21`), investigaciones (§§12–17), archivo cancelado de **P1–P7** (`0` líneas pendientes activas), glosario (`27` términos), **fe de erratas E-1 a E-13**, **Informe de Auditoría Técnica IOM/TCD v1.1.0 (13 dic. 2026, 5 pp.)** y **suite Python principal (`v1.1.0`, 217 líneas)**, auditoría previa del 12 dic. (`v1.1.0`, 7 pp.), auditoría IOM `v1.10.4` (10 dic.), Auditoría Integral (7 dic.) y biblioteca de **20 documentos y artefactos descargables**.
 
 ---
 
@@ -42,9 +43,10 @@ Aplicación web interactiva que documenta, visualiza y **verifica computacionalm
 | Grupo operativo | $G \cong (\mathbb{Z}_2)^3$ (orden 8) sobre `{T1…T8}` |
 | Circuito de trayectoria | **20 pasos** (`4 × 5`, Documento de Posición §1.1) |
 | Niveles categóricos | **21 categorías** en `L0–L4` (`1 + 4 + 6 + 6 + 4`) |
-| 16 Tarjetas Canónicas (`v1.1.0`) | **16 configuraciones** (`Img. 1: 1–8` + `Img. 2: 9–16`), `T4-a..T4-c`, **8 pares inversos**, **Cruz de 4 teseractos** |
-| Diagrama Horizontal (Fig. 2) | **8 tarjetas 3×3 bilaterales** (`4 filas × 2 col.`, `T4-a..T4-i`, equiparación §7.7) |
-| Tarjetas triádicas (7 dic.) | **8 tarjetas 3×3** verticales archivadas en §7.6.5 |
+| Composición Principal en Cruz (13 dic. · Fig. 2) | **16 configuraciones** (`1–8` vertical Fig. 3 + `9–16` horizontal), polaridad uniforme (`→` / `↺`), `T4-a..T4-c`, **8 pares inversos** (`1↔6..12↔15`) |
+| 16 Tarjetas previas (11–12 dic. · arch.) | **16 configuraciones**, polaridad según rol izq., `8` pares inversos (`1↔8..12↔13`) |
+| Diagrama Horizontal (10 dic. · arch.) | **8 tarjetas 3×3 bilaterales** (`4 filas × 2 col.`, `T4-a..T4-i`, equiparación §7.7) |
+| Tarjetas triádicas (7 dic. · arch.) | **8 tarjetas 3×3** verticales archivadas en §7.6.5 |
 | Lámina dual 16×2 (5 dic.) | **32 entradas** (16 filas × 2 columnas, 4 bloques) |
 
 Cadena de constitución de la unidad informativa:
@@ -59,27 +61,30 @@ Cinco perspectivas internas: **Individualidad · Dualidad · Totalidad · Evoluc
 
 ---
 
-## Corpus documental y artefactos incluidos (17 archivos)
+## Corpus documental y artefactos incluidos (20 archivos)
 
 Disponibles para descarga directa desde la aplicación (`public/assets/aistudio/`):
 
-1. **Informe de Auditoría Determinista IOM/TCD v1.1.0 (12 dic. 2026)** — PDF, 7 págs., 165 KB *(evaluación determinista `T4-a`, `T4-b` y `T4-c` sobre las 16 configuraciones canónicas y 8 pares inversos exactos; 0 discrepancias, Exit Code 0)*.
-2. **Suite Python Determinista IOM/TCD v1.1.0 (16 Tarjetas)** — Python 3, 222 líneas, 10 KB *(`DiagramCard` congelada, `invert_card`, `test_closure`, `test_geometric_consistency` y `test_symmetry_and_inversion`)*.
-3. **Monografía TCAAU (vigente · 10 dic. 2026)** — PDF, 41 págs., 1,14 MB *(Fig. 2 = Diagrama Canónico Horizontal en p. 13, Fig. 3 = lámina 3×3 del 9 dic. en p. 15, archivo en §7.6.5 p. 16 y cierre `[C]`)*.
-4. **Informe de Auditoría Técnica IOM v1.10.4 (10 dic. 2026)** — PDF, 7 págs., 187 KB *(fases T0–T5, R-2, reglas T4-a..T4-i y batería de frontera/fuzzing T5.1–T5.7; ver `E-12` sobre el eje central de 2 teseractos)*.
-5. **Suite Python Determinista + Diagrama Horizontal (`v1.10.4`)** — Python 3, 426 líneas, 21 KB *(T0, T2, R-2, C-1 sobre payload completo `b68ae55c…` de 26.065 B, `validate_diagram_cards` y `T5.1–T5.7`)*.
-6. **Monografía TCAAU (archivada · reemisión 8 dic. 2026)** — PDF, 41 págs., 1,07 MB *(Fig. 2 = lámina 3×3 en p. 13, p. 14 corregida [`E-11` cerrada], Fig. 3 = tabla B&N 16×2 en p. 15)*.
-7. **Monografía TCAAU (archivada · 6 dic. 2026)** — PDF, 41 págs., 1,17 MB *(tabla B&N 16×2 como Figura 2 en p. 13)*.
-8. **Informe de Auditoría Técnica e Integral IOM v1.10.0 / TCD (7 dic. 2026)** — PDF, 9 págs., 196 KB *(cierre integral, huella C-1 local `6f34ce3e…`, cuadro `[V]/[R]/[C]`)*.
-9. **Suite de Validación y Auditoría Determinista (`v1.10.1`)** — Python 3, 443 líneas, 18 KB *(versión previa; digest resumen `9b882f5a…`)*.
-10. **Edición de la tabla anterior (color · 5 dic. 2026)** — PDF archivado, 41 págs., 1,17 MB.
-11. **Sitio TCAAU autónomo (5 dic. 2026)** — HTML de archivo único, 1.033 líneas, 2,06 MB.
-12. **Monografía TCAAU — Edición de las dos líneas (1 dic. 2026)** — PDF archivado, 41 págs., 1,41 MB.
-13. **Especificación Técnica IOM v1.10.0 / TCD** — PDF, 10 págs., 248 KB.
-14. **Documento de Posición TCD** — PDF, 8 págs., 207 KB.
-15. **Dictamen de Verificación Ontológica TCD / TCAAU** — PDF, 8 págs., 210 KB.
-16. **Dictamen Académico y Evaluación Crítica (IOM v1.10.0)** — PDF, 8 págs., 207 KB.
-17. **TCD — Edición integrada v1.10.0 (fuente LaTeX auditada)** — `.tex`, 799 líneas, 43 KB *(C-1, R-1 a R-10, T0–T4)*.
+1. **Monografía TCAAU (edición principal vigente · 13 dic. 2026)** — PDF, 41 págs., 1,10 MB *(Fig. 2 = Composición Principal en Cruz en p. 13, Fig. 3 = Disposición Vertical `1–8` en p. 15, archivo en §7.6.5 p. 16 y cierre `[C]`)*.
+2. **Informe de Auditoría Técnica IOM/TCD v1.1.0 (13 dic. 2026)** — PDF, 5 págs., 141 KB *(evaluación determinista `T4-a`, `T4-b` uniforme `→/↺` y `T4-c` con 8 pares inversos `1↔6..12↔15`; 0 discrepancias, Exit Code 0)*.
+3. **Suite Python Determinista IOM/TCD v1.1.0 — Composición Principal (13 dic. 2026)** — Python 3, 217 líneas, 9,5 KB *(clausura `T4-a`, direccionalidad universal `T4-b` e inversión `T4-c` con alternancia de fase)*.
+4. **Informe de Auditoría Determinista IOM/TCD v1.1.0 (archivado · 12 dic. 2026)** — PDF, 7 págs., 165 KB *(dictamen previo sobre 16 tarjetas con polaridades dependientes de rol)*.
+5. **Suite Python Determinista IOM/TCD v1.1.0 (archivada · 12 dic. 2026)** — Python 3, 222 líneas, 10 KB *(versión previa con polaridad `←/↻` según `left_role`)*.
+6. **Monografía TCAAU (archivada · 10 dic. 2026)** — PDF, 41 págs., 1,14 MB *(edición previa con Fig. 2 = Diagrama Horizontal en p. 13)*.
+7. **Informe de Auditoría Técnica IOM v1.10.4 (10 dic. 2026)** — PDF, 7 págs., 187 KB *(fases T0–T5, R-2, reglas T4-a..T4-i y batería de frontera/fuzzing T5.1–T5.7; ver `E-12` sobre el eje central de 2 teseractos)*.
+8. **Suite Python Determinista + Diagrama Horizontal (`v1.10.4`)** — Python 3, 426 líneas, 21 KB *(T0, T2, R-2, C-1 sobre payload completo `b68ae55c…` de 26.065 B, `validate_diagram_cards` y `T5.1–T5.7`)*.
+9. **Monografía TCAAU (archivada · reemisión 8 dic. 2026)** — PDF, 41 págs., 1,07 MB *(Fig. 2 = lámina 3×3 en p. 13, p. 14 corregida [`E-11` cerrada], Fig. 3 = tabla B&N 16×2 en p. 15)*.
+10. **Monografía TCAAU (archivada · 6 dic. 2026)** — PDF, 41 págs., 1,17 MB *(tabla B&N 16×2 como Figura 2 en p. 13)*.
+11. **Informe de Auditoría Técnica e Integral IOM v1.10.0 / TCD (7 dic. 2026)** — PDF, 9 págs., 196 KB *(cierre integral, huella C-1 local `6f34ce3e…`, cuadro `[V]/[R]/[C]`)*.
+12. **Suite de Validación y Auditoría Determinista (`v1.10.1`)** — Python 3, 443 líneas, 18 KB *(versión previa; digest resumen `9b882f5a…`)*.
+13. **Edición de la tabla anterior (color · 5 dic. 2026)** — PDF archivado, 41 págs., 1,17 MB.
+14. **Sitio TCAAU autónomo (5 dic. 2026)** — HTML de archivo único, 1.033 líneas, 2,06 MB.
+15. **Monografía TCAAU — Edición de las dos líneas (1 dic. 2026)** — PDF archivado, 41 págs., 1,41 MB.
+16. **Especificación Técnica IOM v1.10.0 / TCD** — PDF, 10 págs., 248 KB.
+17. **Documento de Posición TCD** — PDF, 8 págs., 207 KB.
+18. **Dictamen de Verificación Ontológica TCD / TCAAU** — PDF, 8 págs., 210 KB.
+19. **Dictamen Académico y Evaluación Crítica (IOM v1.10.0)** — PDF, 8 págs., 207 KB.
+20. **TCD — Edición integrada v1.10.0 (fuente LaTeX auditada)** — `.tex`, 799 líneas, 43 KB *(C-1, R-1 a R-10, T0–T4)*.
 
 ---
 
@@ -88,27 +93,28 @@ Disponibles para descarga directa desde la aplicación (`public/assets/aistudio/
 ```text
 TCAAU/
 ├── public/
-│   └── assets/aistudio/                # Monografías PDF, informes de auditoría, suites Py, fuente TeX y láminas
+│   └── assets/aistudio/                  # Monografías PDF, informes de auditoría, suites Py, fuente TeX y láminas
 ├── src/
 │   ├── components/
-│   │   ├── CanonExplorer.tsx           # Explorador del canon, TCD y rectificaciones
-│   │   ├── Canonical16CardsDec12View.tsx # 16 Tarjetas Canónicas + Cruz 4 Teseractos (IOM/TCD v1.1.0, 11–12 dic. 2026)
+│   │   ├── CanonExplorer.tsx             # Explorador del canon, TCD y rectificaciones
+│   │   ├── CanonicalCrossDec13View.tsx   # Composición Principal en Cruz IOM/TCD v1.1.0 (13 dic. 2026 · Fig. 2/3)
+│   │   ├── Canonical16CardsDec12View.tsx # Versión previa 16 Tarjetas Canónicas (11–12 dic. 2026 · archivada)
 │   │   ├── CombinatorialVerifierSection.tsx  # Verificador en vivo, C-1, SHA-256 y T0–T4
-│   │   ├── DualCubeMatrixView.tsx      # Matriz dual 16×2 (B&N vs color 5 dic.)
+│   │   ├── DualCubeMatrixView.tsx        # Matriz dual 16×2 (B&N vs color 5 dic.)
 │   │   ├── Footer.tsx
 │   │   ├── Header.tsx
 │   │   ├── HeroSection.tsx
-│   │   ├── HorizontalCardsDec10View.tsx # Diagrama Canónico Horizontal (10 dic. 2026 · T4-a..T4-i)
-│   │   ├── ResearchAndStrataSection.tsx # Estratos, archivo cancelado P1–P7, glosario, auditorías, descargas y erratas E-1..E-12
-│   │   ├── StyleGlyph.tsx              # Glifos vectoriales para modalidad continua/superpuesta
-│   │   ├── SuperpositionSection.tsx    # Superposición 2×2 (R8) y quiasmo
-│   │   ├── TesseractDiagramSection.tsx # Hub de 8 pestañas de diagramas y láminas
-│   │   └── TriadicCardsDec7View.tsx    # 8 tarjetas triádicas 3×3 (7 dic. 2026)
+│   │   ├── HorizontalCardsDec10View.tsx   # Diagrama Canónico Horizontal (10 dic. 2026 · T4-a..T4-i)
+│   │   ├── ResearchAndStrataSection.tsx  # Estratos, archivo P1–P7, glosario, auditorías, descargas y erratas E-1..E-13
+│   │   ├── StyleGlyph.tsx                # Glifos vectoriales para modalidad continua/superpuesta
+│   │   ├── SuperpositionSection.tsx      # Superposición 2×2 (R8) y quiasmo
+│   │   ├── TesseractDiagramSection.tsx   # Hub de 9 pestañas de diagramas y láminas
+│   │   └── TriadicCardsDec7View.tsx      # 8 tarjetas triádicas 3×3 (7 dic. 2026)
 │   ├── core/
-│   │   ├── iomCore.ts                  # Núcleo formal verificable e invariantes
-│   │   └── iomCore.test.ts             # Suite de 17 pruebas unitarias (node:test)
+│   │   ├── iomCore.ts                    # Núcleo formal verificable e invariantes
+│   │   └── iomCore.test.ts               # Suite de 18 pruebas unitarias (node:test)
 │   ├── data/
-│   │   └── tcaauContent.ts             # Contenido canónico, metadatos, documentos y erratas
+│   │   └── tcaauContent.ts               # Contenido canónico, metadatos, documentos y erratas
 │   ├── App.tsx
 │   ├── main.tsx
 │   └── index.css
@@ -151,11 +157,11 @@ npm run preview
 # Verificación de tipos TypeScript
 npm run lint
 
-# Suite de pruebas unitarias del núcleo formal (17 pruebas)
+# Suite de pruebas unitarias del núcleo formal (18 pruebas)
 npx tsx --test src/core/iomCore.test.ts
 
-# Verificación independiente en Python 3 (suite IOM/TCD v1.1.0 · 16 tarjetas)
-python3 public/assets/aistudio/suite_validaci_n_d917b1d7.py
+# Verificación independiente en Python 3 (suite vigente 13 dic. · Composición Principal en Cruz)
+python3 public/assets/aistudio/suite_validaci_n_e113e015.py
 
 # Verificación independiente en Python 3 (suite horizontal v1.10.4 · T0–T5)
 python3 public/assets/aistudio/suite_validaci_n_horizontal_dc4f35ad.py
@@ -176,7 +182,7 @@ cp .env.example .env
 
 ## Núcleo verificable y pruebas (`src/core/`)
 
-`src/core/iomCore.ts` implementa la especificación ejecutable sin dependencias de UI, cubierta por **17 pruebas unitarias** en `src/core/iomCore.test.ts`:
+`src/core/iomCore.ts` implementa la especificación ejecutable sin dependencias de UI, cubierta por **18 pruebas unitarias** en `src/core/iomCore.test.ts`:
 
 - Inventario canónico (`78` nodos, `13` tríadas, `390 = 78 + 104 + 208` candidatos).
 - `FormalRules` y Teorema 3 (evaluación de predicados y `creates` mediado).
@@ -189,17 +195,19 @@ cp .env.example .env
 - Invariantes de la **matriz dual 16×2** en B&N (5 dic. 2026) y comparación exacta con la versión en **4 colores** (`E-1`, `E-2`).
 - Invariantes de las **8 tarjetas triádicas 3×3** (7 dic. 2026): acoplamiento fase ↔ cubo ↔ dominio, involución `k ↔ k+4` y quiasmo R8.
 - Invariantes del **Diagrama Canónico Horizontal** (10 dic. 2026 · `T4-a..T4-i`): fase/polaridad/orientación por fila, cubo/línea por dominio, quiasmo R8 y espejo bilateral `k ↔ k+4` con equiparación §7.7 (`IA ≡ cuerpo`, `universo ≡ internet`).
-- Invariantes de las **16 Tarjetas Canónicas IOM/TCD v1.1.0** (12 dic. 2026 · `T4-a..T4-c`): biyección `dominio → (fase, cubo, línea)`, consistencia `rol izquierdo + línea → polaridad` y partición exacta de `invert_card` en **8 pares inversos bidireccionales** (`1↔8`..`4↔5` en Imagen 1 y `9↔16`..`12↔13` en Imagen 2).
+- Invariantes de las **16 Tarjetas Canónicas IOM/TCD v1.1.0** (12 dic. 2026 · archivo §7.6.5): biyección `dominio → (fase, cubo, línea)`, consistencia `rol izquierdo + línea → polaridad` y partición exacta en **8 pares inversos** (`1↔8`..`12↔13`).
+- Invariantes de la **Composición Principal en Cruz IOM/TCD v1.1.0** (13 dic. 2026 · `T4-a..T4-c`): clausura dominio → cubo/línea, polaridad uniforme (`→/→` en rectas, `↺/↺` en bucles), fase por familia izquierda, roles por grupo y eje, **8 pares inversos exactos** (`1↔6`, `2↔5`, `3↔8`, `4↔7`, `9↔14`, `10↔13`, `11↔16`, `12↔15`), antípoda vecina y traducción cruzada entre ejes (`materia↔real`, `vacío↔virtual`).
 
 ---
 
 ## Historial reciente de actualizaciones
 
-- **11–12 dic. 2026** — Actualización a **IOM/TCD v1.1.0 (16 Tarjetas Canónicas)**: integración del explorador `Canonical16CardsDec12View` con las dos láminas de origen (**Imagen 1 Vertical `1–8`** con 2 teseractos exteriores punteados e **Imagen 2 Cuadrícula Horizontal `9–16`** con 2 teseractos exteriores continuos) y la **Cruz Central de 4 Teseractos** (11 dic. 2026); prueba unitaria #17 (`T4-a`, `T4-b`, `T4-c` y 8 pares inversos exactos); **Informe de Auditoría Determinista IOM/TCD v1.1.0** (PDF, 7 págs., 165 KB, 0 discrepancias, Exit Code 0) y **suite Python v1.1.0** (222 líneas, 10 KB). Glosario ampliado a 26 términos y biblioteca de **17 archivos descargables**.
-- **10 dic. 2026** — Actualización general a **IOM v1.10.4**: integración del **Diagrama Canónico Horizontal** (`HorizontalCardsDec10View`, Fig. 2 p. 13, 1729×1080 px) con prueba unitaria #16 (`T4-a..T4-i`), promoción de la **monografía PDF del 10 dic. (41 págs., 1,14 MB · Fig. 3 = lámina 3×3 del 9 dic.)**, **Informe de Auditoría Técnica `IOM v1.10.4`** (7 págs., 187 KB), **suite Python horizontal `v1.10.4`** (426 líneas, 21 KB, `T0–T5` y digest C-1 `b68ae55c…`), notas CI (`test_iom.py` y `iom_audit_horizontal.yml`) y registro de la errata **`E-12`** (discrepancia entre los 4 estados de eje central descritos en §4.1 del informe y los 2 teseractos reales de la imagen/p. 13, señalada en §7.6.5 p. 16). Archivo de la reemisión del 8 dic. (`15` artefactos descargables).
-- **8 dic. 2026** — Promoción de la **monografía PDF reemitida (41 págs., 1,07 MB)**: lámina 3×3 como Figura 2 (p. 13), transcripción de p. 14 corregida (bloques 3 y 7 `internet · IA` con `← ×2`, errata **`E-11`** cerrada), tabla B&N 16×2 trasladada a Figura 3 (p. 15) y registro del cierre formal `[C]` de `P1–P7`, `T12` y `16 ↔ 8`.
-- **7 dic. 2026** — Integración de la **suite Python ejecutable `v1.10.1`** (443 líneas, 18 KB, digest resumen `9b882f5a…`), del **Informe de Auditoría Técnica e Integral** (PDF, 9 págs., 196 KB, huella C-1 local `6f34ce3e…` verificada byte a byte), cancelación de todas las líneas de investigación pendientes (`P1–P7`, `T12`, axiomatización de `R8`, `16 ↔ 8` y anclaje externo `R-10`, estatus `[C]`), e integración de la lámina de **8 tarjetas triádicas 3×3** (`TriadicCardsDec7View`) con prueba unitaria #15.
-- **6 dic. 2026** — Promoción del PDF actualizado con la **Figura 2 vigente en B&N** (p. 13), archivo de la versión previa en color y snapshot HTML autónomo; actualización de erratas `E-1`/`E-2`.
+- **13 dic. 2026** — Promoción de la **Edición Principal en Cruz (`IOM/TCD v1.1.0`)**: integración de `CanonicalCrossDec13View` como vista principal por defecto con disposición espacial en 4 ramas alrededor de la cruz central de 4 teseractos (`Fig. 2, p. 13`; eje vertical `1–8` en `Fig. 3, p. 15`), lámina principal en cruz (`864×1152 px`), prueba unitaria #18 (`T4-a..T4-c`, polaridad uniforme `→/↺`, antípoda vecina y traducción cruzada), **Monografía PDF principal (41 págs., 1,10 MB)**, **Informe de Auditoría Técnica v1.1.0 (5 págs., 141 KB, Exit Code 0)**, **suite Python principal (217 líneas, 9,5 KB)** y errata **`E-13`** sobre el archivo del borrador del 11 dic. en §7.6.5 (p. 16). Glosario ampliado a 27 términos y biblioteca de **20 archivos descargables**.
+- **11–12 dic. 2026** — Actualización a **IOM/TCD v1.1.0 (16 Tarjetas Canónicas)** (archivada el 13 dic. en §7.6.5): integración del explorador `Canonical16CardsDec12View`, prueba unitaria #17, **Informe de Auditoría Determinista (7 págs., 165 KB)** y **suite Python (222 líneas, 10 KB)**.
+- **10 dic. 2026** — Actualización general a **IOM v1.10.4**: integración del **Diagrama Canónico Horizontal** (`HorizontalCardsDec10View`, 1729×1080 px) con prueba unitaria #16 (`T4-a..T4-i`), monografía PDF del 10 dic. (41 págs., 1,14 MB), **Informe de Auditoría Técnica `IOM v1.10.4`** (7 págs., 187 KB), **suite Python horizontal `v1.10.4`** (426 líneas, 21 KB, `T0–T5` y digest C-1 `b68ae55c…`), notas CI y registro de la errata **`E-12`**.
+- **8 dic. 2026** — Promoción de la **monografía PDF reemitida (41 págs., 1,07 MB)**: lámina 3×3 como Figura 2 (p. 13), transcripción de p. 14 corregida (errata **`E-11`** cerrada) y registro del cierre formal `[C]` de `P1–P7`, `T12` y `16 ↔ 8`.
+- **7 dic. 2026** — Integración de la **suite Python ejecutable `v1.10.1`** (443 líneas, 18 KB), del **Informe de Auditoría Técnica e Integral** (PDF, 9 págs., 196 KB, huella C-1 local `6f34ce3e…`), cancelación `[C]` de todas las líneas pendientes e integración de las **8 tarjetas triádicas 3×3** (`TriadicCardsDec7View`) con prueba unitaria #15.
+- **6 dic. 2026** — Promoción del PDF actualizado con la **Figura 2 en B&N** (p. 13), archivo de la versión previa en color y actualización de erratas `E-1`/`E-2`.
 - **5 dic. 2026** — Matriz dual **16×2** (`DualCubeMatrixView`), auditoría de la «edición de la tabla» y sección de **fe de erratas `E-1` a `E-10`**.
 - **1–4 dic. 2026** — Integración de **TCD v1.10.0** (diagrama de las dos líneas, fuente LaTeX auditada, `C-1`, `T0–T4`, `R-1` a `R-10`, dictámenes de verificación y evaluación crítica).
 - **28 nov. 2026** — Restitución de la proyección 2×4 (Figura 3) con juegos directo e inverso en damero.

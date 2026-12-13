@@ -13,6 +13,7 @@ import {
   buildReproducibleInventoryPayload,
   BW_TABLE_DIAGONAL_CELLS,
   CANONICAL_CARDS_DEC12_V1_1,
+  CANONICAL_CROSS_DEC13_V1_1,
   CANONICAL_FORMAT_C1_RULES,
   CANONICAL_HASHES,
   CANONICAL_TRIADS,
@@ -35,6 +36,7 @@ import {
   TWO_LINES_CELLS,
   VECTORIAL_CIRCUIT_20_STEPS,
   verifyCanonicalCardsDec12V11Invariants,
+  verifyCanonicalCrossDec13V11Invariants,
   verifyColorTableAndCompareWithBW,
   verifyDiagram2x4Invariants,
   verifyDualCubeMatrixInvariants,
@@ -348,7 +350,43 @@ test('12 dic 2026 — 16 Tarjetas Canónicas IOM/TCD v1.1.0 (T4-a..T4-c): clausu
   assert.equal(neg.allChecksPass, false);
 });
 
+test('13 dic 2026 — Diagrama Canónico v1.1.0 Composición Principal en Cruz (T4-a..T4-c): polaridad uniforme, 8 pares inversos y traducción cruzada', () => {
+  assert.equal(CANONICAL_CROSS_DEC13_V1_1.length, 16);
+  const inv = verifyCanonicalCrossDec13V11Invariants();
+  assert.equal(inv.totalCards, 16);
+  assert.equal(inv.verticalCards, 8);
+  assert.equal(inv.horizontalCards, 8);
+  assert.equal(inv.solidCards, 8);
+  assert.equal(inv.dottedCards, 8);
+  assert.equal(inv.straightCards, 8);
+  assert.equal(inv.loopCards, 8);
+  assert.equal(inv.t4aClosureOk, true);
+  assert.equal(inv.t4bGeometryOk, true);
+  assert.equal(inv.t4cSymmetryOk, true);
+  assert.equal(inv.phaseByLeftFamilyOk, true);
+  assert.equal(inv.roleByGroupDispositionOk, true);
+  assert.deepEqual(inv.inversePairs, [
+    [1, 6],
+    [2, 5],
+    [3, 8],
+    [4, 7],
+    [9, 14],
+    [10, 13],
+    [11, 16],
+    [12, 15],
+  ]);
+  assert.equal(inv.antipodeNeighborsHold, true);
+  assert.equal(inv.crossDispositionDualsHold, true);
+  assert.equal(inv.eachDomainAppearsFourTimes, true);
+  assert.equal(inv.allChecksPass, true);
 
-
-
+  // Control negativo: mutar la fase de la Card 1 rompe la regla de fase y la simetría T4-c
+  const mutated = CANONICAL_CROSS_DEC13_V1_1.map((c) =>
+    c.cardId === 1 ? { ...c, phase: 'evolución' as const } : c
+  );
+  const neg = verifyCanonicalCrossDec13V11Invariants(mutated);
+  assert.equal(neg.phaseByLeftFamilyOk, false);
+  assert.equal(neg.t4cSymmetryOk, false);
+  assert.equal(neg.allChecksPass, false);
+});
 

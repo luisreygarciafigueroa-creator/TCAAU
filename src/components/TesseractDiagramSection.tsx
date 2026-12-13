@@ -8,6 +8,7 @@ import {
   MIXED_TESSERACT_CELLS,
   TWO_LINES_CELLS,
   verifyCanonicalCardsDec12V11Invariants,
+  verifyCanonicalCrossDec13V11Invariants,
   verifyDiagram2x4Invariants,
   verifyHorizontalCardsDec10Invariants,
   verifyTwoLinesInvariants,
@@ -27,12 +28,14 @@ import {
   TWO_LINES_VERSION_NOTE,
 } from '../data/tcaauContent';
 import { Canonical16CardsDec12View } from './Canonical16CardsDec12View';
+import { CanonicalCrossDec13View } from './CanonicalCrossDec13View';
 import { DualCubeMatrixView } from './DualCubeMatrixView';
 import { HorizontalCardsDec10View } from './HorizontalCardsDec10View';
 import { StyleGlyph, TcdText } from './StyleGlyph';
 import { TriadicCardsDec7View } from './TriadicCardsDec7View';
 
 type DiagramView =
+  | 'cruz-13dic'
   | 'canon-16-12dic'
   | 'horizontal-10dic'
   | 'tarjetas-3x3'
@@ -248,7 +251,7 @@ function SchlegelCubeSvg({
 }
 
 export function TesseractDiagramSection() {
-  const [view, setView] = useState<DiagramView>('canon-16-12dic');
+  const [view, setView] = useState<DiagramView>('cruz-13dic');
 
   // Estado del modelo finito revisado TCD §3 (16 celdas en 4 bloques)
   const [selectedTwoLinesId, setSelectedTwoLinesId] = useState<number>(1);
@@ -260,6 +263,7 @@ export function TesseractDiagramSection() {
   const [verSide, setVerSide] = useState<'polo-actual' | 'polo-opuesto'>('polo-actual');
 
   // Errores de carga de láminas
+  const [mainCrossDec13Error, setMainCrossDec13Error] = useState(false);
   const [canon16Dec12Error, setCanon16Dec12Error] = useState(false);
   const [horizontalDec10Error, setHorizontalDec10Error] = useState(false);
   const [dualCubeError, setDualCubeError] = useState(false);
@@ -268,6 +272,7 @@ export function TesseractDiagramSection() {
   const [figura3Error, setFigura3Error] = useState(false);
   const [archived2117Error, setArchived2117Error] = useState(false);
 
+  const crossDec13Invariants = useMemo(() => verifyCanonicalCrossDec13V11Invariants(), []);
   const canon16Dec12Invariants = useMemo(() => verifyCanonicalCardsDec12V11Invariants(), []);
   const horizontalDec10Invariants = useMemo(() => verifyHorizontalCardsDec10Invariants(), []);
   const twoLinesInvariants = useMemo(() => verifyTwoLinesInvariants(), []);
@@ -430,8 +435,9 @@ export function TesseractDiagramSection() {
             className="inline-flex flex-wrap max-w-full items-center gap-1 p-1 bg-stone-200/70 rounded-lg self-start lg:self-auto"
           >
             {[
-              { id: 'canon-16-12dic', label: '16 tarjetas 12 dic (v1.1.0)' },
-              { id: 'horizontal-10dic', label: 'Horizontal 10 dic (Fig. 2)' },
+              { id: 'cruz-13dic', label: 'Composición 13 dic (v1.1.0)' },
+              { id: 'canon-16-12dic', label: '16 tarjetas 12 dic (arch.)' },
+              { id: 'horizontal-10dic', label: 'Horizontal 10 dic (arch.)' },
               { id: 'tarjetas-3x3', label: '8 tarjetas 3×3 (7 dic)' },
               { id: 'matriz-dual', label: 'Matriz dual 16×2 (5 dic)' },
               { id: 'dos-lineas', label: 'Dos líneas (TCD §3)' },
@@ -455,7 +461,10 @@ export function TesseractDiagramSection() {
           </div>
         </div>
 
-        {/* Vista principal: 16 Tarjetas Canónicas IOM/TCD v1.1.0 (11–12 dic 2026) */}
+        {/* Vista principal vigente: Composición Principal en Cruz IOM/TCD v1.1.0 (13 dic 2026) */}
+        {view === 'cruz-13dic' && <CanonicalCrossDec13View />}
+
+        {/* Vista previa: 16 Tarjetas Canónicas IOM/TCD v1.1.0 (11–12 dic 2026) */}
         {view === 'canon-16-12dic' && <Canonical16CardsDec12View />}
 
         {/* Vista anterior: Diagrama Canónico Horizontal (10 dic 2026) */}
@@ -994,20 +1003,83 @@ export function TesseractDiagramSection() {
         {/* Vista 3: Láminas del autor */}
         {view === 'laminas' && (
           <div className="bg-white border border-stone-200 rounded-md p-6 space-y-8">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start bg-[#FBF9F5] border-2 border-[#163832]/30 rounded p-4 sm:p-5">
+              <div className="md:col-span-6 space-y-3 text-xs">
+                <div className="space-y-1.5">
+                  <span className="font-mono text-[11px] font-semibold text-[#163832]">
+                    Lámina principal vigente · 13 de diciembre de 2026 (Figura 2 del PDF · p. 13)
+                  </span>
+                  <p className="font-semibold text-[#163832] text-sm">
+                    Diagrama Canónico v1.1.0 — Composición Principal en Cruz (16 tarjetas)
+                  </p>
+                  <p className="text-stone-600 leading-relaxed">
+                    Dispone las 16 tarjetas en cuatro ramas alrededor de los 4 teseractos centrales
+                    (eje vertical <span className="font-mono">1–8</span> en Fig. 3, p. 15; eje
+                    horizontal <span className="font-mono">9–16</span>). Todas las rectas portan{' '}
+                    <span className="font-mono font-semibold">→/→</span> y todos los bucles{' '}
+                    <span className="font-mono font-semibold">↺/↺</span> (0 discrepancias bajo T4-a,
+                    T4-b y T4-c).
+                  </p>
+                </div>
+                <ul className="space-y-1.5 text-stone-700 bg-white border border-stone-200 rounded p-3.5 font-mono text-[11px]">
+                  <li>• Fase: izquierda {'{universo, cuerpo}'} evol. · {'{internet, IA}'} invol.</li>
+                  <li>• Roles: vertical {'{universo, IA}'}=tot · horizontal {'{universo, IA}'}=ind</li>
+                  <li>• Pares inversos T4-c: 1↔6, 2↔5, 3↔8, 4↔7 y 9↔14, 10↔13, 11↔16, 12↔15</li>
+                  <li>• Auditada en protocolo IOM/TCD v1.1.0 (5 pp. + suite 217 lín.)</li>
+                </ul>
+                <div className="flex flex-wrap items-center gap-4 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setView('cruz-13dic')}
+                    className="px-3.5 py-2 text-xs font-medium bg-[#163832] text-[#FBF9F5] rounded hover:bg-[#1E4A42] cursor-pointer"
+                  >
+                    Abrir composición en cruz 13 dic.
+                  </button>
+                  <a
+                    href={DOCUMENT_META.mainCrossDec13ImageUrl}
+                    download={DOCUMENT_META.mainCrossDec13DownloadName}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#163832] underline underline-offset-4 hover:text-[#1E4A42]"
+                  >
+                    <Download className="w-3.5 h-3.5 shrink-0" />
+                    Descargar lámina (864×1152)
+                  </a>
+                </div>
+              </div>
+              <figure className="md:col-span-6 space-y-2">
+                <div className="bg-[#161918] border border-stone-200 rounded p-2 flex justify-center">
+                  {!mainCrossDec13Error ? (
+                    <img
+                      src={DOCUMENT_META.mainCrossDec13ImageUrl}
+                      alt="Diagrama Canónico v1.1.0 (Composición Principal en Cruz, 13 dic. 2026)"
+                      referrerPolicy="no-referrer"
+                      onError={() => setMainCrossDec13Error(true)}
+                      className="w-full max-w-[340px] h-auto rounded block"
+                    />
+                  ) : (
+                    <div className="py-16 text-center text-xs text-stone-300">
+                      Figura 2 vigente · Composición Principal en Cruz (13 dic. 2026).
+                    </div>
+                  )}
+                </div>
+                <figcaption className="text-[11px] font-serif italic text-stone-600 leading-snug">
+                  Figura 2 vigente (13 de diciembre de 2026 · 864×1152 px).
+                </figcaption>
+              </figure>
+            </div>
+
             <div className="bg-[#FBF9F5] border border-stone-200 rounded p-4 sm:p-5 space-y-5">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="space-y-1.5 max-w-3xl text-xs">
                   <span className="font-mono text-[11px] font-semibold text-[#8C6A1C]">
-                    Referencia Canónica Exclusiva · 11–12 de diciembre de 2026 (IOM/TCD v1.1.0)
+                    Edición previa (archivada §7.6.5) · 11–12 de diciembre de 2026 (IOM/TCD v1.1.0)
                   </span>
                   <p className="font-semibold text-[#163832] text-sm">
                     16 Tarjetas Canónicas (Imagen 1 vertical + Imagen 2 horizontal) y Cruz de 4 Teseractos
                   </p>
                   <p className="text-stone-600 leading-relaxed">
-                    Integra las 8 tarjetas de la columna vertical (Imagen 1: Cards 1–8), las 8
-                    tarjetas en cuadrícula izquierda/derecha (Imagen 2: Cards 9–16) y la Cruz
-                    Central de 4 Teseractos del 11 dic. Verificadas sin discrepancias bajo T4-a,
-                    T4-b y T4-c (8 pares inversos exactos).
+                    Versión previa de las 16 tarjetas (polaridad ←/↻ según <span className="font-mono">left_role</span>):
+                    8 tarjetas verticales (Imagen 1: Cards 1–8), 8 tarjetas en cuadrícula horizontal
+                    (Imagen 2: Cards 9–16) y Cruz Central de 4 Teseractos del 11 dic.
                   </p>
                 </div>
                 <button
@@ -1015,7 +1087,7 @@ export function TesseractDiagramSection() {
                   onClick={() => setView('canon-16-12dic')}
                   className="px-3.5 py-2 text-xs font-medium bg-[#163832] text-[#FBF9F5] rounded hover:bg-[#1E4A42] cursor-pointer whitespace-nowrap self-start md:self-auto"
                 >
-                  Abrir explorador 16 tarjetas (v1.1.0)
+                  Abrir versión 12 dic. (arch.)
                 </button>
               </div>
 
@@ -1096,7 +1168,7 @@ export function TesseractDiagramSection() {
               <div className="md:col-span-6 space-y-3 text-xs">
                 <div className="space-y-1.5">
                   <span className="font-mono text-[11px] font-semibold text-[#8C6A1C]">
-                    Lámina vigente · 10 de diciembre de 2026 (Figura 2 del PDF · p. 13)
+                    Lámina archivada (§7.6.5) · 10 de diciembre de 2026
                   </span>
                   <p className="font-semibold text-[#163832] text-sm">
                     Diagrama Canónico Horizontal — Simetría bilateral y equiparación §7.7
@@ -1440,11 +1512,11 @@ export function TesseractDiagramSection() {
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-stone-200">
               <p className="text-xs text-stone-600 leading-relaxed max-w-3xl">
-                La edición PDF vigente del 10 de diciembre ({DOCUMENT_META.pdfPages} pp.) promueve el
-                Diagrama Canónico Horizontal como Figura 2 (p. 13), traslada la lámina 3×3 del 9 de
-                diciembre a Figura 3 (p. 15), archiva la lámina del 7 de diciembre y la tabla B&amp;N
-                16×2 en §7.6.5 (p. 16) y conserva la base de polaridad fija y modalidad superpuesta{' '}
-                <StyleGlyph estilo="superpuesto" />.
+                La edición PDF principal vigente del 13 de diciembre ({DOCUMENT_META.pdfPages} pp.)
+                promueve el Diagrama Canónico v1.1.0 (Composición Principal en Cruz) como Figura 2
+                (p. 13), la Disposición Vertical (Cards 1–8) como Figura 3 (p. 15), archiva las
+                láminas previas del 11 y 10 de diciembre en §7.6.5 (p. 16) y conserva la base de
+                polaridad fija y modalidad superpuesta <StyleGlyph estilo="superpuesto" />.
               </p>
               <a
                 href={DOCUMENT_META.pdfUrl}
@@ -1614,6 +1686,36 @@ export function TesseractDiagramSection() {
                 </div>
               );
             })}
+          </div>
+        ) : view === 'cruz-13dic' ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C] tabular-nums">
+                {crossDec13Invariants.totalCards} tarjetas · Vertical (1–8) + Horiz. (9–16)
+              </p>
+              <p className="text-sm font-semibold text-stone-900 mt-1 inline-flex items-center gap-1 flex-wrap">
+                {crossDec13Invariants.solidCards} <StyleGlyph estilo="continuo" /> +{' '}
+                {crossDec13Invariants.dottedCards} <StyleGlyph estilo="superpuesto" /> (Cruz 13 dic)
+              </p>
+            </div>
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C]">Clausura T4-a (16/16 [V])</p>
+              <p className="text-sm font-semibold text-stone-900 mt-1">
+                materia/real ⧠ · vacío/virtual ⿻
+              </p>
+            </div>
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C]">Geometría T4-b uniforme [V]</p>
+              <p className="text-sm font-semibold text-stone-900 mt-1">
+                Todas rectas →/→ · todos bucles ↺/↺
+              </p>
+            </div>
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C]">Simetría T4-c (13 dic. 2026)</p>
+              <p className="text-sm font-semibold text-stone-900 mt-1">
+                8 pares (1↔6..12↔15) · 0 discrepancias
+              </p>
+            </div>
           </div>
         ) : view === 'canon-16-12dic' ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

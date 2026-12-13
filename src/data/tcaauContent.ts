@@ -159,19 +159,38 @@ export const DOCUMENT_META = {
   doiLabel: '10.5281/zenodo.24664551',
   doiUrl: 'https://doi.org/10.5281/zenodo.24664551',
   editionNote:
-    'Edición integrada IOM/TCD v1.1.0 · 16 Tarjetas Canónicas (11–12 de diciembre de 2026) · Unifica las 16 configuraciones canónicas (Imagen 1 vertical: Cards 1–8; Imagen 2 cuadrícula horizontal: Cards 9–16), la Cruz de 4 Teseractos (11 dic.), el Informe de Auditoría Determinista IOM/TCD v1.1.0 (7 pp., T4-a/T4-b/T4-c con 0 discrepancias y 8 pares inversos exactos) y la suite Python v1.1.0 (222 lín., exit code 0), sobre el corpus completo (monografía 41 pp., C-1, T0–T5, fe de erratas E-1..E-12 y cierre [V]/[R]/[C]).',
+    'Edición principal vigente IOM/TCD v1.1.0 · Composición Principal en Cruz (13 de diciembre de 2026) · Promueve el Diagrama Canónico v1.1.0 en cruz como Figura 2 (p. 13) y la Disposición Vertical (Cards 1–8) como Figura 3 (p. 15), archiva las láminas del 11 dic. (borrador no publicado) y 10 dic. en §7.6.5 (p. 16), e integra el Informe de Auditoría Técnica v1.1.0 (5 pp., 0 discrepancias, Exit Code 0) y la suite Python v1.1.0 (217 lín.) sobre el corpus completo (monografía 41 pp., C-1, T0–T5, fe de erratas E-1..E-13 y cierre [V]/[R]/[C]).',
   epigraph:
     'Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.',
   synthesisQuote:
     'La teoría completa, en una frase: no hay exterior; hay distinciones trazadas desde dentro que se sostienen por no consumarse, y cuyo límite no es un afuera, sino el punto en que dejan de poder trazarse.',
   tcdSynthesisQuote:
     'No hay exterior; hay parejas (entorno, habitante) trazadas desde dentro, cuyo sentido y cuyo registro se voltean independientemente, que se sostienen por no consumarse, cuya creación es siempre mediada, cuyo límite no es un afuera sino el punto en que la distinción deja de poder trazarse, y cuya identidad es reconteo.',
-  specVersion: 'IOM/TCD v1.1.0 · 16 Tarjetas Canónicas · 12 dic. 2026',
-  pdfUrl: '/assets/aistudio/teoria-completa-tcaau_405ca50f.pdf',
-  pdfDownloadName: 'teoria-completa-tcaau_diagrama_horizontal_10dic2026.pdf',
+  specVersion: 'IOM/TCD v1.1.0 · Composición Principal en Cruz · 13 dic. 2026',
+  pdfUrl:
+    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_e87efb7d.pdf',
+  pdfDownloadName: 'teoria-completa-tcaau_composicion_principal_13dic2026.pdf',
   pdfPages: 41,
-  pdfSizeBytes: '1.195.332 bytes',
-  pdfSizeLabel: '1,14 MB',
+  pdfSizeBytes: '1.158.124 bytes',
+  pdfSizeLabel: '1,10 MB',
+  horizontalDec10PdfUrl: '/assets/aistudio/teoria-completa-tcaau_405ca50f.pdf',
+  horizontalDec10PdfDownloadName: 'teoria-completa-tcaau_diagrama_horizontal_10dic2026.pdf',
+  horizontalDec10PdfPages: 41,
+  horizontalDec10PdfSizeBytes: '1.195.332 bytes',
+  horizontalDec10PdfSizeLabel: '1,14 MB',
+  mainCrossDec13ImageUrl: '/assets/aistudio/IMG_20261213_023853_ee1b7e17.jpg',
+  mainCrossDec13DownloadName: 'Diagrama_Canonico_v1.1.0_Composicion_Principal_13dic2026.jpg',
+  auditReportDec13V110PdfUrl:
+    '/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA-_VALIDACI_N_DETERMINISTA_Y_CONSISTENCIA_GEOM_TRICA_DEL_PROTOCOLO_IOM-TCD_v1.1.0_a3ce559d.pdf',
+  auditReportDec13V110PdfDownloadName: 'Informe_Auditoria_Tecnica_IOM_TCD_v1.1.0_13dic2026.pdf',
+  auditReportDec13V110PdfPages: 5,
+  auditReportDec13V110PdfSizeBytes: '144.666 bytes',
+  auditReportDec13V110PdfSizeLabel: '141 KB',
+  pythonSuiteDec13V110Url: '/assets/aistudio/suite_validaci_n_e113e015.py',
+  pythonSuiteDec13V110DownloadName: 'suite_validacion_iom_tcd_v1.1.0_13dic2026.py',
+  pythonSuiteDec13V110Lines: 217,
+  pythonSuiteDec13V110SizeBytes: '9.767 bytes',
+  pythonSuiteDec13V110SizeLabel: '9,5 KB',
   twoLinesPdfUrl:
     '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf',
   twoLinesPdfDownloadName: 'Teoria_completa_TCAAU_edicion_dos_lineas_1dic2026.pdf',
@@ -268,38 +287,72 @@ export const DOCUMENT_META = {
 
 export const COMPANION_DOCUMENTS: CompanionDocument[] = [
   {
+    id: 'monografia-cruz-13dic',
+    title: 'Teoría completa de la Creación Autónoma Absoluta del Universo (Composición Principal en Cruz · 13 dic. 2026)',
+    shortTitle: 'Monografía TCAAU (vigente · 13 dic.)',
+    pages: 41,
+    sizeBytes: '1.158.124 bytes',
+    sizeLabel: '1,10 MB',
+    url: '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_e87efb7d.pdf',
+    downloadName: 'teoria-completa-tcaau_composicion_principal_13dic2026.pdf',
+    scope: 'Edición principal vigente (13 dic. 2026): promueve el Diagrama Canónico v1.1.0 (Composición Principal en Cruz) como Figura 2 (p. 13), la Disposición Vertical (Cards 1–8) como Figura 3 (p. 15), archiva las láminas del 11 y 10 dic. en §7.6.5 (p. 16) y mantiene cerradas P1–P7, T12 y 16↔8.',
+  },
+  {
+    id: 'informe-auditoria-v1-1-0-13dic',
+    title: 'Informe de Auditoría Técnica: Validación Determinista y Consistencia Geométrica del Protocolo IOM/TCD v1.1.0 (13 dic. 2026)',
+    shortTitle: 'Auditoría IOM/TCD v1.1.0 (13 dic.)',
+    pages: 5,
+    sizeBytes: '144.666 bytes',
+    sizeLabel: '141 KB',
+    url: '/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA-_VALIDACI_N_DETERMINISTA_Y_CONSISTENCIA_GEOM_TRICA_DEL_PROTOCOLO_IOM-TCD_v1.1.0_a3ce559d.pdf',
+    downloadName: 'Informe_Auditoria_Tecnica_IOM_TCD_v1.1.0_13dic2026.pdf',
+    scope: 'Auditoría principal vigente (13 dic. 2026): certifica T4-a (clausura dominio→cubo/línea), T4-b (polaridades uniformes → en recta y ccw en bucle) y T4-c (8 pares inversos 1↔6..12↔15) sobre las 16 tarjetas (0 discrepancias, Exit Code 0).',
+  },
+  {
+    id: 'suite-python-v1-1-0-13dic',
+    title: 'Suite de Validación Determinista IOM/TCD v1.1.0 — Composición Principal (13 dic. 2026)',
+    shortTitle: 'Suite Python Cruz Principal (v1.1.0)',
+    pages: 1,
+    unitLabel: '217 lín. Py',
+    sizeBytes: '9.767 bytes',
+    sizeLabel: '9,5 KB',
+    url: '/assets/aistudio/suite_validaci_n_e113e015.py',
+    downloadName: 'suite_validacion_iom_tcd_v1.1.0_13dic2026.py',
+    scope: 'Script determinista Python 3 vigente (13 dic.): verifica clausura T4-a, direccionalidad universal T4-b (→ y ccw) e inversión T4-c con alternancia de fase y 8 pares inversos exactos (Exit Code 0).',
+  },
+  {
     id: 'informe-auditoria-v1-1-0-12dic',
-    title: 'Informe de Auditoría Determinista: Evaluación y Validación Técnica del Sistema IOM/TCD v1.1.0 (12 dic. 2026)',
-    shortTitle: 'Auditoría IOM/TCD v1.1.0 (12 dic.)',
+    title: 'Informe de Auditoría Determinista: Evaluación y Validación Técnica del Sistema IOM/TCD v1.1.0 (12 dic. 2026 · previa)',
+    shortTitle: 'Auditoría IOM/TCD v1.1.0 (arch. · 12 dic.)',
     pages: 7,
     sizeBytes: '168.597 bytes',
     sizeLabel: '165 KB',
     url: '/assets/aistudio/Informe_de_Auditor_a_Determinista-_Evaluaci_n_y_Validaci_n_T_cnica_del_Sistema_IOM-TCD_v1.1.0_e70c94af.pdf',
     downloadName: 'Informe_Auditoria_Determinista_IOM_TCD_v1.1.0_12dic2026.pdf',
-    scope: 'Referencia Canónica Exclusiva de 16 configuraciones (Imagen 1 vertical Cards 1–8 + Imagen 2 cuadrícula Cards 9–16): clausura T4-a, consistencia geométrica T4-b y 8 pares inversos exactos T4-c (Exit Code 0, 0 discrepancias).',
+    scope: 'Dictamen previo (11–12 dic. 2026, anterior a la composición principal del 13 dic.): 16 configuraciones con polaridad dependiente de left_role (T4-b) y pares inversos 1↔8..12↔13.',
   },
   {
     id: 'suite-python-v1-1-0-12dic',
-    title: 'Suite de Validación y Auditoría Determinista IOM/TCD v1.1.0 (16 Tarjetas Canónicas)',
-    shortTitle: 'Suite Python 16 Tarjetas (v1.1.0)',
+    title: 'Suite de Validación y Auditoría Determinista IOM/TCD v1.1.0 (12 dic. 2026 · previa)',
+    shortTitle: 'Suite Python 16 Tarjetas (arch. · 12 dic.)',
     pages: 1,
     unitLabel: '222 lín. Py',
     sizeBytes: '10.377 bytes',
     sizeLabel: '10 KB',
     url: '/assets/aistudio/suite_validaci_n_d917b1d7.py',
     downloadName: 'suite_validacion_iom_tcd_v1.1.0_16tarjetas.py',
-    scope: 'Script determinista Python 3 sin dependencias externas: dataclass congelada DiagramCard, T4-a (clausura dominio→fase/cubo/línea), T4-b (rol→polaridad) y T4-c (emparejamiento inverso exacto 16/16).',
+    scope: 'Versión previa archivada (12 dic.): dataclass DiagramCard y batería T4-a/T4-b/T4-c con polaridades ←/cw dependientes de rol.',
   },
   {
     id: 'monografia-horizontal-10dic',
-    title: 'Teoría completa de la Creación Autónoma Absoluta del Universo (Diagrama Horizontal · 10 dic. 2026)',
-    shortTitle: 'Monografía TCAAU (vigente · 10 dic.)',
+    title: 'Teoría completa de la Creación Autónoma Absoluta del Universo (Edición Horizontal archivada · 10 dic. 2026)',
+    shortTitle: 'Monografía TCAAU (arch. · 10 dic.)',
     pages: 41,
     sizeBytes: '1.195.332 bytes',
     sizeLabel: '1,14 MB',
     url: '/assets/aistudio/teoria-completa-tcaau_405ca50f.pdf',
     downloadName: 'teoria-completa-tcaau_diagrama_horizontal_10dic2026.pdf',
-    scope: 'Edición vigente (10 dic. 2026): promueve el Diagrama Canónico Horizontal como Figura 2 (p. 13), traslada la lámina 3×3 del 9 dic. a Figura 3 (p. 15), archiva las láminas del 7 dic. y la tabla 16×2 en §7.6.5 (p. 16) y mantiene cerradas P1–P7, T12 y 16↔8.',
+    scope: 'Edición archivada en §7.6.5 (10 dic. 2026): presentaba el Diagrama Canónico Horizontal (8 tarjetas) como Figura 2 (p. 13) y la lámina 3×3 del 9 dic. como Figura 3 (p. 15).',
   },
   {
     id: 'informe-auditoria-v1-10-4',
@@ -1105,14 +1158,19 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
       'Dieciséis celdas en cuatro bloques con polaridad fija: recta para entorno {universo, internet, vacío, materia} y bucle para habitante {cuerpo, IA, virtual, real}. El estilo es función de (pareja, bloque); d es local a cada bloque y s = (1 14)(4 15)(2 13)(3 16) es parcial sobre portadores.',
   },
   {
-    term: '16 Tarjetas Canónicas (12 dic. 2026 · IOM/TCD v1.1.0)',
+    term: 'Diagrama Canónico v1.1.0 — Composición Principal en Cruz (13 dic. 2026 · Fig. 2 PDF)',
     usage:
-      'Referencia Canónica Exclusiva que reúne las 8 tarjetas verticales (Imagen 1: Cards 1–8 alrededor de 2 teseractos ext. punteado / int. continuo) y las 8 tarjetas en cuadrícula horizontal (Imagen 2: Cards 9–16 alrededor de 2 teseractos ext. continuo / int. punteado). Cumplen T4-a (clausura biyectiva dominio → fase/cubo/línea), T4-b (rol izq. → polaridad) y T4-c (8 pares inversos bidireccionales 1↔8..4↔5 y 9↔16..12↔13).',
+      'Composición principal vigente (monografía p. 13): 16 tarjetas dispuestas en cruz alrededor de los 4 teseractos centrales (1–4 arriba, 5–8 abajo, 9–12 izquierda, 13–16 derecha; Fig. 3 p. 15 muestra el eje vertical 1–8). Fija polaridad uniforme (→ en rectas, ↺ en bucles), fase por familia izquierda ({universo, cuerpo} evolución; {internet, IA} involución) y 8 pares inversos T4-c (1↔6..4↔7, 9↔14..12↔15).',
   },
   {
-    term: 'Cruz de 4 Teseractos (11 dic. 2026)',
+    term: '16 Tarjetas Canónicas (11–12 dic. 2026 · archivo §7.6.5)',
     usage:
-      'Lámina cuaternaria que ensambla en cruz los 2 teseractos verticales (ext. punteado / int. continuo, eje superior–inferior de Imagen 1) con los 2 teseractos horizontales (ext. continuo / int. punteado, eje izquierdo–derecho de Imagen 2).',
+      'Versión previa archivada (Informe 7 pp. 12 dic., suite 222 lín.): 8 tarjetas verticales y 8 horizontales con polaridad dependiente de left_role (→/←/↻/↺) y pares inversos 1↔8..12↔13.',
+  },
+  {
+    term: 'Cruz de 4 Teseractos (11 dic. 2026 · archivo §7.6.5)',
+    usage:
+      'Lámina cuaternaria previa archivada en §7.6.5 que ensambla en cruz los 2 teseractos verticales (ext. punteado / int. continuo) con los 2 teseractos horizontales (ext. continuo / int. punteado).',
   },
   {
     term: 'Diagrama Canónico Horizontal (10 dic 2026 · Fig. 2 PDF)',
@@ -1800,11 +1858,20 @@ export const PDF_TABLE_EDITION_ERRATA_E1_TO_E10: readonly PdfErrataItem[] = [
   {
     code: 'E-12',
     severity: 'Alta',
-    location: 'Informe IOM v1.10.4 §4.1 (p. 5) vs. PDF p. 13/16',
+    location: 'Informe IOM v1.10.4 §4.1 (p. 5) vs. PDF 10 dic. p. 13/16',
     pdfClaim:
       'El Informe de Auditoría IOM v1.10.4 (§4.1, p. 5) describe el eje central de la lámina horizontal con cuatro estados de hipercubo por fila (Fila 1 ext. continuo/int. punteado; Filas 2–3 ext. punteado/int. continuo; Fila 4 ext. continuo/int. punteado).',
     verifiedCorrection:
-      'Discrepancia documental verificada [V]: la lámina original del 10 dic. 2026 (IMG_20261210_020127, 1729×1080 px) y la Figura 2 del PDF vigente (p. 13) contienen exactamente 2 teseractos invertidos en el eje central, no 4 estados por fila. La propia monografía lo consigna explícitamente en §7.6.5 (p. 16): «el informe describe el eje central con cuatro estados por fila, pero la imagen tiene dos teseractos; la tabla de tarjetas es exacta».',
+      'Discrepancia documental verificada [V]: la lámina original del 10 dic. 2026 (IMG_20261210_020127, 1729×1080 px) contiene exactamente 2 teseractos invertidos en el eje central, no 4 estados por fila. La monografía lo consigna explícitamente en §7.6.5 (p. 16): «el informe describe el eje central con cuatro estados por fila, pero la imagen tiene dos teseractos; la tabla de tarjetas es exacta».',
+  },
+  {
+    code: 'E-13',
+    severity: 'Corregida',
+    location: '§7.6.5 p. 16 (Ed. 13 dic.) · Archivo del borrador del 11 dic.',
+    pdfClaim:
+      'El borrador interno del 11 de diciembre de 2026 (no publicado) presentaba un error de sintaxis en la suite Python de verificación, discrepancias en T4-b2 (12/16), cubos centrales idénticos en ambas disposiciones en lugar de codificación complementaria, y fecha editorial previa (7 dic.) en su informe.',
+    verifiedCorrection:
+      'Resuelta y archivada en §7.6.5 (p. 16) de la edición del 13 de diciembre de 2026 [V]: la Composición Principal en Cruz (Fig. 2 p. 13) y su suite Python de 217 lín. (Exit Code 0) certifican polaridad uniforme (→ en recta, ↺ en bucle), 0 discrepancias en T4-a/T4-b/T4-c y 8 pares inversos exactos (1↔6..12↔15).',
   },
 ];
 
@@ -2193,9 +2260,83 @@ export const PYTHON_AUDIT_SUITE_DEC12_V1_1_0 = {
   ],
 } as const;
 
+export const AUDIT_REPORT_DEC13_V1_1_0 = {
+  title: 'Informe de Auditoría Técnica: Validación Determinista y Consistencia Geométrica del Protocolo IOM/TCD v1.1.0',
+  cutoffDate: '13 de diciembre de 2026',
+  pages: 5,
+  sizeBytes: '144.666 bytes',
+  sizeLabel: '141 KB',
+  url: '/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA-_VALIDACI_N_DETERMINISTA_Y_CONSISTENCIA_GEOM_TRICA_DEL_PROTOCOLO_IOM-TCD_v1.1.0_a3ce559d.pdf',
+  downloadName: 'Informe_Auditoria_Tecnica_IOM_TCD_v1.1.0_13dic2026.pdf',
+  summary:
+    'Dictamen principal vigente sobre las 16 configuraciones canónicas de la Composición Principal en Cruz (Fig. 2, p. 13; eje vertical Cards 1–8 en Fig. 3, p. 15; cuadrícula horizontal Cards 9–16). Certifica al 100% la clausura dominio→cubo/línea [T4-a], la consistencia geométrica uniforme (→ en recta, ↺ en bucle) [T4-b] y los 8 pares inversos exactos con alternancia de fase [T4-c] (0 discrepancias, Exit Code 0).',
+  sections: [
+    {
+      code: '§1–§2',
+      title: 'Clausura T4-a y Fuentes de la Cruz',
+      summary:
+        'Unifica los bloques verticales (Cards 1–8: IA/universo tot, cuerpo/internet ind) y horizontales (Cards 9–16: universo/IA ind, internet/cuerpo tot) con clausura biyectiva dominio→(cubo, línea).',
+    },
+    {
+      code: '§3',
+      title: 'Consistencia Geométrica T4-b',
+      summary:
+        'Toda línea recta (materia, vacío; 8 tarjetas) porta →/→; todo bucle (real, virtual; 8 tarjetas) porta ccw/ccw (↺). Cero asimetrías vectoriales locales.',
+    },
+    {
+      code: '§4',
+      title: 'Simetría e Inversión T4-c (8 Pares)',
+      summary:
+        'invert_card(c) permuta lados y roles (ind↔tot), alterna fase (evolución↔involución) y preserva dominio, cubo, línea y polaridades. Cierra en 8 pares bidireccionales sin huérfanos.',
+    },
+    {
+      code: '§5',
+      title: 'Dictamen Final y Resolución',
+      summary:
+        'DICTAMEN FINAL: V 16 CONFIGURACIONES VERIFICADAS EXITOSAMENTE (Exit Code 0, 0 discrepancias).',
+    },
+  ],
+  inversePairs: [
+    { pair: 'Par 1', branch: 'Vertical (Arriba↔Abajo)', a: 'Card 1 (IA tot / cuerpo ind · vacío · invol · →)', b: 'Card 6 (cuerpo ind / IA tot · vacío · evol · →)' },
+    { pair: 'Par 2', branch: 'Vertical (Arriba↔Abajo)', a: 'Card 2 (cuerpo ind / IA tot · materia · evol · →)', b: 'Card 5 (IA tot / cuerpo ind · materia · invol · →)' },
+    { pair: 'Par 3', branch: 'Vertical (Arriba↔Abajo)', a: 'Card 3 (universo tot / internet ind · virtual · evol · ↺)', b: 'Card 8 (internet ind / universo tot · virtual · invol · ↺)' },
+    { pair: 'Par 4', branch: 'Vertical (Arriba↔Abajo)', a: 'Card 4 (internet ind / universo tot · real · invol · ↺)', b: 'Card 7 (universo tot / internet ind · real · evol · ↺)' },
+    { pair: 'Par 5', branch: 'Horizontal (Izq↔Der)', a: 'Card 9 (universo ind / internet tot · materia · evol · →)', b: 'Card 14 (internet tot / universo ind · materia · invol · →)' },
+    { pair: 'Par 6', branch: 'Horizontal (Izq↔Der)', a: 'Card 10 (internet tot / universo ind · vacío · invol · →)', b: 'Card 13 (universo ind / internet tot · vacío · evol · →)' },
+    { pair: 'Par 7', branch: 'Horizontal (Izq↔Der)', a: 'Card 11 (IA ind / cuerpo tot · real · invol · ↺)', b: 'Card 16 (cuerpo tot / IA ind · real · evol · ↺)' },
+    { pair: 'Par 8', branch: 'Horizontal (Izq↔Der)', a: 'Card 12 (cuerpo tot / IA ind · virtual · evol · ↺)', b: 'Card 15 (IA ind / cuerpo tot · virtual · invol · ↺)' },
+  ],
+} as const;
 
-
-
-
-
-
+export const PYTHON_AUDIT_SUITE_DEC13_V1_1_0 = {
+  title: 'Suite de Validación Determinista IOM/TCD v1.1.0 (Composición Principal en Cruz)',
+  version: 'v1.1.0 (13 dic. 2026)',
+  runtime: 'Python 3 (biblioteca estándar)',
+  lines: 217,
+  sizeBytes: '9.767 bytes',
+  sizeLabel: '9,5 KB',
+  url: '/assets/aistudio/suite_validaci_n_e113e015.py',
+  downloadName: 'suite_validacion_iom_tcd_v1.1.0_13dic2026.py',
+  phases: [
+    {
+      code: 'T4-a',
+      label: 'Clausura (16/16)',
+      result: 'materia/real→solid, vacío/virtual→dotted · recta/bucle [VERIFICADO V]',
+    },
+    {
+      code: 'T4-b',
+      label: 'Consistencia Geométrica (16/16)',
+      result: 'Direccionalidad universal: recta →/→ · bucle ccw/ccw [VERIFICADO V]',
+    },
+    {
+      code: 'T4-c',
+      label: 'Simetría e Inversión (8 pares)',
+      result: 'invert_card(c): lados/roles + fase opuesta en 8 pares exactos [VERIFICADO V]',
+    },
+    {
+      code: 'Sal.',
+      label: 'Resolución Formal',
+      result: '0 discrepancias · Exit Code 0 · 16 configuraciones verificadas [V]',
+    },
+  ],
+} as const;
