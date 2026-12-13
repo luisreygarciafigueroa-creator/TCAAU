@@ -516,15 +516,15 @@ export function ResearchAndStrataSection() {
             <div className="bg-[#163832] text-[#FBF9F5] px-6 py-4 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className="font-serif text-lg font-medium">
-                  Auditoría y fe de erratas de las ediciones PDF (E-1 a E-13 · act. 13 dic. 2026)
+                  Auditoría y fe de erratas de las ediciones PDF (E-1 a E-14 · reem. 13 dic. 2026)
                 </h3>
                 <p className="text-xs text-stone-300 mt-0.5">
-                  Diez hallazgos de la edición de la tabla (5–6 dic.), E-11 corregida (8 dic.), E-12
-                  (eje 10 dic.) y E-13 sobre el archivo del borrador del 11 dic. (§7.6.5 p. 16).
+                  Diez hallazgos de la edición de la tabla (5–6 dic.), E-11 (8 dic.), E-12 (eje 10
+                  dic.), E-13 (borrador 11 dic.) y E-14 (reemisión 13 dic. · 3 involuciones Klein).
                 </p>
               </div>
               <span className="font-mono text-xs text-[#E5D7B8] tabular-nums">
-                {PDF_TABLE_EDITION_ERRATA_E1_TO_E10.length} erratas · E-1 a E-13
+                {PDF_TABLE_EDITION_ERRATA_E1_TO_E10.length} erratas · E-1 a E-14
               </span>
             </div>
 

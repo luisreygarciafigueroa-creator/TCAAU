@@ -159,19 +159,19 @@ export const DOCUMENT_META = {
   doiLabel: '10.5281/zenodo.24664551',
   doiUrl: 'https://doi.org/10.5281/zenodo.24664551',
   editionNote:
-    'Edición principal vigente IOM/TCD v1.1.0 · Composición Principal en Cruz (13 de diciembre de 2026) · Promueve el Diagrama Canónico v1.1.0 en cruz como Figura 2 (p. 13) y la Disposición Vertical (Cards 1–8) como Figura 3 (p. 15), archiva las láminas del 11 dic. (borrador no publicado) y 10 dic. en §7.6.5 (p. 16), e integra el Informe de Auditoría Técnica v1.1.0 (5 pp., 0 discrepancias, Exit Code 0) y la suite Python v1.1.0 (217 lín.) sobre el corpus completo (monografía 41 pp., C-1, T0–T5, fe de erratas E-1..E-13 y cierre [V]/[R]/[C]).',
+    'Edición principal vigente IOM/TCD v1.1.0 · Composición Principal en Cruz (reemisión 13 de diciembre de 2026) · Promueve el Diagrama Canónico v1.1.0 en cruz como Figura 2 (p. 13) y la Disposición Vertical (Cards 1–8) como Figura 3 (p. 15), corrige el recuento a tres involuciones en grupo de Klein V₄ (inversión, brazos opuestos y antípoda vecina; pp. 14, 16, 17 y 38), archiva las láminas del 11 y 10 dic. en §7.6.5, e integra el Informe de Auditoría Técnica v1.1.0 (5 pp., Exit Code 0) y la suite Python v1.1.0 (217 lín.) sobre el corpus completo (monografía 41 pp., C-1, T0–T5, fe de erratas E-1..E-14 y cierre [V]/[R]/[C]).',
   epigraph:
     'Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.',
   synthesisQuote:
     'La teoría completa, en una frase: no hay exterior; hay distinciones trazadas desde dentro que se sostienen por no consumarse, y cuyo límite no es un afuera, sino el punto en que dejan de poder trazarse.',
   tcdSynthesisQuote:
     'No hay exterior; hay parejas (entorno, habitante) trazadas desde dentro, cuyo sentido y cuyo registro se voltean independientemente, que se sostienen por no consumarse, cuya creación es siempre mediada, cuyo límite no es un afuera sino el punto en que la distinción deja de poder trazarse, y cuya identidad es reconteo.',
-  specVersion: 'IOM/TCD v1.1.0 · Composición Principal en Cruz · 13 dic. 2026',
+  specVersion: 'IOM/TCD v1.1.0 · Composición Principal en Cruz · Reemisión 13 dic. 2026',
   pdfUrl:
-    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_e87efb7d.pdf',
-  pdfDownloadName: 'teoria-completa-tcaau_composicion_principal_13dic2026.pdf',
+    '/assets/aistudio/Teor_a_completa_TCAAU___reemisi_n_13_de_diciembre_de_2026__tres_involuciones_177c2282.pdf',
+  pdfDownloadName: 'teoria-completa-tcaau_reemision_13dic2026_tres_involuciones.pdf',
   pdfPages: 41,
-  pdfSizeBytes: '1.158.124 bytes',
+  pdfSizeBytes: '1.158.051 bytes',
   pdfSizeLabel: '1,10 MB',
   horizontalDec10PdfUrl: '/assets/aistudio/teoria-completa-tcaau_405ca50f.pdf',
   horizontalDec10PdfDownloadName: 'teoria-completa-tcaau_diagrama_horizontal_10dic2026.pdf',
@@ -287,15 +287,26 @@ export const DOCUMENT_META = {
 
 export const COMPANION_DOCUMENTS: CompanionDocument[] = [
   {
+    id: 'monografia-cruz-13dic-reemision',
+    title: 'Teoría completa de la Creación Autónoma Absoluta del Universo (Reemisión 13 dic. 2026 · tres involuciones / grupo de Klein)',
+    shortTitle: 'Monografía TCAAU (vigente · reemisión 13 dic.)',
+    pages: 41,
+    sizeBytes: '1.158.051 bytes',
+    sizeLabel: '1,10 MB',
+    url: '/assets/aistudio/Teor_a_completa_TCAAU___reemisi_n_13_de_diciembre_de_2026__tres_involuciones_177c2282.pdf',
+    downloadName: 'teoria-completa-tcaau_reemision_13dic2026_tres_involuciones.pdf',
+    scope: 'Edición principal vigente (reemisión 13 dic. 2026): Fig. 2 = Composición Principal en Cruz (p. 13), Fig. 3 = Disposición Vertical 1–8 (p. 15) y recuento corregido en pp. 14, 16 (§7.6.5), 17 y 38 a tres involuciones en grupo de Klein V₄ (inversión, brazos opuestos y antípoda vecina); cierra P1–P7, T12 y 16↔8.',
+  },
+  {
     id: 'monografia-cruz-13dic',
-    title: 'Teoría completa de la Creación Autónoma Absoluta del Universo (Composición Principal en Cruz · 13 dic. 2026)',
-    shortTitle: 'Monografía TCAAU (vigente · 13 dic.)',
+    title: 'Teoría completa TCAAU — Emisión inicial del 13 dic. 2026 (archivada tras reemisión · E-14)',
+    shortTitle: 'Monografía TCAAU (arch. · 13 dic. inicial)',
     pages: 41,
     sizeBytes: '1.158.124 bytes',
     sizeLabel: '1,10 MB',
     url: '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_e87efb7d.pdf',
-    downloadName: 'teoria-completa-tcaau_composicion_principal_13dic2026.pdf',
-    scope: 'Edición principal vigente (13 dic. 2026): promueve el Diagrama Canónico v1.1.0 (Composición Principal en Cruz) como Figura 2 (p. 13), la Disposición Vertical (Cards 1–8) como Figura 3 (p. 15), archiva las láminas del 11 y 10 dic. en §7.6.5 (p. 16) y mantiene cerradas P1–P7, T12 y 16↔8.',
+    downloadName: 'teoria-completa-tcaau_composicion_principal_13dic2026_inicial.pdf',
+    scope: 'Emisión inicial de la mañana del 13 dic. 2026 (superada el mismo día por la reemisión de las tres involuciones en grupo de Klein; ver errata E-14).',
   },
   {
     id: 'informe-auditoria-v1-1-0-13dic',
@@ -1160,7 +1171,7 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
   {
     term: 'Diagrama Canónico v1.1.0 — Composición Principal en Cruz (13 dic. 2026 · Fig. 2 PDF)',
     usage:
-      'Composición principal vigente (monografía p. 13): 16 tarjetas dispuestas en cruz alrededor de los 4 teseractos centrales (1–4 arriba, 5–8 abajo, 9–12 izquierda, 13–16 derecha; Fig. 3 p. 15 muestra el eje vertical 1–8). Fija polaridad uniforme (→ en rectas, ↺ en bucles), fase por familia izquierda ({universo, cuerpo} evolución; {internet, IA} involución) y 8 pares inversos T4-c (1↔6..4↔7, 9↔14..12↔15).',
+      'Composición principal vigente (reemisión 13 dic., pp. 13–17 y 38): 16 tarjetas dispuestas en cruz alrededor de los 4 teseractos centrales (1–4 arriba, 5–8 abajo, 9–12 izquierda, 13–16 derecha; Fig. 3 p. 15 muestra el eje vertical 1–8). Fija polaridad uniforme (→ en rectas, ↺ en bucles) y tres involuciones por disposición que forman, con la identidad, un grupo de Klein V₄: inversión T4-c (1↔6..12↔15), brazos opuestos (1↔5..12↔16) y antípoda vecina (1↔2..15↔16).',
   },
   {
     term: '16 Tarjetas Canónicas (11–12 dic. 2026 · archivo §7.6.5)',
@@ -1872,6 +1883,15 @@ export const PDF_TABLE_EDITION_ERRATA_E1_TO_E10: readonly PdfErrataItem[] = [
       'El borrador interno del 11 de diciembre de 2026 (no publicado) presentaba un error de sintaxis en la suite Python de verificación, discrepancias en T4-b2 (12/16), cubos centrales idénticos en ambas disposiciones en lugar de codificación complementaria, y fecha editorial previa (7 dic.) en su informe.',
     verifiedCorrection:
       'Resuelta y archivada en §7.6.5 (p. 16) de la edición del 13 de diciembre de 2026 [V]: la Composición Principal en Cruz (Fig. 2 p. 13) y su suite Python de 217 lín. (Exit Code 0) certifican polaridad uniforme (→ en recta, ↺ en bucle), 0 discrepancias en T4-a/T4-b/T4-c y 8 pares inversos exactos (1↔6..12↔15).',
+  },
+  {
+    code: 'E-14',
+    severity: 'Corregida',
+    location: 'PDF 13 dic. 2026 · pp. 14, 16 (§7.6.5), 17 y 38 (reemisión)',
+    pdfClaim:
+      'La emisión inicial de la mañana del 13 de diciembre de 2026 registraba únicamente dos involuciones dentro de cada disposición (inversión T4-c y antípoda de dominio entre tarjetas vecinas).',
+    verifiedCorrection:
+      'Corregida el mismo 13 de diciembre de 2026 en la reemisión («tres involuciones», §7.6.5 p. 16 y p. 38) [V]: dentro de cada disposición actúan tres involuciones de 8 pares cada una que forman, con la identidad, un grupo de Klein V₄ ≅ (Z₂)² —la inversión (1↔6..12↔15), la de brazos opuestos con cubo invertido (1↔5..12↔16) y la de antípoda vecina (1↔2..15↔16), composición exacta de las dos primeras—, particionando las 16 tarjetas en 4 órbitas de tamaño 4.',
   },
 ];
 

@@ -1512,11 +1512,12 @@ export function TesseractDiagramSection() {
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-stone-200">
               <p className="text-xs text-stone-600 leading-relaxed max-w-3xl">
-                La edición PDF principal vigente del 13 de diciembre ({DOCUMENT_META.pdfPages} pp.)
+                La reemisión PDF principal vigente del 13 de diciembre ({DOCUMENT_META.pdfPages} pp.)
                 promueve el Diagrama Canónico v1.1.0 (Composición Principal en Cruz) como Figura 2
-                (p. 13), la Disposición Vertical (Cards 1–8) como Figura 3 (p. 15), archiva las
-                láminas previas del 11 y 10 de diciembre en §7.6.5 (p. 16) y conserva la base de
-                polaridad fija y modalidad superpuesta <StyleGlyph estilo="superpuesto" />.
+                (p. 13), la Disposición Vertical (Cards 1–8) como Figura 3 (p. 15), corrige el
+                recuento a tres involuciones en grupo de Klein (pp. 14, 16, 17 y 38), archiva las
+                láminas previas del 11 y 10 de diciembre en §7.6.5 y conserva la base de polaridad
+                fija y modalidad superpuesta <StyleGlyph estilo="superpuesto" />.
               </p>
               <a
                 href={DOCUMENT_META.pdfUrl}
@@ -1711,9 +1712,9 @@ export function TesseractDiagramSection() {
               </p>
             </div>
             <div className="bg-white border border-stone-200 rounded-md p-4">
-              <p className="font-mono text-xs text-[#8C6A1C]">Simetría T4-c (13 dic. 2026)</p>
+              <p className="font-mono text-xs text-[#8C6A1C]">Grupo de Klein V₄ (reem. 13 dic.)</p>
               <p className="text-sm font-semibold text-stone-900 mt-1">
-                8 pares (1↔6..12↔15) · 0 discrepancias
+                3 involuciones (8+8+8) · 4 órbitas
               </p>
             </div>
           </div>

@@ -350,7 +350,7 @@ test('12 dic 2026 — 16 Tarjetas Canónicas IOM/TCD v1.1.0 (T4-a..T4-c): clausu
   assert.equal(neg.allChecksPass, false);
 });
 
-test('13 dic 2026 — Diagrama Canónico v1.1.0 Composición Principal en Cruz (T4-a..T4-c): polaridad uniforme, 8 pares inversos y traducción cruzada', () => {
+test('13 dic 2026 — Diagrama Canónico v1.1.0 Composición Principal en Cruz (T4-a..T4-c + Klein V4): 3 involuciones, 4 órbitas y traducción cruzada', () => {
   assert.equal(CANONICAL_CROSS_DEC13_V1_1.length, 16);
   const inv = verifyCanonicalCrossDec13V11Invariants();
   assert.equal(inv.totalCards, 16);
@@ -375,12 +375,40 @@ test('13 dic 2026 — Diagrama Canónico v1.1.0 Composición Principal en Cruz (
     [11, 16],
     [12, 15],
   ]);
+  assert.deepEqual(inv.oppositeArmPairs, [
+    [1, 5],
+    [2, 6],
+    [3, 7],
+    [4, 8],
+    [9, 13],
+    [10, 14],
+    [11, 15],
+    [12, 16],
+  ]);
+  assert.deepEqual(inv.antipodePairs, [
+    [1, 2],
+    [3, 4],
+    [5, 6],
+    [7, 8],
+    [9, 10],
+    [11, 12],
+    [13, 14],
+    [15, 16],
+  ]);
+  assert.equal(inv.oppositeArmHolds, true);
   assert.equal(inv.antipodeNeighborsHold, true);
+  assert.equal(inv.kleinThreeInvolutionsHold, true);
+  assert.deepEqual(inv.kleinOrbits, [
+    [1, 2, 5, 6],
+    [3, 4, 7, 8],
+    [9, 10, 13, 14],
+    [11, 12, 15, 16],
+  ]);
   assert.equal(inv.crossDispositionDualsHold, true);
   assert.equal(inv.eachDomainAppearsFourTimes, true);
   assert.equal(inv.allChecksPass, true);
 
-  // Control negativo: mutar la fase de la Card 1 rompe la regla de fase y la simetría T4-c
+  // Control negativo 1: mutar la fase de la Card 1 rompe la regla de fase y la simetría T4-c
   const mutated = CANONICAL_CROSS_DEC13_V1_1.map((c) =>
     c.cardId === 1 ? { ...c, phase: 'evolución' as const } : c
   );
@@ -388,5 +416,14 @@ test('13 dic 2026 — Diagrama Canónico v1.1.0 Composición Principal en Cruz (
   assert.equal(neg.phaseByLeftFamilyOk, false);
   assert.equal(neg.t4cSymmetryOk, false);
   assert.equal(neg.allChecksPass, false);
+
+  // Control negativo 2: romper el emparejamiento de brazos opuestos rompe la clausura de Klein
+  const mutatedArm = CANONICAL_CROSS_DEC13_V1_1.map((c) =>
+    c.cardId === 1 ? { ...c, oppositeArmPartnerId: 7 } : c
+  );
+  const negArm = verifyCanonicalCrossDec13V11Invariants(mutatedArm);
+  assert.equal(negArm.oppositeArmHolds, false);
+  assert.equal(negArm.kleinThreeInvolutionsHold, false);
+  assert.equal(negArm.allChecksPass, false);
 });
 

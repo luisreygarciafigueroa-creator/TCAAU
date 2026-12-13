@@ -217,6 +217,7 @@ function CrossCardTile({
   card,
   selected,
   isInverse,
+  isOppositeArm,
   isAntipode,
   isCrossDual,
   dimmed,
@@ -225,6 +226,7 @@ function CrossCardTile({
   card: CanonicalCardDec13;
   selected: boolean;
   isInverse: boolean;
+  isOppositeArm: boolean;
   isAntipode: boolean;
   isCrossDual: boolean;
   dimmed: boolean;
@@ -287,27 +289,39 @@ function CrossCardTile({
           ? 'border-[#163832] ring-2 ring-[#163832]/35 shadow-sm'
           : isInverse
             ? 'border-[#8C6A1C] ring-1 ring-[#8C6A1C]/50'
-            : isAntipode
-              ? 'border-stone-500 ring-1 ring-stone-400/45'
-              : isCrossDual
-                ? 'border-[#1E4A42] border-dashed'
-                : 'border-stone-200 hover:border-stone-400'
+            : isOppositeArm
+              ? 'border-[#163832]/75 ring-1 ring-[#163832]/30'
+              : isAntipode
+                ? 'border-stone-500 ring-1 ring-stone-400/45'
+                : isCrossDual
+                  ? 'border-[#1E4A42] border-dashed'
+                  : 'border-stone-200 hover:border-stone-400'
       } ${dimmed ? 'opacity-30' : 'opacity-100'}`}
     >
       <div className="px-2.5 py-1 bg-stone-100/90 border-b border-stone-200 flex flex-wrap items-center justify-between gap-1 text-[10px] font-mono text-stone-600 tabular-nums">
         <span className={selected ? 'text-[#163832] font-semibold' : ''}>
           Card {card.cardId} · {card.axis === 'vertical' ? 'Vert.' : 'Horiz.'}
         </span>
-        <span className={isInverse ? 'text-[#8C6A1C] font-semibold' : ''}>
+        <span
+          className={
+            isInverse
+              ? 'text-[#8C6A1C] font-semibold'
+              : isOppositeArm
+                ? 'text-[#163832] font-semibold'
+                : ''
+          }
+        >
           {selected
             ? 'Seleccionada'
             : isInverse
               ? 'Inversa T4-c'
-              : isAntipode
-                ? 'Antípoda vec.'
-                : isCrossDual
-                  ? 'Dual cruz.'
-                  : `inv ↔ C${card.inversePartnerId}`}
+              : isOppositeArm
+                ? 'Brazos op.'
+                : isAntipode
+                  ? 'Antípoda vec.'
+                  : isCrossDual
+                    ? 'Dual cruz.'
+                    : `inv ↔ C${card.inversePartnerId}`}
         </span>
       </div>
       <div className="divide-y divide-stone-200">
@@ -349,6 +363,12 @@ export function CanonicalCrossDec13View() {
       CANONICAL_CROSS_DEC13_V1_1[5],
     [current]
   );
+  const oppositeArmCard = useMemo(
+    () =>
+      CANONICAL_CROSS_DEC13_V1_1.find((c) => c.cardId === current.oppositeArmPartnerId) ??
+      CANONICAL_CROSS_DEC13_V1_1[4],
+    [current]
+  );
   const antipodeNeighborCard = useMemo(
     () =>
       CANONICAL_CROSS_DEC13_V1_1.find((c) => c.cardId === current.antipodeNeighborId) ??
@@ -360,6 +380,13 @@ export function CanonicalCrossDec13View() {
       CANONICAL_CROSS_DEC13_V1_1.find((c) => c.cardId === current.crossDispositionPartnerId) ??
       CANONICAL_CROSS_DEC13_V1_1[14],
     [current]
+  );
+  const currentKleinOrbit = useMemo(
+    () =>
+      [current.cardId, inverseCard.cardId, oppositeArmCard.cardId, antipodeNeighborCard.cardId].sort(
+        (a, b) => a - b
+      ),
+    [current, inverseCard, oppositeArmCard, antipodeNeighborCard]
   );
 
   const arribaCards = useMemo(
@@ -393,6 +420,7 @@ export function CanonicalCrossDec13View() {
           card={card}
           selected={card.cardId === current.cardId}
           isInverse={card.cardId === inverseCard.cardId}
+          isOppositeArm={card.cardId === oppositeArmCard.cardId}
           isAntipode={card.cardId === antipodeNeighborCard.cardId}
           isCrossDual={card.cardId === crossDualCard.cardId}
           dimmed={!matchesFilter(card)}
@@ -404,11 +432,11 @@ export function CanonicalCrossDec13View() {
 
   return (
     <div className="space-y-6">
-      {/* Cabecera de edición principal vigente (13 dic 2026) */}
+      {/* Cabecera de edición principal vigente (reemisión 13 dic 2026) */}
       <div className="bg-white border border-stone-200 rounded-md px-5 py-4 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
         <div className="space-y-1.5 max-w-3xl">
           <p className="font-mono text-[11px] font-semibold text-[#8C6A1C]">
-            Edición Principal Vigente · IOM/TCD v1.1.0 · 13 de diciembre de 2026 · Fig. 2 (p. 13) y Fig. 3 (p. 15) [V]
+            Edición Principal Vigente · IOM/TCD v1.1.0 · Reemisión 13 dic. 2026 · Fig. 2 (p. 13) y Fig. 3 (p. 15) [V]
           </p>
           <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
             La <strong>Composición Principal en Cruz</strong> reúne las 16 configuraciones en 4 ramas
@@ -417,9 +445,11 @@ export function CanonicalCrossDec13View() {
             <span className="font-mono">9–12</span> izquierda y{' '}
             <span className="font-mono">13–16</span> derecha en el eje horizontal). Todas las
             rectas portan <span className="font-mono font-semibold">→/→</span> y todos los bucles{' '}
-            <span className="font-mono font-semibold">↺/↺</span> (<span className="font-mono">T4-b</span>);{' '}
-            <span className="font-mono">T4-c</span> cierra en 8 pares inversos con alternancia de fase
-            y cubos <StyleGlyph estilo="continuo" />/<StyleGlyph estilo="superpuesto" />.
+            <span className="font-mono font-semibold">↺/↺</span> (<span className="font-mono">T4-b</span>);
+            dentro de cada disposición actúan <strong>tres involuciones</strong> en grupo de Klein{' '}
+            <span className="font-mono">V₄</span> (inversión <span className="font-mono">T4-c</span>,
+            brazos opuestos con cubo invertido y antípoda vecina, con cubos{' '}
+            <StyleGlyph estilo="continuo" />/<StyleGlyph estilo="superpuesto" />).
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3 shrink-0">
@@ -604,12 +634,12 @@ export function CanonicalCrossDec13View() {
         </div>
       )}
 
-      {/* Inspector de Simetría T4-c + Antípoda vecina + Dual entre disposiciones + Lámina original */}
+      {/* Inspector del grupo de Klein (3 involuciones) + Dual entre disposiciones + Lámina original */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-7 bg-white border border-stone-200 rounded-md p-5 space-y-4 text-xs">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-serif text-base font-semibold text-[#163832]">
-              Inspector T4-c y relaciones: Card {current.cardId} ({BRANCH_LABEL[current.branch]})
+              Inspector grupo de Klein (3 involuciones): Card {current.cardId} ({BRANCH_LABEL[current.branch]})
             </h3>
             <div className="flex flex-wrap items-center gap-3 font-mono text-[11px]">
               <button
@@ -621,6 +651,13 @@ export function CanonicalCrossDec13View() {
               </button>
               <button
                 type="button"
+                onClick={() => setSelectedId(oppositeArmCard.cardId)}
+                className="font-semibold text-[#163832] underline underline-offset-4 cursor-pointer"
+              >
+                Brazos opuestos (C{oppositeArmCard.cardId})
+              </button>
+              <button
+                type="button"
                 onClick={() => setSelectedId(antipodeNeighborCard.cardId)}
                 className="font-semibold text-stone-700 underline underline-offset-4 cursor-pointer"
               >
@@ -629,7 +666,7 @@ export function CanonicalCrossDec13View() {
               <button
                 type="button"
                 onClick={() => setSelectedId(crossDualCard.cardId)}
-                className="font-semibold text-[#163832] underline underline-offset-4 cursor-pointer"
+                className="font-semibold text-[#1E4A42] underline underline-offset-4 cursor-pointer"
               >
                 Dual cruzada (C{crossDualCard.cardId})
               </button>
@@ -639,7 +676,7 @@ export function CanonicalCrossDec13View() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-[11px]">
             <div className="bg-[#F3EFE6] border border-stone-200 rounded p-3 space-y-1">
               <p className="font-sans font-semibold text-[#163832]">
-                Card {current.cardId} ({current.axis} · {current.branch})
+                Identidad · Card {current.cardId} ({current.axis} · {current.branch})
               </p>
               <p className="text-stone-900">
                 {current.leftSide} ({current.leftRole}) — {current.rightSide} ({current.rightRole})
@@ -655,7 +692,7 @@ export function CanonicalCrossDec13View() {
 
             <div className="bg-[#FBF9F5] border border-[#8C6A1C]/40 rounded p-3 space-y-1">
               <p className="font-sans font-semibold text-[#8C6A1C]">
-                Inversa T4-c: Card {inverseCard.cardId} ({inverseCard.branch})
+                1ª invol. · Inversa T4-c: Card {inverseCard.cardId} ({inverseCard.branch})
               </p>
               <p className="text-stone-900">
                 {inverseCard.leftSide} ({inverseCard.leftRole}) — {inverseCard.rightSide} (
@@ -670,19 +707,51 @@ export function CanonicalCrossDec13View() {
                 {POL_SYMBOL[inverseCard.leftPolarity]}
               </p>
             </div>
-          </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-[11px]">
+            <div className="bg-[#FBF9F5] border border-[#163832]/35 rounded p-3 space-y-1">
+              <p className="font-sans font-semibold text-[#163832]">
+                2ª invol. · Brazos opuestos: Card {oppositeArmCard.cardId} ({oppositeArmCard.branch})
+              </p>
+              <p className="text-stone-900">
+                {oppositeArmCard.leftSide} ({oppositeArmCard.leftRole}) —{' '}
+                {oppositeArmCard.rightSide} ({oppositeArmCard.rightRole})
+              </p>
+              <p className="text-stone-800">
+                Dominio: {oppositeArmCard.domain} · Fase: {oppositeArmCard.phase}
+              </p>
+              <p className="text-stone-700">
+                Cubo invertido: {oppositeArmCard.cubeStyle === 'solid' ? 'continuo' : 'punteado'} ·{' '}
+                {oppositeArmCard.lineType === 'straight' ? 'recta' : 'bucle'}
+              </p>
+            </div>
+
             <div className="bg-stone-50 border border-stone-200 rounded p-3 space-y-1">
               <p className="font-sans font-semibold text-stone-800">
-                Antípoda vecina: Card {antipodeNeighborCard.cardId}
+                3ª invol. · Antípoda vecina (inv ∘ arm): Card {antipodeNeighborCard.cardId}
               </p>
               <p className="text-stone-800">
                 {antipodeNeighborCard.leftSide} ({antipodeNeighborCard.leftRole}) —{' '}
                 {antipodeNeighborCard.rightSide} ({antipodeNeighborCard.rightRole})
               </p>
               <p className="text-stone-600">
-                {antipodeNeighborCard.domain} ({antipodeNeighborCard.cubeStyle === 'solid' ? 'continuo' : 'punteado'}) · {antipodeNeighborCard.phase}
+                Dominio: {antipodeNeighborCard.domain} (
+                {antipodeNeighborCard.cubeStyle === 'solid' ? 'continuo' : 'punteado'}) ·{' '}
+                {antipodeNeighborCard.phase}
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-[11px]">
+            <div className="bg-[#F3EFE6]/60 border border-stone-200 rounded p-3 space-y-1">
+              <p className="font-sans font-semibold text-[#163832]">
+                Órbita de Klein V₄ ≅ (Z₂)²
+              </p>
+              <p className="text-stone-900 font-semibold">
+                {`{${currentKleinOrbit.map((id) => `C${id}`).join(', ')}}`}
+              </p>
+              <p className="text-stone-600">
+                inv(C{current.cardId})=C{inverseCard.cardId} · arm=C{oppositeArmCard.cardId} · inv∘arm=C
+                {antipodeNeighborCard.cardId}
               </p>
             </div>
 
@@ -701,16 +770,17 @@ export function CanonicalCrossDec13View() {
           </div>
 
           <p className="text-stone-600 leading-relaxed">
-            El operador <span className="font-mono">invert_card(C{current.cardId})</span>{' '}
-            <strong className="text-stone-800">permuta</strong> lados y roles ({current.leftSide} ↔{' '}
-            {current.rightSide}), <strong className="text-stone-800">alterna la fase</strong> (
-            {current.phase} ↔ {inverseCard.phase}) y{' '}
-            <strong className="text-stone-800">conserva intactos</strong> dominio ({current.domain}
-            ), cubo, línea y polaridad uniforme ({POL_SYMBOL[current.leftPolarity]}). Entre ejes,
-            <span className="font-mono"> C{current.cardId} ↔ C{crossDualCard.cardId}</span> traduce
-            los dominios <span className="font-mono">materia ↔ real</span> y{' '}
-            <span className="font-mono">vacío ↔ virtual</span> invirtiendo{' '}
-            <span className="font-mono">ind ↔ tot</span>.
+            Dentro de cada disposición actúan tres involuciones en grupo de Klein{' '}
+            <span className="font-mono">V₄</span> (p. 14):{' '}
+            <strong className="text-stone-800">1) Inversión</strong> (permuta lados/roles y alterna
+            fase preservando {current.domain});{' '}
+            <strong className="text-stone-800">2) Brazos opuestos</strong> (conserva par, roles, fase
+            y línea, cambiando {current.domain} ↔ {oppositeArmCard.domain} con el cubo invertido); y{' '}
+            <strong className="text-stone-800">3) Antípoda vecina</strong> (composición exacta de las
+            dos primeras). Entre ejes,{' '}
+            <span className="font-mono">C{current.cardId} ↔ C{crossDualCard.cardId}</span> traduce{' '}
+            <span className="font-mono">materia ↔ real</span> y{' '}
+            <span className="font-mono">vacío ↔ virtual</span>.
           </p>
         </div>
 
@@ -751,14 +821,14 @@ export function CanonicalCrossDec13View() {
         </figure>
       </div>
 
-      {/* Tabla de verificación T4-a, T4-b, T4-c y leyes internas */}
+      {/* Tabla de verificación T4-a, T4-b, T4-c, grupo de Klein y leyes internas */}
       <div className="bg-white border border-stone-200 rounded-md overflow-hidden">
         <div className="bg-[#163832] text-[#FBF9F5] px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
           <h3 className="font-serif text-base font-medium">
-            Invariantes verificados IOM/TCD v1.1.0 — Composición Principal en Cruz (13 dic. 2026)
+            Invariantes verificados IOM/TCD v1.1.0 — Composición Principal en Cruz (reemisión 13 dic. 2026)
           </h3>
           <span className="font-mono text-xs text-[#E5D7B8] tabular-nums">
-            {inv.totalCards}/16 tarjetas · {inv.inversePairs.length} pares inversos · 0 discrepancias
+            {inv.totalCards}/16 tarjetas · 3 involuciones Klein V₄ · {inv.kleinOrbits.length} órbitas · 0 discrepancias
           </span>
         </div>
         <div className="overflow-x-auto">
@@ -809,7 +879,7 @@ export function CanonicalCrossDec13View() {
               </tr>
               <tr>
                 <td className="py-2.5 px-5 font-semibold text-[#163832]">
-                  T4-c · Simetría e Inversión Especular
+                  T4-c · 1ª Involución: Inversión Especular
                 </td>
                 <td className="py-2.5 px-5 text-stone-700">
                   {AUDIT_REPORT_DEC13_V1_1_0.inversePairs.map((p) => (
@@ -824,14 +894,35 @@ export function CanonicalCrossDec13View() {
               </tr>
               <tr>
                 <td className="py-2.5 px-5 font-semibold text-[#163832]">
-                  Antípoda Vecina y Traducción Cruzada
+                  Grupo de Klein V₄ · 3 Involuciones (pp. 14/16/38)
                 </td>
                 <td className="py-2.5 px-5 text-stone-700">
-                  Pares vecinos intercambian materia↔vacío y real↔virtual; eje vertical↔horizontal
-                  traduce materia↔real y vacío↔virtual invirtiendo roles.
+                  1) Inversión (<span className="font-mono">1↔6..12↔15</span>); 2) Brazos opuestos con
+                  cubo invertido (<span className="font-mono">1↔5..12↔16</span>); 3) Antípoda vecina (
+                  <span className="font-mono">1↔2..15↔16</span> = inv ∘ arm). 4 órbitas:{' '}
+                  <span className="font-mono">
+                    {'{1,2,5,6}, {3,4,7,8}, {9,10,13,14}, {11,12,15,16}'}
+                  </span>
+                  .
                 </td>
                 <td className="py-2.5 px-5 font-mono text-[#15803D] whitespace-nowrap">
-                  {inv.antipodeNeighborsHold && inv.crossDispositionDualsHold ? '✓ 16/16 [V]' : '✗'}
+                  {inv.kleinThreeInvolutionsHold && inv.oppositeArmHolds && inv.antipodeNeighborsHold
+                    ? '✓ 3×8 · 4 órb. [V]'
+                    : '✗'}
+                </td>
+              </tr>
+              <tr>
+                <td className="py-2.5 px-5 font-semibold text-[#163832]">
+                  Traducción Cruzada Entre Disposiciones
+                </td>
+                <td className="py-2.5 px-5 text-stone-700">
+                  Eje vertical (1–8) ↔ horizontal (9–16) conserva extremos y fase, traduce{' '}
+                  <span className="font-mono">materia↔real</span> y{' '}
+                  <span className="font-mono">vacío↔virtual</span> e invierte{' '}
+                  <span className="font-mono">ind↔tot</span>.
+                </td>
+                <td className="py-2.5 px-5 font-mono text-[#15803D] whitespace-nowrap">
+                  {inv.crossDispositionDualsHold ? '✓ 16/16 [V]' : '✗'}
                 </td>
               </tr>
             </tbody>
