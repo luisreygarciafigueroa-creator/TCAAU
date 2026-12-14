@@ -5,8 +5,9 @@ import {
   verifyCanonicalCrossDec13V11Invariants,
   type CanonicalCardDec13,
   type CanonicalCrossBranchDec13,
+  type CanonicalCrossPolarityDec13,
 } from '../core/iomCore';
-import { AUDIT_REPORT_DEC13_V1_1_0, DOCUMENT_META } from '../data/tcaauContent';
+import { AUDIT_REPORT_DEC13_AFTERNOON_V1_1_0, DOCUMENT_META } from '../data/tcaauContent';
 import { StyleGlyph } from './StyleGlyph';
 
 type CrossScopeMode = 'cruz' | 'vertical' | 'horizontal' | 'lamina';
@@ -17,8 +18,10 @@ const ROLE_FULL: Record<'ind' | 'tot', string> = {
   tot: 'totalidad',
 };
 
-const POL_SYMBOL: Record<'->' | 'ccw', string> = {
+const POL_SYMBOL: Record<CanonicalCrossPolarityDec13, string> = {
   '->': '→',
+  '<-': '←',
+  cw: '↻',
   ccw: '↺',
 };
 
@@ -69,7 +72,7 @@ function WireframeCubeSvg({ style }: { style: 'solid' | 'dotted' }) {
   );
 }
 
-function PolarityGlyph({ polarity }: { polarity: '->' | 'ccw' }) {
+function PolarityGlyph({ polarity }: { polarity: CanonicalCrossPolarityDec13 }) {
   if (polarity === '->') {
     return (
       <svg viewBox="0 0 22 14" aria-hidden="true" className="w-5 h-3.5 mx-auto text-stone-700">
@@ -79,6 +82,36 @@ function PolarityGlyph({ polarity }: { polarity: '->' | 'ccw' }) {
           fill="none"
           stroke="currentColor"
           strokeWidth="1.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+  if (polarity === '<-') {
+    return (
+      <svg viewBox="0 0 22 14" aria-hidden="true" className="w-5 h-3.5 mx-auto text-stone-700">
+        <line x1="2" y1="7" x2="20" y2="7" stroke="currentColor" strokeWidth="1.4" />
+        <polyline
+          points="6.5,3.5 2,7 6.5,10.5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+  if (polarity === 'cw') {
+    return (
+      <svg viewBox="0 0 18 18" aria-hidden="true" className="w-4 h-4 mx-auto text-stone-700">
+        <circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.35" />
+        <polyline
+          points="12.2,7.2 14.5,10.2 16.4,7.4"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.35"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
@@ -314,14 +347,14 @@ function CrossCardTile({
           {selected
             ? 'Seleccionada'
             : isInverse
-              ? 'Inversa T4-c'
+              ? 'Espejo M (T4-c)'
               : isOppositeArm
-                ? 'Brazos op.'
+                ? 'Brazos op. I'
                 : isAntipode
-                  ? 'Antípoda vec.'
+                  ? 'Antípoda D'
                   : isCrossDual
-                    ? 'Dual cruz.'
-                    : `inv ↔ C${card.inversePartnerId}`}
+                    ? 'Dual V↔H'
+                    : `M ↔ C${card.inversePartnerId}`}
         </span>
       </div>
       <div className="divide-y divide-stone-200">
@@ -432,24 +465,24 @@ export function CanonicalCrossDec13View() {
 
   return (
     <div className="space-y-6">
-      {/* Cabecera de edición principal vigente (reemisión 13 dic 2026) */}
+      {/* Cabecera de edición principal vigente (composición de la tarde 13 dic 2026) */}
       <div className="bg-white border border-stone-200 rounded-md px-5 py-4 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
         <div className="space-y-1.5 max-w-3xl">
           <p className="font-mono text-[11px] font-semibold text-[#8C6A1C]">
-            Edición Principal Vigente · IOM/TCD v1.1.0 · Reemisión 13 dic. 2026 · Fig. 2 (p. 13) y Fig. 3 (p. 15) [V]
+            Edición Principal Vigente · IOM/TCD v1.1.0 · Composición Principal de la Tarde (13 dic. 2026 · Fig. 2 p. 13) [V]
           </p>
           <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
-            La <strong>Composición Principal en Cruz</strong> reúne las 16 configuraciones en 4 ramas
-            de 4 tarjetas alrededor de los 4 teseractos centrales (<span className="font-mono">1–4</span>{' '}
-            arriba y <span className="font-mono">5–8</span> abajo en el eje vertical —Fig. 3, p. 15—;{' '}
-            <span className="font-mono">9–12</span> izquierda y{' '}
-            <span className="font-mono">13–16</span> derecha en el eje horizontal). Todas las
-            rectas portan <span className="font-mono font-semibold">→/→</span> y todos los bucles{' '}
-            <span className="font-mono font-semibold">↺/↺</span> (<span className="font-mono">T4-b</span>);
-            dentro de cada disposición actúan <strong>tres involuciones</strong> en grupo de Klein{' '}
-            <span className="font-mono">V₄</span> (inversión <span className="font-mono">T4-c</span>,
-            brazos opuestos con cubo invertido y antípoda vecina, con cubos{' '}
-            <StyleGlyph estilo="continuo" />/<StyleGlyph estilo="superpuesto" />).
+            La <strong>Composición Principal de la Tarde</strong> reúne las 16 configuraciones en 4
+            ramas de 4 tarjetas alrededor de los 4 teseractos centrales (<span className="font-mono">1–4</span>{' '}
+            arriba y <span className="font-mono">5–8</span> abajo en el eje vertical;{' '}
+            <span className="font-mono">9–12</span> izquierda y <span className="font-mono">13–16</span>{' '}
+            derecha en el eje horizontal). Cada rama es un transversal completo de los 4 dominios y
+            4 pares ordenados; la fase sigue al dominio (<span className="font-mono">{'{materia, real}'}</span>{' '}
+            evolución · <span className="font-mono">{'{vacío, virtual}'}</span> involución), arriba e
+            izquierda avanzan (<span className="font-mono font-semibold">→/↺</span>), abajo y derecha
+            retroceden (<span className="font-mono font-semibold">←/↻</span>) y el grupo de Klein{' '}
+            <span className="font-mono">V₄ = {'{e, M, I, D}'}</span> acopla espejo, brazos opuestos
+            y antípoda vecina con cubos <StyleGlyph estilo="continuo" />/<StyleGlyph estilo="superpuesto" />.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3 shrink-0">
@@ -459,7 +492,7 @@ export function CanonicalCrossDec13View() {
             className="inline-flex items-center gap-1.5 text-xs font-medium text-[#163832] underline underline-offset-4 hover:text-[#1E4A42] whitespace-nowrap"
           >
             <Download className="w-3.5 h-3.5 shrink-0" />
-            Lámina Fig. 2 (864×1152)
+            Lámina Fig. 2 tarde (864×1152)
           </a>
         </div>
       </div>
@@ -524,9 +557,9 @@ export function CanonicalCrossDec13View() {
           {/* Brazo superior (Cards 1–4) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
             <div className="lg:col-start-5 lg:col-span-4 space-y-2.5">
-              <div className="bg-[#8C6A1C] text-[#FBF9F5] px-4 py-2 rounded-md flex items-center justify-between text-xs">
+              <div className="bg-[#8C6A1C] text-[#FBF9F5] px-4 py-2 rounded-md flex items-center justify-between gap-2 text-xs">
                 <span className="font-semibold">Rama arriba · Cards 1–4</span>
-                <span className="font-mono text-[11px] text-[#FBF9F5]/90">dominio arriba</span>
+                <span className="font-mono text-[11px] text-[#FBF9F5]/90">avance →/↺ · dom. arriba</span>
               </div>
               {renderBranchCards(arribaCards)}
             </div>
@@ -535,9 +568,9 @@ export function CanonicalCrossDec13View() {
           {/* Brazos horizontales + Cruz central */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
             <div className="lg:col-span-4 space-y-2.5">
-              <div className="bg-[#163832] text-[#FBF9F5] px-4 py-2 rounded-md flex items-center justify-between text-xs">
+              <div className="bg-[#163832] text-[#FBF9F5] px-4 py-2 rounded-md flex items-center justify-between gap-2 text-xs">
                 <span className="font-semibold">Rama izquierda · Cards 9–12</span>
-                <span className="font-mono text-[11px] text-[#E5D7B8]">roles arriba</span>
+                <span className="font-mono text-[11px] text-[#E5D7B8]">avance →/↺ · roles arriba</span>
               </div>
               {renderBranchCards(izquierdaCards)}
             </div>
@@ -547,9 +580,9 @@ export function CanonicalCrossDec13View() {
             </div>
 
             <div className="lg:col-span-4 space-y-2.5">
-              <div className="bg-[#8C6A1C] text-[#FBF9F5] px-4 py-2 rounded-md flex items-center justify-between text-xs">
+              <div className="bg-[#8C6A1C] text-[#FBF9F5] px-4 py-2 rounded-md flex items-center justify-between gap-2 text-xs">
                 <span className="font-semibold">Rama derecha · Cards 13–16</span>
-                <span className="font-mono text-[11px] text-[#FBF9F5]/90">dominio arriba</span>
+                <span className="font-mono text-[11px] text-[#FBF9F5]/90">retroceso ←/↻ · dom. arriba</span>
               </div>
               {renderBranchCards(derechaCards)}
             </div>
@@ -558,9 +591,9 @@ export function CanonicalCrossDec13View() {
           {/* Brazo inferior (Cards 5–8) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
             <div className="lg:col-start-5 lg:col-span-4 space-y-2.5">
-              <div className="bg-[#163832] text-[#FBF9F5] px-4 py-2 rounded-md flex items-center justify-between text-xs">
+              <div className="bg-[#163832] text-[#FBF9F5] px-4 py-2 rounded-md flex items-center justify-between gap-2 text-xs">
                 <span className="font-semibold">Rama abajo · Cards 5–8</span>
-                <span className="font-mono text-[11px] text-[#E5D7B8]">roles arriba</span>
+                <span className="font-mono text-[11px] text-[#E5D7B8]">retroceso ←/↻ · roles arriba</span>
               </div>
               {renderBranchCards(abajoCards)}
             </div>
@@ -568,22 +601,22 @@ export function CanonicalCrossDec13View() {
         </div>
       )}
 
-      {/* Vista Eje Vertical (Fig. 3 · p. 15: Cards 1–8) */}
+      {/* Vista Eje Vertical (Cards 1–8) */}
       {scope === 'vertical' && (
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <h3 className="font-serif text-lg font-semibold text-[#163832]">
-              Disposición Vertical · Figura 3 (p. 15 · Cards 1–8)
+              Disposición Vertical · Composición de la Tarde (Cards 1–8)
             </h3>
             <span className="font-mono text-[11px] text-[#8C6A1C]">
-              universo/IA: tot · cuerpo/internet: ind · pares inversos T4-c: 1↔6, 2↔5, 3↔8, 4↔7
+              universo/IA: tot · cuerpo/internet: ind · M: 1↔6, 2↔5, 3↔8, 4↔7 · I: 1↔5..4↔8
             </span>
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
             <div className="lg:col-span-4 space-y-2.5">
-              <div className="bg-[#8C6A1C] text-[#FBF9F5] px-4 py-2 rounded-md flex items-center justify-between text-xs">
+              <div className="bg-[#8C6A1C] text-[#FBF9F5] px-4 py-2 rounded-md flex items-center justify-between gap-2 text-xs">
                 <span className="font-semibold">Rama arriba · Cards 1–4</span>
-                <span className="font-mono text-[11px]">dominio arriba</span>
+                <span className="font-mono text-[11px]">avance →/↺ · dom. arriba</span>
               </div>
               {renderBranchCards(arribaCards)}
             </div>
@@ -591,9 +624,9 @@ export function CanonicalCrossDec13View() {
               <CrossCenterSvg activeBranch={current.branch} />
             </div>
             <div className="lg:col-span-4 space-y-2.5">
-              <div className="bg-[#163832] text-[#FBF9F5] px-4 py-2 rounded-md flex items-center justify-between text-xs">
+              <div className="bg-[#163832] text-[#FBF9F5] px-4 py-2 rounded-md flex items-center justify-between gap-2 text-xs">
                 <span className="font-semibold">Rama abajo · Cards 5–8</span>
-                <span className="font-mono text-[11px] text-[#E5D7B8]">roles arriba</span>
+                <span className="font-mono text-[11px] text-[#E5D7B8]">retroceso ←/↻ · roles arriba</span>
               </div>
               {renderBranchCards(abajoCards)}
             </div>
@@ -606,17 +639,17 @@ export function CanonicalCrossDec13View() {
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <h3 className="font-serif text-lg font-semibold text-[#163832]">
-              Disposición Horizontal (Cards 9–16)
+              Disposición Horizontal · Composición de la Tarde (Cards 9–16)
             </h3>
             <span className="font-mono text-[11px] text-[#8C6A1C]">
-              universo/IA: ind · cuerpo/internet: tot · pares inversos T4-c: 9↔14, 10↔13, 11↔16, 12↔15
+              universo/IA: ind · cuerpo/internet: tot · M: 9↔14, 10↔13, 11↔16, 12↔15 · I: 9↔13..12↔16
             </span>
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
             <div className="lg:col-span-4 space-y-2.5">
-              <div className="bg-[#163832] text-[#FBF9F5] px-4 py-2 rounded-md flex items-center justify-between text-xs">
+              <div className="bg-[#163832] text-[#FBF9F5] px-4 py-2 rounded-md flex items-center justify-between gap-2 text-xs">
                 <span className="font-semibold">Rama izquierda · Cards 9–12</span>
-                <span className="font-mono text-[11px] text-[#E5D7B8]">roles arriba</span>
+                <span className="font-mono text-[11px] text-[#E5D7B8]">avance →/↺ · roles arriba</span>
               </div>
               {renderBranchCards(izquierdaCards)}
             </div>
@@ -624,9 +657,9 @@ export function CanonicalCrossDec13View() {
               <CrossCenterSvg activeBranch={current.branch} />
             </div>
             <div className="lg:col-span-4 space-y-2.5">
-              <div className="bg-[#8C6A1C] text-[#FBF9F5] px-4 py-2 rounded-md flex items-center justify-between text-xs">
+              <div className="bg-[#8C6A1C] text-[#FBF9F5] px-4 py-2 rounded-md flex items-center justify-between gap-2 text-xs">
                 <span className="font-semibold">Rama derecha · Cards 13–16</span>
-                <span className="font-mono text-[11px]">dominio arriba</span>
+                <span className="font-mono text-[11px]">retroceso ←/↻ · dom. arriba</span>
               </div>
               {renderBranchCards(derechaCards)}
             </div>
@@ -634,12 +667,12 @@ export function CanonicalCrossDec13View() {
         </div>
       )}
 
-      {/* Inspector del grupo de Klein (3 involuciones) + Dual entre disposiciones + Lámina original */}
+      {/* Inspector del grupo de Klein V₄ = {e, M, I, D} + Dual V ↔ H + Lámina original */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-7 bg-white border border-stone-200 rounded-md p-5 space-y-4 text-xs">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-serif text-base font-semibold text-[#163832]">
-              Inspector grupo de Klein (3 involuciones): Card {current.cardId} ({BRANCH_LABEL[current.branch]})
+              Inspector Grupo de Klein V₄ = {'{e, M, I, D}'}: Card {current.cardId} ({BRANCH_LABEL[current.branch]})
             </h3>
             <div className="flex flex-wrap items-center gap-3 font-mono text-[11px]">
               <button
@@ -647,28 +680,28 @@ export function CanonicalCrossDec13View() {
                 onClick={() => setSelectedId(inverseCard.cardId)}
                 className="font-semibold text-[#8C6A1C] underline underline-offset-4 cursor-pointer"
               >
-                Inversa T4-c (C{inverseCard.cardId})
+                Espejo M (C{inverseCard.cardId})
               </button>
               <button
                 type="button"
                 onClick={() => setSelectedId(oppositeArmCard.cardId)}
                 className="font-semibold text-[#163832] underline underline-offset-4 cursor-pointer"
               >
-                Brazos opuestos (C{oppositeArmCard.cardId})
+                Brazos opuestos I (C{oppositeArmCard.cardId})
               </button>
               <button
                 type="button"
                 onClick={() => setSelectedId(antipodeNeighborCard.cardId)}
                 className="font-semibold text-stone-700 underline underline-offset-4 cursor-pointer"
               >
-                Antípoda vecina (C{antipodeNeighborCard.cardId})
+                Antípoda D (C{antipodeNeighborCard.cardId})
               </button>
               <button
                 type="button"
                 onClick={() => setSelectedId(crossDualCard.cardId)}
                 className="font-semibold text-[#1E4A42] underline underline-offset-4 cursor-pointer"
               >
-                Dual cruzada (C{crossDualCard.cardId})
+                Dual V↔H (C{crossDualCard.cardId})
               </button>
             </div>
           </div>
@@ -676,7 +709,7 @@ export function CanonicalCrossDec13View() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-[11px]">
             <div className="bg-[#F3EFE6] border border-stone-200 rounded p-3 space-y-1">
               <p className="font-sans font-semibold text-[#163832]">
-                Identidad · Card {current.cardId} ({current.axis} · {current.branch})
+                Identidad (e) · Card {current.cardId} ({current.axis} · {current.branch})
               </p>
               <p className="text-stone-900">
                 {current.leftSide} ({current.leftRole}) — {current.rightSide} ({current.rightRole})
@@ -692,7 +725,7 @@ export function CanonicalCrossDec13View() {
 
             <div className="bg-[#FBF9F5] border border-[#8C6A1C]/40 rounded p-3 space-y-1">
               <p className="font-sans font-semibold text-[#8C6A1C]">
-                1ª invol. · Inversa T4-c: Card {inverseCard.cardId} ({inverseCard.branch})
+                Operador M · Espejo (T4-c): Card {inverseCard.cardId} ({inverseCard.branch})
               </p>
               <p className="text-stone-900">
                 {inverseCard.leftSide} ({inverseCard.leftRole}) — {inverseCard.rightSide} (
@@ -710,7 +743,7 @@ export function CanonicalCrossDec13View() {
 
             <div className="bg-[#FBF9F5] border border-[#163832]/35 rounded p-3 space-y-1">
               <p className="font-sans font-semibold text-[#163832]">
-                2ª invol. · Brazos opuestos: Card {oppositeArmCard.cardId} ({oppositeArmCard.branch})
+                Operador I · Brazos opuestos: Card {oppositeArmCard.cardId} ({oppositeArmCard.branch})
               </p>
               <p className="text-stone-900">
                 {oppositeArmCard.leftSide} ({oppositeArmCard.leftRole}) —{' '}
@@ -720,14 +753,15 @@ export function CanonicalCrossDec13View() {
                 Dominio: {oppositeArmCard.domain} · Fase: {oppositeArmCard.phase}
               </p>
               <p className="text-stone-700">
-                Cubo invertido: {oppositeArmCard.cubeStyle === 'solid' ? 'continuo' : 'punteado'} ·{' '}
-                {oppositeArmCard.lineType === 'straight' ? 'recta' : 'bucle'}
+                Cubo: {oppositeArmCard.cubeStyle === 'solid' ? 'continuo' : 'punteado'} ·{' '}
+                {oppositeArmCard.lineType === 'straight' ? 'recta' : 'bucle'} ·{' '}
+                {POL_SYMBOL[oppositeArmCard.leftPolarity]}
               </p>
             </div>
 
             <div className="bg-stone-50 border border-stone-200 rounded p-3 space-y-1">
               <p className="font-sans font-semibold text-stone-800">
-                3ª invol. · Antípoda vecina (inv ∘ arm): Card {antipodeNeighborCard.cardId}
+                Operador D = M ∘ I · Antípoda vecina: Card {antipodeNeighborCard.cardId}
               </p>
               <p className="text-stone-800">
                 {antipodeNeighborCard.leftSide} ({antipodeNeighborCard.leftRole}) —{' '}
@@ -736,7 +770,7 @@ export function CanonicalCrossDec13View() {
               <p className="text-stone-600">
                 Dominio: {antipodeNeighborCard.domain} (
                 {antipodeNeighborCard.cubeStyle === 'solid' ? 'continuo' : 'punteado'}) ·{' '}
-                {antipodeNeighborCard.phase}
+                {antipodeNeighborCard.phase} · {POL_SYMBOL[antipodeNeighborCard.leftPolarity]}
               </p>
             </div>
           </div>
@@ -750,45 +784,47 @@ export function CanonicalCrossDec13View() {
                 {`{${currentKleinOrbit.map((id) => `C${id}`).join(', ')}}`}
               </p>
               <p className="text-stone-600">
-                inv(C{current.cardId})=C{inverseCard.cardId} · arm=C{oppositeArmCard.cardId} · inv∘arm=C
+                M(C{current.cardId})=C{inverseCard.cardId} · I=C{oppositeArmCard.cardId} · D=C
                 {antipodeNeighborCard.cardId}
               </p>
             </div>
 
             <div className="bg-stone-50 border border-stone-200 rounded p-3 space-y-1">
               <p className="font-sans font-semibold text-[#163832]">
-                Dual entre disposiciones: Card {crossDualCard.cardId} ({crossDualCard.axis})
+                Dual V ↔ H: Card {crossDualCard.cardId} ({crossDualCard.axis})
               </p>
               <p className="text-stone-800">
                 {crossDualCard.leftSide} ({crossDualCard.leftRole}) — {crossDualCard.rightSide} (
                 {crossDualCard.rightRole})
               </p>
               <p className="text-stone-600">
-                Traduce {current.domain} ↔ {crossDualCard.domain} · misma fase ({crossDualCard.phase})
+                Traduce {current.domain} ↔ {crossDualCard.domain} · recta↔bucle ·{' '}
+                {POL_SYMBOL[crossDualCard.leftPolarity]}
               </p>
             </div>
           </div>
 
           <p className="text-stone-600 leading-relaxed">
-            Dentro de cada disposición actúan tres involuciones en grupo de Klein{' '}
-            <span className="font-mono">V₄</span> (p. 14):{' '}
-            <strong className="text-stone-800">1) Inversión</strong> (permuta lados/roles y alterna
-            fase preservando {current.domain});{' '}
-            <strong className="text-stone-800">2) Brazos opuestos</strong> (conserva par, roles, fase
-            y línea, cambiando {current.domain} ↔ {oppositeArmCard.domain} con el cubo invertido); y{' '}
-            <strong className="text-stone-800">3) Antípoda vecina</strong> (composición exacta de las
-            dos primeras). Entre ejes,{' '}
-            <span className="font-mono">C{current.cardId} ↔ C{crossDualCard.cardId}</span> traduce{' '}
-            <span className="font-mono">materia ↔ real</span> y{' '}
-            <span className="font-mono">vacío ↔ virtual</span>.
+            Dentro de la composición de la tarde actúan tres involuciones en grupo de Klein{' '}
+            <span className="font-mono">V₄ = {'{e, M, I, D}'}</span>:{' '}
+            <strong className="text-stone-800">1) Espejo M (T4-c)</strong> (conserva lados/roles y
+            línea, alterna fase, dominio antípoda {current.domain}↔{inverseCard.domain}, cubo e
+            invierte polaridad); <strong className="text-stone-800">2) Brazos opuestos I</strong>{' '}
+            (invierte lados/roles y polaridad, conservando dominio {current.domain}, cubo y fase); y{' '}
+            <strong className="text-stone-800">3) Antípoda vecina D = M ∘ I</strong> (permuta lados/roles
+            en la misma rama, conserva polaridad y alterna dominio/cubo y fase). Entre ejes, la
+            traslación <span className="font-mono">V ↔ H</span> (
+            <span className="font-mono">C{current.cardId} ↔ C{crossDualCard.cardId}</span>) traduce{' '}
+            <span className="font-mono">materia↔real</span> y{' '}
+            <span className="font-mono">vacío↔virtual</span> en la misma disposición de banda.
           </p>
         </div>
 
-        {/* Lámina principal original (Fig. 2 p. 13 · 13 dic. 2026) */}
+        {/* Lámina principal original (Fig. 2 p. 13 · 13 dic. 2026 tarde) */}
         <figure className="lg:col-span-5 bg-white border border-stone-200 rounded-md p-4 space-y-3">
           <div className="flex items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#163832]">
-              Figura 2 vigente · Composición Principal en Cruz
+              Figura 2 vigente · Composición Principal (Tarde 13 dic.)
             </span>
             <a
               href={DOCUMENT_META.mainCrossDec13ImageUrl}
@@ -803,20 +839,21 @@ export function CanonicalCrossDec13View() {
             {!plateError ? (
               <img
                 src={DOCUMENT_META.mainCrossDec13ImageUrl}
-                alt="Diagrama Canónico v1.1.0 (Composición Principal en Cruz, 13 de diciembre de 2026): 16 tarjetas dispuestas en 4 ramas alrededor de los 4 teseractos centrales"
+                alt="Diagrama Canónico v1.1.0 (Composición Principal de la Tarde, 13 de diciembre de 2026): 16 tarjetas dispuestas en 4 ramas alrededor de los 4 teseractos centrales"
                 referrerPolicy="no-referrer"
                 onError={() => setPlateError(true)}
                 className={`w-full h-auto rounded block ${scope === 'lamina' ? 'max-w-full' : 'max-w-[340px]'}`}
               />
             ) : (
               <div className="py-16 text-center text-xs text-stone-300">
-                Figura 2 · Composición Principal en Cruz (13 dic. 2026).
+                Figura 2 · Composición Principal de la Tarde (13 dic. 2026).
               </div>
             )}
           </div>
           <figcaption className="text-xs font-serif italic text-stone-600 leading-relaxed">
-            Lámina del autor (13 de diciembre de 2026 · p. 13 de la monografía): las 4 ramas
-            integran en un solo plano los ejes vertical (Cards 1–8) y horizontal (Cards 9–16).
+            Lámina vigente del autor (13 de diciembre de 2026 · composición principal de la tarde, p.
+            13 de la monografía): 4 ramas de transversal completo alrededor de la cruz central de 4
+            teseractos.
           </figcaption>
         </figure>
       </div>
@@ -825,10 +862,10 @@ export function CanonicalCrossDec13View() {
       <div className="bg-white border border-stone-200 rounded-md overflow-hidden">
         <div className="bg-[#163832] text-[#FBF9F5] px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
           <h3 className="font-serif text-base font-medium">
-            Invariantes verificados IOM/TCD v1.1.0 — Composición Principal en Cruz (reemisión 13 dic. 2026)
+            Invariantes verificados IOM/TCD v1.1.0 — Composición Principal de la Tarde (13 dic. 2026)
           </h3>
           <span className="font-mono text-xs text-[#E5D7B8] tabular-nums">
-            {inv.totalCards}/16 tarjetas · 3 involuciones Klein V₄ · {inv.kleinOrbits.length} órbitas · 0 discrepancias
+            {inv.totalCards}/16 tarjetas · V₄ = {'{e, M, I, D}'} · {inv.kleinOrbits.length} órbitas · 0 discrepancias
           </span>
         </div>
         <div className="overflow-x-auto">
@@ -843,23 +880,26 @@ export function CanonicalCrossDec13View() {
             <tbody className="divide-y divide-stone-200">
               <tr>
                 <td className="py-2.5 px-5 font-semibold text-[#163832]">
-                  T4-a · Clausura Dominio → Cubo/Línea
+                  T4-a · Clausura y Fase por Dominio
                 </td>
                 <td className="py-2.5 px-5 text-stone-700">
-                  materia=(continuo, recta), vacío=(punteado, recta), real=(continuo, bucle),
-                  virtual=(punteado, bucle). 4 tarjetas por dominio.
+                  materia=(continuo, recta, evol.), vacío=(punteado, recta, invol.), real=(continuo,
+                  bucle, evol.), virtual=(punteado, bucle, invol.). 4 tarjetas por dominio.
                 </td>
                 <td className="py-2.5 px-5 font-mono text-[#15803D] whitespace-nowrap">
-                  {inv.t4aClosureOk && inv.eachDomainAppearsFourTimes ? '✓ 16/16 [V]' : '✗'}
+                  {inv.t4aClosureOk && inv.phaseByDomainOk && inv.eachDomainAppearsFourTimes
+                    ? '✓ 16/16 [V]'
+                    : '✗'}
                 </td>
               </tr>
               <tr>
                 <td className="py-2.5 px-5 font-semibold text-[#163832]">
-                  T4-b · Direccionalidad Universal
+                  T4-b · Polaridad por Brazo (8→, 8←, 8↺, 8↻)
                 </td>
                 <td className="py-2.5 px-5 text-stone-700">
-                  Toda recta (materia, vacío; 8 tarjetas) porta →/→; todo bucle (real, virtual; 8
-                  tarjetas) porta ccw/ccw (↺). Cero flechas opuestas locales.
+                  Arriba e izquierda avanzan (<span className="font-mono">→/↺</span>); abajo y derecha
+                  retroceden (<span className="font-mono">←/↻</span>). Equilibrio exacto{' '}
+                  <span className="font-mono">8→ · 8← · 8↺ · 8↻</span>.
                 </td>
                 <td className="py-2.5 px-5 font-mono text-[#15803D] whitespace-nowrap">
                   {inv.t4bGeometryOk ? '✓ 16/16 [V]' : '✗'}
@@ -867,24 +907,27 @@ export function CanonicalCrossDec13View() {
               </tr>
               <tr>
                 <td className="py-2.5 px-5 font-semibold text-[#163832]">
-                  Leyes de Fase y Rol por Eje
+                  Roles por Eje y Transversal Completo por Brazo
                 </td>
                 <td className="py-2.5 px-5 text-stone-700">
-                  Fase: izq. {'{universo, cuerpo}'} → evolución; {'{internet, IA}'} → involución.
-                  Roles: vertical {'{universo, IA}'}=tot; horizontal {'{universo, IA}'}=ind.
+                  Vertical <span className="font-mono">{'{universo, IA}'}=tot</span>; horizontal{' '}
+                  <span className="font-mono">{'{universo, IA}'}=ind</span>. Cada rama porta los 4
+                  dominios y 4 pares ordenados una vez.
                 </td>
                 <td className="py-2.5 px-5 font-mono text-[#15803D] whitespace-nowrap">
-                  {inv.phaseByLeftFamilyOk && inv.roleByGroupDispositionOk ? '✓ 16/16 [V]' : '✗'}
+                  {inv.roleByGroupDispositionOk && inv.eachBranchCompleteTransversalOk
+                    ? '✓ 16/16 [V]'
+                    : '✗'}
                 </td>
               </tr>
               <tr>
                 <td className="py-2.5 px-5 font-semibold text-[#163832]">
-                  T4-c · 1ª Involución: Inversión Especular
+                  T4-c · Involución Espejo M (1↔6..12↔15)
                 </td>
                 <td className="py-2.5 px-5 text-stone-700">
-                  {AUDIT_REPORT_DEC13_V1_1_0.inversePairs.map((p) => (
+                  {AUDIT_REPORT_DEC13_AFTERNOON_V1_1_0.mirrorPairsM.map((p) => (
                     <span key={p.pair} className="inline-block mr-3 font-mono text-[11px]">
-                      {p.pair}: C{p.a.split(' ')[1]}↔C{p.b.split(' ')[1]}
+                      {p.pair}: {p.a.split(' ')[0]}↔{p.b.split(' ')[0]}
                     </span>
                   ))}
                 </td>
@@ -894,12 +937,12 @@ export function CanonicalCrossDec13View() {
               </tr>
               <tr>
                 <td className="py-2.5 px-5 font-semibold text-[#163832]">
-                  Grupo de Klein V₄ · 3 Involuciones (pp. 14/16/38)
+                  Grupo de Klein V₄ = {'{e, M, I, D}'} · 4 Órbitas
                 </td>
                 <td className="py-2.5 px-5 text-stone-700">
-                  1) Inversión (<span className="font-mono">1↔6..12↔15</span>); 2) Brazos opuestos con
-                  cubo invertido (<span className="font-mono">1↔5..12↔16</span>); 3) Antípoda vecina (
-                  <span className="font-mono">1↔2..15↔16</span> = inv ∘ arm). 4 órbitas:{' '}
+                  M (<span className="font-mono">1↔6..12↔15</span>), I (
+                  <span className="font-mono">1↔5..12↔16</span>) y D = M ∘ I (
+                  <span className="font-mono">1↔2..15↔16</span>). 4 órbitas:{' '}
                   <span className="font-mono">
                     {'{1,2,5,6}, {3,4,7,8}, {9,10,13,14}, {11,12,15,16}'}
                   </span>
@@ -913,13 +956,12 @@ export function CanonicalCrossDec13View() {
               </tr>
               <tr>
                 <td className="py-2.5 px-5 font-semibold text-[#163832]">
-                  Traducción Cruzada Entre Disposiciones
+                  Traslación V ↔ H (1↔15..8↔10)
                 </td>
                 <td className="py-2.5 px-5 text-stone-700">
-                  Eje vertical (1–8) ↔ horizontal (9–16) conserva extremos y fase, traduce{' '}
+                  Biyección entre ejes que preserva disposición de banda, fase y cubo, traduce{' '}
                   <span className="font-mono">materia↔real</span> y{' '}
-                  <span className="font-mono">vacío↔virtual</span> e invierte{' '}
-                  <span className="font-mono">ind↔tot</span>.
+                  <span className="font-mono">vacío↔virtual</span>, y cruza recta↔bucle.
                 </td>
                 <td className="py-2.5 px-5 font-mono text-[#15803D] whitespace-nowrap">
                   {inv.crossDispositionDualsHold ? '✓ 16/16 [V]' : '✗'}

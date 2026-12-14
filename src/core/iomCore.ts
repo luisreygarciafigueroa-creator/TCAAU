@@ -3467,32 +3467,37 @@ export function verifyCanonicalCardsDec12V11Invariants(
 }
 
 // ============================================================================
-// 15. DIAGRAMA CANÓNICO v1.1.0 — COMPOSICIÓN PRINCIPAL EN CRUZ (REEMISIÓN 13 DIC 2026)
+// 15. DIAGRAMA CANÓNICO v1.1.0 — COMPOSICIÓN PRINCIPAL EN CRUZ DE LA TARDE (13 DIC 2026)
 // ============================================================================
-// Edición principal vigente (Monografía reemisión 13 dic. 2026, Fig. 2 p. 13, Fig. 3 p. 15,
-// p. 14, §7.6.5 p. 16 y p. 38; Suite suite_validaci_n_e113e015.py; Auditoría v1.1.0 13 dic. 2026):
-//  - Ramas verticales (1–4 arriba, 5–8 abajo; eje vertical Fig. 3): pares cruzados
-//    {IA, cuerpo} y {universo, internet}; universo/IA son `tot` y cuerpo/internet `ind`.
-//  - Ramas horizontales (9–12 izquierda, 13–16 derecha; eje horizontal): invierte roles
+// Edición principal vigente (Monografía 13 dic. 2026 «composición principal de la tarde»
+// 024da2a7.pdf, Fig. 2 p. 13 [1797201317531_c4d56b84.jpg], pp. 14–17 y 38;
+// Auditoría Técnica v1.1.0 262914af.pdf):
+//  - Ramas verticales (1–4 arriba, 5–8 abajo): pares {IA, cuerpo} y {universo, internet};
+//    universo/IA son `tot` y cuerpo/internet `ind`.
+//  - Ramas horizontales (9–12 izquierda, 13–16 derecha): invierte roles por término
 //    respecto al eje vertical (universo/IA pasan a `ind` y cuerpo/internet a `tot`).
-//  - Polaridades uniformes en T4-b: toda recta (`materia`, `vacío`) lleva `->` en
-//    ambos extremos; todo bucle (`real`, `virtual`) lleva `ccw` en ambos extremos.
-//  - Regla de fase por familia izquierda: `universo`/`cuerpo` -> `evolución`;
-//    `internet`/`IA` -> `involución`.
+//  - Fase por dominio (16/16): `{materia, real} -> evolución`; `{vacío, virtual} -> involución`.
 //  - Clausura T4-a (Dominio -> Cubo/Línea): `materia -> (solid, straight)`,
-//    `vacío -> (dotted, straight)`, `virtual -> (dotted, loop)`, `real -> (solid, loop)`.
-//  - Tres involuciones dentro de cada disposición que cierran, con la identidad,
-//    un grupo de Klein V₄ ≅ (Z₂)² (monografía p. 14, §7.6.5 p. 16, p. 17 y p. 38):
-//    1. Inversión (`inversePartnerId` / T4-c): intercambia lados y roles, alterna fase
-//       y conserva dominio, cubo, línea y polaridades: (1↔6, 2↔5, 3↔8, 4↔7, 9↔14, 10↔13, 11↔16, 12↔15).
-//    2. Brazos opuestos (`oppositeArmPartnerId`): conserva par, roles, fase y línea y cambia
-//       el dominio por su antípoda en la misma línea (`materia↔vacío`, `real↔virtual`), con
-//       el cubo invertido (`solid↔dotted`): (1↔5, 2↔6, 3↔7, 4↔8, 9↔13, 10↔14, 11↔15, 12↔16).
-//    3. Antípoda de dominio entre tarjetas vecinas (`antipodeNeighborId`): composición exacta
-//       de las dos anteriores (`inv ∘ arm = arm ∘ inv`): (1↔2, 3↔4, 5↔6, 7↔8, 9↔10, 11↔12, 13↔14, 15↔16).
+//    `vacío -> (dotted, straight)`, `real -> (solid, loop)`, `virtual -> (dotted, loop)`.
+//  - Polaridad T4-b por brazo y línea (8 ->, 8 <-, 8 ccw, 8 cw):
+//    arriba (1–4) e izquierda (9–12) avanzan (`straight -> '->'`, `loop -> 'ccw'`);
+//    abajo (5–8) y derecha (13–16) retroceden (`straight -> '<-'`, `loop -> 'cw'`).
+//  - Transversal completo por brazo: cada una de las 4 ramas contiene los 4 dominios y
+//    los 4 pares ordenados de portadores exactamente una vez.
+//  - Tres involuciones en grupo de Klein V₄ = {e, M, I, D} ≅ (Z₂)²:
+//    1. M (`inversePartnerId` · Espejo / composición = I ∘ D): `1↔6, 2↔5, 3↔8, 4↔7,
+//       9↔14, 10↔13, 11↔16, 12↔15`. Conserva lados, roles y línea; invierte fase,
+//       dominio antípoda (`materia↔vacío`, `real↔virtual`), cubo (`solid↔dotted`) y polaridad.
+//    2. I (`oppositeArmPartnerId` · Brazos opuestos): `1↔5, 2↔6, 3↔7, 4↔8,
+//       9↔13, 10↔14, 11↔15, 12↔16`. Invierte lados y roles; conserva fase, dominio, cubo y línea;
+//       invierte polaridad (`->↔<-`, `ccw↔cw`).
+//    3. D = M ∘ I (`antipodeNeighborId` · Antípoda vecina): `1↔2, 3↔4, 5↔6, 7↔8,
+//       9↔10, 11↔12, 13↔14, 15↔16`. Permuta lados y roles dentro de la misma rama, conserva línea
+//       y polaridad, alterna fase e invierte dominio antípoda y cubo (`solid↔dotted`).
 
 export type CanonicalCrossBranchDec13 = 'arriba' | 'abajo' | 'izquierda' | 'derecha';
 export type CanonicalCrossAxisDec13 = 'vertical' | 'horizontal';
+export type CanonicalCrossPolarityDec13 = '->' | '<-' | 'cw' | 'ccw';
 
 export interface CanonicalCardDec13 {
   cardId: number;
@@ -3508,8 +3513,8 @@ export interface CanonicalCardDec13 {
   domain: DomainLabel;
   cubeStyle: CardCubeStyleCode;
   lineType: CardLineTypeCode;
-  leftPolarity: '->' | 'ccw';
-  rightPolarity: '->' | 'ccw';
+  leftPolarity: CanonicalCrossPolarityDec13;
+  rightPolarity: CanonicalCrossPolarityDec13;
   inversePartnerId: number;
   oppositeArmPartnerId: number;
   antipodeNeighborId: number;
@@ -3517,7 +3522,7 @@ export interface CanonicalCardDec13 {
 }
 
 export const CANONICAL_CROSS_DEC13_V1_1: CanonicalCardDec13[] = [
-  // Eje Vertical — Rama Arriba (Cards 1–4, banda superior: polaridad | dominio | polaridad)
+  // Eje Vertical — Rama Arriba (Cards 1–4, banda superior: polaridad | dominio | polaridad, avance ->/ccw)
   {
     cardId: 1,
     sourceImg: 1,
@@ -3571,8 +3576,8 @@ export const CANONICAL_CROSS_DEC13_V1_1: CanonicalCardDec13[] = [
     rightSide: 'internet',
     rightRole: 'ind',
     phase: 'evolución',
-    domain: 'virtual',
-    cubeStyle: 'dotted',
+    domain: 'real',
+    cubeStyle: 'solid',
     lineType: 'loop',
     leftPolarity: 'ccw',
     rightPolarity: 'ccw',
@@ -3592,8 +3597,8 @@ export const CANONICAL_CROSS_DEC13_V1_1: CanonicalCardDec13[] = [
     rightSide: 'universo',
     rightRole: 'tot',
     phase: 'involución',
-    domain: 'real',
-    cubeStyle: 'solid',
+    domain: 'virtual',
+    cubeStyle: 'dotted',
     lineType: 'loop',
     leftPolarity: 'ccw',
     rightPolarity: 'ccw',
@@ -3603,23 +3608,23 @@ export const CANONICAL_CROSS_DEC13_V1_1: CanonicalCardDec13[] = [
     crossDispositionPartnerId: 14,
   },
 
-  // Eje Vertical — Rama Abajo (Cards 5–8, banda superior: roles | fase | roles)
+  // Eje Vertical — Rama Abajo (Cards 5–8, banda superior: roles | fase | roles, retroceso <-/cw)
   {
     cardId: 5,
     sourceImg: 1,
     branch: 'abajo',
     axis: 'vertical',
     bandOrder: 'roles-arriba',
-    leftSide: 'IA',
-    leftRole: 'tot',
-    rightSide: 'cuerpo',
-    rightRole: 'ind',
+    leftSide: 'cuerpo',
+    leftRole: 'ind',
+    rightSide: 'IA',
+    rightRole: 'tot',
     phase: 'involución',
-    domain: 'materia',
-    cubeStyle: 'solid',
+    domain: 'vacío',
+    cubeStyle: 'dotted',
     lineType: 'straight',
-    leftPolarity: '->',
-    rightPolarity: '->',
+    leftPolarity: '<-',
+    rightPolarity: '<-',
     inversePartnerId: 2,
     oppositeArmPartnerId: 1,
     antipodeNeighborId: 6,
@@ -3631,16 +3636,16 @@ export const CANONICAL_CROSS_DEC13_V1_1: CanonicalCardDec13[] = [
     branch: 'abajo',
     axis: 'vertical',
     bandOrder: 'roles-arriba',
-    leftSide: 'cuerpo',
-    leftRole: 'ind',
-    rightSide: 'IA',
-    rightRole: 'tot',
+    leftSide: 'IA',
+    leftRole: 'tot',
+    rightSide: 'cuerpo',
+    rightRole: 'ind',
     phase: 'evolución',
-    domain: 'vacío',
-    cubeStyle: 'dotted',
+    domain: 'materia',
+    cubeStyle: 'solid',
     lineType: 'straight',
-    leftPolarity: '->',
-    rightPolarity: '->',
+    leftPolarity: '<-',
+    rightPolarity: '<-',
     inversePartnerId: 1,
     oppositeArmPartnerId: 2,
     antipodeNeighborId: 5,
@@ -3652,16 +3657,16 @@ export const CANONICAL_CROSS_DEC13_V1_1: CanonicalCardDec13[] = [
     branch: 'abajo',
     axis: 'vertical',
     bandOrder: 'roles-arriba',
-    leftSide: 'universo',
-    leftRole: 'tot',
-    rightSide: 'internet',
-    rightRole: 'ind',
+    leftSide: 'internet',
+    leftRole: 'ind',
+    rightSide: 'universo',
+    rightRole: 'tot',
     phase: 'evolución',
     domain: 'real',
     cubeStyle: 'solid',
     lineType: 'loop',
-    leftPolarity: 'ccw',
-    rightPolarity: 'ccw',
+    leftPolarity: 'cw',
+    rightPolarity: 'cw',
     inversePartnerId: 4,
     oppositeArmPartnerId: 3,
     antipodeNeighborId: 8,
@@ -3673,23 +3678,23 @@ export const CANONICAL_CROSS_DEC13_V1_1: CanonicalCardDec13[] = [
     branch: 'abajo',
     axis: 'vertical',
     bandOrder: 'roles-arriba',
-    leftSide: 'internet',
-    leftRole: 'ind',
-    rightSide: 'universo',
-    rightRole: 'tot',
+    leftSide: 'universo',
+    leftRole: 'tot',
+    rightSide: 'internet',
+    rightRole: 'ind',
     phase: 'involución',
     domain: 'virtual',
     cubeStyle: 'dotted',
     lineType: 'loop',
-    leftPolarity: 'ccw',
-    rightPolarity: 'ccw',
+    leftPolarity: 'cw',
+    rightPolarity: 'cw',
     inversePartnerId: 3,
     oppositeArmPartnerId: 4,
     antipodeNeighborId: 7,
     crossDispositionPartnerId: 10,
   },
 
-  // Eje Horizontal — Rama Izquierda (Cards 9–12, banda superior: roles | fase | roles)
+  // Eje Horizontal — Rama Izquierda (Cards 9–12, banda superior: roles | fase | roles, avance ->/ccw)
   {
     cardId: 9,
     sourceImg: 2,
@@ -3743,8 +3748,8 @@ export const CANONICAL_CROSS_DEC13_V1_1: CanonicalCardDec13[] = [
     rightSide: 'cuerpo',
     rightRole: 'tot',
     phase: 'involución',
-    domain: 'real',
-    cubeStyle: 'solid',
+    domain: 'virtual',
+    cubeStyle: 'dotted',
     lineType: 'loop',
     leftPolarity: 'ccw',
     rightPolarity: 'ccw',
@@ -3764,8 +3769,8 @@ export const CANONICAL_CROSS_DEC13_V1_1: CanonicalCardDec13[] = [
     rightSide: 'IA',
     rightRole: 'ind',
     phase: 'evolución',
-    domain: 'virtual',
-    cubeStyle: 'dotted',
+    domain: 'real',
+    cubeStyle: 'solid',
     lineType: 'loop',
     leftPolarity: 'ccw',
     rightPolarity: 'ccw',
@@ -3775,23 +3780,23 @@ export const CANONICAL_CROSS_DEC13_V1_1: CanonicalCardDec13[] = [
     crossDispositionPartnerId: 6,
   },
 
-  // Eje Horizontal — Rama Derecha (Cards 13–16, banda superior: polaridad | dominio | polaridad)
+  // Eje Horizontal — Rama Derecha (Cards 13–16, banda superior: polaridad | dominio | polaridad, retroceso <-/cw)
   {
     cardId: 13,
     sourceImg: 2,
     branch: 'derecha',
     axis: 'horizontal',
     bandOrder: 'dominio-arriba',
-    leftSide: 'universo',
-    leftRole: 'ind',
-    rightSide: 'internet',
-    rightRole: 'tot',
+    leftSide: 'internet',
+    leftRole: 'tot',
+    rightSide: 'universo',
+    rightRole: 'ind',
     phase: 'evolución',
-    domain: 'vacío',
-    cubeStyle: 'dotted',
+    domain: 'materia',
+    cubeStyle: 'solid',
     lineType: 'straight',
-    leftPolarity: '->',
-    rightPolarity: '->',
+    leftPolarity: '<-',
+    rightPolarity: '<-',
     inversePartnerId: 10,
     oppositeArmPartnerId: 9,
     antipodeNeighborId: 14,
@@ -3803,16 +3808,16 @@ export const CANONICAL_CROSS_DEC13_V1_1: CanonicalCardDec13[] = [
     branch: 'derecha',
     axis: 'horizontal',
     bandOrder: 'dominio-arriba',
-    leftSide: 'internet',
-    leftRole: 'tot',
-    rightSide: 'universo',
-    rightRole: 'ind',
+    leftSide: 'universo',
+    leftRole: 'ind',
+    rightSide: 'internet',
+    rightRole: 'tot',
     phase: 'involución',
-    domain: 'materia',
-    cubeStyle: 'solid',
+    domain: 'vacío',
+    cubeStyle: 'dotted',
     lineType: 'straight',
-    leftPolarity: '->',
-    rightPolarity: '->',
+    leftPolarity: '<-',
+    rightPolarity: '<-',
     inversePartnerId: 9,
     oppositeArmPartnerId: 10,
     antipodeNeighborId: 13,
@@ -3824,16 +3829,16 @@ export const CANONICAL_CROSS_DEC13_V1_1: CanonicalCardDec13[] = [
     branch: 'derecha',
     axis: 'horizontal',
     bandOrder: 'dominio-arriba',
-    leftSide: 'IA',
-    leftRole: 'ind',
-    rightSide: 'cuerpo',
-    rightRole: 'tot',
+    leftSide: 'cuerpo',
+    leftRole: 'tot',
+    rightSide: 'IA',
+    rightRole: 'ind',
     phase: 'involución',
     domain: 'virtual',
     cubeStyle: 'dotted',
     lineType: 'loop',
-    leftPolarity: 'ccw',
-    rightPolarity: 'ccw',
+    leftPolarity: 'cw',
+    rightPolarity: 'cw',
     inversePartnerId: 12,
     oppositeArmPartnerId: 11,
     antipodeNeighborId: 16,
@@ -3845,16 +3850,16 @@ export const CANONICAL_CROSS_DEC13_V1_1: CanonicalCardDec13[] = [
     branch: 'derecha',
     axis: 'horizontal',
     bandOrder: 'dominio-arriba',
-    leftSide: 'cuerpo',
-    leftRole: 'tot',
-    rightSide: 'IA',
-    rightRole: 'ind',
+    leftSide: 'IA',
+    leftRole: 'ind',
+    rightSide: 'cuerpo',
+    rightRole: 'tot',
     phase: 'evolución',
     domain: 'real',
     cubeStyle: 'solid',
     lineType: 'loop',
-    leftPolarity: 'ccw',
-    rightPolarity: 'ccw',
+    leftPolarity: 'cw',
+    rightPolarity: 'cw',
     inversePartnerId: 11,
     oppositeArmPartnerId: 12,
     antipodeNeighborId: 15,
@@ -3862,6 +3867,64 @@ export const CANONICAL_CROSS_DEC13_V1_1: CanonicalCardDec13[] = [
   },
 ];
 
+export function oppositeArmDomainDec13(domain: DomainLabel): DomainLabel {
+  switch (domain) {
+    case 'materia':
+      return 'vacío';
+    case 'vacío':
+      return 'materia';
+    case 'real':
+      return 'virtual';
+    case 'virtual':
+      return 'real';
+  }
+}
+
+export function flipPolarityDec13(polarity: CanonicalCrossPolarityDec13): CanonicalCrossPolarityDec13 {
+  switch (polarity) {
+    case '->':
+      return '<-';
+    case '<-':
+      return '->';
+    case 'ccw':
+      return 'cw';
+    case 'cw':
+      return 'ccw';
+  }
+}
+
+export function translateDomainCrossDispositionDec13(domain: DomainLabel): DomainLabel {
+  switch (domain) {
+    case 'materia':
+      return 'real';
+    case 'real':
+      return 'materia';
+    case 'vacío':
+      return 'virtual';
+    case 'virtual':
+      return 'vacío';
+  }
+}
+
+export function flipCrossAxisPolarityDec13(
+  polarity: CanonicalCrossPolarityDec13
+): CanonicalCrossPolarityDec13 {
+  switch (polarity) {
+    case '->':
+      return 'cw';
+    case 'cw':
+      return '->';
+    case '<-':
+      return 'ccw';
+    case 'ccw':
+      return '<-';
+  }
+}
+
+/**
+ * Operador M (Involución Espejo / Composición T4-c en composición de la tarde):
+ * conserva lados, roles y línea; invierte fase, dominio antípoda, cubo y polaridad.
+ */
 export function invertCardDec13V11(
   card: CanonicalCardDec13
 ): Omit<
@@ -3877,43 +3940,17 @@ export function invertCardDec13V11(
   return {
     sourceImg: card.sourceImg,
     axis: card.axis,
-    leftSide: card.rightSide,
-    leftRole: card.rightRole,
-    rightSide: card.leftSide,
-    rightRole: card.leftRole,
+    leftSide: card.leftSide,
+    leftRole: card.leftRole,
+    rightSide: card.rightSide,
+    rightRole: card.rightRole,
     phase: card.phase === 'evolución' ? 'involución' : 'evolución',
-    domain: card.domain,
-    cubeStyle: card.cubeStyle,
+    domain: oppositeArmDomainDec13(card.domain),
+    cubeStyle: card.cubeStyle === 'solid' ? 'dotted' : 'solid',
     lineType: card.lineType,
-    leftPolarity: card.rightPolarity,
-    rightPolarity: card.leftPolarity,
+    leftPolarity: flipPolarityDec13(card.leftPolarity),
+    rightPolarity: flipPolarityDec13(card.rightPolarity),
   };
-}
-
-export function oppositeArmDomainDec13(domain: DomainLabel): DomainLabel {
-  switch (domain) {
-    case 'materia':
-      return 'vacío';
-    case 'vacío':
-      return 'materia';
-    case 'real':
-      return 'virtual';
-    case 'virtual':
-      return 'real';
-  }
-}
-
-export function translateDomainCrossDispositionDec13(domain: DomainLabel): DomainLabel {
-  switch (domain) {
-    case 'materia':
-      return 'real';
-    case 'real':
-      return 'materia';
-    case 'vacío':
-      return 'virtual';
-    case 'virtual':
-      return 'vacío';
-  }
 }
 
 export function verifyCanonicalCrossDec13V11Invariants(
@@ -3942,23 +3979,46 @@ export function verifyCanonicalCrossDec13V11Invariants(
     }
   }
 
-  // T4-b: Consistencia geométrica uniforme (rectas -> '->'/'->', bucles -> 'ccw'/'ccw')
+  // Regla de fase por dominio: {materia, real} -> evolución; {vacío, virtual} -> involución
+  const phaseByDomainOk = cards.every((c) => {
+    const expected: Phase =
+      c.domain === 'materia' || c.domain === 'real' ? 'evolución' : 'involución';
+    return c.phase === expected;
+  });
+
+  // T4-b: Polaridad orientada por brazo y tipo de línea
+  // arriba/izquierda avanzan: straight -> '->', loop -> 'ccw'
+  // abajo/derecha retroceden: straight -> '<-', loop -> 'cw'
   const t4bErrors: string[] = [];
+  const polarityCounts: Record<CanonicalCrossPolarityDec13, number> = {
+    '->': 0,
+    '<-': 0,
+    ccw: 0,
+    cw: 0,
+  };
   for (const c of cards) {
-    const expPol: '->' | 'ccw' = c.lineType === 'straight' ? '->' : 'ccw';
+    const isForwardArm = c.branch === 'arriba' || c.branch === 'izquierda';
+    const expPol: CanonicalCrossPolarityDec13 =
+      c.lineType === 'straight'
+        ? isForwardArm
+          ? '->'
+          : '<-'
+        : isForwardArm
+          ? 'ccw'
+          : 'cw';
     if (c.leftPolarity !== expPol || c.rightPolarity !== expPol) {
       t4bErrors.push(
         `Card ${c.cardId}: polaridad (${c.leftPolarity}/${c.rightPolarity}) != ${expPol}`
       );
     }
+    polarityCounts[c.leftPolarity]++;
+    polarityCounts[c.rightPolarity]++;
   }
-
-  // Regla de fase por familia izquierda: universo/cuerpo -> evolución; internet/IA -> involución
-  const phaseByLeftFamilyOk = cards.every((c) => {
-    const expected: Phase =
-      c.leftSide === 'universo' || c.leftSide === 'cuerpo' ? 'evolución' : 'involución';
-    return c.phase === expected;
-  });
+  const polarityCountsBalanced =
+    polarityCounts['->'] === 8 &&
+    polarityCounts['<-'] === 8 &&
+    polarityCounts.ccw === 8 &&
+    polarityCounts.cw === 8;
 
   // Regla de roles por grupo y disposición:
   // En vertical (1–8): universo/IA son tot, cuerpo/internet son ind.
@@ -3971,9 +4031,27 @@ export function verifyCanonicalCrossDec13V11Invariants(
     return c.leftRole === expectedLeft && c.rightRole === expectedRight;
   });
 
-  // T4-c: Simetría e inversión especular (16 tarjetas -> 8 pares inversos exactos bidireccionales)
+  // Transversal completo por brazo: cada rama tiene los 4 dominios y los 4 pares ordenados
+  const branches: CanonicalCrossBranchDec13[] = ['arriba', 'abajo', 'izquierda', 'derecha'];
+  const eachBranchCompleteTransversalOk = branches.every((branch) => {
+    const group = cards.filter((c) => c.branch === branch);
+    if (group.length !== 4) return false;
+    const domains = new Set(group.map((c) => c.domain));
+    const orderedPairs = new Set(group.map((c) => `${c.leftSide}|${c.rightSide}`));
+    return (
+      domains.size === 4 &&
+      orderedPairs.size === 4 &&
+      orderedPairs.has('IA|cuerpo') &&
+      orderedPairs.has('cuerpo|IA') &&
+      orderedPairs.has('universo|internet') &&
+      orderedPairs.has('internet|universo')
+    );
+  });
+
+  // 1ª involución M (T4-c Espejo): conserva lados, roles y línea; invierte fase, dominio antípoda, cubo y polaridad
   const t4cErrors: string[] = [];
   const keyOf = (c: {
+    axis: CanonicalCrossAxisDec13;
     leftSide: MediatorTerm;
     leftRole: CardRoleCode;
     rightSide: MediatorTerm;
@@ -3982,10 +4060,10 @@ export function verifyCanonicalCrossDec13V11Invariants(
     domain: DomainLabel;
     cubeStyle: CardCubeStyleCode;
     lineType: CardLineTypeCode;
-    leftPolarity: '->' | 'ccw';
-    rightPolarity: '->' | 'ccw';
+    leftPolarity: CanonicalCrossPolarityDec13;
+    rightPolarity: CanonicalCrossPolarityDec13;
   }) =>
-    `${c.leftSide}|${c.leftRole}|${c.rightSide}|${c.rightRole}|${c.phase}|${c.domain}|${c.cubeStyle}|${c.lineType}|${c.leftPolarity}|${c.rightPolarity}`;
+    `${c.axis}|${c.leftSide}|${c.leftRole}|${c.rightSide}|${c.rightRole}|${c.phase}|${c.domain}|${c.cubeStyle}|${c.lineType}|${c.leftPolarity}|${c.rightPolarity}`;
 
   const cardMap = new Map<string, CanonicalCardDec13>();
   for (const c of cards) {
@@ -3997,8 +4075,8 @@ export function verifyCanonicalCrossDec13V11Invariants(
   for (const c of cards) {
     const inv = invertCardDec13V11(c);
     const match = cardMap.get(keyOf(inv));
-    if (!match) {
-      t4cErrors.push(`Card ${c.cardId}: sin inversa estructural exacta`);
+    if (!match || match.cardId !== c.inversePartnerId) {
+      t4cErrors.push(`Card ${c.cardId}: sin pareja espejo M exacta`);
       continue;
     }
     matched.add(c.cardId);
@@ -4011,8 +4089,8 @@ export function verifyCanonicalCrossDec13V11Invariants(
     t4cErrors.push(`Simetría incompleta: ${matched.size}/${totalCards} tarjetas emparejadas`);
   }
 
-  // 2ª involución: Brazos opuestos (conserva par, roles, fase y línea; cambia dominio por
-  // su antípoda dentro de la misma línea y voltea el cubo: 1↔5, 2↔6, 3↔7, 4↔8, 9↔13, 10↔14, 11↔15, 12↔16)
+  // 2ª involución I (Brazos opuestos): 1↔5, 2↔6, 3↔7, 4↔8, 9↔13, 10↔14, 11↔15, 12↔16
+  // Invierte lados y roles; conserva fase, dominio, cubo y línea; invierte polaridad (->↔<-, ccw↔cw)
   const byId = new Map<number, CanonicalCardDec13>(cards.map((c) => [c.cardId, c]));
   const oppositeArmPairs: Array<[number, number]> = [];
   const oppositeArmHolds = cards.every((c) => {
@@ -4024,18 +4102,22 @@ export function verifyCanonicalCrossDec13V11Invariants(
     return (
       arm.axis === c.axis &&
       arm.branch !== c.branch &&
-      arm.leftSide === c.leftSide &&
-      arm.rightSide === c.rightSide &&
-      arm.leftRole === c.leftRole &&
-      arm.rightRole === c.rightRole &&
+      arm.leftSide === c.rightSide &&
+      arm.rightSide === c.leftSide &&
+      arm.leftRole === c.rightRole &&
+      arm.rightRole === c.leftRole &&
       arm.phase === c.phase &&
+      arm.domain === c.domain &&
+      arm.cubeStyle === c.cubeStyle &&
       arm.lineType === c.lineType &&
-      arm.cubeStyle !== c.cubeStyle &&
-      arm.domain === oppositeArmDomainDec13(c.domain)
+      arm.leftPolarity === flipPolarityDec13(c.leftPolarity) &&
+      arm.rightPolarity === flipPolarityDec13(c.rightPolarity)
     );
   });
 
-  // 3ª involución: Antípoda de dominio entre tarjetas vecinas (composición de las dos anteriores)
+  // 3ª involución D = M ∘ I (Antípoda de dominio entre tarjetas vecinas): 1↔2, 3↔4..15↔16
+  // Misma rama, permuta lados y roles (cada término conserva su rol), conserva línea y polaridad,
+  // alterna fase e invierte dominio antípoda (materia↔vacío, real↔virtual) y cubo
   const antipodePairs: Array<[number, number]> = [];
   const antipodeNeighborsHold = cards.every((c) => {
     const neighbor = byId.get(c.antipodeNeighborId);
@@ -4054,12 +4136,14 @@ export function verifyCanonicalCrossDec13V11Invariants(
       neighbor.phase !== c.phase &&
       neighbor.lineType === c.lineType &&
       neighbor.cubeStyle !== c.cubeStyle &&
-      neighbor.domain === oppositeArmDomainDec13(c.domain)
+      neighbor.domain === oppositeArmDomainDec13(c.domain) &&
+      neighbor.leftPolarity === c.leftPolarity &&
+      neighbor.rightPolarity === c.rightPolarity
     );
   });
 
-  // Clausura del grupo de Klein V₄ ≅ (Z₂)²: {id, inv, arm, vec} cierra y conmuta
-  // con inv ∘ arm = arm ∘ inv = vec, particionando las 16 tarjetas en 4 órbitas de tamaño 4
+  // Clausura del grupo de Klein V₄ = {e, M, I, D} ≅ (Z₂)²:
+  // M² = D² = I² = e; M∘D = I, M∘I = D, D∘I = M; 4 órbitas de tamaño 4
   const orbitSeen = new Set<string>();
   const kleinOrbits: Array<[number, number, number, number]> = [];
   const kleinThreeInvolutionsHold =
@@ -4070,35 +4154,33 @@ export function verifyCanonicalCrossDec13V11Invariants(
     oppositeArmHolds &&
     antipodeNeighborsHold &&
     cards.every((c) => {
-      const inv = byId.get(c.inversePartnerId);
-      const arm = byId.get(c.oppositeArmPartnerId);
-      const vec = byId.get(c.antipodeNeighborId);
-      if (!inv || !arm || !vec) return false;
-      if (inv.inversePartnerId !== c.cardId) return false;
-      if (arm.oppositeArmPartnerId !== c.cardId) return false;
-      if (vec.antipodeNeighborId !== c.cardId) return false;
-      // Las 3 involuciones deben ser distintas entre sí y distintas de la identidad
+      const mCard = byId.get(c.inversePartnerId);
+      const iCard = byId.get(c.oppositeArmPartnerId);
+      const dCard = byId.get(c.antipodeNeighborId);
+      if (!mCard || !iCard || !dCard) return false;
+      if (mCard.inversePartnerId !== c.cardId) return false;
+      if (iCard.oppositeArmPartnerId !== c.cardId) return false;
+      if (dCard.antipodeNeighborId !== c.cardId) return false;
       if (
-        inv.cardId === c.cardId ||
-        arm.cardId === c.cardId ||
-        vec.cardId === c.cardId ||
-        inv.cardId === arm.cardId ||
-        inv.cardId === vec.cardId ||
-        arm.cardId === vec.cardId
+        mCard.cardId === c.cardId ||
+        iCard.cardId === c.cardId ||
+        dCard.cardId === c.cardId ||
+        mCard.cardId === iCard.cardId ||
+        mCard.cardId === dCard.cardId ||
+        iCard.cardId === dCard.cardId
       ) {
         return false;
       }
-      // Conmutatividad y composición exacta del grupo de Klein
-      const invThenArm = inv.oppositeArmPartnerId === vec.cardId;
-      const armThenInv = arm.inversePartnerId === vec.cardId;
-      const invThenVec = inv.antipodeNeighborId === arm.cardId;
-      const vecThenInv = vec.inversePartnerId === arm.cardId;
-      const armThenVec = arm.antipodeNeighborId === inv.cardId;
-      const vecThenArm = vec.oppositeArmPartnerId === inv.cardId;
-      if (!(invThenArm && armThenInv && invThenVec && vecThenInv && armThenVec && vecThenArm)) {
+      const mThenI = mCard.oppositeArmPartnerId === dCard.cardId;
+      const iThenM = iCard.inversePartnerId === dCard.cardId;
+      const mThenD = mCard.antipodeNeighborId === iCard.cardId;
+      const dThenM = dCard.inversePartnerId === iCard.cardId;
+      const iThenD = iCard.antipodeNeighborId === mCard.cardId;
+      const dThenI = dCard.oppositeArmPartnerId === mCard.cardId;
+      if (!(mThenI && iThenM && mThenD && dThenM && iThenD && dThenI)) {
         return false;
       }
-      const orbit = [c.cardId, inv.cardId, arm.cardId, vec.cardId].sort((a, b) => a - b) as [
+      const orbit = [c.cardId, mCard.cardId, iCard.cardId, dCard.cardId].sort((a, b) => a - b) as [
         number,
         number,
         number,
@@ -4113,19 +4195,26 @@ export function verifyCanonicalCrossDec13V11Invariants(
     }) &&
     kleinOrbits.length === 4;
 
-  // Traducción entre disposiciones (Vertical 1-8 <-> Horizontal 9-16):
-  // mismos extremos y fase, roles invertidos, dominio traducido materia<->real / vacío<->virtual
+  // Traducción V ↔ H (1↔15, 2↔16, 3↔13, 4↔14, 5↔11, 6↔12, 7↔9, 8↔10):
+  // misma disposición de banda (arriba↔derecha dominio-arriba; abajo↔izquierda roles-arriba),
+  // intercambia lados (conserva roles posicionales, invirtiendo el rol de cada término),
+  // conserva fase y estilo de cubo, traduce dominio (materia↔real, vacío↔virtual) y cruza recta↔bucle
   const crossDispositionDualsHold = cards.every((c) => {
     const dual = byId.get(c.crossDispositionPartnerId);
-    if (!dual) return false;
+    if (!dual || dual.crossDispositionPartnerId !== c.cardId) return false;
     return (
       dual.axis !== c.axis &&
-      dual.leftSide === c.leftSide &&
-      dual.rightSide === c.rightSide &&
-      dual.leftRole !== c.leftRole &&
-      dual.rightRole !== c.rightRole &&
+      dual.bandOrder === c.bandOrder &&
+      dual.leftSide === c.rightSide &&
+      dual.rightSide === c.leftSide &&
+      dual.leftRole === c.leftRole &&
+      dual.rightRole === c.rightRole &&
       dual.phase === c.phase &&
-      dual.domain === translateDomainCrossDispositionDec13(c.domain)
+      dual.cubeStyle === c.cubeStyle &&
+      dual.lineType !== c.lineType &&
+      dual.domain === translateDomainCrossDispositionDec13(c.domain) &&
+      dual.leftPolarity === flipCrossAxisPolarityDec13(c.leftPolarity) &&
+      dual.rightPolarity === flipCrossAxisPolarityDec13(c.rightPolarity)
     );
   });
 
@@ -4147,10 +4236,13 @@ export function verifyCanonicalCrossDec13V11Invariants(
     straightCards,
     loopCards,
     t4aClosureOk: t4aErrors.length === 0,
-    t4bGeometryOk: t4bErrors.length === 0,
+    t4bGeometryOk: t4bErrors.length === 0 && polarityCountsBalanced,
     t4cSymmetryOk: t4cErrors.length === 0,
-    phaseByLeftFamilyOk,
+    phaseByDomainOk,
     roleByGroupDispositionOk,
+    eachBranchCompleteTransversalOk,
+    polarityCounts,
+    polarityCountsBalanced,
     t4aErrors,
     t4bErrors,
     t4cErrors,
@@ -4168,9 +4260,11 @@ export function verifyCanonicalCrossDec13V11Invariants(
       totalCards === 16 &&
       t4aErrors.length === 0 &&
       t4bErrors.length === 0 &&
+      polarityCountsBalanced &&
       t4cErrors.length === 0 &&
-      phaseByLeftFamilyOk &&
+      phaseByDomainOk &&
       roleByGroupDispositionOk &&
+      eachBranchCompleteTransversalOk &&
       inversePairs.length === 8 &&
       oppositeArmHolds &&
       antipodeNeighborsHold &&

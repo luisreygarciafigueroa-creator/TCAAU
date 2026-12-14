@@ -64,8 +64,9 @@ export function Footer() {
             Especificación, PDFs y fuente
           </h3>
           <p className="text-xs text-stone-300 leading-relaxed">
-            {DOCUMENT_META.specVersion}. Artefactos integrados: Composición Principal en Cruz Fig. 2/3,
-            auditorías T4-a..T4-c, núcleo FormalRules, catálogo T01–T13, C-1 y Dictamen §6.
+            {DOCUMENT_META.specVersion}. Artefactos integrados: Composición Principal de la Tarde
+            (Fig. 2), grupo de Klein V₄ = {'{e, M, I, D}'}, traslación V ↔ H, auditoría 6 pp.,
+            núcleo FormalRules, catálogo T01–T13, C-1 y Dictamen §6.
           </p>
           <ul className="space-y-1.5 pt-1">
             {COMPANION_DOCUMENTS.slice(0, 6).map((doc) => (

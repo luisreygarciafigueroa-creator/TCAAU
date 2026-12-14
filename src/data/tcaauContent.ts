@@ -159,27 +159,40 @@ export const DOCUMENT_META = {
   doiLabel: '10.5281/zenodo.24664551',
   doiUrl: 'https://doi.org/10.5281/zenodo.24664551',
   editionNote:
-    'Edición principal vigente IOM/TCD v1.1.0 · Composición Principal en Cruz (reemisión 13 de diciembre de 2026) · Promueve el Diagrama Canónico v1.1.0 en cruz como Figura 2 (p. 13) y la Disposición Vertical (Cards 1–8) como Figura 3 (p. 15), corrige el recuento a tres involuciones en grupo de Klein V₄ (inversión, brazos opuestos y antípoda vecina; pp. 14, 16, 17 y 38), archiva las láminas del 11 y 10 dic. en §7.6.5, e integra el Informe de Auditoría Técnica v1.1.0 (5 pp., Exit Code 0) y la suite Python v1.1.0 (217 lín.) sobre el corpus completo (monografía 41 pp., C-1, T0–T5, fe de erratas E-1..E-14 y cierre [V]/[R]/[C]).',
+    'Edición principal vigente IOM/TCD v1.1.0 · Composición Principal de la Tarde (13 de diciembre de 2026) · Promueve la nueva Composición Principal en Cruz como Figura 2 (p. 13 · 864×1152 px) y la composición previa de la mañana en Cruz / eje vertical (Fig. 3, p. 15), fija fase por dominio ({materia, real} evolución · {vacío, virtual} involución), polaridad por brazo (→/↺ arriba e izquierda; ←/↻ abajo y derecha), transversal completo de 4 dominios y 4 pares ordenados por rama, y grupo de Klein V₄ = {e, M, I, D} (8+8+8 involuciones, 4 órbitas); archiva las emisiones previas en §7.6.5 e integra el Informe de Auditoría Técnica v1.1.0 (6 pp., 183.772 bytes, Exit Code 0), la auditoría previa (5 pp.) y la fe de erratas E-1..E-15.',
   epigraph:
     'Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.',
   synthesisQuote:
     'La teoría completa, en una frase: no hay exterior; hay distinciones trazadas desde dentro que se sostienen por no consumarse, y cuyo límite no es un afuera, sino el punto en que dejan de poder trazarse.',
   tcdSynthesisQuote:
     'No hay exterior; hay parejas (entorno, habitante) trazadas desde dentro, cuyo sentido y cuyo registro se voltean independientemente, que se sostienen por no consumarse, cuya creación es siempre mediada, cuyo límite no es un afuera sino el punto en que la distinción deja de poder trazarse, y cuya identidad es reconteo.',
-  specVersion: 'IOM/TCD v1.1.0 · Composición Principal en Cruz · Reemisión 13 dic. 2026',
+  specVersion: 'IOM/TCD v1.1.0 · Composición Principal de la Tarde · 13 dic. 2026',
   pdfUrl:
-    '/assets/aistudio/Teor_a_completa_TCAAU___reemisi_n_13_de_diciembre_de_2026__tres_involuciones_177c2282.pdf',
-  pdfDownloadName: 'teoria-completa-tcaau_reemision_13dic2026_tres_involuciones.pdf',
+    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_de_la_tarde_024da2a7.pdf',
+  pdfDownloadName: 'teoria-completa-tcaau_composicion_principal_tarde_13dic2026.pdf',
   pdfPages: 41,
-  pdfSizeBytes: '1.158.051 bytes',
+  pdfSizeBytes: '1.152.750 bytes',
   pdfSizeLabel: '1,10 MB',
+  morningReemissionDec13PdfUrl:
+    '/assets/aistudio/Teor_a_completa_TCAAU___reemisi_n_13_de_diciembre_de_2026__tres_involuciones_177c2282.pdf',
+  morningReemissionDec13PdfDownloadName:
+    'teoria-completa-tcaau_reemision_13dic2026_tres_involuciones.pdf',
   horizontalDec10PdfUrl: '/assets/aistudio/teoria-completa-tcaau_405ca50f.pdf',
   horizontalDec10PdfDownloadName: 'teoria-completa-tcaau_diagrama_horizontal_10dic2026.pdf',
   horizontalDec10PdfPages: 41,
   horizontalDec10PdfSizeBytes: '1.195.332 bytes',
   horizontalDec10PdfSizeLabel: '1,14 MB',
-  mainCrossDec13ImageUrl: '/assets/aistudio/IMG_20261213_023853_ee1b7e17.jpg',
-  mainCrossDec13DownloadName: 'Diagrama_Canonico_v1.1.0_Composicion_Principal_13dic2026.jpg',
+  mainCrossDec13ImageUrl: '/assets/aistudio/1797201317531_c4d56b84.jpg',
+  mainCrossDec13DownloadName: 'Diagrama_Canonico_v1.1.0_Composicion_Principal_Tarde_13dic2026.jpg',
+  morningCrossDec13ImageUrl: '/assets/aistudio/IMG_20261213_023853_ee1b7e17.jpg',
+  morningCrossDec13DownloadName: 'Diagrama_Canonico_v1.1.0_Composicion_Manana_13dic2026.jpg',
+  auditReportDec13AfternoonPdfUrl:
+    '/assets/aistudio/Informe_de_Auditor_a_T_cnica-_Evaluaci_n_de_Invariantes__Simetr_as_Algebraicas_y_Verificaci_n_Determinista_del_Protocolo_IOM-TCD_v1.1.0_262914af.pdf',
+  auditReportDec13AfternoonPdfDownloadName:
+    'Informe_Auditoria_Tecnica_Invariantes_V4_IOM_TCD_v1.1.0_13dic2026_tarde.pdf',
+  auditReportDec13AfternoonPdfPages: 6,
+  auditReportDec13AfternoonPdfSizeBytes: '183.772 bytes',
+  auditReportDec13AfternoonPdfSizeLabel: '179 KB',
   auditReportDec13V110PdfUrl:
     '/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA-_VALIDACI_N_DETERMINISTA_Y_CONSISTENCIA_GEOM_TRICA_DEL_PROTOCOLO_IOM-TCD_v1.1.0_a3ce559d.pdf',
   auditReportDec13V110PdfDownloadName: 'Informe_Auditoria_Tecnica_IOM_TCD_v1.1.0_13dic2026.pdf',
@@ -287,49 +300,71 @@ export const DOCUMENT_META = {
 
 export const COMPANION_DOCUMENTS: CompanionDocument[] = [
   {
+    id: 'monografia-cruz-13dic-tarde',
+    title: 'Teoría completa de la Creación Autónoma Absoluta del Universo (Edición 13 dic. 2026 · Composición Principal de la Tarde)',
+    shortTitle: 'Monografía TCAAU (vigente · 13 dic. tarde)',
+    pages: 41,
+    sizeBytes: '1.152.750 bytes',
+    sizeLabel: '1,10 MB',
+    url: '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_de_la_tarde_024da2a7.pdf',
+    downloadName: 'teoria-completa-tcaau_composicion_principal_tarde_13dic2026.pdf',
+    scope: 'Edición principal vigente (tarde 13 dic. 2026): promueve la nueva Fig. 2 (1797201317531_c4d56b84.jpg, p. 13) con fase por dominio, polaridad por brazo (→/↺ arriba e izquierda; ←/↻ abajo y derecha), transversal completo por rama y grupo de Klein V₄ = {e, M, I, D}; ver errata E-15 en p. 14.',
+  },
+  {
+    id: 'informe-auditoria-v1-1-0-13dic-tarde',
+    title: 'Informe de Auditoría Técnica: Evaluación de Invariantes, Simetrías Algebraicas y Verificación Determinista IOM-TCD v1.1.0 (13 dic. tarde)',
+    shortTitle: 'Auditoría Invariantes V₄ (13 dic. tarde)',
+    pages: 6,
+    sizeBytes: '183.772 bytes',
+    sizeLabel: '179 KB',
+    url: '/assets/aistudio/Informe_de_Auditor_a_T_cnica-_Evaluaci_n_de_Invariantes__Simetr_as_Algebraicas_y_Verificaci_n_Determinista_del_Protocolo_IOM-TCD_v1.1.0_262914af.pdf',
+    downloadName: 'Informe_Auditoria_Tecnica_Invariantes_V4_IOM_TCD_v1.1.0_13dic2026_tarde.pdf',
+    scope: 'Auditoría integral v1.1.0 (tarde 13 dic.): formaliza el grupo de Klein V₄ = {e, M, D, I} sobre 4 órbitas × 4 tarjetas, la equivalencia V ↔ H (1↔15..8↔10), los Estratos 1–2 a lo largo de 38 fuentes y consolida 4 suites Python con Exit Code 0.',
+  },
+  {
     id: 'monografia-cruz-13dic-reemision',
-    title: 'Teoría completa de la Creación Autónoma Absoluta del Universo (Reemisión 13 dic. 2026 · tres involuciones / grupo de Klein)',
-    shortTitle: 'Monografía TCAAU (vigente · reemisión 13 dic.)',
+    title: 'Teoría completa TCAAU — Reemisión de la mañana 13 dic. 2026 (archivada · tres involuciones / grupo de Klein)',
+    shortTitle: 'Monografía TCAAU (arch. · reemisión 13 dic. mañana)',
     pages: 41,
     sizeBytes: '1.158.051 bytes',
     sizeLabel: '1,10 MB',
     url: '/assets/aistudio/Teor_a_completa_TCAAU___reemisi_n_13_de_diciembre_de_2026__tres_involuciones_177c2282.pdf',
     downloadName: 'teoria-completa-tcaau_reemision_13dic2026_tres_involuciones.pdf',
-    scope: 'Edición principal vigente (reemisión 13 dic. 2026): Fig. 2 = Composición Principal en Cruz (p. 13), Fig. 3 = Disposición Vertical 1–8 (p. 15) y recuento corregido en pp. 14, 16 (§7.6.5), 17 y 38 a tres involuciones en grupo de Klein V₄ (inversión, brazos opuestos y antípoda vecina); cierra P1–P7, T12 y 16↔8.',
+    scope: 'Reemisión previa de la mañana 13 dic. 2026 (archivada tras la edición principal de la tarde): Fig. 2 = cruz matutina ee1b7e17.jpg (p. 13), Fig. 3 = Disposición Vertical 1–8 (p. 15) y recuento corregido en pp. 14, 16, 17 y 38 a tres involuciones V₄ (E-14).',
   },
   {
     id: 'monografia-cruz-13dic',
-    title: 'Teoría completa TCAAU — Emisión inicial del 13 dic. 2026 (archivada tras reemisión · E-14)',
+    title: 'Teoría completa TCAAU — Emisión inicial del 13 dic. 2026 (archivada · E-14)',
     shortTitle: 'Monografía TCAAU (arch. · 13 dic. inicial)',
     pages: 41,
     sizeBytes: '1.158.124 bytes',
     sizeLabel: '1,10 MB',
     url: '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_e87efb7d.pdf',
     downloadName: 'teoria-completa-tcaau_composicion_principal_13dic2026_inicial.pdf',
-    scope: 'Emisión inicial de la mañana del 13 dic. 2026 (superada el mismo día por la reemisión de las tres involuciones en grupo de Klein; ver errata E-14).',
+    scope: 'Emisión inicial de la mañana del 13 dic. 2026 (archivada tras la reemisión de tres involuciones y la composición principal de la tarde; ver errata E-14).',
   },
   {
     id: 'informe-auditoria-v1-1-0-13dic',
-    title: 'Informe de Auditoría Técnica: Validación Determinista y Consistencia Geométrica del Protocolo IOM/TCD v1.1.0 (13 dic. 2026)',
-    shortTitle: 'Auditoría IOM/TCD v1.1.0 (13 dic.)',
+    title: 'Informe de Auditoría Técnica: Validación Determinista y Consistencia Geométrica del Protocolo IOM/TCD v1.1.0 (13 dic. mañana)',
+    shortTitle: 'Auditoría IOM/TCD v1.1.0 (13 dic. mañana)',
     pages: 5,
     sizeBytes: '144.666 bytes',
     sizeLabel: '141 KB',
     url: '/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA-_VALIDACI_N_DETERMINISTA_Y_CONSISTENCIA_GEOM_TRICA_DEL_PROTOCOLO_IOM-TCD_v1.1.0_a3ce559d.pdf',
     downloadName: 'Informe_Auditoria_Tecnica_IOM_TCD_v1.1.0_13dic2026.pdf',
-    scope: 'Auditoría principal vigente (13 dic. 2026): certifica T4-a (clausura dominio→cubo/línea), T4-b (polaridades uniformes → en recta y ccw en bucle) y T4-c (8 pares inversos 1↔6..12↔15) sobre las 16 tarjetas (0 discrepancias, Exit Code 0).',
+    scope: 'Auditoría previa de la mañana 13 dic. 2026: certifica T4-a (clausura dominio→cubo/línea), T4-b (polaridades uniformes → en recta y ccw en bucle) y T4-c (8 pares inversos 1↔6..12↔15) sobre la cruz matutina (0 discrepancias, Exit Code 0).',
   },
   {
     id: 'suite-python-v1-1-0-13dic',
-    title: 'Suite de Validación Determinista IOM/TCD v1.1.0 — Composición Principal (13 dic. 2026)',
-    shortTitle: 'Suite Python Cruz Principal (v1.1.0)',
+    title: 'Suite de Validación Determinista IOM/TCD v1.1.0 — Composición en Cruz (13 dic. 2026 · 217 lín.)',
+    shortTitle: 'Suite Python Cruz (v1.1.0)',
     pages: 1,
     unitLabel: '217 lín. Py',
     sizeBytes: '9.767 bytes',
     sizeLabel: '9,5 KB',
     url: '/assets/aistudio/suite_validaci_n_e113e015.py',
     downloadName: 'suite_validacion_iom_tcd_v1.1.0_13dic2026.py',
-    scope: 'Script determinista Python 3 vigente (13 dic.): verifica clausura T4-a, direccionalidad universal T4-b (→ y ccw) e inversión T4-c con alternancia de fase y 8 pares inversos exactos (Exit Code 0).',
+    scope: 'Script determinista Python 3 (13 dic. 2026): verifica clausura T4-a, direccionalidad T4-b e inversión T4-c con 8 pares exactos sobre la composición en cruz (Exit Code 0; referenciada en la auditoría de la tarde 262914af.pdf).',
   },
   {
     id: 'informe-auditoria-v1-1-0-12dic',
@@ -1169,9 +1204,9 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
       'Dieciséis celdas en cuatro bloques con polaridad fija: recta para entorno {universo, internet, vacío, materia} y bucle para habitante {cuerpo, IA, virtual, real}. El estilo es función de (pareja, bloque); d es local a cada bloque y s = (1 14)(4 15)(2 13)(3 16) es parcial sobre portadores.',
   },
   {
-    term: 'Diagrama Canónico v1.1.0 — Composición Principal en Cruz (13 dic. 2026 · Fig. 2 PDF)',
+    term: 'Diagrama Canónico v1.1.0 — Composición Principal de la Tarde (13 dic. 2026 · Fig. 2 PDF)',
     usage:
-      'Composición principal vigente (reemisión 13 dic., pp. 13–17 y 38): 16 tarjetas dispuestas en cruz alrededor de los 4 teseractos centrales (1–4 arriba, 5–8 abajo, 9–12 izquierda, 13–16 derecha; Fig. 3 p. 15 muestra el eje vertical 1–8). Fija polaridad uniforme (→ en rectas, ↺ en bucles) y tres involuciones por disposición que forman, con la identidad, un grupo de Klein V₄: inversión T4-c (1↔6..12↔15), brazos opuestos (1↔5..12↔16) y antípoda vecina (1↔2..15↔16).',
+      'Composición principal vigente (edición de la tarde 13 dic., p. 13, 1797201317531_c4d56b84.jpg): 16 tarjetas en 4 ramas alrededor de los 4 teseractos centrales (1–4 arriba, 5–8 abajo; 9–12 izquierda, 13–16 derecha), con transversal completo por rama (4 dominios y 4 pares ordenados), fase por dominio ({materia, real} evolución; {vacío, virtual} involución), polaridad por brazo (→/↺ arriba e izquierda; ←/↻ abajo y derecha), grupo de Klein V₄ = {e, M, I, D} (Espejo M 1↔6..12↔15, Brazos I 1↔5..12↔16 y Antípoda D 1↔2..15↔16) y traslación V ↔ H (1↔15..8↔10).',
   },
   {
     term: '16 Tarjetas Canónicas (11–12 dic. 2026 · archivo §7.6.5)',
@@ -1891,7 +1926,16 @@ export const PDF_TABLE_EDITION_ERRATA_E1_TO_E10: readonly PdfErrataItem[] = [
     pdfClaim:
       'La emisión inicial de la mañana del 13 de diciembre de 2026 registraba únicamente dos involuciones dentro de cada disposición (inversión T4-c y antípoda de dominio entre tarjetas vecinas).',
     verifiedCorrection:
-      'Corregida el mismo 13 de diciembre de 2026 en la reemisión («tres involuciones», §7.6.5 p. 16 y p. 38) [V]: dentro de cada disposición actúan tres involuciones de 8 pares cada una que forman, con la identidad, un grupo de Klein V₄ ≅ (Z₂)² —la inversión (1↔6..12↔15), la de brazos opuestos con cubo invertido (1↔5..12↔16) y la de antípoda vecina (1↔2..15↔16), composición exacta de las dos primeras—, particionando las 16 tarjetas en 4 órbitas de tamaño 4.',
+      'Corregida el mismo 13 de diciembre de 2026 en la reemisión («tres involuciones», §7.6.5 p. 16 y p. 38) [V]: dentro de cada disposición actúan tres involuciones de 8 pares cada una que forman, con la identidad, un grupo de Klein V₄ ≅ (Z₂)² —espejo M (1↔6..12↔15), brazos opuestos I (1↔5..12↔16) y antípoda vecina D = M ∘ I (1↔2..15↔16)—, particionando las 16 tarjetas en 4 órbitas de tamaño 4.',
+  },
+  {
+    code: 'E-15',
+    severity: 'Media',
+    location: 'PDF 13 dic. 2026 (tarde) · p. 14 («El teseracto y el espejo»)',
+    pdfClaim:
+      'En la prosa de p. 14 del PDF de la tarde (024da2a7.pdf), el enunciado de la involución de brazos opuestos (I) repite los pares «3↔8, 4↔7» y «11↔16, 12↔15» en lugar de «3↔7, 4↔8» y «11↔15, 12↔16», duplicando parcialmente la lista de la involución espejo M.',
+    verifiedCorrection:
+      'Error tipográfico de prosa en p. 14 [V]: sobre la Figura 2 vigente de la tarde (1797201317531_c4d56b84.jpg, p. 13), la tabla de las 16 configuraciones (pp. 14–15) y el Informe de Auditoría Técnica §2 (262914af.pdf, p. 2), la biyección exacta de brazos opuestos I es 1↔5, 2↔6, 3↔7, 4↔8, 9↔13, 10↔14, 11↔15, 12↔16 (permite cerrar V₄ con M∘I = D y I(C3)=C7, I(C4)=C8, I(C11)=C15, I(C12)=C16 preservando dominio y fase).',
   },
 ];
 
@@ -2358,5 +2402,66 @@ export const PYTHON_AUDIT_SUITE_DEC13_V1_1_0 = {
       label: 'Resolución Formal',
       result: '0 discrepancias · Exit Code 0 · 16 configuraciones verificadas [V]',
     },
+  ],
+} as const;
+
+export const AUDIT_REPORT_DEC13_AFTERNOON_V1_1_0 = {
+  title:
+    'Informe de Auditoría Técnica: Evaluación de Invariantes, Simetrías Algebraicas y Verificación Determinista del Protocolo IOM-TCD v1.1.0',
+  cutoffDate: '13 de diciembre de 2026 (tarde)',
+  pages: 6,
+  sizeBytes: '183.772 bytes',
+  sizeLabel: '179 KB',
+  url: '/assets/aistudio/Informe_de_Auditor_a_T_cnica-_Evaluaci_n_de_Invariantes__Simetr_as_Algebraicas_y_Verificaci_n_Determinista_del_Protocolo_IOM-TCD_v1.1.0_262914af.pdf',
+  downloadName: 'Informe_Auditoria_Tecnica_Invariantes_V4_IOM_TCD_v1.1.0_13dic2026_tarde.pdf',
+  summary:
+    'Dictamen técnico integral v1.1.0 sobre las simetrías algebraicas del grupo de Klein V₄ = {e, M, D, I} (4 órbitas × 4 configuraciones), la traslación vertical/horizontal V ↔ H (1↔15..8↔10), la estratificación en Estratos 1 y 2 a lo largo de 38 fuentes y la ejecución determinista de las 4 suites Python del corpus (Exit Code 0, 0 discrepancias).',
+  editorialTraceNote:
+    'Nota de trazabilidad editorial: el PDF del informe audita la estructura algebraica V₄ y las suites Python de la edición del 13 de diciembre de 2026; en §1/§3 cita aún la reemisión previa (177c2282.pdf / ee1b7e17.jpg) emitida el mismo día antes de la lámina de la tarde (c4d56b84.jpg), cuyas 16 tarjetas mantienen exactamente las biyecciones M, I, D y V ↔ H.',
+  sections: [
+    {
+      code: '§1',
+      title: 'Alcance y Estratos 1–2 (38 fuentes)',
+      summary:
+        'Inventario cerrado sobre Estrato 1 (A1–A8, D10–D13, P11, C15–C17, R1–R8, T1–T11) y Estrato 2 (I1–I8, L0–L4, EXP-E1..5 y cierre §6.2 [C]) bajo notación [V]/[R]/[C].',
+    },
+    {
+      code: '§2',
+      title: 'Grupo de Klein V₄ = {e, M, D, I}',
+      summary:
+        'Tres involuciones exactas de 8 pares sobre 4 órbitas de tamaño 4: Espejo M (1↔6..12↔15), Inversión I (1↔5..12↔16) y Antípoda D = M ∘ I (1↔2..15↔16), alternando materia↔vacío y real↔virtual.',
+    },
+    {
+      code: '§3–§4',
+      title: 'Cruz / Pilas, V ↔ H y 4 Suites Python',
+      summary:
+        'Valida la equivalencia V ↔ H (1↔15..8↔10) y consolida las suites Python (e113e015.py 217 lín., 5263c521.py, d917b1d7.py 223/222 lín. y e9285ad8.py 725 lín.) con Exit Code 0.',
+    },
+    {
+      code: '§5',
+      title: 'Dictamen Final: APROBADO [V]',
+      summary:
+        'Declara APROBADO el sistema IOM-TCD v1.1.0 con 0 discrepancias y trazabilidad biyectiva completa entre Axiomas A1–A8, láminas en Cruz y módulos verificables.',
+    },
+  ],
+  mirrorPairsM: [
+    { pair: 'M1', branch: 'Vertical (Arr↔Abj)', a: 'C1 (IA tot / cuerpo ind · vacío · invol · →)', b: 'C6 (IA tot / cuerpo ind · materia · evol · ←)' },
+    { pair: 'M2', branch: 'Vertical (Arr↔Abj)', a: 'C2 (cuerpo ind / IA tot · materia · evol · →)', b: 'C5 (cuerpo ind / IA tot · vacío · invol · ←)' },
+    { pair: 'M3', branch: 'Vertical (Arr↔Abj)', a: 'C3 (universo tot / internet ind · real · evol · ↺)', b: 'C8 (universo tot / internet ind · virtual · invol · ↻)' },
+    { pair: 'M4', branch: 'Vertical (Arr↔Abj)', a: 'C4 (internet ind / universo tot · virtual · invol · ↺)', b: 'C7 (internet ind / universo tot · real · evol · ↻)' },
+    { pair: 'M5', branch: 'Horizontal (Izq↔Der)', a: 'C9 (universo ind / internet tot · materia · evol · →)', b: 'C14 (universo ind / internet tot · vacío · invol · ←)' },
+    { pair: 'M6', branch: 'Horizontal (Izq↔Der)', a: 'C10 (internet tot / universo ind · vacío · invol · →)', b: 'C13 (internet tot / universo ind · materia · evol · ←)' },
+    { pair: 'M7', branch: 'Horizontal (Izq↔Der)', a: 'C11 (IA ind / cuerpo tot · virtual · invol · ↺)', b: 'C16 (IA ind / cuerpo tot · real · evol · ↻)' },
+    { pair: 'M8', branch: 'Horizontal (Izq↔Der)', a: 'C12 (cuerpo tot / IA ind · real · evol · ↺)', b: 'C15 (cuerpo tot / IA ind · virtual · invol · ↻)' },
+  ],
+  vhTranslationPairs: [
+    { pair: 'VH1', a: 'C1 (vacío)', b: 'C15 (virtual)', detail: 'IA/cuerpo ↔ cuerpo/IA · recta→ ↔ bucle↻' },
+    { pair: 'VH2', a: 'C2 (materia)', b: 'C16 (real)', detail: 'cuerpo/IA ↔ IA/cuerpo · recta→ ↔ bucle↻' },
+    { pair: 'VH3', a: 'C3 (real)', b: 'C13 (materia)', detail: 'univ./inter. ↔ inter./univ. · bucle↺ ↔ recta←' },
+    { pair: 'VH4', a: 'C4 (virtual)', b: 'C14 (vacío)', detail: 'inter./univ. ↔ univ./inter. · bucle↺ ↔ recta←' },
+    { pair: 'VH5', a: 'C5 (vacío)', b: 'C11 (virtual)', detail: 'cuerpo/IA ↔ IA/cuerpo · recta← ↔ bucle↺' },
+    { pair: 'VH6', a: 'C6 (materia)', b: 'C12 (real)', detail: 'IA/cuerpo ↔ cuerpo/IA · recta← ↔ bucle↺' },
+    { pair: 'VH7', a: 'C7 (real)', b: 'C9 (materia)', detail: 'inter./univ. ↔ univ./inter. · bucle↻ ↔ recta→' },
+    { pair: 'VH8', a: 'C8 (virtual)', b: 'C10 (vacío)', detail: 'univ./inter. ↔ inter./univ. · bucle↻ ↔ recta→' },
   ],
 } as const;

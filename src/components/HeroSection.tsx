@@ -107,7 +107,7 @@ export function HeroSection() {
               <div className="py-2.5 flex justify-between items-baseline gap-4">
                 <dt className="text-stone-500 sm:whitespace-nowrap">Actualización</dt>
                 <dd className="font-medium text-stone-900 text-right sm:whitespace-nowrap">
-                  13 dic. 2026 (IOM/TCD v1.1.0 · Cruz Principal)
+                  13 dic. 2026 (IOM/TCD v1.1.0 · Tarde)
                 </dd>
               </div>
               <div className="py-2.5 flex justify-between items-baseline gap-4">
@@ -128,9 +128,9 @@ export function HeroSection() {
                 <dd className="font-mono text-[11px] text-[#163832] text-right space-y-1.5">
                   {COMPANION_DOCUMENTS.filter((d) =>
                     [
+                      'informe-auditoria-v1-1-0-13dic-tarde',
                       'informe-auditoria-v1-1-0-13dic',
                       'suite-python-v1-1-0-13dic',
-                      'informe-auditoria-v1-1-0-12dic',
                       'informe-auditoria-v1-10-4',
                       'informe-auditoria-integral-7dic',
                       'tcd-latex-audit',

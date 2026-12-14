@@ -3,6 +3,7 @@ import { ChevronDown, ChevronUp, Download, Search } from 'lucide-react';
 import {
   AUDIT_RECTIFICATIONS_R1_TO_R10,
   AUDIT_REPORT_DEC12_V1_1_0,
+  AUDIT_REPORT_DEC13_AFTERNOON_V1_1_0,
   AUDIT_REPORT_DEC13_V1_1_0,
   AUDIT_REPORT_V1_10_4_DEC10,
   COMPANION_DOCUMENTS,
@@ -516,15 +517,16 @@ export function ResearchAndStrataSection() {
             <div className="bg-[#163832] text-[#FBF9F5] px-6 py-4 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className="font-serif text-lg font-medium">
-                  Auditoría y fe de erratas de las ediciones PDF (E-1 a E-14 · reem. 13 dic. 2026)
+                  Auditoría y fe de erratas de las ediciones PDF (E-1 a E-15 · tarde 13 dic. 2026)
                 </h3>
                 <p className="text-xs text-stone-300 mt-0.5">
                   Diez hallazgos de la edición de la tabla (5–6 dic.), E-11 (8 dic.), E-12 (eje 10
-                  dic.), E-13 (borrador 11 dic.) y E-14 (reemisión 13 dic. · 3 involuciones Klein).
+                  dic.), E-13 (borrador 11 dic.), E-14 (reemisión mañana 13 dic.) y E-15 (prosa de
+                  brazos opuestos I en p. 14 de la edición de la tarde).
                 </p>
               </div>
               <span className="font-mono text-xs text-[#E5D7B8] tabular-nums">
-                {PDF_TABLE_EDITION_ERRATA_E1_TO_E10.length} erratas · E-1 a E-14
+                {PDF_TABLE_EDITION_ERRATA_E1_TO_E10.length} erratas · E-1 a E-15
               </span>
             </div>
 
@@ -614,15 +616,118 @@ export function ResearchAndStrataSection() {
             </div>
           </div>
 
-          {/* Informe de Auditoría Técnica IOM/TCD v1.1.0 (13 dic. 2026, 5 pp.) + Suite Python 217 lín. */}
+          {/* Informe de Auditoría Técnica IOM-TCD v1.1.0 (tarde 13 dic. 2026, 6 pp.) */}
           <div
-            id="auditoria-v1-1-0-13dic"
+            id="auditoria-v1-1-0-13dic-tarde"
             className="bg-white border-2 border-[#163832]/30 rounded-md overflow-hidden"
           >
             <div className="bg-[#163832] text-[#FBF9F5] px-6 py-4 flex flex-wrap items-center justify-between gap-4">
               <div className="space-y-1 max-w-3xl">
                 <p className="font-mono text-[11px] text-[#E5D7B8]">
-                  Auditoría principal vigente · Corte {AUDIT_REPORT_DEC13_V1_1_0.cutoffDate} ·{' '}
+                  Auditoría principal vigente · Corte {AUDIT_REPORT_DEC13_AFTERNOON_V1_1_0.cutoffDate} ·{' '}
+                  {AUDIT_REPORT_DEC13_AFTERNOON_V1_1_0.pages} pp. ·{' '}
+                  {AUDIT_REPORT_DEC13_AFTERNOON_V1_1_0.sizeBytes}
+                </p>
+                <h3 className="font-serif text-lg font-medium">
+                  {AUDIT_REPORT_DEC13_AFTERNOON_V1_1_0.title}
+                </h3>
+                <p className="text-xs text-stone-300 leading-relaxed">
+                  {AUDIT_REPORT_DEC13_AFTERNOON_V1_1_0.summary}
+                </p>
+              </div>
+              <a
+                href={AUDIT_REPORT_DEC13_AFTERNOON_V1_1_0.url}
+                download={AUDIT_REPORT_DEC13_AFTERNOON_V1_1_0.downloadName}
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-[#163832] bg-[#FBF9F5] rounded-md hover:bg-stone-100 transition-colors whitespace-nowrap shrink-0"
+              >
+                <Download className="w-3.5 h-3.5 shrink-0" />
+                Descargar informe V₄ ({AUDIT_REPORT_DEC13_AFTERNOON_V1_1_0.sizeLabel})
+              </a>
+            </div>
+
+            <div className="p-6 space-y-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                {AUDIT_REPORT_DEC13_AFTERNOON_V1_1_0.sections.map((sec) => (
+                  <div
+                    key={sec.code}
+                    className="bg-[#FBF9F5] border border-stone-200 rounded p-3.5 space-y-1"
+                  >
+                    <p className="font-semibold text-[#163832]">
+                      <span className="font-mono text-[#8C6A1C] mr-1.5">{sec.code}</span>
+                      {sec.title}
+                    </p>
+                    <p className="text-stone-700 leading-relaxed">{sec.summary}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div className="border border-stone-200 rounded overflow-hidden">
+                  <div className="bg-[#F3EFE6] px-4 py-2.5 border-b border-stone-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className="font-serif font-semibold text-[#163832]">
+                      Involución Espejo M (1↔6..12↔15 · Tarde)
+                    </span>
+                    <span className="font-mono text-[11px] text-[#15803D] font-semibold">
+                      8/8 pares · 0 discrepancias [V]
+                    </span>
+                  </div>
+                  <div className="divide-y divide-stone-200 text-xs">
+                    {AUDIT_REPORT_DEC13_AFTERNOON_V1_1_0.mirrorPairsM.map((row) => (
+                      <div key={row.pair} className="bg-white px-4 py-2 space-y-0.5">
+                        <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
+                          <span className="font-semibold text-[#8C6A1C]">
+                            {row.pair} · {row.branch}
+                          </span>
+                          <span className="text-[#15803D] font-semibold">[V]</span>
+                        </div>
+                        <p className="font-mono text-[11px] text-stone-800 leading-snug">
+                          {row.a} ↔ {row.b}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="border border-stone-200 rounded overflow-hidden">
+                  <div className="bg-[#F3EFE6] px-4 py-2.5 border-b border-stone-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className="font-serif font-semibold text-[#163832]">
+                      Traslación V ↔ H (1↔15..8↔10 · §3)
+                    </span>
+                    <span className="font-mono text-[11px] text-[#15803D] font-semibold">
+                      Klein V₄ = {'{e, M, I, D}'} [V]
+                    </span>
+                  </div>
+                  <div className="divide-y divide-stone-200 text-xs">
+                    {AUDIT_REPORT_DEC13_AFTERNOON_V1_1_0.vhTranslationPairs.map((row) => (
+                      <div
+                        key={row.pair}
+                        className="bg-white px-4 py-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]"
+                      >
+                        <span className="font-semibold text-[#163832]">
+                          {row.pair}: {row.a} ↔ {row.b}
+                        </span>
+                        <span className="text-stone-600">{row.detail}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <p className="text-[11px] leading-relaxed text-stone-700 bg-[#F3EFE6] border border-stone-200 rounded p-3.5">
+                {AUDIT_REPORT_DEC13_AFTERNOON_V1_1_0.editorialTraceNote}
+              </p>
+            </div>
+          </div>
+
+          {/* Informe de Auditoría Técnica IOM/TCD v1.1.0 previo (mañana 13 dic. 2026, 5 pp.) + Suite Python 217 lín. */}
+          <div
+            id="auditoria-v1-1-0-13dic"
+            className="bg-white border border-stone-200 rounded-md overflow-hidden"
+          >
+            <div className="bg-[#163832] text-[#FBF9F5] px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+              <div className="space-y-1 max-w-3xl">
+                <p className="font-mono text-[11px] text-[#E5D7B8]">
+                  Auditoría previa (mañana 13 dic. 2026) · Corte {AUDIT_REPORT_DEC13_V1_1_0.cutoffDate} ·{' '}
                   {AUDIT_REPORT_DEC13_V1_1_0.pages} pp. · {AUDIT_REPORT_DEC13_V1_1_0.sizeBytes}
                 </p>
                 <h3 className="font-serif text-lg font-medium">
