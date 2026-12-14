@@ -129,8 +129,8 @@ export function HeroSection() {
                   {COMPANION_DOCUMENTS.filter((d) =>
                     [
                       'informe-auditoria-v1-1-0-13dic-tarde',
+                      'suite-python-v1-1-0-13dic-tarde',
                       'informe-auditoria-v1-1-0-13dic',
-                      'suite-python-v1-1-0-13dic',
                       'informe-auditoria-v1-10-4',
                       'informe-auditoria-integral-7dic',
                       'tcd-latex-audit',

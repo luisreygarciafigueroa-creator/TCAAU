@@ -21,6 +21,7 @@ import {
   PDF_TABLE_EDITION_ERRATA_E1_TO_E10,
   PROGRAM_FINAL_DIRECTIVES,
   PYTHON_AUDIT_SUITE_DEC12_V1_1_0,
+  PYTHON_AUDIT_SUITE_DEC13_AFTERNOON_V1_1_0,
   PYTHON_AUDIT_SUITE_DEC13_V1_1_0,
   PYTHON_AUDIT_SUITE_V1_10_1,
   PYTHON_AUDIT_SUITE_V1_10_4,
@@ -710,6 +711,48 @@ export function ResearchAndStrataSection() {
                       </div>
                     ))}
                   </div>
+                </div>
+              </div>
+
+              {/* Suite Python ejecutable vigente (tarde 13 dic. 2026 · 210 lín. · T4-a..T4-f) */}
+              <div className="border border-stone-200 rounded-md bg-[#FBF9F5] p-5 space-y-4">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="space-y-1">
+                    <p className="font-mono text-[11px] text-[#8C6A1C] tabular-nums">
+                      {PYTHON_AUDIT_SUITE_DEC13_AFTERNOON_V1_1_0.runtime} ·{' '}
+                      {PYTHON_AUDIT_SUITE_DEC13_AFTERNOON_V1_1_0.lines} lín. ·{' '}
+                      {PYTHON_AUDIT_SUITE_DEC13_AFTERNOON_V1_1_0.sizeBytes} · SHA-256 ref.{' '}
+                      {PYTHON_AUDIT_SUITE_DEC13_AFTERNOON_V1_1_0.monographShaPrefix} · exit code 0
+                    </p>
+                    <h4 className="font-serif text-base font-semibold text-[#163832]">
+                      {PYTHON_AUDIT_SUITE_DEC13_AFTERNOON_V1_1_0.title}
+                    </h4>
+                  </div>
+                  <a
+                    href={PYTHON_AUDIT_SUITE_DEC13_AFTERNOON_V1_1_0.url}
+                    download={PYTHON_AUDIT_SUITE_DEC13_AFTERNOON_V1_1_0.downloadName}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#FBF9F5] bg-[#163832] rounded-md hover:bg-[#1E4A42] transition-colors whitespace-nowrap shrink-0"
+                  >
+                    <Download className="w-3.5 h-3.5 shrink-0" />
+                    Descargar .py tarde ({PYTHON_AUDIT_SUITE_DEC13_AFTERNOON_V1_1_0.sizeLabel})
+                  </a>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+                  {PYTHON_AUDIT_SUITE_DEC13_AFTERNOON_V1_1_0.phases.map((phase) => (
+                    <div
+                      key={phase.code}
+                      className="bg-white border border-stone-200 rounded p-3 space-y-1"
+                    >
+                      <p className="font-semibold text-[#163832]">
+                        <span className="font-mono text-[#8C6A1C] mr-1.5">{phase.code}</span>
+                        {phase.label}
+                      </p>
+                      <p className="font-mono text-[11px] text-stone-700 leading-relaxed tabular-nums">
+                        {phase.result}
+                      </p>
+                    </div>
+                  ))}
                 </div>
               </div>
 

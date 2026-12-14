@@ -159,7 +159,7 @@ export const DOCUMENT_META = {
   doiLabel: '10.5281/zenodo.24664551',
   doiUrl: 'https://doi.org/10.5281/zenodo.24664551',
   editionNote:
-    'Edición principal vigente IOM/TCD v1.1.0 · Composición Principal de la Tarde (13 de diciembre de 2026) · Promueve la nueva Composición Principal en Cruz como Figura 2 (p. 13 · 864×1152 px) y la composición previa de la mañana en Cruz / eje vertical (Fig. 3, p. 15), fija fase por dominio ({materia, real} evolución · {vacío, virtual} involución), polaridad por brazo (→/↺ arriba e izquierda; ←/↻ abajo y derecha), transversal completo de 4 dominios y 4 pares ordenados por rama, y grupo de Klein V₄ = {e, M, I, D} (8+8+8 involuciones, 4 órbitas); archiva las emisiones previas en §7.6.5 e integra el Informe de Auditoría Técnica v1.1.0 (6 pp., 183.772 bytes, Exit Code 0), la auditoría previa (5 pp.) y la fe de erratas E-1..E-15.',
+    'Edición principal vigente IOM/TCD v1.1.0 · Composición Principal de la Tarde (13 de diciembre de 2026) · Promueve la nueva Composición Principal en Cruz como Figura 2 (p. 13 · 864×1152 px) y la composición previa de la mañana en Cruz / eje vertical (Fig. 3, p. 15), fija fase por dominio ({materia, real} evolución · {vacío, virtual} involución), polaridad por brazo (→/↺ arriba e izquierda; ←/↻ abajo y derecha), transversal completo de 4 dominios y 4 pares ordenados por rama, y grupo de Klein V₄ = {e, M, I, D} (8+8+8 involuciones, 4 órbitas); archiva las emisiones previas en §7.6.5 e integra el Informe de Auditoría Técnica v1.1.0 (6 pp., 183.772 bytes, Exit Code 0), la suite Python de la tarde (210 lín., T4-a..T4-f, Exit Code 0) y la fe de erratas E-1..E-15.',
   epigraph:
     'Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.',
   synthesisQuote:
@@ -193,6 +193,13 @@ export const DOCUMENT_META = {
   auditReportDec13AfternoonPdfPages: 6,
   auditReportDec13AfternoonPdfSizeBytes: '183.772 bytes',
   auditReportDec13AfternoonPdfSizeLabel: '179 KB',
+  pythonSuiteDec13AfternoonUrl:
+    '/assets/aistudio/Suite_de_validaci_n___composici_n_principal_de_la_tarde__13-dic-2026_72b98a64.py',
+  pythonSuiteDec13AfternoonDownloadName:
+    'suite_validacion_composicion_principal_tarde_13dic2026.py',
+  pythonSuiteDec13AfternoonLines: 210,
+  pythonSuiteDec13AfternoonSizeBytes: '10.634 bytes',
+  pythonSuiteDec13AfternoonSizeLabel: '10,4 KB',
   auditReportDec13V110PdfUrl:
     '/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA-_VALIDACI_N_DETERMINISTA_Y_CONSISTENCIA_GEOM_TRICA_DEL_PROTOCOLO_IOM-TCD_v1.1.0_a3ce559d.pdf',
   auditReportDec13V110PdfDownloadName: 'Informe_Auditoria_Tecnica_IOM_TCD_v1.1.0_13dic2026.pdf',
@@ -322,6 +329,18 @@ export const COMPANION_DOCUMENTS: CompanionDocument[] = [
     scope: 'Auditoría integral v1.1.0 (tarde 13 dic.): formaliza el grupo de Klein V₄ = {e, M, D, I} sobre 4 órbitas × 4 tarjetas, la equivalencia V ↔ H (1↔15..8↔10), los Estratos 1–2 a lo largo de 38 fuentes y consolida 4 suites Python con Exit Code 0.',
   },
   {
+    id: 'suite-python-v1-1-0-13dic-tarde',
+    title: 'Suite de Validación Determinista IOM/TCD v1.1.0 — Composición Principal de la Tarde (13 dic. 2026 · 210 lín.)',
+    shortTitle: 'Suite Python Tarde (v1.1.0)',
+    pages: 1,
+    unitLabel: '210 lín. Py',
+    sizeBytes: '10.634 bytes',
+    sizeLabel: '10,4 KB',
+    url: '/assets/aistudio/Suite_de_validaci_n___composici_n_principal_de_la_tarde__13-dic-2026_72b98a64.py',
+    downloadName: 'suite_validacion_composicion_principal_tarde_13dic2026.py',
+    scope: 'Script determinista Python 3 vigente (13 dic. tarde · SHA-256 024da2a7): verifica T4-a (clausura dominio→fase/cubo/línea), T4-b (polaridad por brazo 4×4), T4-c (transversal y cruce 16/16), T4-d (tres involuciones Klein V₄), T4-e (roles por eje y 8/8/8/8) y T4-f (control negativo, 4 errores; Exit Code 0).',
+  },
+  {
     id: 'monografia-cruz-13dic-reemision',
     title: 'Teoría completa TCAAU — Reemisión de la mañana 13 dic. 2026 (archivada · tres involuciones / grupo de Klein)',
     shortTitle: 'Monografía TCAAU (arch. · reemisión 13 dic. mañana)',
@@ -356,15 +375,15 @@ export const COMPANION_DOCUMENTS: CompanionDocument[] = [
   },
   {
     id: 'suite-python-v1-1-0-13dic',
-    title: 'Suite de Validación Determinista IOM/TCD v1.1.0 — Composición en Cruz (13 dic. 2026 · 217 lín.)',
-    shortTitle: 'Suite Python Cruz (v1.1.0)',
+    title: 'Suite de Validación Determinista IOM/TCD v1.1.0 — Composición en Cruz (13 dic. mañana · 217 lín.)',
+    shortTitle: 'Suite Python Cruz (arch. · 13 dic. mañana)',
     pages: 1,
     unitLabel: '217 lín. Py',
     sizeBytes: '9.767 bytes',
     sizeLabel: '9,5 KB',
     url: '/assets/aistudio/suite_validaci_n_e113e015.py',
     downloadName: 'suite_validacion_iom_tcd_v1.1.0_13dic2026.py',
-    scope: 'Script determinista Python 3 (13 dic. 2026): verifica clausura T4-a, direccionalidad T4-b e inversión T4-c con 8 pares exactos sobre la composición en cruz (Exit Code 0; referenciada en la auditoría de la tarde 262914af.pdf).',
+    scope: 'Script determinista Python 3 previo (mañana 13 dic. 2026): verifica clausura T4-a, direccionalidad uniforme T4-b e inversión T4-c con 8 pares exactos sobre la cruz matutina (Exit Code 0; referenciada en 262914af.pdf).',
   },
   {
     id: 'informe-auditoria-v1-1-0-12dic',
@@ -2463,5 +2482,50 @@ export const AUDIT_REPORT_DEC13_AFTERNOON_V1_1_0 = {
     { pair: 'VH6', a: 'C6 (materia)', b: 'C12 (real)', detail: 'IA/cuerpo ↔ cuerpo/IA · recta← ↔ bucle↺' },
     { pair: 'VH7', a: 'C7 (real)', b: 'C9 (materia)', detail: 'inter./univ. ↔ univ./inter. · bucle↻ ↔ recta→' },
     { pair: 'VH8', a: 'C8 (virtual)', b: 'C10 (vacío)', detail: 'univ./inter. ↔ inter./univ. · bucle↻ ↔ recta→' },
+  ],
+} as const;
+
+export const PYTHON_AUDIT_SUITE_DEC13_AFTERNOON_V1_1_0 = {
+  title:
+    'Suite de Validación y Auditoría Determinista IOM/TCD v1.1.0 — Composición Principal de la Tarde',
+  version: 'v1.1.0 (tarde · 13 dic. 2026)',
+  runtime: 'Python 3 (biblioteca estándar)',
+  lines: 210,
+  sizeBytes: '10.634 bytes',
+  sizeLabel: '10,4 KB',
+  monographShaPrefix: '024da2a7…0e8329',
+  url: '/assets/aistudio/Suite_de_validaci_n___composici_n_principal_de_la_tarde__13-dic-2026_72b98a64.py',
+  downloadName: 'suite_validacion_composicion_principal_tarde_13dic2026.py',
+  phases: [
+    {
+      code: 'T4-a',
+      label: 'Clausura (16/16)',
+      result: 'dominio → (fase, cubo, línea) · {materia,real} evol. · {vacío,virtual} invol. [V]',
+    },
+    {
+      code: 'T4-b',
+      label: 'Consistencia Geométrica (4×4)',
+      result: 'Polaridad por brazo (arr/izq →,↺ · abj/der ←,↻) · 4 de cada flecha [V]',
+    },
+    {
+      code: 'T4-c',
+      label: 'Simetría y Transversal (16/16)',
+      result: 'Cada brazo porta 4 pares × 4 dominios · cruce par × dominio 16/16 [V]',
+    },
+    {
+      code: 'T4-d',
+      label: 'Inversión Klein V₄ (3×8)',
+      result: 'OPP (1↔5..12↔16), NEI (1↔2..15↔16) y COM (1↔6..12↔15) cierran V₄ [V]',
+    },
+    {
+      code: 'T4-e',
+      label: 'Rol por Eje y Conteos (8/8/8/8)',
+      result: 'Vertical {universo,IA}=tot · horizontal ind · 8/etiqueta · 4/dominio [V]',
+    },
+    {
+      code: 'T4-f',
+      label: 'Control Negativo (Mutación)',
+      result: 'Mutar fase de Card 1 detona 4 errores detectados · Exit Code 0 [V]',
+    },
   ],
 } as const;

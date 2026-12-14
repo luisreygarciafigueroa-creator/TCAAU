@@ -485,7 +485,7 @@ export function CanonicalCrossDec13View() {
             y antípoda vecina con cubos <StyleGlyph estilo="continuo" />/<StyleGlyph estilo="superpuesto" />.
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-3 shrink-0">
+        <div className="flex flex-wrap items-center gap-4 shrink-0">
           <a
             href={DOCUMENT_META.mainCrossDec13ImageUrl}
             download={DOCUMENT_META.mainCrossDec13DownloadName}
@@ -493,6 +493,14 @@ export function CanonicalCrossDec13View() {
           >
             <Download className="w-3.5 h-3.5 shrink-0" />
             Lámina Fig. 2 tarde (864×1152)
+          </a>
+          <a
+            href={DOCUMENT_META.pythonSuiteDec13AfternoonUrl}
+            download={DOCUMENT_META.pythonSuiteDec13AfternoonDownloadName}
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#8C6A1C] underline underline-offset-4 hover:text-[#163832] whitespace-nowrap"
+          >
+            <Download className="w-3.5 h-3.5 shrink-0" />
+            Suite Python T4-a..T4-f ({DOCUMENT_META.pythonSuiteDec13AfternoonLines} lín.)
           </a>
         </div>
       </div>
@@ -907,41 +915,26 @@ export function CanonicalCrossDec13View() {
               </tr>
               <tr>
                 <td className="py-2.5 px-5 font-semibold text-[#163832]">
-                  Roles por Eje y Transversal Completo por Brazo
+                  T4-c · Simetría, Transversal y Cruce Par × Dominio
                 </td>
                 <td className="py-2.5 px-5 text-stone-700">
-                  Vertical <span className="font-mono">{'{universo, IA}'}=tot</span>; horizontal{' '}
-                  <span className="font-mono">{'{universo, IA}'}=ind</span>. Cada rama porta los 4
-                  dominios y 4 pares ordenados una vez.
+                  Cada rama porta los 4 dominios y 4 pares ordenados una vez; el cruce completo{' '}
+                  <span className="font-mono">par × dominio</span> cubre{' '}
+                  <span className="font-mono">16/16</span> sin duplicados.
                 </td>
                 <td className="py-2.5 px-5 font-mono text-[#15803D] whitespace-nowrap">
-                  {inv.roleByGroupDispositionOk && inv.eachBranchCompleteTransversalOk
+                  {inv.eachBranchCompleteTransversalOk && inv.pairDomainCrossCompleteOk
                     ? '✓ 16/16 [V]'
                     : '✗'}
                 </td>
               </tr>
               <tr>
                 <td className="py-2.5 px-5 font-semibold text-[#163832]">
-                  T4-c · Involución Espejo M (1↔6..12↔15)
+                  T4-d · Grupo de Klein V₄ = {'{e, M, I, D}'} · 3×8 Pares
                 </td>
                 <td className="py-2.5 px-5 text-stone-700">
-                  {AUDIT_REPORT_DEC13_AFTERNOON_V1_1_0.mirrorPairsM.map((p) => (
-                    <span key={p.pair} className="inline-block mr-3 font-mono text-[11px]">
-                      {p.pair}: {p.a.split(' ')[0]}↔{p.b.split(' ')[0]}
-                    </span>
-                  ))}
-                </td>
-                <td className="py-2.5 px-5 font-mono text-[#15803D] whitespace-nowrap">
-                  {inv.t4cSymmetryOk ? '✓ 8/8 pares [V]' : '✗'}
-                </td>
-              </tr>
-              <tr>
-                <td className="py-2.5 px-5 font-semibold text-[#163832]">
-                  Grupo de Klein V₄ = {'{e, M, I, D}'} · 4 Órbitas
-                </td>
-                <td className="py-2.5 px-5 text-stone-700">
-                  M (<span className="font-mono">1↔6..12↔15</span>), I (
-                  <span className="font-mono">1↔5..12↔16</span>) y D = M ∘ I (
+                  Espejo M (<span className="font-mono">1↔6..12↔15</span>), Brazos opuestos I (
+                  <span className="font-mono">1↔5..12↔16</span>) y Antípoda vecina D = M ∘ I (
                   <span className="font-mono">1↔2..15↔16</span>). 4 órbitas:{' '}
                   <span className="font-mono">
                     {'{1,2,5,6}, {3,4,7,8}, {9,10,13,14}, {11,12,15,16}'}
@@ -949,8 +942,29 @@ export function CanonicalCrossDec13View() {
                   .
                 </td>
                 <td className="py-2.5 px-5 font-mono text-[#15803D] whitespace-nowrap">
-                  {inv.kleinThreeInvolutionsHold && inv.oppositeArmHolds && inv.antipodeNeighborsHold
+                  {inv.t4cSymmetryOk &&
+                  inv.kleinThreeInvolutionsHold &&
+                  inv.oppositeArmHolds &&
+                  inv.antipodeNeighborsHold
                     ? '✓ 3×8 · 4 órb. [V]'
+                    : '✗'}
+                </td>
+              </tr>
+              <tr>
+                <td className="py-2.5 px-5 font-semibold text-[#163832]">
+                  T4-e · Rol por Grupo/Eje y Conteos Exactos
+                </td>
+                <td className="py-2.5 px-5 text-stone-700">
+                  Vertical <span className="font-mono">{'{universo, IA}'}=tot</span>; horizontal{' '}
+                  <span className="font-mono">{'{universo, IA}'}=ind</span>. Cada etiqueta (
+                  <span className="font-mono">universo, cuerpo, internet, IA</span>) aparece 8 veces
+                  y cada dominio 4 veces.
+                </td>
+                <td className="py-2.5 px-5 font-mono text-[#15803D] whitespace-nowrap">
+                  {inv.roleByGroupDispositionOk &&
+                  inv.eachLabelAppearsEightTimes &&
+                  inv.eachDomainAppearsFourTimes
+                    ? '✓ 8/8/8/8 [V]'
                     : '✗'}
                 </td>
               </tr>

@@ -413,7 +413,15 @@ test('13 dic 2026 (tarde) — Diagrama Canónico v1.1.0 Composición Principal e
     [11, 12, 15, 16],
   ]);
   assert.equal(inv.crossDispositionDualsHold, true);
+  assert.equal(inv.pairDomainCrossCompleteOk, true);
   assert.equal(inv.eachDomainAppearsFourTimes, true);
+  assert.equal(inv.eachLabelAppearsEightTimes, true);
+  assert.deepEqual(inv.labelCounts, {
+    universo: 8,
+    cuerpo: 8,
+    internet: 8,
+    IA: 8,
+  });
   assert.equal(inv.allChecksPass, true);
 
   // Control negativo 1: mutar la fase de la Card 1 rompe la regla de fase por dominio y M (T4-c)

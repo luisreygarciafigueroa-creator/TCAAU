@@ -4218,6 +4218,11 @@ export function verifyCanonicalCrossDec13V11Invariants(
     );
   });
 
+  const pairDomainCross = new Set(
+    cards.map((c) => `${c.leftSide}|${c.rightSide}|${c.domain}`)
+  );
+  const pairDomainCrossCompleteOk = totalCards === 16 && pairDomainCross.size === 16;
+
   const domainCounts: Record<DomainLabel, number> = {
     materia: 0,
     vacío: 0,
@@ -4226,6 +4231,18 @@ export function verifyCanonicalCrossDec13V11Invariants(
   };
   for (const c of cards) domainCounts[c.domain]++;
   const eachDomainAppearsFourTimes = Object.values(domainCounts).every((n) => n === 4);
+
+  const labelCounts: Record<MediatorTerm, number> = {
+    universo: 0,
+    cuerpo: 0,
+    internet: 0,
+    IA: 0,
+  };
+  for (const c of cards) {
+    labelCounts[c.leftSide]++;
+    labelCounts[c.rightSide]++;
+  }
+  const eachLabelAppearsEightTimes = Object.values(labelCounts).every((n) => n === 8);
 
   return {
     totalCards,
@@ -4241,6 +4258,7 @@ export function verifyCanonicalCrossDec13V11Invariants(
     phaseByDomainOk,
     roleByGroupDispositionOk,
     eachBranchCompleteTransversalOk,
+    pairDomainCrossCompleteOk,
     polarityCounts,
     polarityCountsBalanced,
     t4aErrors,
@@ -4256,6 +4274,8 @@ export function verifyCanonicalCrossDec13V11Invariants(
     crossDispositionDualsHold,
     eachDomainAppearsFourTimes,
     domainCounts,
+    eachLabelAppearsEightTimes,
+    labelCounts,
     allChecksPass:
       totalCards === 16 &&
       t4aErrors.length === 0 &&
@@ -4265,12 +4285,14 @@ export function verifyCanonicalCrossDec13V11Invariants(
       phaseByDomainOk &&
       roleByGroupDispositionOk &&
       eachBranchCompleteTransversalOk &&
+      pairDomainCrossCompleteOk &&
       inversePairs.length === 8 &&
       oppositeArmHolds &&
       antipodeNeighborsHold &&
       kleinThreeInvolutionsHold &&
       crossDispositionDualsHold &&
-      eachDomainAppearsFourTimes,
+      eachDomainAppearsFourTimes &&
+      eachLabelAppearsEightTimes,
   };
 }
 

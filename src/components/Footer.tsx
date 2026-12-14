@@ -66,7 +66,7 @@ export function Footer() {
           <p className="text-xs text-stone-300 leading-relaxed">
             {DOCUMENT_META.specVersion}. Artefactos integrados: Composición Principal de la Tarde
             (Fig. 2), grupo de Klein V₄ = {'{e, M, I, D}'}, traslación V ↔ H, auditoría 6 pp.,
-            núcleo FormalRules, catálogo T01–T13, C-1 y Dictamen §6.
+            suite Python 210 lín. (T4-a..T4-f), núcleo FormalRules, catálogo T01–T13 y C-1.
           </p>
           <ul className="space-y-1.5 pt-1">
             {COMPANION_DOCUMENTS.slice(0, 6).map((doc) => (

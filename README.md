@@ -29,7 +29,7 @@ Aplicación web interactiva que documenta, visualiza y **verifica computacionalm
   9. **Tabla y trazabilidad** — correspondencias entre notaciones, bloques y fuentes.
 - **Superposición (`#superposicion`)**: análisis interactivo 2×2 (R8), 32 trazos, 8 flechas equilibradas y quiasmo del mediador.
 - **Verificador combinatorio en vivo (`#nucleo`)**: ejecución en navegador de los conteos `78 / 390`, `FormalRules` (4 predicados), acción de $\langle \varphi, \mu, \iota \rangle \cong (\mathbb{Z}_2)^3$, auditoría de invariancia (`390/390`), control negativo (`389/390`), serialización canónica **C-1** (JCS + NFC), huellas SHA-256 con punto fijo de doble pasada y suite de protocolo **T0–T4**, además de exportación reproducible.
-- **Investigación, estratos y fe de erratas (`#investigacion` / `#fe-de-erratas` / `#auditoria-v1-1-0-13dic-tarde`)**: estratificación L0–L4 (`1+4+6+6+4 = 21`), investigaciones (§§12–17), archivo cancelado de **P1–P7** (`0` líneas pendientes activas), glosario (`27` términos), **fe de erratas E-1 a E-15**, **Informe de Auditoría Técnica IOM-TCD v1.1.0 (tarde 13 dic., 6 pp., `183.772 bytes`)**, auditoría previa de la mañana (`5 pp.`) y **suite Python (`v1.1.0`, 217 líneas)**, auditoría del 12 dic. (`7 pp.`), auditoría IOM `v1.10.4` (10 dic.), Auditoría Integral (7 dic.) y biblioteca de **23 documentos y artefactos descargables**.
+- **Investigación, estratos y fe de erratas (`#investigacion` / `#fe-de-erratas` / `#auditoria-v1-1-0-13dic-tarde`)**: estratificación L0–L4 (`1+4+6+6+4 = 21`), investigaciones (§§12–17), archivo cancelado de **P1–P7** (`0` líneas pendientes activas), glosario (`27` términos), **fe de erratas E-1 a E-15**, **Informe de Auditoría Técnica IOM-TCD v1.1.0 (tarde 13 dic., 6 pp., `183.772 bytes`)**, **suite Python de la tarde (`v1.1.0`, 210 líneas, `T4-a..T4-f`)**, auditoría previa de la mañana (`5 pp.`) y suite previa (`217` líneas), auditoría del 12 dic. (`7 pp.`), auditoría IOM `v1.10.4` (10 dic.), Auditoría Integral (7 dic.) y biblioteca de **24 documentos y artefactos descargables**.
 
 ---
 
@@ -61,33 +61,34 @@ Cinco perspectivas internas: **Individualidad · Dualidad · Totalidad · Evoluc
 
 ---
 
-## Corpus documental y artefactos incluidos (23 archivos)
+## Corpus documental y artefactos incluidos (24 archivos)
 
 Disponibles para descarga directa desde la aplicación (`public/assets/aistudio/`):
 
 1. **Monografía TCAAU (vigente · composición principal de la tarde 13 dic. 2026)** — PDF, 41 págs., 1,10 MB / `1.152.750 bytes` *(Fig. 2 = Composición Principal de la Tarde `1797201317531_c4d56b84.jpg` en p. 13, fase por dominio, polaridad por brazo `8→/8←/8↺/8↻`, transversal completo, Klein `V₄ = {e, M, I, D}` y errata `E-15` en p. 14)*.
 2. **Informe de Auditoría Técnica: Invariantes, Simetrías Algebraicas $V_4$ y Verificación Determinista IOM-TCD v1.1.0 (13 dic. tarde)** — PDF, 6 págs., 179 KB / `183.772 bytes` *(formaliza `V₄ = {e, M, D, I}` sobre 4 órbitas × 4 tarjetas, equivalencia `V ↔ H` `1↔15..8↔10`, Estratos 1–2 en 38 fuentes y 4 suites Python con Exit Code 0)*.
-3. **Monografía TCAAU — Reemisión de la mañana 13 dic. 2026 (archivada · tres involuciones)** — PDF, 41 págs., 1,10 MB / `1.158.051 bytes` *(cruz matutina `ee1b7e17.jpg` en p. 13, Disposición Vertical `1–8` en p. 15 y recuento corregido a 3 involuciones en pp. 14, 16, 17 y 38)*.
-4. **Monografía TCAAU — Emisión inicial del 13 dic. 2026 (archivada · E-14)** — PDF, 41 págs., 1,10 MB / `1.158.124 bytes` *(archivada el mismo día)*.
-5. **Informe de Auditoría Técnica IOM/TCD v1.1.0 (13 dic. mañana)** — PDF, 5 págs., 141 KB *(evaluación determinista `T4-a`, `T4-b` uniforme `→/↺` y `T4-c` con 8 pares inversos `1↔6..12↔15`; 0 discrepancias, Exit Code 0)*.
-6. **Suite Python Determinista IOM/TCD v1.1.0 — Composición en Cruz (13 dic. 2026)** — Python 3, 217 líneas, 9,5 KB *(clausura `T4-a`, direccionalidad `T4-b` e inversión `T4-c`)*.
-7. **Informe de Auditoría Determinista IOM/TCD v1.1.0 (archivado · 12 dic. 2026)** — PDF, 7 págs., 165 KB *(dictamen previo sobre 16 tarjetas con polaridades dependientes de rol)*.
-8. **Suite Python Determinista IOM/TCD v1.1.0 (archivada · 12 dic. 2026)** — Python 3, 222 líneas, 10 KB *(versión previa con polaridad `←/↻` según `left_role`)*.
-9. **Monografía TCAAU (archivada · 10 dic. 2026)** — PDF, 41 págs., 1,14 MB *(edición previa con Fig. 2 = Diagrama Horizontal en p. 13)*.
-10. **Informe de Auditoría Técnica IOM v1.10.4 (10 dic. 2026)** — PDF, 7 págs., 187 KB *(fases T0–T5, R-2, reglas T4-a..T4-i y batería de frontera/fuzzing T5.1–T5.7; ver `E-12` sobre el eje central de 2 teseractos)*.
-11. **Suite Python Determinista + Diagrama Horizontal (`v1.10.4`)** — Python 3, 426 líneas, 21 KB *(T0, T2, R-2, C-1 sobre payload completo `b68ae55c…` de 26.065 B, `validate_diagram_cards` y `T5.1–T5.7`)*.
-12. **Monografía TCAAU (archivada · reemisión 8 dic. 2026)** — PDF, 41 págs., 1,07 MB *(Fig. 2 = lámina 3×3 en p. 13, p. 14 corregida [`E-11` cerrada], Fig. 3 = tabla B&N 16×2 en p. 15)*.
-13. **Monografía TCAAU (archivada · 6 dic. 2026)** — PDF, 41 págs., 1,17 MB *(tabla B&N 16×2 como Figura 2 en p. 13)*.
-14. **Informe de Auditoría Técnica e Integral IOM v1.10.0 / TCD (7 dic. 2026)** — PDF, 9 págs., 196 KB *(cierre integral, huella C-1 local `6f34ce3e…`, cuadro `[V]/[R]/[C]`)*.
-15. **Suite de Validación y Auditoría Determinista (`v1.10.1`)** — Python 3, 443 líneas, 18 KB *(versión previa; digest resumen `9b882f5a…`)*.
-16. **Edición de la tabla anterior (color · 5 dic. 2026)** — PDF archivado, 41 págs., 1,17 MB.
-17. **Sitio TCAAU autónomo (5 dic. 2026)** — HTML de archivo único, 1.033 líneas, 2,06 MB.
-18. **Monografía TCAAU — Edición de las dos líneas (1 dic. 2026)** — PDF archivado, 41 págs., 1,41 MB.
-19. **Especificación Técnica IOM v1.10.0 / TCD** — PDF, 10 págs., 248 KB.
-20. **Documento de Posición TCD** — PDF, 8 págs., 207 KB.
-21. **Dictamen de Verificación Ontológica TCD / TCAAU** — PDF, 8 págs., 210 KB.
-22. **Dictamen Académico y Evaluación Crítica (IOM v1.10.0)** — PDF, 8 págs., 207 KB.
-23. **TCD — Edición integrada v1.10.0 (fuente LaTeX auditada)** — `.tex`, 799 líneas, 43 KB *(C-1, R-1 a R-10, T0–T4)*.
+3. **Suite de Validación Determinista IOM/TCD v1.1.0 — Composición Principal de la Tarde (13 dic. 2026)** — Python 3, 210 líneas, 10,4 KB / `10.634 bytes` *(clausura `T4-a`, polaridad por brazo `T4-b` 4×4, transversal y cruce 16/16 `T4-c`, Klein `V₄` `T4-d`, roles por eje y conteos `8/8/8/8` `T4-e`, control negativo `T4-f` con 4 errores; Exit Code 0)*.
+4. **Monografía TCAAU — Reemisión de la mañana 13 dic. 2026 (archivada · tres involuciones)** — PDF, 41 págs., 1,10 MB / `1.158.051 bytes` *(cruz matutina `ee1b7e17.jpg` en p. 13, Disposición Vertical `1–8` en p. 15 y recuento corregido a 3 involuciones en pp. 14, 16, 17 y 38)*.
+5. **Monografía TCAAU — Emisión inicial del 13 dic. 2026 (archivada · E-14)** — PDF, 41 págs., 1,10 MB / `1.158.124 bytes` *(archivada el mismo día)*.
+6. **Informe de Auditoría Técnica IOM/TCD v1.1.0 (13 dic. mañana)** — PDF, 5 págs., 141 KB *(evaluación determinista `T4-a`, `T4-b` uniforme `→/↺` y `T4-c` con 8 pares inversos `1↔6..12↔15`; 0 discrepancias, Exit Code 0)*.
+7. **Suite Python Determinista IOM/TCD v1.1.0 — Composición en Cruz (13 dic. mañana · previa)** — Python 3, 217 líneas, 9,5 KB *(clausura `T4-a`, direccionalidad uniforme `T4-b` e inversión `T4-c` sobre la cruz matutina)*.
+8. **Informe de Auditoría Determinista IOM/TCD v1.1.0 (archivado · 12 dic. 2026)** — PDF, 7 págs., 165 KB *(dictamen previo sobre 16 tarjetas con polaridades dependientes de rol)*.
+9. **Suite Python Determinista IOM/TCD v1.1.0 (archivada · 12 dic. 2026)** — Python 3, 222 líneas, 10 KB *(versión previa con polaridad `←/↻` según `left_role`)*.
+10. **Monografía TCAAU (archivada · 10 dic. 2026)** — PDF, 41 págs., 1,14 MB *(edición previa con Fig. 2 = Diagrama Horizontal en p. 13)*.
+11. **Informe de Auditoría Técnica IOM v1.10.4 (10 dic. 2026)** — PDF, 7 págs., 187 KB *(fases T0–T5, R-2, reglas T4-a..T4-i y batería de frontera/fuzzing T5.1–T5.7; ver `E-12` sobre el eje central de 2 teseractos)*.
+12. **Suite Python Determinista + Diagrama Horizontal (`v1.10.4`)** — Python 3, 426 líneas, 21 KB *(T0, T2, R-2, C-1 sobre payload completo `b68ae55c…` de 26.065 B, `validate_diagram_cards` y `T5.1–T5.7`)*.
+13. **Monografía TCAAU (archivada · reemisión 8 dic. 2026)** — PDF, 41 págs., 1,07 MB *(Fig. 2 = lámina 3×3 en p. 13, p. 14 corregida [`E-11` cerrada], Fig. 3 = tabla B&N 16×2 en p. 15)*.
+14. **Monografía TCAAU (archivada · 6 dic. 2026)** — PDF, 41 págs., 1,17 MB *(tabla B&N 16×2 como Figura 2 en p. 13)*.
+15. **Informe de Auditoría Técnica e Integral IOM v1.10.0 / TCD (7 dic. 2026)** — PDF, 9 págs., 196 KB *(cierre integral, huella C-1 local `6f34ce3e…`, cuadro `[V]/[R]/[C]`)*.
+16. **Suite de Validación y Auditoría Determinista (`v1.10.1`)** — Python 3, 443 líneas, 18 KB *(versión previa; digest resumen `9b882f5a…`)*.
+17. **Edición de la tabla anterior (color · 5 dic. 2026)** — PDF archivado, 41 págs., 1,17 MB.
+18. **Sitio TCAAU autónomo (5 dic. 2026)** — HTML de archivo único, 1.033 líneas, 2,06 MB.
+19. **Monografía TCAAU — Edición de las dos líneas (1 dic. 2026)** — PDF archivado, 41 págs., 1,41 MB.
+20. **Especificación Técnica IOM v1.10.0 / TCD** — PDF, 10 págs., 248 KB.
+21. **Documento de Posición TCD** — PDF, 8 págs., 207 KB.
+22. **Dictamen de Verificación Ontológica TCD / TCAAU** — PDF, 8 págs., 210 KB.
+23. **Dictamen Académico y Evaluación Crítica (IOM v1.10.0)** — PDF, 8 págs., 207 KB.
+24. **TCD — Edición integrada v1.10.0 (fuente LaTeX auditada)** — `.tex`, 799 líneas, 43 KB *(C-1, R-1 a R-10, T0–T4)*.
 
 ---
 
@@ -163,8 +164,8 @@ npm run lint
 # Suite de pruebas unitarias del núcleo formal (18 pruebas)
 npx tsx --test src/core/iomCore.test.ts
 
-# Verificación independiente en Python 3 (suite vigente 13 dic. · Composición Principal en Cruz)
-python3 public/assets/aistudio/suite_validaci_n_e113e015.py
+# Verificación independiente en Python 3 (suite vigente 13 dic. tarde · T4-a..T4-f)
+python3 public/assets/aistudio/Suite_de_validaci_n___composici_n_principal_de_la_tarde__13-dic-2026_72b98a64.py
 
 # Verificación independiente en Python 3 (suite horizontal v1.10.4 · T0–T5)
 python3 public/assets/aistudio/suite_validaci_n_horizontal_dc4f35ad.py
@@ -205,6 +206,7 @@ cp .env.example .env
 
 ## Historial reciente de actualizaciones
 
+- **13 dic. 2026 (suite de validación tarde)** — Incorporación de la **Suite de Validación Determinista — Composición Principal de la Tarde (`72b98a64.py`, 210 líneas, `10.634 bytes`, Exit Code 0)** cubriendo `T4-a..T4-f` (clausura dominio→fase/cubo/línea, polaridad por brazo 4×4, transversal y cruce par×dominio 16/16, grupo de Klein `V₄`, roles por eje con conteo `8/8/8/8` y control negativo con 4 errores); verificación ampliada en `iomCore.ts` y test #18, sección `#auditoria-v1-1-0-13dic-tarde`, `CanonicalCrossDec13View` y `HeroSection` (`24` archivos en corpus).
 - **13 dic. 2026 (tarde · composición principal)** — Promoción de la **Composición Principal de la Tarde (`024da2a7.pdf`, 41 págs., `1.152.750 bytes`)**, la nueva **Figura 2 (`1797201317531_c4d56b84.jpg`, `864×1152 px`)** y el **Informe de Auditoría Técnica `v1.1.0` de simetrías $V_4$ (`262914af.pdf`, 6 págs., `183.772 bytes`, Exit Code 0)**: actualización completa de `iomCore.ts`, prueba unitaria #18 (`phaseByDomainOk`, polaridades `8→/8←/8↺/8↻`, transversal completo, Klein `V₄ = {e, M, I, D}` y `V ↔ H`), `CanonicalCrossDec13View`, sección de auditoría `#auditoria-v1-1-0-13dic-tarde`, galería dual (tarde vigente + mañana archivada) y registro de errata **`E-15`** sobre la prosa de p. 14 (`23` archivos en corpus).
 - **13 dic. 2026 (reemisión · tres involuciones)** — Actualización al **PDF reemitido en la mañana del 13 de diciembre (41 págs., `1.158.051 bytes`)**: corrección en pp. 14, 16 (§7.6.5), 17 y 38 que formaliza las **tres involuciones en grupo de Klein $V_4 \cong (\mathbb{Z}_2)^2$** y archivo de la emisión inicial (`E-14`).
 - **13 dic. 2026 (emisión inicial)** — Promoción de la **Edición Principal en Cruz (`IOM/TCD v1.1.0`)**: integración de `CanonicalCrossDec13View` como vista principal por defecto con disposición espacial en 4 ramas alrededor de la cruz central de 4 teseractos (`Fig. 2, p. 13`; eje vertical `1–8` en `Fig. 3, p. 15`), lámina principal en cruz (`864×1152 px`), prueba unitaria #18 (`T4-a..T4-c`, polaridad uniforme `→/↺`), **Informe de Auditoría Técnica v1.1.0 (5 págs., 141 KB, Exit Code 0)**, **suite Python principal (217 líneas, 9,5 KB)** y errata **`E-13`** sobre el archivo del borrador del 11 dic. en §7.6.5 (p. 16).
