@@ -14,6 +14,7 @@ import {
   BW_TABLE_DIAGONAL_CELLS,
   CANONICAL_CARDS_DEC12_V1_1,
   CANONICAL_CROSS_DEC13_V1_1,
+  CANONICAL_CROSS_DEC14_V1_1,
   CANONICAL_FORMAT_C1_RULES,
   CANONICAL_HASHES,
   CANONICAL_TRIADS,
@@ -29,6 +30,7 @@ import {
   findConnectingElement,
   HORIZONTAL_CARDS_DEC10,
   MIXED_TESSERACT_CELLS,
+  runCanonicalCrossDec14NegativeControl,
   runInvarianceAudit,
   runVerificationProtocolSuite,
   summarizeInventory,
@@ -37,6 +39,7 @@ import {
   VECTORIAL_CIRCUIT_20_STEPS,
   verifyCanonicalCardsDec12V11Invariants,
   verifyCanonicalCrossDec13V11Invariants,
+  verifyCanonicalCrossDec14V11Invariants,
   verifyColorTableAndCompareWithBW,
   verifyDiagram2x4Invariants,
   verifyDualCubeMatrixInvariants,
@@ -451,4 +454,93 @@ test('13 dic 2026 (tarde) — Diagrama Canónico v1.1.0 Composición Principal e
   assert.equal(negArm.kleinThreeInvolutionsHold, false);
   assert.equal(negArm.allChecksPass, false);
 });
+
+test('14 dic 2026 (autoemparejamiento · fase por línea) — Diagrama Canónico v1.1.0 (T4-a..T4-f): Klein V4 = {e, O, V, C}, confinamiento por identidad y control negativo exhaustivo (208+120)', () => {
+  assert.equal(CANONICAL_CROSS_DEC14_V1_1.length, 16);
+  const inv = verifyCanonicalCrossDec14V11Invariants();
+  assert.equal(inv.totalCards, 16);
+  assert.equal(inv.verticalCards, 8);
+  assert.equal(inv.horizontalCards, 8);
+  assert.equal(inv.solidCards, 8);
+  assert.equal(inv.dottedCards, 8);
+  assert.equal(inv.straightCards, 8);
+  assert.equal(inv.loopCards, 8);
+  assert.equal(inv.t4aTranscriptionOk, true);
+  assert.equal(inv.t4bSymmetryOk, true);
+  assert.equal(inv.t4cKleinOk, true);
+  assert.equal(inv.t4dClosureOk, true);
+  assert.equal(inv.t4eGeometryOk, true);
+  assert.equal(inv.selfPairedOk, true);
+  assert.equal(inv.eachBranchCompleteTransversalOk, true);
+  assert.equal(inv.rolesByBranchOk, true);
+  assert.equal(inv.cubeByDomainOk, true);
+  assert.equal(inv.phaseByLineOk, true);
+  assert.equal(inv.polarityByBranchOk, true);
+  assert.deepEqual(inv.polarityCounts, {
+    '->': 8,
+    '<-': 8,
+    ccw: 8,
+    cw: 8,
+  });
+  assert.equal(inv.polarityCountsBalanced, true);
+  assert.deepEqual(inv.oppositePairs, [
+    [1, 8],
+    [2, 7],
+    [3, 6],
+    [4, 5],
+    [9, 13],
+    [10, 14],
+    [11, 15],
+    [12, 16],
+  ]);
+  assert.deepEqual(inv.neighborPairs, [
+    [1, 2],
+    [3, 4],
+    [5, 6],
+    [7, 8],
+    [9, 10],
+    [11, 12],
+    [13, 14],
+    [15, 16],
+  ]);
+  assert.deepEqual(inv.compPairs, [
+    [1, 7],
+    [2, 8],
+    [3, 5],
+    [4, 6],
+    [9, 14],
+    [10, 13],
+    [11, 16],
+    [12, 15],
+  ]);
+  assert.deepEqual(inv.kleinOrbits, [
+    [1, 2, 7, 8],
+    [3, 4, 5, 6],
+    [9, 10, 13, 14],
+    [11, 12, 15, 16],
+  ]);
+  assert.equal(inv.identityConfinementOk, true);
+  assert.equal(inv.distinctTermDomainPairs, 8);
+  assert.equal(inv.doubleAppearanceOppositeArmsOk, true);
+  assert.equal(inv.eachDomainAppearsFourTimes, true);
+  assert.equal(inv.eachLabelAppearsEightTimes, true);
+  assert.deepEqual(inv.labelCounts, {
+    universo: 8,
+    cuerpo: 8,
+    internet: 8,
+    IA: 8,
+  });
+  assert.equal(inv.allChecksPass, true);
+
+  // T4-f control negativo exhaustivo (208 mutaciones de un campo + 120 intercambios de tarjetas)
+  const negControl = runCanonicalCrossDec14NegativeControl();
+  assert.equal(negControl.totalMutations, 208);
+  assert.equal(negControl.detectedMutations, 208);
+  assert.equal(negControl.allMutationsDetected, true);
+  assert.equal(negControl.totalSwaps, 120);
+  assert.equal(negControl.detectedSwaps, 120);
+  assert.equal(negControl.allSwapsDetected, true);
+  assert.equal(negControl.passed, true);
+});
+
 

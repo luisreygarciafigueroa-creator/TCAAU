@@ -159,20 +159,31 @@ export const DOCUMENT_META = {
   doiLabel: '10.5281/zenodo.24664551',
   doiUrl: 'https://doi.org/10.5281/zenodo.24664551',
   editionNote:
-    'Edición principal vigente IOM/TCD v1.1.0 · Composición Principal de la Tarde (13 de diciembre de 2026) · Promueve la nueva Composición Principal en Cruz como Figura 2 (p. 13 · 864×1152 px) y la composición previa de la mañana en Cruz / eje vertical (Fig. 3, p. 15), fija fase por dominio ({materia, real} evolución · {vacío, virtual} involución), polaridad por brazo (→/↺ arriba e izquierda; ←/↻ abajo y derecha), transversal completo de 4 dominios y 4 pares ordenados por rama, y grupo de Klein V₄ = {e, M, I, D} (8+8+8 involuciones, 4 órbitas); archiva las emisiones previas en §7.6.5 e integra el Informe de Auditoría Técnica v1.1.0 (6 pp., 183.772 bytes, Exit Code 0), la suite Python de la tarde (210 lín., T4-a..T4-f, Exit Code 0) y la fe de erratas E-1..E-15.',
+    'Edición principal vigente IOM/TCD v1.1.0 · Composición Principal Autoemparejamiento (reemitida 14 de diciembre de 2026) · Promueve como Figura 2 (p. 13 · 864×1152 px) el autoemparejamiento con fase fijada por la línea ({materia, vacío} recta → evolución · {real, virtual} bucle → involución) y conserva la versión matutina previa (fase por dominio) como Figura 3 (p. 15); fija cubo por dominio ({materia, real} ⧠ · {vacío, virtual} ⿻), polaridad por brazo (→/↺ arriba e izquierda; ←/↻ abajo y derecha), confinamiento por pares de identidad ({IA, cuerpo} en {vacío, real} · {internet, universo} en {materia, virtual}) y grupo de Klein V₄ = {e, O, V, C} en 4 órbitas; archiva la composición del 13 dic. en §7.6.5 e integra la suite Python v2 corregida (144 lín., 7.284 bytes, T4-a..T4-f con 208/208 mutaciones y 120/120 intercambios detectados, Exit Code 0).',
   epigraph:
     'Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.',
   synthesisQuote:
     'La teoría completa, en una frase: no hay exterior; hay distinciones trazadas desde dentro que se sostienen por no consumarse, y cuyo límite no es un afuera, sino el punto en que dejan de poder trazarse.',
   tcdSynthesisQuote:
     'No hay exterior; hay parejas (entorno, habitante) trazadas desde dentro, cuyo sentido y cuyo registro se voltean independientemente, que se sostienen por no consumarse, cuya creación es siempre mediada, cuyo límite no es un afuera sino el punto en que la distinción deja de poder trazarse, y cuya identidad es reconteo.',
-  specVersion: 'IOM/TCD v1.1.0 · Composición Principal de la Tarde · 13 dic. 2026',
+  specVersion: 'IOM/TCD v1.1.0 · Autoemparejamiento (fase por línea) · 14 dic. 2026',
   pdfUrl:
-    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_de_la_tarde_024da2a7.pdf',
-  pdfDownloadName: 'teoria-completa-tcaau_composicion_principal_tarde_13dic2026.pdf',
+    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__reemitida_20330fa7.pdf',
+  pdfDownloadName: 'teoria-completa-tcaau_edicion_14dic2026_reemitida.pdf',
   pdfPages: 41,
-  pdfSizeBytes: '1.152.750 bytes',
+  pdfSizeBytes: '1.148.510 bytes',
   pdfSizeLabel: '1,10 MB',
+  mainCrossDec14ImageUrl: '/assets/aistudio/IMG_20261214_204247_c1433db3.jpg',
+  mainCrossDec14DownloadName: 'Diagrama_Canonico_v1.1.0_Autoemparejamiento_14dic2026.jpg',
+  pythonSuiteDec14Url:
+    '/assets/aistudio/Suite_de_validaci_n___autoemparejamiento_v2_corregida__14-dic-2026_bf863985.py',
+  pythonSuiteDec14DownloadName: 'suite_validacion_autoemparejamiento_v2_14dic2026.py',
+  pythonSuiteDec14Lines: 144,
+  pythonSuiteDec14SizeBytes: '7.284 bytes',
+  pythonSuiteDec14SizeLabel: '7,1 KB',
+  afternoonDec13PdfUrl:
+    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_de_la_tarde_024da2a7.pdf',
+  afternoonDec13PdfDownloadName: 'teoria-completa-tcaau_composicion_principal_tarde_13dic2026.pdf',
   morningReemissionDec13PdfUrl:
     '/assets/aistudio/Teor_a_completa_TCAAU___reemisi_n_13_de_diciembre_de_2026__tres_involuciones_177c2282.pdf',
   morningReemissionDec13PdfDownloadName:
@@ -307,15 +318,38 @@ export const DOCUMENT_META = {
 
 export const COMPANION_DOCUMENTS: CompanionDocument[] = [
   {
+    id: 'monografia-cruz-14dic',
+    title: 'Teoría completa de la Creación Autónoma Absoluta del Universo (Edición 14 dic. 2026 · Autoemparejamiento reemitida)',
+    shortTitle: 'Monografía TCAAU (vigente · 14 dic.)',
+    pages: 41,
+    sizeBytes: '1.148.510 bytes',
+    sizeLabel: '1,10 MB',
+    url: '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__reemitida_20330fa7.pdf',
+    downloadName: 'teoria-completa-tcaau_edicion_14dic2026_reemitida.pdf',
+    scope: 'Edición principal vigente (reemitida 14 dic. 2026): promueve el diagrama de autoemparejamiento con fase por línea como Fig. 2 (IMG_20261214_204247_c1433db3.jpg, p. 13), conserva la versión matutina como Fig. 3 (p. 15) y archiva la composición del 13 dic. en §7.6.5 (p. 16); fija confinamiento por pares de identidad y grupo de Klein V₄ = {e, O, V, C}.',
+  },
+  {
+    id: 'suite-python-v1-1-0-14dic',
+    title: 'Suite de Validación Determinista IOM/TCD v1.1.0 — Autoemparejamiento v2 corregida (14 dic. 2026 · 144 lín.)',
+    shortTitle: 'Suite Python 14 dic. (v1.1.0 · autoemp.)',
+    pages: 1,
+    unitLabel: '144 lín. Py',
+    sizeBytes: '7.284 bytes',
+    sizeLabel: '7,1 KB',
+    url: '/assets/aistudio/Suite_de_validaci_n___autoemparejamiento_v2_corregida__14-dic-2026_bf863985.py',
+    downloadName: 'suite_validacion_autoemparejamiento_v2_14dic2026.py',
+    scope: 'Script determinista Python 3 vigente (14 dic. 2026 · SHA-256 bf863985): verifica T4-a (transcripción 16 tarjetas), T4-b (simetría autoemparejada y fase por línea), T4-c (tres involuciones Klein V₄ = {e, O, V, C}), T4-d (confinamiento por pares de identidad y doble aparición), T4-e (geometría por brazo) y T4-f (control negativo exhaustivo: 208/208 mutaciones y 120/120 intercambios detectados; Exit Code 0).',
+  },
+  {
     id: 'monografia-cruz-13dic-tarde',
-    title: 'Teoría completa de la Creación Autónoma Absoluta del Universo (Edición 13 dic. 2026 · Composición Principal de la Tarde)',
-    shortTitle: 'Monografía TCAAU (vigente · 13 dic. tarde)',
+    title: 'Teoría completa de la Creación Autónoma Absoluta del Universo (Edición 13 dic. 2026 · Composición Principal de la Tarde · archivada §7.6.5)',
+    shortTitle: 'Monografía TCAAU (arch. · 13 dic. tarde)',
     pages: 41,
     sizeBytes: '1.152.750 bytes',
     sizeLabel: '1,10 MB',
     url: '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_de_la_tarde_024da2a7.pdf',
     downloadName: 'teoria-completa-tcaau_composicion_principal_tarde_13dic2026.pdf',
-    scope: 'Edición principal vigente (tarde 13 dic. 2026): promueve la nueva Fig. 2 (1797201317531_c4d56b84.jpg, p. 13) con fase por dominio, polaridad por brazo (→/↺ arriba e izquierda; ←/↻ abajo y derecha), transversal completo por rama y grupo de Klein V₄ = {e, M, I, D}; ver errata E-15 en p. 14.',
+    scope: 'Edición archivada en §7.6.5 tras el 14 dic. 2026: presentaba la Fig. 2 del 13 dic. tarde (1797201317531_c4d56b84.jpg, p. 13) con pares cruzados, fase por dominio, polaridad por brazo y grupo de Klein V₄ = {e, M, I, D}; ver errata E-15 en p. 14.',
   },
   {
     id: 'informe-auditoria-v1-1-0-13dic-tarde',
@@ -326,19 +360,19 @@ export const COMPANION_DOCUMENTS: CompanionDocument[] = [
     sizeLabel: '179 KB',
     url: '/assets/aistudio/Informe_de_Auditor_a_T_cnica-_Evaluaci_n_de_Invariantes__Simetr_as_Algebraicas_y_Verificaci_n_Determinista_del_Protocolo_IOM-TCD_v1.1.0_262914af.pdf',
     downloadName: 'Informe_Auditoria_Tecnica_Invariantes_V4_IOM_TCD_v1.1.0_13dic2026_tarde.pdf',
-    scope: 'Auditoría integral v1.1.0 (tarde 13 dic.): formaliza el grupo de Klein V₄ = {e, M, D, I} sobre 4 órbitas × 4 tarjetas, la equivalencia V ↔ H (1↔15..8↔10), los Estratos 1–2 a lo largo de 38 fuentes y consolida 4 suites Python con Exit Code 0.',
+    scope: 'Auditoría integral v1.1.0 (13 dic. tarde): formaliza el grupo de Klein V₄ = {e, M, D, I} sobre 4 órbitas × 4 tarjetas, la equivalencia V ↔ H (1↔15..8↔10), los Estratos 1–2 a lo largo de 38 fuentes y consolida 4 suites Python con Exit Code 0.',
   },
   {
     id: 'suite-python-v1-1-0-13dic-tarde',
-    title: 'Suite de Validación Determinista IOM/TCD v1.1.0 — Composición Principal de la Tarde (13 dic. 2026 · 210 lín.)',
-    shortTitle: 'Suite Python Tarde (v1.1.0)',
+    title: 'Suite de Validación Determinista IOM/TCD v1.1.0 — Composición Principal de la Tarde (arch. · 13 dic. 2026 · 210 lín.)',
+    shortTitle: 'Suite Python Tarde (arch. · 13 dic.)',
     pages: 1,
     unitLabel: '210 lín. Py',
     sizeBytes: '10.634 bytes',
     sizeLabel: '10,4 KB',
     url: '/assets/aistudio/Suite_de_validaci_n___composici_n_principal_de_la_tarde__13-dic-2026_72b98a64.py',
     downloadName: 'suite_validacion_composicion_principal_tarde_13dic2026.py',
-    scope: 'Script determinista Python 3 vigente (13 dic. tarde · SHA-256 024da2a7): verifica T4-a (clausura dominio→fase/cubo/línea), T4-b (polaridad por brazo 4×4), T4-c (transversal y cruce 16/16), T4-d (tres involuciones Klein V₄), T4-e (roles por eje y 8/8/8/8) y T4-f (control negativo, 4 errores; Exit Code 0).',
+    scope: 'Script determinista Python 3 de la edición del 13 dic. tarde (archivada §7.6.5 · SHA-256 024da2a7): verifica T4-a..T4-f sobre la composición de pares cruzados del 13 dic. con Exit Code 0.',
   },
   {
     id: 'monografia-cruz-13dic-reemision',
@@ -2529,3 +2563,51 @@ export const PYTHON_AUDIT_SUITE_DEC13_AFTERNOON_V1_1_0 = {
     },
   ],
 } as const;
+
+export const PYTHON_AUDIT_SUITE_DEC14_V1_1_0 = {
+  title:
+    'Suite de Validación y Auditoría Determinista IOM/TCD v1.1.0 — Autoemparejamiento v2 corregida (fase por línea)',
+  version: 'v1.1.0 (reemitida · 14 dic. 2026)',
+  runtime: 'Python 3 (biblioteca estándar)',
+  lines: 144,
+  sizeBytes: '7.284 bytes',
+  sizeLabel: '7,1 KB',
+  scriptShaPrefix: 'bf863985…2d173',
+  monographShaPrefix: '20330fa7…143b6a',
+  plateShaPrefix: 'c1433db3…1b5d1',
+  url: '/assets/aistudio/Suite_de_validaci_n___autoemparejamiento_v2_corregida__14-dic-2026_bf863985.py',
+  downloadName: 'suite_validacion_autoemparejamiento_v2_14dic2026.py',
+  phases: [
+    {
+      code: 'T4-a',
+      label: 'Transcripción (16/16)',
+      result: '16 tarjetas numeradas 1..16 en 4 brazos (arr/abj/izq/der · 4×4) [V]',
+    },
+    {
+      code: 'T4-b',
+      label: 'Simetría y Fase por Línea',
+      result: 'Autoemparejamiento, transversal, cubo por dominio, recta=evol. / bucle=invol. [V]',
+    },
+    {
+      code: 'T4-c',
+      label: 'Inversión Klein V₄ = {e, O, V, C}',
+      result: 'O (1↔8..12↔16), V (1↔2..15↔16) y C = O∘V (1↔7..12↔15) en 4 órbitas [V]',
+    },
+    {
+      code: 'T4-d',
+      label: 'Clausura y Confinamiento',
+      result: '{IA, cuerpo}×{vacío, real} y {internet, universo}×{materia, virtual} (8 pares × 2) [V]',
+    },
+    {
+      code: 'T4-e',
+      label: 'Consistencia Geométrica',
+      result: 'Arriba/izq. →,↺ · abajo/der. ←,↻ (8/8/8/8 flechas y etiquetas) [V]',
+    },
+    {
+      code: 'T4-f',
+      label: 'Control Negativo Exhaustivo',
+      result: '208/208 mutaciones de campo y 120/120 intercambios detectados · Exit Code 0 [V]',
+    },
+  ],
+} as const;
+

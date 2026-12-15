@@ -37,7 +37,7 @@ export function Footer() {
             </li>
             <li>
               <a href="#teseracto" className="hover:underline inline-flex items-center gap-1 flex-wrap">
-                Composición en cruz (13 dic.), dos líneas (<StyleGlyph estilo="continuo" />/
+                Composición en cruz (14 dic.), dos líneas (<StyleGlyph estilo="continuo" />/
                 <StyleGlyph estilo="superpuesto" />) y G
               </a>
             </li>
@@ -64,9 +64,10 @@ export function Footer() {
             Especificación, PDFs y fuente
           </h3>
           <p className="text-xs text-stone-300 leading-relaxed">
-            {DOCUMENT_META.specVersion}. Artefactos integrados: Composición Principal de la Tarde
-            (Fig. 2), grupo de Klein V₄ = {'{e, M, I, D}'}, traslación V ↔ H, auditoría 6 pp.,
-            suite Python 210 lín. (T4-a..T4-f), núcleo FormalRules, catálogo T01–T13 y C-1.
+            {DOCUMENT_META.specVersion}. Artefactos integrados: Composición Principal 14 dic.
+            (Fig. 2 autoemparejada), grupo de Klein V₄ = {'{e, O, V, C}'}, confinamiento de
+            identidades, suite Python v2 de 144 lín. (T4-a..T4-f, 208+120), auditoría 6 pp., núcleo
+            FormalRules, catálogo T01–T13 y C-1.
           </p>
           <ul className="space-y-1.5 pt-1">
             {COMPANION_DOCUMENTS.slice(0, 6).map((doc) => (

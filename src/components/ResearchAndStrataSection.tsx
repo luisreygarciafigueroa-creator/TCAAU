@@ -23,6 +23,7 @@ import {
   PYTHON_AUDIT_SUITE_DEC12_V1_1_0,
   PYTHON_AUDIT_SUITE_DEC13_AFTERNOON_V1_1_0,
   PYTHON_AUDIT_SUITE_DEC13_V1_1_0,
+  PYTHON_AUDIT_SUITE_DEC14_V1_1_0,
   PYTHON_AUDIT_SUITE_V1_10_1,
   PYTHON_AUDIT_SUITE_V1_10_4,
   RESEARCH_PROBLEMS,
@@ -617,15 +618,85 @@ export function ResearchAndStrataSection() {
             </div>
           </div>
 
-          {/* Informe de Auditoría Técnica IOM-TCD v1.1.0 (tarde 13 dic. 2026, 6 pp.) */}
+          {/* Suite de Validación Determinista IOM/TCD v1.1.0 — Autoemparejamiento v2 (14 dic. 2026 · 144 lín.) */}
           <div
-            id="auditoria-v1-1-0-13dic-tarde"
+            id="suite-v1-1-0-14dic"
             className="bg-white border-2 border-[#163832]/30 rounded-md overflow-hidden"
           >
             <div className="bg-[#163832] text-[#FBF9F5] px-6 py-4 flex flex-wrap items-center justify-between gap-4">
               <div className="space-y-1 max-w-3xl">
+                <p className="font-mono text-[11px] text-[#E5D7B8] tabular-nums">
+                  Suite vigente · {PYTHON_AUDIT_SUITE_DEC14_V1_1_0.version} ·{' '}
+                  {PYTHON_AUDIT_SUITE_DEC14_V1_1_0.lines} lín. ·{' '}
+                  {PYTHON_AUDIT_SUITE_DEC14_V1_1_0.sizeBytes} · SHA-256 monografía{' '}
+                  {PYTHON_AUDIT_SUITE_DEC14_V1_1_0.monographShaPrefix} · exit code 0
+                </p>
+                <h3 className="font-serif text-lg font-medium">
+                  {PYTHON_AUDIT_SUITE_DEC14_V1_1_0.title}
+                </h3>
+                <p className="text-xs text-stone-300 leading-relaxed">
+                  Valida la edición reemitida del 14 de diciembre de 2026 (Fig. 2, p. 13):
+                  autoemparejamiento exacto (<span className="font-mono">x | x</span>) en 16 tarjetas,
+                  fase determinada por línea (recta = evolución · bucle = involución), grupo de Klein{' '}
+                  <span className="font-mono">V₄ = {'{e, O, V, C}'}</span> sobre 4 órbitas,
+                  confinamiento de identidades y control negativo exhaustivo (208 mutaciones de campo +
+                  120 intercambios de tarjetas).
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                <a
+                  href={PYTHON_AUDIT_SUITE_DEC14_V1_1_0.url}
+                  download={PYTHON_AUDIT_SUITE_DEC14_V1_1_0.downloadName}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-[#163832] bg-[#FBF9F5] rounded-md hover:bg-stone-100 transition-colors whitespace-nowrap"
+                >
+                  <Download className="w-3.5 h-3.5 shrink-0" />
+                  Descargar .py ({PYTHON_AUDIT_SUITE_DEC14_V1_1_0.sizeLabel})
+                </a>
+                <a
+                  href={DOCUMENT_META.pdfUrl}
+                  download={DOCUMENT_META.pdfDownloadName}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#FBF9F5] border border-[#FBF9F5]/40 rounded-md hover:bg-white/10 transition-colors whitespace-nowrap"
+                >
+                  <Download className="w-3.5 h-3.5 shrink-0" />
+                  PDF 14 dic. ({DOCUMENT_META.pdfSizeLabel})
+                </a>
+              </div>
+            </div>
+
+            <div className="p-6 space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+                {PYTHON_AUDIT_SUITE_DEC14_V1_1_0.phases.map((phase) => (
+                  <div
+                    key={phase.code}
+                    className="bg-[#FBF9F5] border border-stone-200 rounded p-3.5 space-y-1"
+                  >
+                    <p className="font-semibold text-[#163832]">
+                      <span className="font-mono text-[#8C6A1C] mr-1.5">{phase.code}</span>
+                      {phase.label}
+                    </p>
+                    <p className="font-mono text-[11px] text-stone-700 leading-relaxed tabular-nums">
+                      {phase.result}
+                    </p>
+                  </div>
+                ))}
+              </div>
+              <p className="text-[11px] font-mono leading-relaxed text-stone-700 bg-[#F3EFE6] border border-stone-200 rounded p-3.5">
+                Trazabilidad SHA-256 · script {PYTHON_AUDIT_SUITE_DEC14_V1_1_0.scriptShaPrefix} ·
+                monografía 14 dic. {PYTHON_AUDIT_SUITE_DEC14_V1_1_0.monographShaPrefix} · lámina Fig. 2{' '}
+                {PYTHON_AUDIT_SUITE_DEC14_V1_1_0.plateShaPrefix} · 0 discrepancias · Exit Code 0.
+              </p>
+            </div>
+          </div>
+
+          {/* Informe de Auditoría Técnica IOM-TCD v1.1.0 (tarde 13 dic. 2026, 6 pp.) */}
+          <div
+            id="auditoria-v1-1-0-13dic-tarde"
+            className="bg-white border border-stone-200 rounded-md overflow-hidden"
+          >
+            <div className="bg-[#163832] text-[#FBF9F5] px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+              <div className="space-y-1 max-w-3xl">
                 <p className="font-mono text-[11px] text-[#E5D7B8]">
-                  Auditoría principal vigente · Corte {AUDIT_REPORT_DEC13_AFTERNOON_V1_1_0.cutoffDate} ·{' '}
+                  Último informe PDF integral V₄ · Corte {AUDIT_REPORT_DEC13_AFTERNOON_V1_1_0.cutoffDate} (comp. archivada §7.6.5 el 14 dic.) ·{' '}
                   {AUDIT_REPORT_DEC13_AFTERNOON_V1_1_0.pages} pp. ·{' '}
                   {AUDIT_REPORT_DEC13_AFTERNOON_V1_1_0.sizeBytes}
                 </p>

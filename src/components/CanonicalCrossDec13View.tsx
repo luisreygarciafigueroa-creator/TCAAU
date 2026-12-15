@@ -469,7 +469,7 @@ export function CanonicalCrossDec13View() {
       <div className="bg-white border border-stone-200 rounded-md px-5 py-4 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
         <div className="space-y-1.5 max-w-3xl">
           <p className="font-mono text-[11px] font-semibold text-[#8C6A1C]">
-            Edición Principal Vigente · IOM/TCD v1.1.0 · Composición Principal de la Tarde (13 dic. 2026 · Fig. 2 p. 13) [V]
+            Edición Archivada (§7.6.5) · IOM/TCD v1.1.0 · Composición Principal de la Tarde (13 dic. 2026 · Fig. 2 previa p. 13) [V]
           </p>
           <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
             La <strong>Composición Principal de la Tarde</strong> reúne las 16 configuraciones en 4
@@ -832,7 +832,7 @@ export function CanonicalCrossDec13View() {
         <figure className="lg:col-span-5 bg-white border border-stone-200 rounded-md p-4 space-y-3">
           <div className="flex items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#163832]">
-              Figura 2 vigente · Composición Principal (Tarde 13 dic.)
+              Figura 2 archivada (§7.6.5) · Composición Principal (Tarde 13 dic.)
             </span>
             <a
               href={DOCUMENT_META.mainCrossDec13ImageUrl}
