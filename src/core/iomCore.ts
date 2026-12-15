@@ -6,7 +6,7 @@
  * - 39 pares mirrorOf (26 laterales + 13 de centro / eigenformas)
  * - Acción explícita del grupo G ≅ (Z₂)³ sobre {T1..T8} (§11.1)
  * - Acto Ver equivariante e idempotente (D12) y equivalencia hexágono–celda (D13)
- * - Auditoría de invariancia (390/390) y control negativo (389/390) (§11.4)
+ * - Auditoría de invariancia (3.120/3.120 bajo H; 390 candidatos × 8) y control negativo (389/390) (§11.4)
  * - Proyección canónica: Diagrama de las dos líneas (1 dic 2026, Fig. 2), Teseracto 2×4 (Fig. 3) y superposición 2×2 (§7.7, R8)
  */
 
@@ -542,6 +542,9 @@ export function applyCandidateGroupAction(
 export function runInvarianceAudit(corruptOneEdge = false): {
   totalCandidates: number;
   preservedUnderG: number;
+  groupOrder: number;
+  totalTransitions: number;
+  preservedTransitions: number;
   centerStabilizerNonTrivial: boolean;
   passed: boolean;
   referenceHashPrefix: string;
@@ -552,6 +555,7 @@ export function runInvarianceAudit(corruptOneEdge = false): {
   const candidates = buildDirectedCandidates(nodes);
 
   let preserved = 0;
+  let preservedTransitions = 0;
   let centerStabilizerNonTrivial = true;
 
   candidates.forEach((cand, idx) => {
@@ -567,6 +571,9 @@ export function runInvarianceAudit(corruptOneEdge = false): {
           break;
         }
       }
+      if (invariantAcrossAllOps) {
+        preservedTransitions += CANDIDATE_GROUP_OPS.length;
+      }
     }
 
     if (cand.relation === 'mirrorOf' && cand.source.position === 'P1' && cand.target.position === 'P1') {
@@ -579,15 +586,22 @@ export function runInvarianceAudit(corruptOneEdge = false): {
     if (invariantAcrossAllOps) preserved++;
   });
 
+  const groupOrder = CANDIDATE_GROUP_OPS.length;
+  const totalTransitions = candidates.length * groupOrder;
+  const totalTransitionsLabel = String(totalTransitions).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
   return {
     totalCandidates: candidates.length,
     preservedUnderG: preserved,
+    groupOrder,
+    totalTransitions,
+    preservedTransitions,
     centerStabilizerNonTrivial,
     passed: preserved === 390,
     referenceHashPrefix: 'a58d6c8e',
     controlNote: corruptOneEdge
-      ? 'Control negativo activado: 1 arista corrompida hace caer el reconteo a 389/390 (rompe la equivariancia bajo ⟨φ, μ, ι⟩).'
-      : 'Invariancia íntegra por enumeración: los 390 candidatos intra-tríada se conservan bajo las 8 operaciones ⟨φ, μ, ι⟩ ≅ (Z₂)³.',
+      ? 'Control negativo activado: 1 arista corrompida hace caer el reconteo por candidato a 389/390 (rompe la equivariancia bajo ⟨φ, μ, ι⟩).'
+      : `Invariancia íntegra por enumeración: ${totalTransitionsLabel}/${totalTransitionsLabel} evaluaciones (390 candidatos × ${groupOrder} elementos de H ≅ (Z₂)³).`,
   };
 }
 
@@ -1022,7 +1036,7 @@ export const CANONICAL_HASHES = {
   pass2Hash: 'a58d6c8e8eb8e655fd0da025af2e02808b9007f6f3318d31d8d074b36561693e',
   repoHistoricalCurrentPrefix: '334965f8...',
   canonicalProfile: 'C-1 (RFC 8785 JCS + NFC + exclusión R-4)',
-  anchorStatus: 'Referente no corroborado · anclaje externo cancelado (R-10 · 7 dic. 2026)',
+  anchorStatus: 'Referente no corroborado · anclaje externo cancelado (R-10 · 8 dic. 2026)',
 } as const;
 
 async function sha256Hex(payload: string): Promise<string> {
@@ -1769,14 +1783,14 @@ export async function runVerificationProtocolSuite(): Promise<{
       title: 'Trazabilidad por huella C-1',
       statusTag: '[R]',
       passed: twoPass.idempotent,
-      summary: `Doble pasada C-1 idempotente (${twoPass.c1CanonicalBytes} B); anclaje externo cancelado (R-10).`,
+      summary: `Huella C-1 histórica 6f34ce3e… en estatus [R] (no ejecutada por suite Python ni presente en texto canónico 14 dic.); doble pasada ejecutada en v1.10.1 sobre resumen 9b882f5a… y en navegador (${twoPass.c1CanonicalBytes} B); anclaje externo cancelado (R-10).`,
     },
     {
       code: 'T2',
       title: 'Invariancia y control negativo',
       statusTag: '[V]',
       passed: t2Passed,
-      summary: 'T2a/T2b 390/390 bajo ⟨φ, μ, ι⟩; control negativo cae a 389/390; centro {e, φι}.',
+      summary: 'Invariancia 3.120/3.120 bajo H = ⟨φ, μ, ι⟩ (390 candidatos × 8); control negativo 389/390 (otro denominador). Nota errata 15 dic.: {e, φι} no computado por suites externas y «estabilizador» ausente en texto canónico.',
     },
     {
       code: 'T3',
@@ -1797,7 +1811,7 @@ export async function runVerificationProtocolSuite(): Promise<{
   return {
     checks,
     acceptancePassed: t0Passed && twoPass.idempotent && t2Passed && t4Passed,
-    openAnchorsNote: 'T12 (P1), formalización R8 (P6), P2–P5, P7, 16 ↔ 8 y anclaje de huellas (R-10) fueron canceladas el 7 dic. 2026 [C].',
+    openAnchorsNote: 'T12 (P1), formalización R8 (P6), P2–P5, P7, 16 ↔ 8 y anclaje de huellas (R-10) fueron canceladas el 8 dic. 2026 [C]; permanecen abiertas en el texto canónico líneas como la ausencia de humano entre los centros de mediación, las lecturas del 4 dic. y el mapeo de 16 configuraciones a las celdas, §5.2 y 8 configuraciones.',
   };
 }
 

@@ -7,6 +7,7 @@ import {
   AUDIT_REPORT_DEC13_V1_1_0,
   AUDIT_REPORT_V1_10_4_DEC10,
   COMPANION_DOCUMENTS,
+  DICTAMEN_ERRATA_DEC15_2026,
   DISAMBIGUATION_RULES_I5,
   DOCUMENT_META,
   EPISTEMIC_STATUS_LEGEND,
@@ -268,25 +269,28 @@ export function ResearchAndStrataSection() {
           </div>
         </div>
 
-        {/* Programa de investigación P1–P7 — Cancelado el 7 dic. 2026 */}
+        {/* Programa de investigación P1–P7 — Cancelado el 8 dic. 2026 */}
         <div
           id="programa-cancelado"
           className="bg-white border border-stone-200 rounded-md overflow-hidden"
         >
           <div className="bg-stone-800 text-[#FBF9F5] px-6 py-4 flex flex-wrap items-center justify-between gap-4">
-            <div className="space-y-1">
+            <div className="space-y-1 max-w-3xl">
               <h2 className="font-serif text-xl font-medium">
                 07. Programa de investigación (P1–P7) — Cancelado [C]
               </h2>
-              <p className="text-xs text-stone-300">
-                Todas las líneas de investigación pendientes (P1–P7, clausura categórica T12,
-                axiomatización de R8, correspondencia 16 ↔ 8 y anclaje externo R-10) fueron
-                canceladas el 7 de diciembre de 2026. No quedan líneas activas; el corpus permanece
-                cerrado en lo verificado [V] y lo reportado [R].
+              <p className="text-xs text-stone-300 leading-relaxed">
+                Las líneas P1–P7, la clausura categórica T12, la axiomatización de R8, la
+                correspondencia 16 ↔ 8 y el anclaje externo R-10 fueron canceladas formalmente el{' '}
+                <strong className="text-[#FBF9F5]">8 de diciembre de 2026</strong>. Conforme a la
+                nota de errata del 15 dic. 2026 (§5.2), en el texto canónico permanecen líneas
+                abiertas: la ausencia de humano entre los centros de mediación, las lecturas del 4 de
+                diciembre y el mapeo de las 16 configuraciones a las celdas, a §5.2 y a las 8
+                configuraciones.
               </p>
             </div>
             <span className="font-mono text-xs text-stone-200 border border-stone-600 rounded px-3 py-1.5 whitespace-nowrap tabular-nums">
-              0 activas · {RESEARCH_PROBLEMS.length} canceladas
+              {RESEARCH_PROBLEMS.length} canceladas (8 dic.) · §5.2 abiertas
             </span>
           </div>
 
@@ -618,6 +622,85 @@ export function ResearchAndStrataSection() {
             </div>
           </div>
 
+          {/* Nota de errata del dictamen (15 dic. 2026) */}
+          <div
+            id="nota-errata-dictamen-15dic"
+            className="bg-white border-2 border-[#8C6A1C]/40 rounded-md overflow-hidden"
+          >
+            <div className="bg-[#163832] text-[#FBF9F5] px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+              <div className="space-y-1 max-w-3xl">
+                <p className="font-mono text-[11px] text-[#E5D7B8] tabular-nums">
+                  Actualización · {DICTAMEN_ERRATA_DEC15_2026.date} ·{' '}
+                  {DICTAMEN_ERRATA_DEC15_2026.lines} lín. · {DICTAMEN_ERRATA_DEC15_2026.sizeBytes} ·
+                  SHA-256 {DICTAMEN_ERRATA_DEC15_2026.errataSha256Prefix}
+                </p>
+                <h3 className="font-serif text-lg font-medium">
+                  {DICTAMEN_ERRATA_DEC15_2026.title}
+                </h3>
+                <p className="text-xs text-stone-300 leading-relaxed">
+                  {DICTAMEN_ERRATA_DEC15_2026.preamble}
+                </p>
+              </div>
+              <a
+                href={DICTAMEN_ERRATA_DEC15_2026.url}
+                download={DICTAMEN_ERRATA_DEC15_2026.downloadName}
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-[#163832] bg-[#FBF9F5] rounded-md hover:bg-stone-100 transition-colors whitespace-nowrap shrink-0"
+              >
+                <Download className="w-3.5 h-3.5 shrink-0" />
+                Descargar .md ({DICTAMEN_ERRATA_DEC15_2026.sizeLabel})
+              </a>
+            </div>
+
+            <div className="p-6 space-y-5">
+              <p className="text-xs leading-relaxed text-stone-700 bg-[#F3EFE6] border border-stone-200 rounded p-3.5">
+                <strong className="font-semibold text-[#163832]">Documento acompañado:</strong>{' '}
+                <em>{DICTAMEN_ERRATA_DEC15_2026.accompanyingReportTitle}</em> (
+                {DICTAMEN_ERRATA_DEC15_2026.accompanyingReportSizeBytes}; SHA-256{' '}
+                <span className="font-mono">
+                  {DICTAMEN_ERRATA_DEC15_2026.accompanyingReportSha256Prefix}
+                </span>
+                ), recibido el {DICTAMEN_ERRATA_DEC15_2026.accompanyingReportReceivedDate}.
+              </p>
+
+              <div className="divide-y divide-stone-200 border border-stone-200 rounded">
+                {DICTAMEN_ERRATA_DEC15_2026.corrections.map((item) => (
+                  <div
+                    key={item.number}
+                    className="px-4 py-3.5 grid grid-cols-1 lg:grid-cols-12 gap-2 lg:gap-5 items-start text-xs bg-white"
+                  >
+                    <div className="lg:col-span-3 space-y-0.5">
+                      <p className="font-semibold text-[#163832]">
+                        <span className="font-mono text-[#8C6A1C] mr-1.5">{item.number}.</span>
+                        {item.topic}
+                      </p>
+                      <p className="font-mono text-[11px] text-stone-500">{item.location}</p>
+                    </div>
+                    <div className="lg:col-span-3">
+                      <span className="inline-block font-mono text-[11px] font-semibold text-[#163832] bg-[#F3EFE6] border border-stone-200 rounded px-2 py-0.5">
+                        {item.correctedStatus}
+                      </span>
+                    </div>
+                    <p className="lg:col-span-6 text-stone-700 leading-relaxed">{item.detail}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                {DICTAMEN_ERRATA_DEC15_2026.verdictScope.map((scope) => (
+                  <div
+                    key={scope.tag}
+                    className="bg-[#FBF9F5] border border-stone-200 rounded p-3.5 space-y-1"
+                  >
+                    <p className="font-mono text-[11px] font-semibold text-[#8C6A1C]">
+                      {scope.label}
+                    </p>
+                    <p className="text-stone-700 leading-relaxed">{scope.detail}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
           {/* Suite de Validación Determinista IOM/TCD v1.1.0 — Autoemparejamiento v2 (14 dic. 2026 · 144 lín.) */}
           <div
             id="suite-v1-1-0-14dic"
@@ -682,8 +765,10 @@ export function ResearchAndStrataSection() {
               </div>
               <p className="text-[11px] font-mono leading-relaxed text-stone-700 bg-[#F3EFE6] border border-stone-200 rounded p-3.5">
                 Trazabilidad SHA-256 · script {PYTHON_AUDIT_SUITE_DEC14_V1_1_0.scriptShaPrefix} ·
-                monografía 14 dic. {PYTHON_AUDIT_SUITE_DEC14_V1_1_0.monographShaPrefix} · lámina Fig. 2{' '}
-                {PYTHON_AUDIT_SUITE_DEC14_V1_1_0.plateShaPrefix} · 0 discrepancias · Exit Code 0.
+                monografía 14 dic. {PYTHON_AUDIT_SUITE_DEC14_V1_1_0.monographShaPrefix} · lámina
+                local {PYTHON_AUDIT_SUITE_DEC14_V1_1_0.plateShaPrefix} (lámina corregida autor:{' '}
+                {PYTHON_AUDIT_SUITE_DEC14_V1_1_0.authorCorrectedPlateShaPrefix}) · 0 discrepancias ·
+                Exit Code 0.
               </p>
             </div>
           </div>

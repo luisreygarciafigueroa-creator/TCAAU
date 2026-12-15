@@ -335,7 +335,7 @@ export function CombinatorialVerifierSection({
                     <span className="text-[#163832] break-all">{CANONICAL_HASHES.pass1Hash}</span>
                   </p>
                   <p className="text-stone-500">
-                    Huella local C-1 ({twoPassOk ? 'idempotente [V]' : 'verificando'}):{' '}
+                    Huella local C-1 en navegador ({twoPassOk ? 'idempotente [V] local' : 'verificando'} · dictamen histórico [R]):{' '}
                     <span className="text-stone-800 break-all">{manifestDigest}</span>
                   </p>
                   <p className="font-sans text-[11px] text-stone-600 pt-1 leading-relaxed">
@@ -361,13 +361,15 @@ export function CombinatorialVerifierSection({
                     ) : (
                       <ShieldAlert className="w-3.5 h-3.5" />
                     )}
-                    {invarianceAudit.preservedUnderG}/{invarianceAudit.totalCandidates}
+                    {invarianceAudit.passed
+                      ? `${String(invarianceAudit.preservedTransitions).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}/${String(invarianceAudit.totalTransitions).replace(/\B(?=(\d{3})+(?!\d))/g, '.')} en H`
+                      : `${invarianceAudit.preservedUnderG}/${invarianceAudit.totalCandidates} cand.`}
                   </span>
                 </div>
                 <p className="text-stone-600 leading-relaxed">
                   {invarianceAudit.controlNote}{' '}
                   {invarianceAudit.centerStabilizerNonTrivial &&
-                    'Estabilizador de centro {e, φι} verificado.'}
+                    'Cómputo local en navegador verifica {e, φι} sobre pares de centro (nota 15 dic.: no computado por suites Python y «estabilizador» ausente en texto canónico).'}
                 </p>
                 <button
                   type="button"
@@ -379,7 +381,7 @@ export function CombinatorialVerifierSection({
                   }`}
                 >
                   {corruptEdge
-                    ? 'Restaurar inventario íntegro (390/390)'
+                    ? 'Restaurar inventario íntegro (3.120/3.120 · 390/390)'
                     : 'Probar control negativo: corromper 1 arista (389/390)'}
                 </button>
               </div>
@@ -477,11 +479,14 @@ export function CombinatorialVerifierSection({
               </div>
 
               <p className="text-[11px] leading-relaxed text-stone-600 bg-[#F3EFE6] border border-stone-200 rounded p-3">
-                <strong className="font-semibold text-[#163832]">Alcance del protocolo (líneas canceladas):</strong>{' '}
+                <strong className="font-semibold text-[#163832]">Alcance del protocolo (líneas canceladas y §5.2):</strong>{' '}
                 la conjetura categórica T12 (P1), la formalización axiomática de R8 (P6), P2–P5, P7,
                 la correspondencia 16 ↔ 8 y el anclaje externo de huellas históricas (R-10) fueron
-                canceladas el 7 dic. 2026 [C] sin demostración ni continuidad. Fallar T0–T4 localiza
-                desde dentro dónde el inventario dejó de ser el afirmado (D11).
+                canceladas el 8 dic. 2026 [C] sin demostración ni continuidad; permanecen abiertas en el
+                texto canónico (§5.2) la ausencia de humano entre los centros de mediación, las
+                lecturas del 4 dic. y el mapeo de 16 configuraciones a las celdas, §5.2 y 8
+                configuraciones. Fallar T0–T4 localiza desde dentro dónde el inventario dejó de ser el
+                afirmado (D11).
               </p>
             </div>
           </div>

@@ -107,7 +107,7 @@ export function HeroSection() {
               <div className="py-2.5 flex justify-between items-baseline gap-4">
                 <dt className="text-stone-500 sm:whitespace-nowrap">Actualización</dt>
                 <dd className="font-medium text-stone-900 text-right sm:whitespace-nowrap">
-                  14 dic. 2026 (IOM/TCD v1.1.0 · Autoemp.)
+                  15 dic. 2026 (Nota de errata · IOM/TCD v1.1.0)
                 </dd>
               </div>
               <div className="py-2.5 flex justify-between items-baseline gap-4">
@@ -128,6 +128,7 @@ export function HeroSection() {
                 <dd className="font-mono text-[11px] text-[#163832] text-right space-y-1.5">
                   {COMPANION_DOCUMENTS.filter((d) =>
                     [
+                      'nota-errata-dictamen-15dic',
                       'suite-python-v1-1-0-14dic',
                       'informe-auditoria-v1-1-0-13dic-tarde',
                       'suite-python-v1-1-0-13dic-tarde',

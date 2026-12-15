@@ -132,9 +132,12 @@ test('D12 — Ver es equivariante con todas las operaciones de G (σ, τ, ρ y c
   }
 });
 
-test('§4.3 & §9 — Invariancia bajo ⟨φ, μ, ι⟩ ≅ (Z₂)³ conserva 390/390, estabilizador de centro y control negativo 389/390', () => {
+test('§4.3 & §9 — Invariancia bajo ⟨φ, μ, ι⟩ ≅ (Z₂)³ conserva 3.120/3.120 (390 × 8) y control negativo 389/390', () => {
   const passAudit = runInvarianceAudit(false);
   assert.equal(passAudit.preservedUnderG, 390);
+  assert.equal(passAudit.groupOrder, 8);
+  assert.equal(passAudit.totalTransitions, 3120);
+  assert.equal(passAudit.preservedTransitions, 3120);
   assert.equal(passAudit.centerStabilizerNonTrivial, true);
   assert.equal(passAudit.passed, true);
 
