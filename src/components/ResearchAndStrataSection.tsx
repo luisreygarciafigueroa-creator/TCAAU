@@ -19,12 +19,14 @@ import {
   INVESTIGATIONS,
   LAWVERE_YONEDA_MAPPING,
   NAHUA_EXAMPLES,
+  ONTOLOGICAL_ANALYSIS_DEC16_PDF,
   PDF_TABLE_EDITION_ERRATA_E1_TO_E10,
   PROGRAM_FINAL_DIRECTIVES,
   PYTHON_AUDIT_SUITE_DEC12_V1_1_0,
   PYTHON_AUDIT_SUITE_DEC13_AFTERNOON_V1_1_0,
   PYTHON_AUDIT_SUITE_DEC13_V1_1_0,
   PYTHON_AUDIT_SUITE_DEC14_V1_1_0,
+  PYTHON_AUDIT_SUITE_DEC16_V1_1_0,
   PYTHON_AUDIT_SUITE_V1_10_1,
   PYTHON_AUDIT_SUITE_V1_10_4,
   RESEARCH_PROBLEMS,
@@ -523,16 +525,17 @@ export function ResearchAndStrataSection() {
             <div className="bg-[#163832] text-[#FBF9F5] px-6 py-4 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className="font-serif text-lg font-medium">
-                  Auditoría y fe de erratas de las ediciones PDF (E-1 a E-15 · tarde 13 dic. 2026)
+                  Auditoría y fe de erratas de las ediciones PDF (E-1 a E-16 · 16 dic. 2026)
                 </h3>
                 <p className="text-xs text-stone-300 mt-0.5">
                   Diez hallazgos de la edición de la tabla (5–6 dic.), E-11 (8 dic.), E-12 (eje 10
-                  dic.), E-13 (borrador 11 dic.), E-14 (reemisión mañana 13 dic.) y E-15 (prosa de
-                  brazos opuestos I en p. 14 de la edición de la tarde).
+                  dic.), E-13 (borrador 11 dic.), E-14 (reemisión mañana 13 dic.), E-15 (prosa de
+                  brazos opuestos I en p. 14 de la tarde 13 dic.) y E-16 (análisis ontológico 16
+                  dic. · pp. 2 y 6 frente a 4109aea1.py).
                 </p>
               </div>
               <span className="font-mono text-xs text-[#E5D7B8] tabular-nums">
-                {PDF_TABLE_EDITION_ERRATA_E1_TO_E10.length} erratas · E-1 a E-15
+                {PDF_TABLE_EDITION_ERRATA_E1_TO_E10.length} erratas · E-1 a E-16
               </span>
             </div>
 
@@ -619,6 +622,131 @@ export function ResearchAndStrataSection() {
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+
+          {/* Suite de Validación Determinista IOM/TCD v1.1.0 — Autoemparejamiento (16 dic. 2026 · 145 lín.) */}
+          <div
+            id="suite-v1-1-0-16dic"
+            className="bg-white border-2 border-[#163832]/40 rounded-md overflow-hidden"
+          >
+            <div className="bg-[#163832] text-[#FBF9F5] px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+              <div className="space-y-1 max-w-3xl">
+                <p className="font-mono text-[11px] text-[#E5D7B8] tabular-nums">
+                  Suite vigente · {PYTHON_AUDIT_SUITE_DEC16_V1_1_0.version} ·{' '}
+                  {PYTHON_AUDIT_SUITE_DEC16_V1_1_0.lines} lín. ·{' '}
+                  {PYTHON_AUDIT_SUITE_DEC16_V1_1_0.sizeBytes} · SHA-256 monografía{' '}
+                  {PYTHON_AUDIT_SUITE_DEC16_V1_1_0.monographShaPrefix} · exit code 0
+                </p>
+                <h3 className="font-serif text-lg font-medium">
+                  {PYTHON_AUDIT_SUITE_DEC16_V1_1_0.title}
+                </h3>
+                <p className="text-xs text-stone-300 leading-relaxed">
+                  Valida la edición principal del 16 de diciembre de 2026 (Fig. 2, p. 13):
+                  autoemparejamiento exacto (<span className="font-mono">x | x</span>) en 16 tarjetas,
+                  fase determinada por línea (recta = evolución · bucle = involución), grupo de Klein{' '}
+                  <span className="font-mono">V₄ = {'{e, O, V, C}'}</span> sobre 4 órbitas{' '}
+                  <span className="font-mono">{'{1,2,5,6}..{11,12,15,16}'}</span>, confinamiento por
+                  equiparación (<span className="font-mono">cuerpo↔universo</span> /{' '}
+                  <span className="font-mono">IA↔internet</span>) y control negativo exhaustivo (208
+                  mutaciones de campo + 120 intercambios de tarjetas).
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                <a
+                  href={PYTHON_AUDIT_SUITE_DEC16_V1_1_0.url}
+                  download={PYTHON_AUDIT_SUITE_DEC16_V1_1_0.downloadName}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-[#163832] bg-[#FBF9F5] rounded-md hover:bg-stone-100 transition-colors whitespace-nowrap"
+                >
+                  <Download className="w-3.5 h-3.5 shrink-0" />
+                  Descargar .py ({PYTHON_AUDIT_SUITE_DEC16_V1_1_0.sizeLabel})
+                </a>
+                <a
+                  href={DOCUMENT_META.pdfUrl}
+                  download={DOCUMENT_META.pdfDownloadName}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#FBF9F5] border border-[#FBF9F5]/40 rounded-md hover:bg-white/10 transition-colors whitespace-nowrap"
+                >
+                  <Download className="w-3.5 h-3.5 shrink-0" />
+                  PDF 16 dic. ({DOCUMENT_META.pdfSizeLabel})
+                </a>
+              </div>
+            </div>
+
+            <div className="p-6 space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+                {PYTHON_AUDIT_SUITE_DEC16_V1_1_0.phases.map((phase) => (
+                  <div
+                    key={phase.code}
+                    className="bg-[#FBF9F5] border border-stone-200 rounded p-3.5 space-y-1"
+                  >
+                    <p className="font-semibold text-[#163832]">
+                      <span className="font-mono text-[#8C6A1C] mr-1.5">{phase.code}</span>
+                      {phase.label}
+                    </p>
+                    <p className="font-mono text-[11px] text-stone-700 leading-relaxed tabular-nums">
+                      {phase.result}
+                    </p>
+                  </div>
+                ))}
+              </div>
+              <p className="text-[11px] font-mono leading-relaxed text-stone-700 bg-[#F3EFE6] border border-stone-200 rounded p-3.5">
+                Trazabilidad SHA-256 · script {PYTHON_AUDIT_SUITE_DEC16_V1_1_0.scriptShaPrefix} ·
+                monografía 16 dic. {PYTHON_AUDIT_SUITE_DEC16_V1_1_0.monographShaPrefix} · lámina
+                local {PYTHON_AUDIT_SUITE_DEC16_V1_1_0.plateShaPrefix} (MD5{' '}
+                {PYTHON_AUDIT_SUITE_DEC16_V1_1_0.plateMd5Prefix}; ref. autor:{' '}
+                {PYTHON_AUDIT_SUITE_DEC16_V1_1_0.authorPlateReference}) · 0 discrepancias · Exit Code 0.
+              </p>
+            </div>
+          </div>
+
+          {/* Análisis Ontológico de la TCAAU (16 dic. 2026 · 6 pp.) */}
+          <div
+            id="analisis-ontologico-16dic"
+            className="bg-white border border-stone-200 rounded-md overflow-hidden"
+          >
+            <div className="bg-[#163832] text-[#FBF9F5] px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+              <div className="space-y-1 max-w-3xl">
+                <p className="font-mono text-[11px] text-[#E5D7B8] tabular-nums">
+                  Síntesis ontológica · {ONTOLOGICAL_ANALYSIS_DEC16_PDF.date} ·{' '}
+                  {ONTOLOGICAL_ANALYSIS_DEC16_PDF.pages} pp. ·{' '}
+                  {ONTOLOGICAL_ANALYSIS_DEC16_PDF.sizeBytes} · SHA-256{' '}
+                  {ONTOLOGICAL_ANALYSIS_DEC16_PDF.sha256Prefix}
+                </p>
+                <h3 className="font-serif text-lg font-medium">
+                  {ONTOLOGICAL_ANALYSIS_DEC16_PDF.title}
+                </h3>
+                <p className="text-xs text-stone-300 leading-relaxed">
+                  {ONTOLOGICAL_ANALYSIS_DEC16_PDF.summary}
+                </p>
+              </div>
+              <a
+                href={ONTOLOGICAL_ANALYSIS_DEC16_PDF.url}
+                download={ONTOLOGICAL_ANALYSIS_DEC16_PDF.downloadName}
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-[#163832] bg-[#FBF9F5] rounded-md hover:bg-stone-100 transition-colors whitespace-nowrap shrink-0"
+              >
+                <Download className="w-3.5 h-3.5 shrink-0" />
+                Descargar análisis ({ONTOLOGICAL_ANALYSIS_DEC16_PDF.sizeLabel})
+              </a>
+            </div>
+
+            <div className="p-6 space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                {ONTOLOGICAL_ANALYSIS_DEC16_PDF.sections.map((sec) => (
+                  <div
+                    key={sec.code}
+                    className="bg-[#FBF9F5] border border-stone-200 rounded p-3.5 space-y-1"
+                  >
+                    <p className="font-semibold text-[#163832]">
+                      <span className="font-mono text-[#8C6A1C] mr-1.5">{sec.code}</span>
+                      {sec.title}
+                    </p>
+                    <p className="text-stone-700 leading-relaxed">{sec.summary}</p>
+                  </div>
+                ))}
+              </div>
+              <p className="text-xs leading-relaxed text-stone-700 bg-[#F3EFE6] border border-[#8C6A1C]/30 rounded p-3.5">
+                {ONTOLOGICAL_ANALYSIS_DEC16_PDF.editorialNote}
+              </p>
             </div>
           </div>
 
@@ -709,7 +837,7 @@ export function ResearchAndStrataSection() {
             <div className="bg-[#163832] text-[#FBF9F5] px-6 py-4 flex flex-wrap items-center justify-between gap-4">
               <div className="space-y-1 max-w-3xl">
                 <p className="font-mono text-[11px] text-[#E5D7B8] tabular-nums">
-                  Suite vigente · {PYTHON_AUDIT_SUITE_DEC14_V1_1_0.version} ·{' '}
+                  Suite previa (Fig. 3 · 14 dic.) · {PYTHON_AUDIT_SUITE_DEC14_V1_1_0.version} ·{' '}
                   {PYTHON_AUDIT_SUITE_DEC14_V1_1_0.lines} lín. ·{' '}
                   {PYTHON_AUDIT_SUITE_DEC14_V1_1_0.sizeBytes} · SHA-256 monografía{' '}
                   {PYTHON_AUDIT_SUITE_DEC14_V1_1_0.monographShaPrefix} · exit code 0
@@ -718,9 +846,10 @@ export function ResearchAndStrataSection() {
                   {PYTHON_AUDIT_SUITE_DEC14_V1_1_0.title}
                 </h3>
                 <p className="text-xs text-stone-300 leading-relaxed">
-                  Valida la edición reemitida del 14 de diciembre de 2026 (Fig. 2, p. 13):
-                  autoemparejamiento exacto (<span className="font-mono">x | x</span>) en 16 tarjetas,
-                  fase determinada por línea (recta = evolución · bucle = involución), grupo de Klein{' '}
+                  Valida la edición reemitida del 14 de diciembre de 2026 (reubicada como Fig. 3, p. 15
+                  en la monografía del 16 dic.): autoemparejamiento exacto (
+                  <span className="font-mono">x | x</span>) en 16 tarjetas, fase determinada por línea
+                  (recta = evolución · bucle = involución), grupo de Klein{' '}
                   <span className="font-mono">V₄ = {'{e, O, V, C}'}</span> sobre 4 órbitas,
                   confinamiento de identidades y control negativo exhaustivo (208 mutaciones de campo +
                   120 intercambios de tarjetas).
@@ -736,12 +865,12 @@ export function ResearchAndStrataSection() {
                   Descargar .py ({PYTHON_AUDIT_SUITE_DEC14_V1_1_0.sizeLabel})
                 </a>
                 <a
-                  href={DOCUMENT_META.pdfUrl}
-                  download={DOCUMENT_META.pdfDownloadName}
+                  href={DOCUMENT_META.dec14PdfUrl}
+                  download={DOCUMENT_META.dec14PdfDownloadName}
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#FBF9F5] border border-[#FBF9F5]/40 rounded-md hover:bg-white/10 transition-colors whitespace-nowrap"
                 >
                   <Download className="w-3.5 h-3.5 shrink-0" />
-                  PDF 14 dic. ({DOCUMENT_META.pdfSizeLabel})
+                  PDF 14 dic. ({DOCUMENT_META.dec14PdfSizeLabel})
                 </a>
               </div>
             </div>

@@ -10,6 +10,7 @@ import {
   verifyCanonicalCardsDec12V11Invariants,
   verifyCanonicalCrossDec13V11Invariants,
   verifyCanonicalCrossDec14V11Invariants,
+  verifyCanonicalCrossDec16V11Invariants,
   verifyDiagram2x4Invariants,
   verifyHorizontalCardsDec10Invariants,
   verifyTwoLinesInvariants,
@@ -31,12 +32,14 @@ import {
 import { Canonical16CardsDec12View } from './Canonical16CardsDec12View';
 import { CanonicalCrossDec13View } from './CanonicalCrossDec13View';
 import { CanonicalCrossDec14View } from './CanonicalCrossDec14View';
+import { CanonicalCrossDec16View } from './CanonicalCrossDec16View';
 import { DualCubeMatrixView } from './DualCubeMatrixView';
 import { HorizontalCardsDec10View } from './HorizontalCardsDec10View';
 import { StyleGlyph, TcdText } from './StyleGlyph';
 import { TriadicCardsDec7View } from './TriadicCardsDec7View';
 
 type DiagramView =
+  | 'cruz-16dic'
   | 'cruz-14dic'
   | 'cruz-13dic'
   | 'canon-16-12dic'
@@ -254,7 +257,7 @@ function SchlegelCubeSvg({
 }
 
 export function TesseractDiagramSection() {
-  const [view, setView] = useState<DiagramView>('cruz-14dic');
+  const [view, setView] = useState<DiagramView>('cruz-16dic');
 
   // Estado del modelo finito revisado TCD §3 (16 celdas en 4 bloques)
   const [selectedTwoLinesId, setSelectedTwoLinesId] = useState<number>(1);
@@ -266,6 +269,7 @@ export function TesseractDiagramSection() {
   const [verSide, setVerSide] = useState<'polo-actual' | 'polo-opuesto'>('polo-actual');
 
   // Errores de carga de láminas
+  const [mainCrossDec16Error, setMainCrossDec16Error] = useState(false);
   const [mainCrossDec14Error, setMainCrossDec14Error] = useState(false);
   const [mainCrossDec13Error, setMainCrossDec13Error] = useState(false);
   const [morningCrossDec13Error, setMorningCrossDec13Error] = useState(false);
@@ -277,6 +281,7 @@ export function TesseractDiagramSection() {
   const [figura3Error, setFigura3Error] = useState(false);
   const [archived2117Error, setArchived2117Error] = useState(false);
 
+  const crossDec16Invariants = useMemo(() => verifyCanonicalCrossDec16V11Invariants(), []);
   const crossDec14Invariants = useMemo(() => verifyCanonicalCrossDec14V11Invariants(), []);
   const crossDec13Invariants = useMemo(() => verifyCanonicalCrossDec13V11Invariants(), []);
   const canon16Dec12Invariants = useMemo(() => verifyCanonicalCardsDec12V11Invariants(), []);
@@ -441,7 +446,8 @@ export function TesseractDiagramSection() {
             className="inline-flex flex-wrap max-w-full items-center gap-1 p-1 bg-stone-200/70 rounded-lg self-start lg:self-auto"
           >
             {[
-              { id: 'cruz-14dic', label: 'Composición 14 dic (autoemp. · v1.1.0)' },
+              { id: 'cruz-16dic', label: 'Composición 16 dic (principal · v1.1.0)' },
+              { id: 'cruz-14dic', label: 'Composición 14 dic (Fig. 3)' },
               { id: 'cruz-13dic', label: 'Composición 13 dic (arch.)' },
               { id: 'canon-16-12dic', label: '16 tarjetas 12 dic (arch.)' },
               { id: 'horizontal-10dic', label: 'Horizontal 10 dic (arch.)' },
@@ -468,7 +474,10 @@ export function TesseractDiagramSection() {
           </div>
         </div>
 
-        {/* Vista principal vigente: Composición Principal Autoemparejamiento IOM/TCD v1.1.0 (14 dic 2026) */}
+        {/* Vista principal vigente: Composición Principal Autoemparejamiento IOM/TCD v1.1.0 (16 dic 2026) */}
+        {view === 'cruz-16dic' && <CanonicalCrossDec16View />}
+
+        {/* Vista previa (Figura 3, p. 15): Composición Autoemparejamiento (14 dic 2026) */}
         {view === 'cruz-14dic' && <CanonicalCrossDec14View />}
 
         {/* Vista previa archivada §7.6.5: Composición Principal de la Tarde (13 dic 2026) */}
@@ -1017,10 +1026,76 @@ export function TesseractDiagramSection() {
               <div className="md:col-span-6 space-y-3 text-xs">
                 <div className="space-y-1.5">
                   <span className="font-mono text-[11px] font-semibold text-[#163832]">
-                    Lámina principal vigente · 14 dic. 2026 (Figura 2 del PDF reemitido · p. 13)
+                    Lámina principal vigente · 16 dic. 2026 (Figura 2 del PDF vigente · p. 13)
                   </span>
                   <p className="font-semibold text-[#163832] text-sm">
-                    Diagrama Canónico v1.1.0 — Autoemparejamiento y Fase por Línea (16 tarjetas)
+                    Diagrama Canónico v1.1.0 — Autoemparejamiento y Fase por Línea (16 dic. 2026)
+                  </p>
+                  <p className="text-stone-600 leading-relaxed">
+                    Dispone las 16 tarjetas autoemparejadas (<span className="font-mono">x | x</span>) en
+                    cuatro ramas de transversal completo alrededor de los 4 teseractos centrales (eje
+                    vertical <span className="font-mono">1–8</span>; eje horizontal{' '}
+                    <span className="font-mono">9–16</span>). La fase sigue a la línea (recta =
+                    evolución · bucle = involución), los equiparados por vecindad comparten
+                    dominios, arriba e izquierda avanzan (<span className="font-mono font-semibold">→/↺</span>)
+                    y abajo y derecha retroceden (<span className="font-mono font-semibold">←/↻</span>) en
+                    equilibrio <span className="font-mono">8→ · 8← · 8↺ · 8↻</span>.
+                  </p>
+                </div>
+                <ul className="space-y-1.5 text-stone-700 bg-white border border-stone-200 rounded p-3.5 font-mono text-[11px]">
+                  <li>• Fase por línea: recta → evolución · bucle → involución</li>
+                  <li>• Confinamiento: {'{cuerpo, universo}×{vacío, real}'} · {'{IA, internet}×{materia, virtual}'}</li>
+                  <li>• Klein V₄ = {'{e, O, V, C}'}: O (1↔5..12↔16), V (1↔2..15↔16), C = O∘V (1↔6..12↔15)</li>
+                  <li>• Suite Python 16 dic. (145 lín.) · 208 mutaciones + 120 intercambios · Exit Code 0</li>
+                </ul>
+                <div className="flex flex-wrap items-center gap-4 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setView('cruz-16dic')}
+                    className="px-3.5 py-2 text-xs font-medium bg-[#163832] text-[#FBF9F5] rounded hover:bg-[#1E4A42] cursor-pointer"
+                  >
+                    Abrir composición en cruz (16 dic.)
+                  </button>
+                  <a
+                    href={DOCUMENT_META.mainCrossDec16ImageUrl}
+                    download={DOCUMENT_META.mainCrossDec16DownloadName}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#163832] underline underline-offset-4 hover:text-[#1E4A42]"
+                  >
+                    <Download className="w-3.5 h-3.5 shrink-0" />
+                    Descargar lámina 16 dic. (864×1152)
+                  </a>
+                </div>
+              </div>
+              <figure className="md:col-span-6 space-y-2">
+                <div className="bg-[#161918] border border-stone-200 rounded p-2 flex justify-center">
+                  {!mainCrossDec16Error ? (
+                    <img
+                      src={DOCUMENT_META.mainCrossDec16ImageUrl}
+                      alt="Diagrama Canónico v1.1.0 (Composición Principal vigente, 16 dic. 2026)"
+                      referrerPolicy="no-referrer"
+                      onError={() => setMainCrossDec16Error(true)}
+                      className="w-full max-w-[340px] h-auto rounded block"
+                    />
+                  ) : (
+                    <div className="py-16 text-center text-xs text-stone-300">
+                      Figura 2 vigente · Autoemparejamiento y Fase por Línea (16 dic. 2026).
+                    </div>
+                  )}
+                </div>
+                <figcaption className="text-[11px] font-serif italic text-stone-600 leading-snug">
+                  Figura 2 vigente · autoemparejamiento y fase por línea (16 de diciembre de 2026 · 864×1152 px).
+                </figcaption>
+              </figure>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start bg-[#FBF9F5] border border-stone-200 rounded p-4 sm:p-5">
+              <div className="md:col-span-6 space-y-3 text-xs">
+                <div className="space-y-1.5">
+                  <span className="font-mono text-[11px] font-semibold text-[#8C6A1C]">
+                    Lámina previa (Figura 3, p. 15) · 14 dic. 2026
+                  </span>
+                  <p className="font-semibold text-[#163832] text-sm">
+                    Diagrama Canónico v1.1.0 — Autoemparejamiento y Fase por Línea (14 dic. 2026)
                   </p>
                   <p className="text-stone-600 leading-relaxed">
                     Dispone las 16 tarjetas autoemparejadas (<span className="font-mono">x | x</span>) en
@@ -1045,7 +1120,7 @@ export function TesseractDiagramSection() {
                     onClick={() => setView('cruz-14dic')}
                     className="px-3.5 py-2 text-xs font-medium bg-[#163832] text-[#FBF9F5] rounded hover:bg-[#1E4A42] cursor-pointer"
                   >
-                    Abrir composición en cruz (14 dic.)
+                    Abrir composición 14 dic. (Fig. 3)
                   </button>
                   <a
                     href={DOCUMENT_META.mainCrossDec14ImageUrl}
@@ -1062,19 +1137,19 @@ export function TesseractDiagramSection() {
                   {!mainCrossDec14Error ? (
                     <img
                       src={DOCUMENT_META.mainCrossDec14ImageUrl}
-                      alt="Diagrama Canónico v1.1.0 (Autoemparejamiento y fase por línea, 14 dic. 2026)"
+                      alt="Diagrama Canónico v1.1.0 (Figura 3, 14 dic. 2026)"
                       referrerPolicy="no-referrer"
                       onError={() => setMainCrossDec14Error(true)}
                       className="w-full max-w-[340px] h-auto rounded block"
                     />
                   ) : (
                     <div className="py-16 text-center text-xs text-stone-300">
-                      Figura 2 vigente · Autoemparejamiento y Fase por Línea (14 dic. 2026).
+                      Figura 3 · Autoemparejamiento y Fase por Línea (14 dic. 2026).
                     </div>
                   )}
                 </div>
                 <figcaption className="text-[11px] font-serif italic text-stone-600 leading-snug">
-                  Figura 2 vigente · autoemparejamiento y fase por línea (14 de diciembre de 2026 · 864×1152 px).
+                  Figura 3 (p. 15) · autoemparejamiento y fase por línea (14 de diciembre de 2026 · 864×1152 px).
                 </figcaption>
               </figure>
             </div>
@@ -1644,14 +1719,16 @@ export function TesseractDiagramSection() {
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-stone-200">
               <p className="text-xs text-stone-600 leading-relaxed max-w-3xl">
-                La edición PDF reemitida el 14 de diciembre de 2026 ({DOCUMENT_META.pdfPages} pp. ·{' '}
+                La edición PDF del 16 de diciembre de 2026 ({DOCUMENT_META.pdfPages} pp. ·{' '}
                 {DOCUMENT_META.pdfSizeBytes}) promueve la nueva Composición Principal con
                 autoemparejamiento (<span className="font-mono">x | x</span>) y fase por línea como
                 Figura 2 (p. 13), formaliza el grupo de Klein{' '}
-                <span className="font-mono">V₄ = {'{e, O, V, C}'}</span> y el confinamiento de
-                identidades, conserva las composiciones previas en §7.6.5 / Fig. 3 (p. 15) y preserva
-                la base de polaridad fija y modalidad superpuesta{' '}
-                <StyleGlyph estilo="superpuesto" />.
+                <span className="font-mono">V₄ = {'{e, O, V, C}'}</span> y el confinamiento por
+                equiparación (<span className="font-mono">cuerpo↔universo</span> en{' '}
+                <span className="font-mono">{'{vacío, real}'}</span>;{' '}
+                <span className="font-mono">IA↔internet</span> en{' '}
+                <span className="font-mono">{'{materia, virtual}'}</span>), reubica la edición del
+                14 dic. como Figura 3 (p. 15) y archiva las composiciones previas en §7.6.5.
               </p>
               <a
                 href={DOCUMENT_META.pdfUrl}
@@ -1822,11 +1899,42 @@ export function TesseractDiagramSection() {
               );
             })}
           </div>
+        ) : view === 'cruz-16dic' ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C] tabular-nums">
+                {crossDec16Invariants.totalCards} tarjetas · Autoemparejamiento (16 dic)
+              </p>
+              <p className="text-sm font-semibold text-stone-900 mt-1 inline-flex items-center gap-1 flex-wrap">
+                {crossDec16Invariants.solidCards} <StyleGlyph estilo="continuo" /> +{' '}
+                {crossDec16Invariants.dottedCards} <StyleGlyph estilo="superpuesto" /> ·{' '}
+                {crossDec16Invariants.selfPairedOk ? '16/16' : 'ERR'} (x | x)
+              </p>
+            </div>
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C]">Fase por línea &amp; T4-b [V]</p>
+              <p className="text-sm font-semibold text-stone-900 mt-1">
+                recta = evolución · bucle = involución
+              </p>
+            </div>
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C]">Geometría T4-e &amp; confinamiento</p>
+              <p className="text-sm font-semibold text-stone-900 mt-1">
+                Arr/Izq →,↺ · Abj/Der ←,↻ (8×4)
+              </p>
+            </div>
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C]">Klein V₄ = {'{e, O, V, C}'} · T4-f</p>
+              <p className="text-sm font-semibold text-stone-900 mt-1">
+                4 órbitas · 208 mut. + 120 swaps [V]
+              </p>
+            </div>
+          </div>
         ) : view === 'cruz-14dic' ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="bg-white border border-stone-200 rounded-md p-4">
               <p className="font-mono text-xs text-[#8C6A1C] tabular-nums">
-                {crossDec14Invariants.totalCards} tarjetas · Autoemparejamiento (14 dic)
+                {crossDec14Invariants.totalCards} tarjetas · Fig. 3 (14 dic)
               </p>
               <p className="text-sm font-semibold text-stone-900 mt-1 inline-flex items-center gap-1 flex-wrap">
                 {crossDec14Invariants.solidCards} <StyleGlyph estilo="continuo" /> +{' '}

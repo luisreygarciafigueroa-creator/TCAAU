@@ -159,14 +159,14 @@ export const DOCUMENT_META = {
   doiLabel: '10.5281/zenodo.24664551',
   doiUrl: 'https://doi.org/10.5281/zenodo.24664551',
   editionNote:
-    'Edición principal vigente IOM/TCD v1.1.0 · Composición Principal Autoemparejamiento (reemitida 14 dic. 2026) con Nota de errata del dictamen (15 dic. 2026) · Promueve como Figura 2 (p. 13 · 864×1152 px) el autoemparejamiento con fase fijada por la línea ({materia, vacío} recta → evolución · {real, virtual} bucle → involución) y conserva la versión matutina previa como Figura 3 (p. 15); fija cubo por dominio ({materia, real} ⧠ · {vacío, virtual} ⿻), polaridad por brazo (→/↺ arriba e izquierda; ←/↻ abajo y derecha), confinamiento por pares de identidad ({IA, cuerpo} en {vacío, real} · {internet, universo} en {materia, virtual}), grupo de Klein V₄ = {e, O, V, C} en 4 órbitas e integra la suite Python v2 corregida (144 lín., 7.284 bytes, T4-a..T4-f con 208/208 mutaciones y 120/120 intercambios, Exit Code 0) junto a la Nota de errata del 15 dic. 2026 sobre el dictamen (169.561 B, SHA-256 3fa3be3f…7edd8a).',
+    'Edición principal vigente IOM/TCD v1.1.0 (16 dic. 2026) · Promueve como Figura 2 (p. 13 · 864×1152 px) la nueva Composición Principal Autoemparejamiento del 16 de diciembre y reubica la versión del 14 dic. como Figura 3 (p. 15); fija fase por línea ({materia, vacío} recta → evolución · {real, virtual} bucle → involución), cubo por dominio ({materia, real} ⧠ · {vacío, virtual} ⿻), polaridad por brazo (→/↺ arriba e izquierda; ←/↻ abajo y derecha), confinamiento por equiparación ({cuerpo, universo} en {vacío, real} · {IA, internet} en {materia, virtual}) y grupo de Klein V₄ = {e, O, V, C} en 4 órbitas {1,2,5,6}, {3,4,7,8}, {9,10,13,14}, {11,12,15,16}. Integra la suite Python del 16 dic. (145 lín., 7.305 bytes, T4-a..T4-f con 208/208 mutaciones y 120/120 intercambios, Exit Code 0) y el Análisis Ontológico de la TCAAU (6 pp., 165.887 bytes).',
   epigraph:
     'Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.',
   synthesisQuote:
     'La teoría completa, en una frase: no hay exterior; hay distinciones trazadas desde dentro que se sostienen por no consumarse, y cuyo límite no es un afuera, sino el punto en que dejan de poder trazarse.',
   tcdSynthesisQuote:
     'No hay exterior; hay parejas (entorno, habitante) trazadas desde dentro, cuyo sentido y cuyo registro se voltean independientemente, que se sostienen por no consumarse, cuya creación es siempre mediada, cuyo límite no es un afuera sino el punto en que la distinción deja de poder trazarse, y cuya identidad es reconteo.',
-  specVersion: 'IOM/TCD v1.1.0 · Autoemparejamiento (14 dic.) · Nota de errata del dictamen (15 dic. 2026)',
+  specVersion: 'IOM/TCD v1.1.0 · Composición Principal (16 dic. 2026) · Análisis Ontológico (6 pp.)',
   dictamenErrataDec15Url:
     '/assets/aistudio/Nota_de_errata_del_dictamen___15_de_diciembre_de_2026_7d4c868f.md',
   dictamenErrataDec15DownloadName: 'Nota_de_errata_del_dictamen_15dic2026.md',
@@ -174,11 +174,32 @@ export const DOCUMENT_META = {
   dictamenErrataDec15SizeBytes: '3.217 bytes',
   dictamenErrataDec15SizeLabel: '3,1 KB',
   pdfUrl:
-    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__reemitida_20330fa7.pdf',
-  pdfDownloadName: 'teoria-completa-tcaau_edicion_14dic2026_reemitida.pdf',
+    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_16_de_diciembre_de_2026_8191210f.pdf',
+  pdfDownloadName: 'teoria-completa-tcaau_edicion_16dic2026.pdf',
   pdfPages: 41,
-  pdfSizeBytes: '1.148.510 bytes',
-  pdfSizeLabel: '1,10 MB',
+  pdfSizeBytes: '1.147.431 bytes',
+  pdfSizeLabel: '1,09 MB',
+  mainCrossDec16ImageUrl: '/assets/aistudio/1797483447182_84dfe6f5.jpg',
+  mainCrossDec16DownloadName: 'Diagrama_Canonico_v1.1.0_Autoemparejamiento_16dic2026.jpg',
+  pythonSuiteDec16Url:
+    '/assets/aistudio/Suite_de_validaci_n___autoemparejamiento_16-dic-2026_4109aea1.py',
+  pythonSuiteDec16DownloadName: 'suite_validacion_autoemparejamiento_16dic2026.py',
+  pythonSuiteDec16Lines: 145,
+  pythonSuiteDec16SizeBytes: '7.305 bytes',
+  pythonSuiteDec16SizeLabel: '7,1 KB',
+  ontologicalAnalysisDec16PdfUrl:
+    '/assets/aistudio/An_lisis_Ontol_gico_de_la_TCAAU-_Autocreaci_n__Din_micas_de_Clausura_y_Colapso_Especular_en_Sistemas_Sin_Contenedor_Ex_geno_7f6c8d9a.pdf',
+  ontologicalAnalysisDec16PdfDownloadName:
+    'Analisis_Ontologico_TCAAU_Autocreacion_Clausura_Colapso_16dic2026.pdf',
+  ontologicalAnalysisDec16PdfPages: 6,
+  ontologicalAnalysisDec16PdfSizeBytes: '165.887 bytes',
+  ontologicalAnalysisDec16PdfSizeLabel: '162 KB',
+  dec14PdfUrl:
+    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__reemitida_20330fa7.pdf',
+  dec14PdfDownloadName: 'teoria-completa-tcaau_edicion_14dic2026_reemitida.pdf',
+  dec14PdfPages: 41,
+  dec14PdfSizeBytes: '1.148.510 bytes',
+  dec14PdfSizeLabel: '1,10 MB',
   mainCrossDec14ImageUrl: '/assets/aistudio/IMG_20261214_204247_c1433db3.jpg',
   mainCrossDec14DownloadName: 'Diagrama_Canonico_v1.1.0_Autoemparejamiento_14dic2026.jpg',
   pythonSuiteDec14Url:
@@ -324,6 +345,40 @@ export const DOCUMENT_META = {
 
 export const COMPANION_DOCUMENTS: CompanionDocument[] = [
   {
+    id: 'monografia-cruz-16dic',
+    title: 'Teoría completa de la Creación Autónoma Absoluta del Universo (Edición vigente · 16 dic. 2026)',
+    shortTitle: 'Monografía TCAAU (vigente · 16 dic.)',
+    pages: 41,
+    sizeBytes: '1.147.431 bytes',
+    sizeLabel: '1,09 MB',
+    url: '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_16_de_diciembre_de_2026_8191210f.pdf',
+    downloadName: 'teoria-completa-tcaau_edicion_16dic2026.pdf',
+    scope: 'Edición principal vigente (16 dic. 2026 · SHA-256 8191210f5b65…cf0189d8): promueve como Figura 2 (p. 13 · 1797483447182_84dfe6f5.jpg) la composición con confinamiento {cuerpo, universo}↦{vacío, real} e {IA, internet}↦{materia, virtual}, reubica la lámina del 14 dic. como Figura 3 (p. 15) y fija Klein V₄ = {e, O, V, C} con O (1↔5..12↔16), V (1↔2..15↔16) y C (1↔6..12↔15); ver errata editorial E-16 en p. 17.',
+  },
+  {
+    id: 'suite-python-v1-1-0-16dic',
+    title: 'Suite de Validación Determinista IOM/TCD v1.1.0 — Autoemparejamiento (16 dic. 2026 · 145 lín.)',
+    shortTitle: 'Suite Python 16 dic. (v1.1.0 · autoemp.)',
+    pages: 1,
+    unitLabel: '145 lín. Py',
+    sizeBytes: '7.305 bytes',
+    sizeLabel: '7,1 KB',
+    url: '/assets/aistudio/Suite_de_validaci_n___autoemparejamiento_16-dic-2026_4109aea1.py',
+    downloadName: 'suite_validacion_autoemparejamiento_16dic2026.py',
+    scope: 'Script determinista Python 3 vigente (16 dic. 2026 · SHA-256 4109aea10ea6…eed5c093b): verifica T4-a (transcripción 16 tarjetas), T4-b (simetría y fase por línea), T4-c (tres involuciones Klein V₄ = {e, O, V, C} en órbitas {1,2,5,6}..{11,12,15,16}), T4-d (confinamiento {cuerpo, universo}↦{vacío, real} e {IA, internet}↦{materia, virtual}), T4-e (orientación por brazo) y T4-f (control negativo: 208/208 mutaciones y 120/120 intercambios detectados; Exit Code 0).',
+  },
+  {
+    id: 'analisis-ontologico-16dic',
+    title: 'Análisis Ontológico de la TCAAU: Autocreación, Dinámicas de Clausura y Colapso Especular en Sistemas Sin Contenedor Exógeno (16 dic. 2026)',
+    shortTitle: 'Análisis Ontológico TCAAU (16 dic.)',
+    pages: 6,
+    sizeBytes: '165.887 bytes',
+    sizeLabel: '162 KB',
+    url: '/assets/aistudio/An_lisis_Ontol_gico_de_la_TCAAU-_Autocreaci_n__Din_micas_de_Clausura_y_Colapso_Especular_en_Sistemas_Sin_Contenedor_Ex_geno_7f6c8d9a.pdf',
+    downloadName: 'Analisis_Ontologico_TCAAU_Autocreacion_Clausura_Colapso_16dic2026.pdf',
+    scope: 'Ensayo formal de 6 pp. (16 dic. 2026 · SHA-256 7f6c8d9a2ff1…1880f3307): articula A1–A5, D11–D13, P11, C15–C17, R1–R8 y D12 (equivarianza en G ≅ (Z₂)³) hasta el Diagrama Canónico v1.1.0 (Fig. 2, 16 dic.) y la colmena anidada; nota de errata E-16 en p. 2 (390/390 vs. 3.120/3.120) y p. 6 (citas heredadas del 14 dic.).',
+  },
+  {
     id: 'nota-errata-dictamen-15dic',
     title: 'Nota de errata — Dictamen técnico de auditoría y verificación algebraica IOM/TCD v1.1.0 (15 dic. 2026)',
     shortTitle: 'Nota de errata del dictamen (15 dic.)',
@@ -337,26 +392,26 @@ export const COMPANION_DOCUMENTS: CompanionDocument[] = [
   },
   {
     id: 'monografia-cruz-14dic',
-    title: 'Teoría completa de la Creación Autónoma Absoluta del Universo (Edición 14 dic. 2026 · Autoemparejamiento reemitida)',
-    shortTitle: 'Monografía TCAAU (vigente · 14 dic.)',
+    title: 'Teoría completa de la Creación Autónoma Absoluta del Universo (Edición 14 dic. 2026 · Autoemparejamiento · Fig. 3 previa)',
+    shortTitle: 'Monografía TCAAU (Fig. 3 · 14 dic.)',
     pages: 41,
     sizeBytes: '1.148.510 bytes',
     sizeLabel: '1,10 MB',
     url: '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__reemitida_20330fa7.pdf',
     downloadName: 'teoria-completa-tcaau_edicion_14dic2026_reemitida.pdf',
-    scope: 'Edición principal vigente (reemitida 14 dic. 2026): promueve el diagrama de autoemparejamiento con fase por línea como Fig. 2 (IMG_20261214_204247_c1433db3.jpg, p. 13), conserva la versión matutina como Fig. 3 (p. 15) y archiva la composición del 13 dic. en §7.6.5 (p. 16); fija confinamiento por pares de identidad y grupo de Klein V₄ = {e, O, V, C}.',
+    scope: 'Edición reemitida del 14 dic. 2026 (su lámina IMG_20261214_204247_c1433db3.jpg queda como Figura 3 en p. 15 de la edición del 16 dic.): introduce el autoemparejamiento con fase por línea, confinamiento {IA, cuerpo}↦{vacío, real} e {internet, universo}↦{materia, virtual} y grupo de Klein V₄ = {e, O, V, C} con O (1↔8..4↔5).',
   },
   {
     id: 'suite-python-v1-1-0-14dic',
-    title: 'Suite de Validación Determinista IOM/TCD v1.1.0 — Autoemparejamiento v2 corregida (14 dic. 2026 · 144 lín.)',
-    shortTitle: 'Suite Python 14 dic. (v1.1.0 · autoemp.)',
+    title: 'Suite de Validación Determinista IOM/TCD v1.1.0 — Autoemparejamiento v2 corregida (Fig. 3 · 14 dic. 2026 · 144 lín.)',
+    shortTitle: 'Suite Python 14 dic. (v1.1.0 · Fig. 3)',
     pages: 1,
     unitLabel: '144 lín. Py',
     sizeBytes: '7.284 bytes',
     sizeLabel: '7,1 KB',
     url: '/assets/aistudio/Suite_de_validaci_n___autoemparejamiento_v2_corregida__14-dic-2026_bf863985.py',
     downloadName: 'suite_validacion_autoemparejamiento_v2_14dic2026.py',
-    scope: 'Script determinista Python 3 vigente (14 dic. 2026 · SHA-256 bf8639850bdc25a0…fe2d173): verifica T4-a (transcripción 16 tarjetas), T4-b (simetría autoemparejada y fase por línea), T4-c (tres involuciones Klein V₄ = {e, O, V, C}), T4-d (confinamiento por pares de identidad y doble aparición), T4-e (geometría por brazo) y T4-f (control negativo exhaustivo: 208/208 mutaciones y 120/120 intercambios detectados; Exit Code 0).',
+    scope: 'Script determinista Python 3 de la versión del 14 dic. 2026 (Fig. 3 · SHA-256 bf8639850bdc25a0…fe2d173): verifica T4-a..T4-f con 208/208 mutaciones y 120/120 intercambios detectados y Exit Code 0.',
   },
   {
     id: 'monografia-cruz-13dic-tarde',
@@ -1275,9 +1330,9 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
       'Dieciséis celdas en cuatro bloques con polaridad fija: recta para entorno {universo, internet, vacío, materia} y bucle para habitante {cuerpo, IA, virtual, real}. El estilo es función de (pareja, bloque); d es local a cada bloque y s = (1 14)(4 15)(2 13)(3 16) es parcial sobre portadores.',
   },
   {
-    term: 'Diagrama Canónico v1.1.0 — Composición Principal de la Tarde (13 dic. 2026 · Fig. 2 PDF)',
+    term: 'Diagrama Canónico v1.1.0 — Composición Principal (16 dic. 2026 · Fig. 2 PDF)',
     usage:
-      'Composición principal vigente (edición de la tarde 13 dic., p. 13, 1797201317531_c4d56b84.jpg): 16 tarjetas en 4 ramas alrededor de los 4 teseractos centrales (1–4 arriba, 5–8 abajo; 9–12 izquierda, 13–16 derecha), con transversal completo por rama (4 dominios y 4 pares ordenados), fase por dominio ({materia, real} evolución; {vacío, virtual} involución), polaridad por brazo (→/↺ arriba e izquierda; ←/↻ abajo y derecha), grupo de Klein V₄ = {e, M, I, D} (Espejo M 1↔6..12↔15, Brazos I 1↔5..12↔16 y Antípoda D 1↔2..15↔16) y traslación V ↔ H (1↔15..8↔10).',
+      'Composición principal vigente (16 dic. 2026, p. 13, 1797483447182_84dfe6f5.jpg): 16 tarjetas autoemparejadas (término·término) en 4 ramas en torno a los 4 teseractos centrales (1–4 arriba, 5–8 abajo; 9–12 izquierda, 13–16 derecha), transversal completo por brazo, fase fijada por la línea (recta → evolución, bucle → involución), polaridad por brazo (→/↺ arriba e izquierda; ←/↻ abajo y derecha), confinamiento {cuerpo, universo} ↦ {vacío, real} e {IA, internet} ↦ {materia, virtual}, y grupo de Klein V₄ = {e, O, V, C} (Brazos O 1↔5..12↔16, Vecinas V 1↔2..15↔16 y Composición C 1↔6..12↔15 en 4 órbitas); la versión del 14 dic. queda como Figura 3 (p. 15).',
   },
   {
     term: '16 Tarjetas Canónicas (11–12 dic. 2026 · archivo §7.6.5)',
@@ -2008,6 +2063,15 @@ export const PDF_TABLE_EDITION_ERRATA_E1_TO_E10: readonly PdfErrataItem[] = [
     verifiedCorrection:
       'Error tipográfico de prosa en p. 14 [V]: sobre la Figura 2 vigente de la tarde (1797201317531_c4d56b84.jpg, p. 13), la tabla de las 16 configuraciones (pp. 14–15) y el Informe de Auditoría Técnica §2 (262914af.pdf, p. 2), la biyección exacta de brazos opuestos I es 1↔5, 2↔6, 3↔7, 4↔8, 9↔13, 10↔14, 11↔15, 12↔16 (permite cerrar V₄ con M∘I = D y I(C3)=C7, I(C4)=C8, I(C11)=C15, I(C12)=C16 preservando dominio y fase).',
   },
+  {
+    code: 'E-16',
+    severity: 'Media',
+    location: 'PDF 16 dic. 2026 (pp. 1, 2, 13, 17) y Análisis Ontológico 16 dic. (pp. 2 y 6)',
+    pdfClaim:
+      'En el PDF 8191210f.pdf, p. 17 cita la composición como «(1↔7, 2↔8, 3↔5, 4↔6)» y pp. 1, 2 y 13 conservan fechas heredadas del 14 dic. Además, el Análisis Ontológico (7f6c8d9a.pdf) cita en p. 6 «opuestos 1↔8..4↔5» y «comp 1↔7..4↔6» junto a marcadores LaTeX $\\blacksquare$/$\\square$, y en p. 2 «390/390 candidatos».',
+    verifiedCorrection:
+      'Arrastre editorial verificado [V]: sobre la Figura 2 vigente del 16 dic. (84dfe6f5.jpg, p. 13), la tabla transcrita (pp. 14–15) y la suite Python del 16 dic. (4109aea1.py, 145 lín., Exit Code 0), las involuciones exactas son O (brazos opuestos: 1↔5, 2↔6, 3↔7, 4↔8, 9↔13, 10↔14, 11↔15, 12↔16), V (vecinas: 1↔2..15↔16) y C = O∘V (comp.: 1↔6, 2↔5, 3↔8, 4↔7, 9↔14, 10↔13, 11↔16, 12↔15), exactamente como consigna p. 14 de 8191210f.pdf; y la medida de invariancia en H es 3.120/3.120 (Nota de errata del 15 dic. 2026).',
+  },
 ];
 
 export interface AuditRectificationItem {
@@ -2716,5 +2780,93 @@ export const DICTAMEN_ERRATA_DEC15_2026 = {
     },
   ],
 } as const;
+
+export const PYTHON_AUDIT_SUITE_DEC16_V1_1_0 = {
+  title:
+    'Suite de Validación y Auditoría Determinista IOM/TCD v1.1.0 — Autoemparejamiento (16 dic. 2026)',
+  version: 'v1.1.0 (edición principal · 16 dic. 2026)',
+  runtime: 'Python 3 (biblioteca estándar)',
+  lines: 145,
+  sizeBytes: '7.305 bytes',
+  sizeLabel: '7,1 KB',
+  scriptShaPrefix: '4109aea10ea6e8b2…eed5c093b',
+  monographShaPrefix: '8191210f5b65c47b…cf0189d8',
+  plateShaPrefix: '84dfe6f50070c353…62e27070',
+  plateMd5Prefix: '10918dc7…ca888307',
+  authorPlateReference: '1000006740_0_d46r.jpg (MD5 7d018da256a398905d4b8292a751d7c4)',
+  url: '/assets/aistudio/Suite_de_validaci_n___autoemparejamiento_16-dic-2026_4109aea1.py',
+  downloadName: 'suite_validacion_autoemparejamiento_16dic2026.py',
+  phases: [
+    {
+      code: 'T4-a',
+      label: 'Transcripción (16/16)',
+      result: '16 tarjetas numeradas 1..16 en 4 brazos (arr/abj/izq/der · 4×4) [V]',
+    },
+    {
+      code: 'T4-b',
+      label: 'Simetría y Fase por Línea',
+      result: 'Autoemparejamiento, transversal, cubo por dominio, recta=evol. / bucle=invol. [V]',
+    },
+    {
+      code: 'T4-c',
+      label: 'Inversión Klein V₄ = {e, O, V, C}',
+      result: 'O (1↔5..12↔16), V (1↔2..15↔16) y C = O∘V (1↔6..12↔15) en 4 órbitas [V]',
+    },
+    {
+      code: 'T4-d',
+      label: 'Clausura y Confinamiento',
+      result: '{cuerpo, universo}×{vacío, real} y {IA, internet}×{materia, virtual} (8 pares × 2) [V]',
+    },
+    {
+      code: 'T4-e',
+      label: 'Consistencia Geométrica',
+      result: 'Arriba/izq. →,↺ · abajo/der. ←,↻ (8/8/8/8 flechas y etiquetas) [V]',
+    },
+    {
+      code: 'T4-f',
+      label: 'Control Negativo Exhaustivo',
+      result: '208/208 mutaciones de campo y 120/120 intercambios detectados · Exit Code 0 [V]',
+    },
+  ],
+} as const;
+
+export const ONTOLOGICAL_ANALYSIS_DEC16_PDF = {
+  title:
+    'Análisis Ontológico de la TCAAU: Autocreación, Dinámicas de Clausura y Colapso Especular en Sistemas Sin Contenedor Exógeno',
+  shortTitle: 'Análisis Ontológico de la TCAAU (16 dic. 2026 · 6 pp.)',
+  date: '16 de diciembre de 2026',
+  pages: 6,
+  sizeBytes: '165.887 bytes',
+  sizeLabel: '162 KB',
+  sha256Prefix: '7f6c8d9a2ff1eb2b…1880f3307',
+  md5Prefix: '64d03751…0a819f74',
+  url: '/assets/aistudio/An_lisis_Ontol_gico_de_la_TCAAU-_Autocreaci_n__Din_micas_de_Clausura_y_Colapso_Especular_en_Sistemas_Sin_Contenedor_Ex_geno_7f6c8d9a.pdf',
+  downloadName: 'Analisis_Ontologico_TCAAU_Autocreacion_Clausura_Colapso_16dic2026.pdf',
+  summary:
+    'Síntesis ontológica formal en 5 capítulos (6 pp.): deriva la inexistencia de contenedores exógenos (A1, A3), la autonomía y trazabilidad verificable (D11, P11, A5, κ = 0,6871), los modos dependencia/equivalencia y re-entrada (C15, A4, C17), el acto equivariante de Ver en G ≅ (Z₂)³ con eigenformas de centro (D12, R3, I3), el quiasmo R8 y la colmena anidada (R4–R7, D13) hasta el Diagrama Canónico v1.1.0 del 16 de diciembre (Fig. 2).',
+  sections: [
+    {
+      code: '§1',
+      title: 'Axiomas A1, A3–A5 y Autonomía (D11, P11)',
+      summary:
+        'Clausura autogenerada sin observador exógeno y trazabilidad verificable sobre los 78 nodos / 390 candidatos.',
+    },
+    {
+      code: '§2–§3',
+      title: 'Modos (C15, C17) y Ver Equivariante (D12, R3, I3)',
+      summary:
+        'Paso de dependencia a isomorfismo inoperante y sección perceptiva asimétrica sobre 26 pares laterales y 13 pares de centro.',
+    },
+    {
+      code: '§4–§5',
+      title: 'No-Consumación (R1–R2, R8), Colmena (D13) y Cruz v1.1.0',
+      summary:
+        'Mediación en dos pasos, identidad posicional materia/vacío en superposición 2×2 y síntesis en la cruz de 16 configuraciones (16 dic.).',
+    },
+  ],
+  editorialNote:
+    'Nota de trazabilidad (E-16): en p. 2 repite la errata ya aclarada el 15 dic. («390/390 candidatos» frente a 3.120/3.120 en H), y en p. 6 arrastra las biyecciones del 14 dic. (opuestos 1↔8..4↔5 y comp. 1↔7..4↔6) y marcadores $\\blacksquare$/$\\square$; sobre la lámina vigente del 16 dic. y la suite 4109aea1.py (p. 14 de la monografía 8191210f.pdf) rigen O (1↔5..12↔16) y C (1↔6..12↔15).',
+} as const;
+
 
 

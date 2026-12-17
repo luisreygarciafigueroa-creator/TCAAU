@@ -455,10 +455,10 @@ export function CanonicalCrossDec14View() {
       <div className="bg-white border border-stone-200 rounded-md px-5 py-4 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
         <div className="space-y-1.5 max-w-3xl">
           <p className="font-mono text-[11px] font-semibold text-[#8C6A1C]">
-            Edición Principal Vigente · IOM/TCD v1.1.0 · Autoemparejamiento (reemitida 14 dic. 2026 · Fig. 2 p. 13) [V]
+            Figura 3 (p. 15) · Versión previa del 14 dic. 2026 · Autoemparejamiento IOM/TCD v1.1.0 [V]
           </p>
           <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
-            La edición principal del <strong>14 de diciembre de 2026</strong> adopta{' '}
+            La versión del <strong>14 de diciembre de 2026</strong> (reubicada como Figura 3, p. 15 en la monografía del 16 dic.) adopta{' '}
             <strong>autoemparejamiento</strong> en las 16 tarjetas (cada término consigo mismo
             entre <span className="font-mono">individualidad</span> y{' '}
             <span className="font-mono">totalidad</span>) con <strong>fase fijada por la línea</strong>:{' '}
@@ -480,7 +480,7 @@ export function CanonicalCrossDec14View() {
             className="inline-flex items-center gap-1.5 text-xs font-medium text-[#163832] underline underline-offset-4 hover:text-[#1E4A42] whitespace-nowrap"
           >
             <Download className="w-3.5 h-3.5 shrink-0" />
-            Lámina Fig. 2 (864×1152)
+            Lámina Fig. 3 (864×1152)
           </a>
           <a
             href={DOCUMENT_META.pythonSuiteDec14Url}
@@ -811,11 +811,11 @@ export function CanonicalCrossDec14View() {
           </p>
         </div>
 
-        {/* Lámina principal original (Fig. 2 p. 13 · 14 dic. 2026) */}
+        {/* Lámina previa (Fig. 3 p. 15 · 14 dic. 2026) */}
         <figure className="lg:col-span-5 bg-white border border-stone-200 rounded-md p-4 space-y-3">
           <div className="flex items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#163832]">
-              Figura 2 vigente · Autoemparejamiento (14 dic.)
+              Figura 3 (p. 15) · Autoemparejamiento (14 dic.)
             </span>
             <a
               href={DOCUMENT_META.mainCrossDec14ImageUrl}
@@ -830,20 +830,20 @@ export function CanonicalCrossDec14View() {
             {!plateError ? (
               <img
                 src={DOCUMENT_META.mainCrossDec14ImageUrl}
-                alt="Diagrama Canónico v1.1.0 (Composición Principal Autoemparejamiento, 14 de diciembre de 2026): 16 tarjetas autoemparejadas dispuestas en 4 ramas alrededor de los 4 teseractos centrales"
+                alt="Diagrama Canónico v1.1.0 (Figura 3, versión previa del 14 de diciembre de 2026): 16 tarjetas autoemparejadas dispuestas en 4 ramas alrededor de los 4 teseractos centrales"
                 referrerPolicy="no-referrer"
                 onError={() => setPlateError(true)}
                 className={`w-full h-auto rounded block ${scope === 'lamina' ? 'max-w-full' : 'max-w-[340px]'}`}
               />
             ) : (
               <div className="py-16 text-center text-xs text-stone-300">
-                Figura 2 · Composición Principal Autoemparejamiento (14 dic. 2026).
+                Figura 3 · Composición Autoemparejamiento (14 dic. 2026).
               </div>
             )}
           </div>
           <figcaption className="text-xs font-serif italic text-stone-600 leading-relaxed">
-            Lámina vigente del autor (14 de diciembre de 2026 · composición reemitida, p. 13 de la
-            monografía): autoemparejamiento con fase fijada por la línea y cubos centrales en cruz.
+            Lámina previa del autor (14 de diciembre de 2026 · Figura 3, p. 15 de la
+            monografía del 16 dic.): autoemparejamiento con fase fijada por la línea y cubos centrales en cruz.
           </figcaption>
         </figure>
       </div>
