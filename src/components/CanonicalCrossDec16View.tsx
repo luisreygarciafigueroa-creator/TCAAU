@@ -452,16 +452,17 @@ export function CanonicalCrossDec16View() {
 
   return (
     <div className="space-y-6">
-      {/* Cabecera de edición principal vigente (16 dic 2026 · Fig. 2 p. 13 · autoemparejamiento, fase por línea) */}
+      {/* Cabecera de versión previa (16 dic 2026 · anterior a la ed. 18 dic) */}
       <div className="bg-white border border-stone-200 rounded-md px-5 py-4 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
         <div className="space-y-1.5 max-w-3xl">
-          <p className="font-mono text-[11px] font-semibold text-[#8C6A1C]">
-            Edición Principal Vigente · IOM/TCD v1.1.0 · Autoemparejamiento (16 dic. 2026 · Fig. 2 p. 13) [V]
+          <p className="font-mono text-[11px] font-semibold text-stone-600">
+            Versión previa · 16 dic. 2026 (anterior a la ed. 18 dic.) · IOM/TCD v1.1.0 · Autoemparejamiento [V]
           </p>
           <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
-            La edición principal del <strong>16 de diciembre de 2026</strong> (Figura 2, p. 13; la
-            del 14 dic. pasa a Figura 3, p. 15) adopta <strong>autoemparejamiento</strong> en las 16
-            tarjetas (cada término consigo mismo entre{' '}
+            La edición previa del <strong>16 de diciembre de 2026</strong> (anterior a la edición
+            vigente del 18 dic., que añade el rótulo central «inexistencia» e invierte la polaridad
+            horizontal) adopta <strong>autoemparejamiento</strong> en las 16 tarjetas (cada término
+            consigo mismo entre{' '}
             <span className="font-mono">individualidad</span> y{' '}
             <span className="font-mono">totalidad</span>) con <strong>fase fijada por la línea</strong>:{' '}
             <span className="font-mono">{'{materia, vacío}'}</span> (recta) →{' '}
@@ -816,11 +817,11 @@ export function CanonicalCrossDec16View() {
           </p>
         </div>
 
-        {/* Lámina principal vigente (Fig. 2 p. 13 · 16 dic. 2026) */}
+        {/* Lámina previa (16 dic. 2026) */}
         <figure className="lg:col-span-5 bg-white border border-stone-200 rounded-md p-4 space-y-3">
           <div className="flex items-center justify-between gap-2 text-xs">
-            <span className="font-semibold text-[#163832]">
-              Figura 2 vigente · Autoemparejamiento (16 dic.)
+            <span className="font-semibold text-stone-700">
+              Versión previa · 16 dic. 2026 (anterior a la ed. 18 dic.)
             </span>
             <a
               href={DOCUMENT_META.mainCrossDec16ImageUrl}
@@ -835,21 +836,20 @@ export function CanonicalCrossDec16View() {
             {!plateError ? (
               <img
                 src={DOCUMENT_META.mainCrossDec16ImageUrl}
-                alt="Diagrama Canónico v1.1.0 (Composición Principal Autoemparejamiento, 16 de diciembre de 2026): 16 tarjetas autoemparejadas dispuestas en 4 ramas alrededor de los 4 teseractos centrales"
+                alt="Diagrama Canónico v1.1.0 (Versión previa Autoemparejamiento, 16 de diciembre de 2026): 16 tarjetas autoemparejadas dispuestas en 4 ramas alrededor de los 4 teseractos centrales"
                 referrerPolicy="no-referrer"
                 onError={() => setPlateError(true)}
                 className={`w-full h-auto rounded block ${scope === 'lamina' ? 'max-w-full' : 'max-w-[340px]'}`}
               />
             ) : (
               <div className="py-16 text-center text-xs text-stone-300">
-                Figura 2 · Composición Principal Autoemparejamiento (16 dic. 2026).
+                Versión previa · Autoemparejamiento (16 dic. 2026).
               </div>
             )}
           </div>
           <figcaption className="text-xs font-serif italic text-stone-600 leading-relaxed">
-            Lámina vigente del autor (16 de diciembre de 2026 · p. 13 de la monografía):
-            autoemparejamiento con fase fijada por la línea, vecinas equiparadas compartiendo
-            dominios y cubos centrales en cruz.
+            Lámina previa del autor (16 de diciembre de 2026 · anterior a la ed. 18 dic.):
+            autoemparejamiento con polaridad adelante en arriba e izquierda, sin rótulo central.
           </figcaption>
         </figure>
       </div>
