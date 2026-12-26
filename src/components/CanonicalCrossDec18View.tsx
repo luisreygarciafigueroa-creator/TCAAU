@@ -474,16 +474,17 @@ export function CanonicalCrossDec18View() {
 
   return (
     <div className="space-y-6">
-      {/* Cabecera de edición principal vigente (18 dic 2026 · Fig. 2 p. 13 · centro «inexistencia») */}
+      {/* Cabecera de edición previa (18 dic 2026 · Fig. 2 p. 13 · centro «inexistencia») */}
       <div className="bg-white border border-stone-200 rounded-md px-5 py-4 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
         <div className="space-y-1.5 max-w-3xl">
           <p className="font-mono text-[11px] font-semibold text-[#8C6A1C]">
-            Edición Principal Vigente · IOM/TCD v1.1.0 · Centro «inexistencia» (18 dic. 2026 · Fig. 2 p. 13) [V]
+            Edición previa · IOM/TCD v1.1.0 · Centro «inexistencia» (18 dic. 2026 · Fig. 2 p. 13) [V]
           </p>
           <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
-            La edición principal del <strong>18 de diciembre de 2026</strong> (Figura 2, p. 13) rotula
-            explícitamente el centro de la cruz como <strong>«inexistencia»</strong> e invierte la
-            polaridad del eje horizontal respecto al 16 de diciembre: ahora{' '}
+            La edición previa del <strong>18 de diciembre de 2026</strong> (Figura 2, p. 13 de la
+            última monografía PDF publicada) rotula explícitamente el centro de la cruz como{' '}
+            <strong>«inexistencia»</strong> e invierte la polaridad del eje horizontal respecto al
+            16 de diciembre: ahora{' '}
             <strong>arriba (1–4) y derecha (13–16) avanzan</strong> (
             <span className="font-mono">ind→tot · →/↺</span>), mientras que{' '}
             <strong>izquierda (9–12) y abajo (5–8) retroceden</strong> (

@@ -12,6 +12,7 @@ import {
   verifyCanonicalCrossDec14V11Invariants,
   verifyCanonicalCrossDec16V11Invariants,
   verifyCanonicalCrossDec18V11Invariants,
+  verifyCanonicalDualFacesDec25Invariants,
   verifyDiagram2x4Invariants,
   verifyHorizontalCardsDec10Invariants,
   verifyTwoLinesInvariants,
@@ -35,12 +36,14 @@ import { CanonicalCrossDec13View } from './CanonicalCrossDec13View';
 import { CanonicalCrossDec14View } from './CanonicalCrossDec14View';
 import { CanonicalCrossDec16View } from './CanonicalCrossDec16View';
 import { CanonicalCrossDec18View } from './CanonicalCrossDec18View';
+import { CanonicalDualFacesDec25View } from './CanonicalDualFacesDec25View';
 import { DualCubeMatrixView } from './DualCubeMatrixView';
 import { HorizontalCardsDec10View } from './HorizontalCardsDec10View';
 import { StyleGlyph, TcdText } from './StyleGlyph';
 import { TriadicCardsDec7View } from './TriadicCardsDec7View';
 
 type DiagramView =
+  | 'dos-caras-25dic'
   | 'cruz-18dic'
   | 'cruz-16dic'
   | 'cruz-14dic'
@@ -260,7 +263,7 @@ function SchlegelCubeSvg({
 }
 
 export function TesseractDiagramSection() {
-  const [view, setView] = useState<DiagramView>('cruz-18dic');
+  const [view, setView] = useState<DiagramView>('dos-caras-25dic');
 
   // Estado del modelo finito revisado TCD §3 (16 celdas en 4 bloques)
   const [selectedTwoLinesId, setSelectedTwoLinesId] = useState<number>(1);
@@ -272,6 +275,8 @@ export function TesseractDiagramSection() {
   const [verSide, setVerSide] = useState<'polo-actual' | 'polo-opuesto'>('polo-actual');
 
   // Errores de carga de láminas
+  const [ladoAError, setLadoAError] = useState(false);
+  const [ladoBError, setLadoBError] = useState(false);
   const [mainCrossDec18Error, setMainCrossDec18Error] = useState(false);
   const [mainCrossDec16Error, setMainCrossDec16Error] = useState(false);
   const [mainCrossDec14Error, setMainCrossDec14Error] = useState(false);
@@ -285,6 +290,7 @@ export function TesseractDiagramSection() {
   const [figura3Error, setFigura3Error] = useState(false);
   const [archived2117Error, setArchived2117Error] = useState(false);
 
+  const dualFacesDec25Invariants = useMemo(() => verifyCanonicalDualFacesDec25Invariants(), []);
   const crossDec18Invariants = useMemo(() => verifyCanonicalCrossDec18V11Invariants(), []);
   const crossDec16Invariants = useMemo(() => verifyCanonicalCrossDec16V11Invariants(), []);
   const crossDec14Invariants = useMemo(() => verifyCanonicalCrossDec14V11Invariants(), []);
@@ -451,7 +457,8 @@ export function TesseractDiagramSection() {
             className="inline-flex flex-wrap max-w-full items-center gap-1 p-1 bg-stone-200/70 rounded-lg self-start lg:self-auto"
           >
             {[
-              { id: 'cruz-18dic', label: 'Composición 18 dic (principal · v1.1.0)' },
+              { id: 'dos-caras-25dic', label: 'Dos caras 25 dic (principal · 32)' },
+              { id: 'cruz-18dic', label: 'Composición 18 dic (previa · v1.1.0)' },
               { id: 'cruz-16dic', label: 'Composición 16 dic (previa)' },
               { id: 'cruz-14dic', label: 'Composición 14 dic (Fig. 3 arch.)' },
               { id: 'cruz-13dic', label: 'Composición 13 dic (arch.)' },
@@ -480,7 +487,10 @@ export function TesseractDiagramSection() {
           </div>
         </div>
 
-        {/* Vista principal vigente: Composición Principal Centro «inexistencia» IOM/TCD v1.1.0 (18 dic 2026) */}
+        {/* Vista principal vigente: Edición Dos Caras Lado A / Lado B (25 dic 2026 · 32 configuraciones) */}
+        {view === 'dos-caras-25dic' && <CanonicalDualFacesDec25View />}
+
+        {/* Vista previa: Composición Principal Centro «inexistencia» IOM/TCD v1.1.0 (18 dic 2026) */}
         {view === 'cruz-18dic' && <CanonicalCrossDec18View />}
 
         {/* Vista previa: Composición Principal Autoemparejamiento IOM/TCD v1.1.0 (16 dic 2026) */}
@@ -1031,11 +1041,100 @@ export function TesseractDiagramSection() {
         {/* Vista 3: Láminas del autor */}
         {view === 'laminas' && (
           <div className="bg-white border border-stone-200 rounded-md p-6 space-y-8">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start bg-[#FBF9F5] border-2 border-[#163832]/30 rounded p-4 sm:p-5">
+            <div className="space-y-4 bg-[#FBF9F5] border-2 border-[#163832]/30 rounded p-4 sm:p-5">
+              <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 text-xs">
+                <div className="space-y-1.5 max-w-3xl">
+                  <span className="font-mono text-[11px] font-semibold text-[#163832]">
+                    Láminas principales vigentes · 25 dic. 2026 (Lado A + Lado B · 32 configuraciones)
+                  </span>
+                  <p className="font-semibold text-[#163832] text-sm">
+                    Diagrama Canónico — Edición Dos Caras Lado A / Lado B (25 dic. 2026)
+                  </p>
+                  <p className="text-stone-600 leading-relaxed">
+                    Dos láminas complementarias sin rótulo central con inversión exacta del núcleo de
+                    4 teseractos (<span className="font-mono">A ↔ B</span>). En conjunto restauran
+                    los <strong>16/16 pares (término, dominio) × 2 = 32</strong> bajo la acción de
+                    Klein <span className="font-mono">V₄ = {'{e, d₁, d₂, d₁∘d₂}'}</span>, en
+                    equilibrio <span className="font-mono">8→ · 8← · 8↺ · 8↻</span> (
+                    <span className="font-mono">4/4/4/4</span> por cara) y{' '}
+                    <span className="font-mono">16 evolución / 16 involución</span>.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-3 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setView('dos-caras-25dic')}
+                    className="px-3.5 py-2 text-xs font-medium bg-[#163832] text-[#FBF9F5] rounded hover:bg-[#1E4A42] cursor-pointer"
+                  >
+                    Abrir vista Dos caras (32)
+                  </button>
+                  <a
+                    href={DOCUMENT_META.dualFaceLadoAUrl}
+                    download={DOCUMENT_META.dualFaceLadoADownloadName}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#163832] underline underline-offset-4 hover:text-[#1E4A42]"
+                  >
+                    <Download className="w-3.5 h-3.5 shrink-0" />
+                    Lado A
+                  </a>
+                  <a
+                    href={DOCUMENT_META.dualFaceLadoBUrl}
+                    download={DOCUMENT_META.dualFaceLadoBDownloadName}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#163832] underline underline-offset-4 hover:text-[#1E4A42]"
+                  >
+                    <Download className="w-3.5 h-3.5 shrink-0" />
+                    Lado B
+                  </a>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <figure className="space-y-2">
+                  <div className="bg-[#161918] border border-stone-200 rounded p-2 flex justify-center">
+                    {!ladoAError ? (
+                      <img
+                        src={DOCUMENT_META.dualFaceLadoAUrl}
+                        alt="Diagrama Canónico Dos Caras — Lado A (25 dic. 2026)"
+                        referrerPolicy="no-referrer"
+                        onError={() => setLadoAError(true)}
+                        className="w-full max-w-[360px] h-auto rounded block"
+                      />
+                    ) : (
+                      <div className="py-16 text-center text-xs text-stone-300">
+                        Lado A · 25 dic. 2026 (2048×1990 px).
+                      </div>
+                    )}
+                  </div>
+                  <figcaption className="text-[11px] font-serif italic text-stone-600 leading-snug">
+                    Lado A (Cards 1–16 · 2048×1990 px · SHA-256 210306e0…20e9f2 · sin rótulo central).
+                  </figcaption>
+                </figure>
+                <figure className="space-y-2">
+                  <div className="bg-[#161918] border border-stone-200 rounded p-2 flex justify-center">
+                    {!ladoBError ? (
+                      <img
+                        src={DOCUMENT_META.dualFaceLadoBUrl}
+                        alt="Diagrama Canónico Dos Caras — Lado B (25 dic. 2026)"
+                        referrerPolicy="no-referrer"
+                        onError={() => setLadoBError(true)}
+                        className="w-full max-w-[360px] h-auto rounded block"
+                      />
+                    ) : (
+                      <div className="py-16 text-center text-xs text-stone-300">
+                        Lado B · 25 dic. 2026 (2048×2220 px).
+                      </div>
+                    )}
+                  </div>
+                  <figcaption className="text-[11px] font-serif italic text-stone-600 leading-snug">
+                    Lado B (Cards 17–32 · 2048×2220 px · SHA-256 7d101082…54dd96 · núcleo invertido A↔B).
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start bg-[#FBF9F5] border border-stone-200 rounded p-4 sm:p-5">
               <div className="md:col-span-6 space-y-3 text-xs">
                 <div className="space-y-1.5">
-                  <span className="font-mono text-[11px] font-semibold text-[#163832]">
-                    Lámina principal vigente · 18 dic. 2026 (Figura 2 del PDF vigente · p. 13)
+                  <span className="font-mono text-[11px] font-semibold text-[#8C6A1C]">
+                    Lámina previa · 18 dic. 2026 (Figura 2 de la última monografía PDF · p. 13)
                   </span>
                   <p className="font-semibold text-[#163832] text-sm">
                     Diagrama Canónico v1.1.0 — Centro «inexistencia» (18 dic. 2026)
@@ -1061,7 +1160,7 @@ export function TesseractDiagramSection() {
                     onClick={() => setView('cruz-18dic')}
                     className="px-3.5 py-2 text-xs font-medium bg-[#163832] text-[#FBF9F5] rounded hover:bg-[#1E4A42] cursor-pointer"
                   >
-                    Abrir composición en cruz (18 dic.)
+                    Abrir composición previa (18 dic.)
                   </button>
                   <a
                     href={DOCUMENT_META.mainCrossDec18ImageUrl}
@@ -1078,19 +1177,19 @@ export function TesseractDiagramSection() {
                   {!mainCrossDec18Error ? (
                     <img
                       src={DOCUMENT_META.mainCrossDec18ImageUrl}
-                      alt="Diagrama Canónico v1.1.0 (Composición Principal vigente con centro inexistencia, 18 dic. 2026)"
+                      alt="Diagrama Canónico v1.1.0 (Composición previa con centro inexistencia, 18 dic. 2026)"
                       referrerPolicy="no-referrer"
                       onError={() => setMainCrossDec18Error(true)}
                       className="w-full max-w-[340px] h-auto rounded block"
                     />
                   ) : (
                     <div className="py-16 text-center text-xs text-stone-300">
-                      Figura 2 vigente · Centro «inexistencia» (18 dic. 2026).
+                      Figura 2 previa · Centro «inexistencia» (18 dic. 2026).
                     </div>
                   )}
                 </div>
                 <figcaption className="text-[11px] font-serif italic text-stone-600 leading-snug">
-                  Figura 2 vigente · centro «inexistencia» y adelante arriba/derecha (18 de diciembre de 2026 · 864×1152 px).
+                  Figura 2 previa · centro «inexistencia» y adelante arriba/derecha (18 de diciembre de 2026 · 864×1152 px).
                 </figcaption>
               </figure>
             </div>
@@ -2000,6 +2099,37 @@ export function TesseractDiagramSection() {
               <p className="font-mono text-xs text-[#8C6A1C]">Klein V₄ = {'{e, O, V, C}'} · T4-f</p>
               <p className="text-sm font-semibold text-stone-900 mt-1">
                 4 órbitas · 208 mut. + 120 swaps [V]
+              </p>
+            </div>
+          </div>
+        ) : view === 'dos-caras-25dic' ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#163832] tabular-nums">
+                {dualFacesDec25Invariants.totalCards} tarjetas · Dos Caras (25 dic)
+              </p>
+              <p className="text-sm font-semibold text-stone-900 mt-1 inline-flex items-center gap-1 flex-wrap">
+                {dualFacesDec25Invariants.solidCards} <StyleGlyph estilo="continuo" /> +{' '}
+                {dualFacesDec25Invariants.dottedCards} <StyleGlyph estilo="superpuesto" /> ·{' '}
+                {dualFacesDec25Invariants.distinctTermDomainPairs}/16 × 2
+              </p>
+            </div>
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C]">Equilibrio T4-e [V]</p>
+              <p className="text-sm font-semibold text-stone-900 mt-1">
+                8→ · 8← · 8↺ · 8↻ (4/4/4/4 cara)
+              </p>
+            </div>
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C]">Núcleos A ↔ B</p>
+              <p className="text-sm font-semibold text-stone-900 mt-1">
+                Invertidos · sin rótulo central
+              </p>
+            </div>
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C]">Klein V₄ = {'{e, d₁, d₂, d₁∘d₂}'}</p>
+              <p className="text-sm font-semibold text-stone-900 mt-1">
+                16 O · 416 mut. + 496 swaps [V]
               </p>
             </div>
           </div>

@@ -17,6 +17,7 @@ import {
   CANONICAL_CROSS_DEC14_V1_1,
   CANONICAL_CROSS_DEC16_V1_1,
   CANONICAL_CROSS_DEC18_V1_1,
+  CANONICAL_DUAL_FACES_DEC25,
   CANONICAL_FORMAT_C1_RULES,
   CANONICAL_HASHES,
   CANONICAL_TRIADS,
@@ -35,6 +36,7 @@ import {
   runCanonicalCrossDec14NegativeControl,
   runCanonicalCrossDec16NegativeControl,
   runCanonicalCrossDec18NegativeControl,
+  runCanonicalDualFacesDec25NegativeControl,
   runInvarianceAudit,
   runVerificationProtocolSuite,
   summarizeInventory,
@@ -46,6 +48,7 @@ import {
   verifyCanonicalCrossDec14V11Invariants,
   verifyCanonicalCrossDec16V11Invariants,
   verifyCanonicalCrossDec18V11Invariants,
+  verifyCanonicalDualFacesDec25Invariants,
   verifyColorTableAndCompareWithBW,
   verifyDiagram2x4Invariants,
   verifyDualCubeMatrixInvariants,
@@ -743,5 +746,49 @@ test('21. Composición Principal 18 dic. 2026 (autoemparejamiento, adelante arri
   assert.equal(negControl.passed, true);
 });
 
+test('22. Edición Dos Caras 25 dic. 2026 (Lado A + Lado B = 32 configuraciones, 16/16 (término, dominio) × 2, Klein V₄ y control negativo 416+496)', () => {
+  assert.equal(CANONICAL_DUAL_FACES_DEC25.length, 32);
+  const inv = verifyCanonicalDualFacesDec25Invariants();
 
+  assert.equal(inv.totalCards, 32);
+  assert.equal(inv.faceACards, 16);
+  assert.equal(inv.faceBCards, 16);
+  assert.equal(inv.solidCards, 16);
+  assert.equal(inv.dottedCards, 16);
+  assert.equal(inv.straightCards, 16);
+  assert.equal(inv.loopCards, 16);
+  assert.equal(inv.evolCards, 16);
+  assert.equal(inv.involCards, 16);
+  assert.equal(inv.centerLabel, null);
+  assert.equal(inv.t4aTranscriptionOk, true);
+  assert.equal(inv.t4bSymmetryOk, true);
+  assert.equal(inv.t4cKleinOk, true);
+  assert.equal(inv.t4dClosureOk, true);
+  assert.equal(inv.t4eGeometryOk, true);
+  assert.equal(inv.distinctTermDomainPairs, 16);
+  assert.equal(inv.fullClosure16x2Ok, true);
+  assert.equal(inv.oppositePairs.length, 16);
+  assert.equal(inv.centerInversionOk, true);
+  assert.deepEqual(inv.polarityCounts, { '->': 8, '<-': 8, ccw: 8, cw: 8 });
+  assert.deepEqual(inv.faceAPolarities, { '->': 4, '<-': 4, ccw: 4, cw: 4 });
+  assert.deepEqual(inv.faceBPolarities, { '->': 4, '<-': 4, ccw: 4, cw: 4 });
+  assert.deepEqual(inv.termCounts, { internet: 8, cuerpo: 8, universo: 8, IA: 8 });
+  assert.deepEqual(inv.domainCounts, { vacío: 8, real: 8, materia: 8, virtual: 8 });
+  assert.deepEqual(inv.phaseByTerm, {
+    internet: { evolución: 6, involución: 2 },
+    cuerpo: { evolución: 2, involución: 6 },
+    universo: { evolución: 6, involución: 2 },
+    IA: { evolución: 2, involución: 6 },
+  });
+  assert.equal(inv.allChecksPass, true);
 
+  // T4-f control negativo exhaustivo (416 mutaciones + 496 intercambios)
+  const negControl = runCanonicalDualFacesDec25NegativeControl();
+  assert.equal(negControl.totalMutations, 416);
+  assert.equal(negControl.detectedMutations, 416);
+  assert.equal(negControl.allMutationsDetected, true);
+  assert.equal(negControl.totalSwaps, 496);
+  assert.equal(negControl.detectedSwaps, 496);
+  assert.equal(negControl.allSwapsDetected, true);
+  assert.equal(negControl.passed, true);
+});

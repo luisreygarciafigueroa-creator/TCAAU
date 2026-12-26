@@ -6788,10 +6788,514 @@ export function runCanonicalCrossDec18NegativeControl(
   };
 }
 
+/**
+ * Edición Dos Caras — Lado A (16 tarjetas: 1..16) + Lado B (16 tarjetas: 17..32) = 32 configuraciones.
+ * 25 de diciembre de 2026.
+ *
+ * A diferencia de las ediciones del 14, 16 y 18 dic. (que confinaban cada término a 2 dominios: 8×2 = 16),
+ * la unión de Lado A y Lado B restaura la cobertura completa 16/16 de pares (término, dominio) × 2 = 32.
+ * Los 4 ejes (A-V, A-H, B-V, B-H) recorren los 4 dominios por acción del grupo de Klein V₄ = {e, d₁, d₂, d₁∘d₂}.
+ */
+export type DualFaceIdDec25 = 'A' | 'B';
+export type DualFaceAxisDec25 = 'A-V' | 'A-H' | 'B-V' | 'B-H';
+export type PlateRotationDec25 = '0°' | '180°' | '90° CCW' | '90° CW';
 
+export interface CanonicalCardDec25 {
+  cardId: number; // 1..32 (1..16 Lado A, 17..32 Lado B)
+  face: DualFaceIdDec25;
+  axis: DualFaceAxisDec25;
+  branch: CanonicalCrossBranchDec13;
+  plateRotation: PlateRotationDec25;
+  term: MediatorTerm;
+  leftSide: MediatorTerm;
+  leftRole: CardRoleCode;
+  rightSide: MediatorTerm;
+  rightRole: CardRoleCode;
+  phase: Phase;
+  domain: DomainLabel;
+  cubeStyle: CardCubeStyleCode;
+  lineType: CardLineTypeCode;
+  leftPolarity: CanonicalCrossPolarityDec13;
+  rightPolarity: CanonicalCrossPolarityDec13;
+  oppositePartnerId: number; // Mismo (término, dominio, fase), brazo opuesto en la misma cara
+}
 
+export const DUAL_FACE_CENTER_TESSERACTS_DEC25: Record<
+  DualFaceIdDec25,
+  { vertical: 'outer-dotted' | 'outer-solid'; horizontal: 'outer-dotted' | 'outer-solid' }
+> = {
+  A: { vertical: 'outer-dotted', horizontal: 'outer-solid' },
+  B: { vertical: 'outer-solid', horizontal: 'outer-dotted' },
+};
 
+export const AXIS_DOMAIN_MAP_DEC25: Record<
+  DualFaceAxisDec25,
+  { kleinElement: 'e' | 'd₁' | 'd₂' | 'd₁∘d₂'; domains: Record<MediatorTerm, DomainLabel> }
+> = {
+  'A-V': {
+    kleinElement: 'e',
+    domains: { internet: 'vacío', cuerpo: 'real', universo: 'materia', IA: 'virtual' },
+  },
+  'A-H': {
+    kleinElement: 'd₁',
+    domains: { internet: 'real', cuerpo: 'vacío', universo: 'virtual', IA: 'materia' },
+  },
+  'B-V': {
+    kleinElement: 'd₂',
+    domains: { internet: 'materia', cuerpo: 'virtual', universo: 'vacío', IA: 'real' },
+  },
+  'B-H': {
+    kleinElement: 'd₁∘d₂',
+    domains: { internet: 'virtual', cuerpo: 'materia', universo: 'real', IA: 'vacío' },
+  },
+};
 
+export const CANONICAL_DUAL_FACES_DEC25: CanonicalCardDec25[] = [
+  // --- LADO A · Vertical (A-V) · Arriba (1..4: ind→tot, →/↺, 0° en lámina) ---
+  { cardId: 1, face: 'A', axis: 'A-V', branch: 'arriba', plateRotation: '0°', term: 'internet', leftSide: 'internet', leftRole: 'ind', rightSide: 'internet', rightRole: 'tot', phase: 'evolución', domain: 'vacío', cubeStyle: 'dotted', lineType: 'straight', leftPolarity: '->', rightPolarity: '->', oppositePartnerId: 5 },
+  { cardId: 2, face: 'A', axis: 'A-V', branch: 'arriba', plateRotation: '0°', term: 'cuerpo', leftSide: 'cuerpo', leftRole: 'ind', rightSide: 'cuerpo', rightRole: 'tot', phase: 'involución', domain: 'real', cubeStyle: 'solid', lineType: 'loop', leftPolarity: 'ccw', rightPolarity: 'ccw', oppositePartnerId: 6 },
+  { cardId: 3, face: 'A', axis: 'A-V', branch: 'arriba', plateRotation: '0°', term: 'universo', leftSide: 'universo', leftRole: 'ind', rightSide: 'universo', rightRole: 'tot', phase: 'evolución', domain: 'materia', cubeStyle: 'solid', lineType: 'straight', leftPolarity: '->', rightPolarity: '->', oppositePartnerId: 7 },
+  { cardId: 4, face: 'A', axis: 'A-V', branch: 'arriba', plateRotation: '0°', term: 'IA', leftSide: 'IA', leftRole: 'ind', rightSide: 'IA', rightRole: 'tot', phase: 'involución', domain: 'virtual', cubeStyle: 'dotted', lineType: 'loop', leftPolarity: 'ccw', rightPolarity: 'ccw', oppositePartnerId: 8 },
+  // --- LADO A · Vertical (A-V) · Abajo (5..8: tot→ind, ←/↻, 180° en lámina) ---
+  { cardId: 5, face: 'A', axis: 'A-V', branch: 'abajo', plateRotation: '180°', term: 'internet', leftSide: 'internet', leftRole: 'tot', rightSide: 'internet', rightRole: 'ind', phase: 'evolución', domain: 'vacío', cubeStyle: 'dotted', lineType: 'straight', leftPolarity: '<-', rightPolarity: '<-', oppositePartnerId: 1 },
+  { cardId: 6, face: 'A', axis: 'A-V', branch: 'abajo', plateRotation: '180°', term: 'cuerpo', leftSide: 'cuerpo', leftRole: 'tot', rightSide: 'cuerpo', rightRole: 'ind', phase: 'involución', domain: 'real', cubeStyle: 'solid', lineType: 'loop', leftPolarity: 'cw', rightPolarity: 'cw', oppositePartnerId: 2 },
+  { cardId: 7, face: 'A', axis: 'A-V', branch: 'abajo', plateRotation: '180°', term: 'universo', leftSide: 'universo', leftRole: 'tot', rightSide: 'universo', rightRole: 'ind', phase: 'evolución', domain: 'materia', cubeStyle: 'solid', lineType: 'straight', leftPolarity: '<-', rightPolarity: '<-', oppositePartnerId: 3 },
+  { cardId: 8, face: 'A', axis: 'A-V', branch: 'abajo', plateRotation: '180°', term: 'IA', leftSide: 'IA', leftRole: 'tot', rightSide: 'IA', rightRole: 'ind', phase: 'involución', domain: 'virtual', cubeStyle: 'dotted', lineType: 'loop', leftPolarity: 'cw', rightPolarity: 'cw', oppositePartnerId: 4 },
+  // --- LADO A · Horizontal (A-H) · Izquierda (9..12: ind→tot, ↺/→, 90° CCW en lámina) ---
+  { cardId: 9, face: 'A', axis: 'A-H', branch: 'izquierda', plateRotation: '90° CCW', term: 'internet', leftSide: 'internet', leftRole: 'ind', rightSide: 'internet', rightRole: 'tot', phase: 'evolución', domain: 'real', cubeStyle: 'solid', lineType: 'loop', leftPolarity: 'ccw', rightPolarity: 'ccw', oppositePartnerId: 13 },
+  { cardId: 10, face: 'A', axis: 'A-H', branch: 'izquierda', plateRotation: '90° CCW', term: 'cuerpo', leftSide: 'cuerpo', leftRole: 'ind', rightSide: 'cuerpo', rightRole: 'tot', phase: 'involución', domain: 'vacío', cubeStyle: 'dotted', lineType: 'straight', leftPolarity: '->', rightPolarity: '->', oppositePartnerId: 14 },
+  { cardId: 11, face: 'A', axis: 'A-H', branch: 'izquierda', plateRotation: '90° CCW', term: 'universo', leftSide: 'universo', leftRole: 'ind', rightSide: 'universo', rightRole: 'tot', phase: 'evolución', domain: 'virtual', cubeStyle: 'dotted', lineType: 'loop', leftPolarity: 'ccw', rightPolarity: 'ccw', oppositePartnerId: 15 },
+  { cardId: 12, face: 'A', axis: 'A-H', branch: 'izquierda', plateRotation: '90° CCW', term: 'IA', leftSide: 'IA', leftRole: 'ind', rightSide: 'IA', rightRole: 'tot', phase: 'involución', domain: 'materia', cubeStyle: 'solid', lineType: 'straight', leftPolarity: '->', rightPolarity: '->', oppositePartnerId: 16 },
+  // --- LADO A · Horizontal (A-H) · Derecha (13..16: tot→ind, ↻/←, 90° CW en lámina) ---
+  { cardId: 13, face: 'A', axis: 'A-H', branch: 'derecha', plateRotation: '90° CW', term: 'internet', leftSide: 'internet', leftRole: 'tot', rightSide: 'internet', rightRole: 'ind', phase: 'evolución', domain: 'real', cubeStyle: 'solid', lineType: 'loop', leftPolarity: 'cw', rightPolarity: 'cw', oppositePartnerId: 9 },
+  { cardId: 14, face: 'A', axis: 'A-H', branch: 'derecha', plateRotation: '90° CW', term: 'cuerpo', leftSide: 'cuerpo', leftRole: 'tot', rightSide: 'cuerpo', rightRole: 'ind', phase: 'involución', domain: 'vacío', cubeStyle: 'dotted', lineType: 'straight', leftPolarity: '<-', rightPolarity: '<-', oppositePartnerId: 10 },
+  { cardId: 15, face: 'A', axis: 'A-H', branch: 'derecha', plateRotation: '90° CW', term: 'universo', leftSide: 'universo', leftRole: 'tot', rightSide: 'universo', rightRole: 'ind', phase: 'evolución', domain: 'virtual', cubeStyle: 'dotted', lineType: 'loop', leftPolarity: 'cw', rightPolarity: 'cw', oppositePartnerId: 11 },
+  { cardId: 16, face: 'A', axis: 'A-H', branch: 'derecha', plateRotation: '90° CW', term: 'IA', leftSide: 'IA', leftRole: 'tot', rightSide: 'IA', rightRole: 'ind', phase: 'involución', domain: 'materia', cubeStyle: 'solid', lineType: 'straight', leftPolarity: '<-', rightPolarity: '<-', oppositePartnerId: 12 },
+  // --- LADO B · Vertical (B-V) · Arriba (17..20: ind→tot, ←/↻, 90° CW en lámina) ---
+  { cardId: 17, face: 'B', axis: 'B-V', branch: 'arriba', plateRotation: '90° CW', term: 'internet', leftSide: 'internet', leftRole: 'ind', rightSide: 'internet', rightRole: 'tot', phase: 'involución', domain: 'materia', cubeStyle: 'solid', lineType: 'straight', leftPolarity: '<-', rightPolarity: '<-', oppositePartnerId: 21 },
+  { cardId: 18, face: 'B', axis: 'B-V', branch: 'arriba', plateRotation: '90° CW', term: 'cuerpo', leftSide: 'cuerpo', leftRole: 'ind', rightSide: 'cuerpo', rightRole: 'tot', phase: 'evolución', domain: 'virtual', cubeStyle: 'dotted', lineType: 'loop', leftPolarity: 'cw', rightPolarity: 'cw', oppositePartnerId: 22 },
+  { cardId: 19, face: 'B', axis: 'B-V', branch: 'arriba', plateRotation: '90° CW', term: 'universo', leftSide: 'universo', leftRole: 'ind', rightSide: 'universo', rightRole: 'tot', phase: 'involución', domain: 'vacío', cubeStyle: 'dotted', lineType: 'straight', leftPolarity: '<-', rightPolarity: '<-', oppositePartnerId: 23 },
+  { cardId: 20, face: 'B', axis: 'B-V', branch: 'arriba', plateRotation: '90° CW', term: 'IA', leftSide: 'IA', leftRole: 'ind', rightSide: 'IA', rightRole: 'tot', phase: 'evolución', domain: 'real', cubeStyle: 'solid', lineType: 'loop', leftPolarity: 'cw', rightPolarity: 'cw', oppositePartnerId: 24 },
+  // --- LADO B · Vertical (B-V) · Abajo (21..24: tot→ind, →/↺, 90° CW en lámina) ---
+  { cardId: 21, face: 'B', axis: 'B-V', branch: 'abajo', plateRotation: '90° CW', term: 'internet', leftSide: 'internet', leftRole: 'tot', rightSide: 'internet', rightRole: 'ind', phase: 'involución', domain: 'materia', cubeStyle: 'solid', lineType: 'straight', leftPolarity: '->', rightPolarity: '->', oppositePartnerId: 17 },
+  { cardId: 22, face: 'B', axis: 'B-V', branch: 'abajo', plateRotation: '90° CW', term: 'cuerpo', leftSide: 'cuerpo', leftRole: 'tot', rightSide: 'cuerpo', rightRole: 'ind', phase: 'evolución', domain: 'virtual', cubeStyle: 'dotted', lineType: 'loop', leftPolarity: 'ccw', rightPolarity: 'ccw', oppositePartnerId: 18 },
+  { cardId: 23, face: 'B', axis: 'B-V', branch: 'abajo', plateRotation: '90° CW', term: 'universo', leftSide: 'universo', leftRole: 'tot', rightSide: 'universo', rightRole: 'ind', phase: 'involución', domain: 'vacío', cubeStyle: 'dotted', lineType: 'straight', leftPolarity: '->', rightPolarity: '->', oppositePartnerId: 19 },
+  { cardId: 24, face: 'B', axis: 'B-V', branch: 'abajo', plateRotation: '90° CW', term: 'IA', leftSide: 'IA', leftRole: 'tot', rightSide: 'IA', rightRole: 'ind', phase: 'evolución', domain: 'real', cubeStyle: 'solid', lineType: 'loop', leftPolarity: 'ccw', rightPolarity: 'ccw', oppositePartnerId: 20 },
+  // --- LADO B · Horizontal (B-H) · Izquierda (25..28: tot→ind, ↺/→, 0° en lámina) ---
+  { cardId: 25, face: 'B', axis: 'B-H', branch: 'izquierda', plateRotation: '0°', term: 'internet', leftSide: 'internet', leftRole: 'tot', rightSide: 'internet', rightRole: 'ind', phase: 'evolución', domain: 'virtual', cubeStyle: 'dotted', lineType: 'loop', leftPolarity: 'ccw', rightPolarity: 'ccw', oppositePartnerId: 29 },
+  { cardId: 26, face: 'B', axis: 'B-H', branch: 'izquierda', plateRotation: '0°', term: 'cuerpo', leftSide: 'cuerpo', leftRole: 'tot', rightSide: 'cuerpo', rightRole: 'ind', phase: 'involución', domain: 'materia', cubeStyle: 'solid', lineType: 'straight', leftPolarity: '->', rightPolarity: '->', oppositePartnerId: 30 },
+  { cardId: 27, face: 'B', axis: 'B-H', branch: 'izquierda', plateRotation: '0°', term: 'universo', leftSide: 'universo', leftRole: 'tot', rightSide: 'universo', rightRole: 'ind', phase: 'evolución', domain: 'real', cubeStyle: 'solid', lineType: 'loop', leftPolarity: 'ccw', rightPolarity: 'ccw', oppositePartnerId: 31 },
+  { cardId: 28, face: 'B', axis: 'B-H', branch: 'izquierda', plateRotation: '0°', term: 'IA', leftSide: 'IA', leftRole: 'tot', rightSide: 'IA', rightRole: 'ind', phase: 'involución', domain: 'vacío', cubeStyle: 'dotted', lineType: 'straight', leftPolarity: '->', rightPolarity: '->', oppositePartnerId: 32 },
+  // --- LADO B · Horizontal (B-H) · Derecha (29..32: ind→tot, ↻/←, 0° en lámina) ---
+  { cardId: 29, face: 'B', axis: 'B-H', branch: 'derecha', plateRotation: '0°', term: 'internet', leftSide: 'internet', leftRole: 'ind', rightSide: 'internet', rightRole: 'tot', phase: 'evolución', domain: 'virtual', cubeStyle: 'dotted', lineType: 'loop', leftPolarity: 'cw', rightPolarity: 'cw', oppositePartnerId: 25 },
+  { cardId: 30, face: 'B', axis: 'B-H', branch: 'derecha', plateRotation: '0°', term: 'cuerpo', leftSide: 'cuerpo', leftRole: 'ind', rightSide: 'cuerpo', rightRole: 'tot', phase: 'involución', domain: 'materia', cubeStyle: 'solid', lineType: 'straight', leftPolarity: '<-', rightPolarity: '<-', oppositePartnerId: 26 },
+  { cardId: 31, face: 'B', axis: 'B-H', branch: 'derecha', plateRotation: '0°', term: 'universo', leftSide: 'universo', leftRole: 'ind', rightSide: 'universo', rightRole: 'tot', phase: 'evolución', domain: 'real', cubeStyle: 'solid', lineType: 'loop', leftPolarity: 'cw', rightPolarity: 'cw', oppositePartnerId: 27 },
+  { cardId: 32, face: 'B', axis: 'B-H', branch: 'derecha', plateRotation: '0°', term: 'IA', leftSide: 'IA', leftRole: 'ind', rightSide: 'IA', rightRole: 'tot', phase: 'involución', domain: 'vacío', cubeStyle: 'dotted', lineType: 'straight', leftPolarity: '<-', rightPolarity: '<-', oppositePartnerId: 28 },
+];
 
+export function expectedPhaseDec25(axis: DualFaceAxisDec25, lineType: CardLineTypeCode): Phase {
+  if (axis === 'A-V') {
+    return lineType === 'straight' ? 'evolución' : 'involución';
+  }
+  return lineType === 'straight' ? 'involución' : 'evolución';
+}
 
+export function expectedLeftRoleDec25(
+  face: DualFaceIdDec25,
+  branch: CanonicalCrossBranchDec13
+): CardRoleCode {
+  if (face === 'A') {
+    return branch === 'arriba' || branch === 'izquierda' ? 'ind' : 'tot';
+  }
+  return branch === 'arriba' || branch === 'derecha' ? 'ind' : 'tot';
+}
 
+export function expectedPolarityDec25(
+  face: DualFaceIdDec25,
+  branch: CanonicalCrossBranchDec13,
+  lineType: CardLineTypeCode
+): CanonicalCrossPolarityDec13 {
+  const lRole = expectedLeftRoleDec25(face, branch);
+  const faceAStyleForward = (face === 'A' && lRole === 'ind') || (face === 'B' && lRole === 'tot');
+  if (lineType === 'straight') {
+    return faceAStyleForward ? '->' : '<-';
+  }
+  return faceAStyleForward ? 'ccw' : 'cw';
+}
+
+export function verifyCanonicalDualFacesDec25Invariants(
+  cards: CanonicalCardDec25[] = CANONICAL_DUAL_FACES_DEC25
+) {
+  const totalCards = cards.length;
+  const faceACards = cards.filter((c) => c.face === 'A').length;
+  const faceBCards = cards.filter((c) => c.face === 'B').length;
+  const solidCards = cards.filter((c) => c.cubeStyle === 'solid').length;
+  const dottedCards = cards.filter((c) => c.cubeStyle === 'dotted').length;
+  const straightCards = cards.filter((c) => c.lineType === 'straight').length;
+  const loopCards = cards.filter((c) => c.lineType === 'loop').length;
+  const evolCards = cards.filter((c) => c.phase === 'evolución').length;
+  const involCards = cards.filter((c) => c.phase === 'involución').length;
+
+  // T4-a: 32 tarjetas ordenadas 1..32, 2 caras × 4 brazos × 4 tarjetas transversales
+  const orderedIdsOk =
+    totalCards === 32 && cards.every((c, idx) => c.cardId === idx + 1);
+  const branches: CanonicalCrossBranchDec13[] = ['arriba', 'abajo', 'izquierda', 'derecha'];
+  const faces: DualFaceIdDec25[] = ['A', 'B'];
+  const eachArmCompleteTransversalOk = faces.every((face) =>
+    branches.every((branch) => {
+      const arm = cards.filter((c) => c.face === face && c.branch === branch);
+      if (arm.length !== 4) return false;
+      return (
+        new Set(arm.map((c) => c.term)).size === 4 &&
+        new Set(arm.map((c) => c.domain)).size === 4
+      );
+    })
+  );
+
+  // T4-b: Autoemparejamiento, cubo por dominio, línea por dominio, fase por línea/eje, roles y polaridad por cara
+  const selfPairedOk = cards.every((c) => c.leftSide === c.term && c.rightSide === c.term);
+  const cubeByDomainOk = cards.every((c) => c.cubeStyle === domainCubeStyleDec14(c.domain));
+  const lineConsistentWithDomainOk = cards.every(
+    (c) => c.lineType === domainLineTypeDec14(c.domain)
+  );
+  const phaseByAxisLineOk = cards.every(
+    (c) => c.phase === expectedPhaseDec25(c.axis, c.lineType)
+  );
+  const rolesByFaceBranchOk = cards.every((c) => {
+    const expLeft = expectedLeftRoleDec25(c.face, c.branch);
+    const expRight: CardRoleCode = expLeft === 'ind' ? 'tot' : 'ind';
+    return c.leftRole === expLeft && c.rightRole === expRight;
+  });
+  const polarityByFaceBranchOk = cards.every((c) => {
+    const expPol = expectedPolarityDec25(c.face, c.branch, c.lineType);
+    return c.leftPolarity === expPol && c.rightPolarity === expPol;
+  });
+
+  // T4-c: Involución O (16 pares en brazos opuestos) y Klein V₄ entre los 4 ejes
+  const byId = new Map<number, CanonicalCardDec25>(cards.map((c) => [c.cardId, c]));
+  const oppositePairs: Array<[number, number]> = [];
+  const seenPairs = new Set<string>();
+  const oppositeInvolutionOk =
+    totalCards === 32 &&
+    cards.every((c) => {
+      const other = byId.get(c.oppositePartnerId);
+      if (!other || other.oppositePartnerId !== c.cardId || other.cardId === c.cardId) {
+        return false;
+      }
+      const key =
+        c.cardId < other.cardId
+          ? `${c.cardId}-${other.cardId}`
+          : `${other.cardId}-${c.cardId}`;
+      if (!seenPairs.has(key)) {
+        seenPairs.add(key);
+        oppositePairs.push(
+          c.cardId < other.cardId ? [c.cardId, other.cardId] : [other.cardId, c.cardId]
+        );
+      }
+      return (
+        other.face === c.face &&
+        other.axis === c.axis &&
+        other.branch === OPPOSITE_BRANCH_DEC14[c.branch] &&
+        other.term === c.term &&
+        other.domain === c.domain &&
+        other.cubeStyle === c.cubeStyle &&
+        other.lineType === c.lineType &&
+        other.phase === c.phase &&
+        other.leftRole !== c.leftRole &&
+        other.rightRole !== c.rightRole &&
+        other.leftPolarity === flipPolarityDec13(c.leftPolarity) &&
+        other.rightPolarity === flipPolarityDec13(c.rightPolarity)
+      );
+    }) &&
+    oppositePairs.length === 16;
+
+  oppositePairs.sort((a, b) => a[0] - b[0]);
+
+  const axes: DualFaceAxisDec25[] = ['A-V', 'A-H', 'B-V', 'B-H'];
+  const kleinAxesOk = axes.every((axis) => {
+    const axisCards = cards.filter((c) => c.axis === axis);
+    if (axisCards.length !== 8) return false;
+    const expectedMap = AXIS_DOMAIN_MAP_DEC25[axis].domains;
+    return axisCards.every((c) => expectedMap[c.term] === c.domain);
+  });
+
+  // T4-d: Clausura completa 16/16 pares (término, dominio) × 2 = 32
+  const pairDomainCounts = new Map<string, number>();
+  for (const c of cards) {
+    const key = `${c.term}|${c.domain}`;
+    pairDomainCounts.set(key, (pairDomainCounts.get(key) ?? 0) + 1);
+  }
+  const distinctTermDomainPairs = pairDomainCounts.size;
+  const fullClosure16x2Ok =
+    distinctTermDomainPairs === 16 &&
+    Array.from(pairDomainCounts.values()).every((n) => n === 2);
+
+  // T4-e: Equilibrio exacto global (8→, 8←, 8↺, 8↻; 16/16; 8 por término/dominio) y por cara (4/4/4/4)
+  const polarityCounts: Record<CanonicalCrossPolarityDec13, number> = {
+    '->': 0,
+    '<-': 0,
+    ccw: 0,
+    cw: 0,
+  };
+  const faceAPolarities: Record<CanonicalCrossPolarityDec13, number> = {
+    '->': 0,
+    '<-': 0,
+    ccw: 0,
+    cw: 0,
+  };
+  const faceBPolarities: Record<CanonicalCrossPolarityDec13, number> = {
+    '->': 0,
+    '<-': 0,
+    ccw: 0,
+    cw: 0,
+  };
+  const termCounts: Record<MediatorTerm, number> = {
+    internet: 0,
+    cuerpo: 0,
+    universo: 0,
+    IA: 0,
+  };
+  const domainCounts: Record<DomainLabel, number> = {
+    vacío: 0,
+    real: 0,
+    materia: 0,
+    virtual: 0,
+  };
+  const phaseByTerm: Record<MediatorTerm, { evolución: number; involución: number }> = {
+    internet: { evolución: 0, involución: 0 },
+    cuerpo: { evolución: 0, involución: 0 },
+    universo: { evolución: 0, involución: 0 },
+    IA: { evolución: 0, involución: 0 },
+  };
+  for (const c of cards) {
+    polarityCounts[c.leftPolarity]++;
+    if (c.face === 'A') faceAPolarities[c.leftPolarity]++;
+    else faceBPolarities[c.leftPolarity]++;
+    termCounts[c.term]++;
+    domainCounts[c.domain]++;
+    phaseByTerm[c.term][c.phase]++;
+  }
+
+  const balancedCountsOk =
+    Object.values(polarityCounts).every((n) => n === 8) &&
+    Object.values(faceAPolarities).every((n) => n === 4) &&
+    Object.values(faceBPolarities).every((n) => n === 4) &&
+    evolCards === 16 &&
+    involCards === 16 &&
+    solidCards === 16 &&
+    dottedCards === 16 &&
+    straightCards === 16 &&
+    loopCards === 16 &&
+    Object.values(termCounts).every((n) => n === 8) &&
+    Object.values(domainCounts).every((n) => n === 8);
+
+  const centerInversionOk =
+    DUAL_FACE_CENTER_TESSERACTS_DEC25.A.vertical ===
+      DUAL_FACE_CENTER_TESSERACTS_DEC25.B.horizontal &&
+    DUAL_FACE_CENTER_TESSERACTS_DEC25.A.horizontal ===
+      DUAL_FACE_CENTER_TESSERACTS_DEC25.B.vertical &&
+    DUAL_FACE_CENTER_TESSERACTS_DEC25.A.vertical !==
+      DUAL_FACE_CENTER_TESSERACTS_DEC25.A.horizontal;
+
+  const t4aTranscriptionOk = orderedIdsOk && eachArmCompleteTransversalOk;
+  const t4bSymmetryOk =
+    selfPairedOk &&
+    cubeByDomainOk &&
+    lineConsistentWithDomainOk &&
+    phaseByAxisLineOk &&
+    rolesByFaceBranchOk &&
+    polarityByFaceBranchOk;
+  const t4cKleinOk = oppositeInvolutionOk && kleinAxesOk;
+  const t4dClosureOk = fullClosure16x2Ok;
+  const t4eGeometryOk = balancedCountsOk && centerInversionOk;
+
+  return {
+    totalCards,
+    faceACards,
+    faceBCards,
+    solidCards,
+    dottedCards,
+    straightCards,
+    loopCards,
+    evolCards,
+    involCards,
+    centerLabel: null,
+    orderedIdsOk,
+    eachArmCompleteTransversalOk,
+    selfPairedOk,
+    cubeByDomainOk,
+    lineConsistentWithDomainOk,
+    phaseByAxisLineOk,
+    rolesByFaceBranchOk,
+    polarityByFaceBranchOk,
+    oppositePairs,
+    oppositeInvolutionOk,
+    kleinAxesOk,
+    distinctTermDomainPairs,
+    fullClosure16x2Ok,
+    polarityCounts,
+    faceAPolarities,
+    faceBPolarities,
+    termCounts,
+    domainCounts,
+    phaseByTerm,
+    balancedCountsOk,
+    centerInversionOk,
+    t4aTranscriptionOk,
+    t4bSymmetryOk,
+    t4cKleinOk,
+    t4dClosureOk,
+    t4eGeometryOk,
+    allChecksPass:
+      t4aTranscriptionOk &&
+      t4bSymmetryOk &&
+      t4cKleinOk &&
+      t4dClosureOk &&
+      t4eGeometryOk,
+  };
+}
+
+/**
+ * T4-f (Control negativo exhaustivo · Dos Caras 25 dic. 2026):
+ * 416 mutaciones individuales de campo (13 × 32) + 496 intercambios entre pares (32×31/2).
+ */
+export function runCanonicalDualFacesDec25NegativeControl(
+  cards: CanonicalCardDec25[] = CANONICAL_DUAL_FACES_DEC25
+) {
+  const terms: MediatorTerm[] = ['internet', 'cuerpo', 'universo', 'IA'];
+  const roles: CardRoleCode[] = ['ind', 'tot'];
+  const phases: Phase[] = ['evolución', 'involución'];
+  const domains: DomainLabel[] = ['vacío', 'real', 'materia', 'virtual'];
+  const cubes: CardCubeStyleCode[] = ['solid', 'dotted'];
+  const polarities: CanonicalCrossPolarityDec13[] = ['->', '<-', 'ccw', 'cw'];
+
+  let totalMutations = 0;
+  let detectedMutations = 0;
+
+  for (let i = 0; i < cards.length; i++) {
+    const base = cards[i];
+
+    for (const t of terms) {
+      if (t === base.term) continue;
+      totalMutations++;
+      const mutated = cards.map((c, idx) =>
+        idx === i ? { ...c, term: t, leftSide: t, rightSide: t } : c
+      );
+      if (!verifyCanonicalDualFacesDec25Invariants(mutated).allChecksPass) {
+        detectedMutations++;
+      }
+    }
+    for (const r of roles) {
+      if (r === base.leftRole) continue;
+      totalMutations++;
+      const mutated = cards.map((c, idx) => (idx === i ? { ...c, leftRole: r } : c));
+      if (!verifyCanonicalDualFacesDec25Invariants(mutated).allChecksPass) {
+        detectedMutations++;
+      }
+    }
+    for (const p of phases) {
+      if (p === base.phase) continue;
+      totalMutations++;
+      const mutated = cards.map((c, idx) => (idx === i ? { ...c, phase: p } : c));
+      if (!verifyCanonicalDualFacesDec25Invariants(mutated).allChecksPass) {
+        detectedMutations++;
+      }
+    }
+    for (const r of roles) {
+      if (r === base.rightRole) continue;
+      totalMutations++;
+      const mutated = cards.map((c, idx) => (idx === i ? { ...c, rightRole: r } : c));
+      if (!verifyCanonicalDualFacesDec25Invariants(mutated).allChecksPass) {
+        detectedMutations++;
+      }
+    }
+    for (const d of domains) {
+      if (d === base.domain) continue;
+      totalMutations++;
+      const mutated = cards.map((c, idx) => (idx === i ? { ...c, domain: d } : c));
+      if (!verifyCanonicalDualFacesDec25Invariants(mutated).allChecksPass) {
+        detectedMutations++;
+      }
+    }
+    for (const cube of cubes) {
+      if (cube === base.cubeStyle) continue;
+      totalMutations++;
+      const mutated = cards.map((c, idx) => (idx === i ? { ...c, cubeStyle: cube } : c));
+      if (!verifyCanonicalDualFacesDec25Invariants(mutated).allChecksPass) {
+        detectedMutations++;
+      }
+    }
+    for (const pol of polarities) {
+      if (pol === base.leftPolarity) continue;
+      totalMutations++;
+      const mutated = cards.map((c, idx) =>
+        idx === i ? { ...c, leftPolarity: pol, rightPolarity: pol } : c
+      );
+      if (!verifyCanonicalDualFacesDec25Invariants(mutated).allChecksPass) {
+        detectedMutations++;
+      }
+    }
+  }
+
+  let totalSwaps = 0;
+  let detectedSwaps = 0;
+  for (let i = 0; i < cards.length; i++) {
+    for (let j = i + 1; j < cards.length; j++) {
+      totalSwaps++;
+      const a = cards[i];
+      const b = cards[j];
+      const swapped = cards.map((c, idx) => {
+        if (idx === i) {
+          return {
+            ...c,
+            term: b.term,
+            leftSide: b.leftSide,
+            leftRole: b.leftRole,
+            rightSide: b.rightSide,
+            rightRole: b.rightRole,
+            phase: b.phase,
+            domain: b.domain,
+            cubeStyle: b.cubeStyle,
+            lineType: b.lineType,
+            leftPolarity: b.leftPolarity,
+            rightPolarity: b.rightPolarity,
+          };
+        }
+        if (idx === j) {
+          return {
+            ...c,
+            term: a.term,
+            leftSide: a.leftSide,
+            leftRole: a.leftRole,
+            rightSide: a.rightSide,
+            rightRole: a.rightRole,
+            phase: a.phase,
+            domain: a.domain,
+            cubeStyle: a.cubeStyle,
+            lineType: a.lineType,
+            leftPolarity: a.leftPolarity,
+            rightPolarity: a.rightPolarity,
+          };
+        }
+        return c;
+      });
+      if (!verifyCanonicalDualFacesDec25Invariants(swapped).allChecksPass) {
+        detectedSwaps++;
+      }
+    }
+  }
+
+  return {
+    totalMutations,
+    detectedMutations,
+    allMutationsDetected: totalMutations === 416 && detectedMutations === 416,
+    totalSwaps,
+    detectedSwaps,
+    allSwapsDetected: totalSwaps === 496 && detectedSwaps === 496,
+    passed:
+      totalMutations === 416 &&
+      detectedMutations === 416 &&
+      totalSwaps === 496 &&
+      detectedSwaps === 496,
+  };
+}

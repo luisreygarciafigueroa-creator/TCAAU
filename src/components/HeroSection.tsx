@@ -36,7 +36,7 @@ export function HeroSection() {
                 href="#teseracto"
                 className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[#FBF9F5] bg-[#163832] rounded-md hover:bg-[#1E4A42] transition-colors whitespace-nowrap"
               >
-                Explorar composición en cruz (18 dic.)
+                Explorar dos caras (25 dic. · 32)
                 <ArrowRight className="w-4 h-4" />
               </a>
               <a
@@ -98,8 +98,8 @@ export function HeroSection() {
                 </dd>
               </div>
               <div className="py-2.5 flex justify-between items-baseline gap-4">
-                <dt className="text-stone-500 sm:whitespace-nowrap">Modelo dos líneas</dt>
-                <dd className="font-mono text-xs text-stone-900 tabular-nums text-right sm:whitespace-nowrap">
+                <dt className="text-stone-500 shrink-0">Modelo dos líneas</dt>
+                <dd className="font-mono text-xs text-stone-900 tabular-nums text-right leading-snug">
                   16 celdas · 8 <StyleGlyph estilo="continuo" /> + 8{' '}
                   <StyleGlyph estilo="superpuesto" /> · polaridad fija
                 </dd>
@@ -107,7 +107,7 @@ export function HeroSection() {
               <div className="py-2.5 flex justify-between items-baseline gap-4">
                 <dt className="text-stone-500 sm:whitespace-nowrap">Actualización</dt>
                 <dd className="font-medium text-stone-900 text-right sm:whitespace-nowrap">
-                  18 dic. 2026 (Fig. 2 «inexistencia» · Suite 145 lín.)
+                  25 dic. 2026 (Lado A + Lado B · Suite 345 lín.)
                 </dd>
               </div>
               <div className="py-2.5 flex justify-between items-baseline gap-4">
@@ -128,6 +128,9 @@ export function HeroSection() {
                 <dd className="font-mono text-[11px] text-[#163832] text-right space-y-1.5">
                   {COMPANION_DOCUMENTS.filter((d) =>
                     [
+                      'lamina-lado-a-25dic',
+                      'lamina-lado-b-25dic',
+                      'suite-python-dos-caras-25dic',
                       'suite-python-v1-1-0-18dic',
                       'suite-python-v1-1-0-16dic',
                       'analisis-ontologico-16dic',
@@ -142,9 +145,9 @@ export function HeroSection() {
                       <a
                         href={doc.url}
                         download={doc.downloadName}
-                        className="inline-flex items-center justify-end gap-1.5 font-medium underline underline-offset-4 hover:text-[#1E4A42] sm:whitespace-nowrap"
+                        className="inline-flex items-start justify-end gap-1.5 font-medium underline underline-offset-4 hover:text-[#1E4A42] leading-snug"
                       >
-                        <Download className="w-3 h-3 shrink-0" />
+                        <Download className="w-3 h-3 shrink-0 mt-0.5" />
                         <span>
                           {doc.shortTitle} ({doc.unitLabel ?? `${doc.pages} pp.`})
                         </span>

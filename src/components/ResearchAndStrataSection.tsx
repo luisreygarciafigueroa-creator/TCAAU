@@ -28,6 +28,7 @@ import {
   PYTHON_AUDIT_SUITE_DEC14_V1_1_0,
   PYTHON_AUDIT_SUITE_DEC16_V1_1_0,
   PYTHON_AUDIT_SUITE_DEC18_V1_1_0,
+  PYTHON_AUDIT_SUITE_DEC25_DUAL,
   PYTHON_AUDIT_SUITE_V1_10_1,
   PYTHON_AUDIT_SUITE_V1_10_4,
   RESEARCH_PROBLEMS,
@@ -526,18 +527,18 @@ export function ResearchAndStrataSection() {
             <div className="bg-[#163832] text-[#FBF9F5] px-6 py-4 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className="font-serif text-lg font-medium">
-                  Auditoría y fe de erratas de las ediciones PDF (E-1 a E-17 · 18 dic. 2026)
+                  Auditoría y fe de erratas de las ediciones PDF (E-1 a E-18 · 25 dic. 2026)
                 </h3>
                 <p className="text-xs text-stone-300 mt-0.5">
                   Diez hallazgos de la edición de la tabla (5–6 dic.), E-11 (8 dic.), E-12 (eje 10
                   dic.), E-13 (borrador 11 dic.), E-14 (reemisión mañana 13 dic.), E-15 (prosa de
                   brazos opuestos I en p. 14 de la tarde 13 dic.), E-16 (análisis ontológico 16
-                  dic. · pp. 2 y 6) y E-17 (trazabilidad 18 dic. · Fig. 3 17 dic., §7.6.5 y MD5 de
-                  lámina).
+                  dic. · pp. 2 y 6), E-17 (trazabilidad 18 dic.) y E-18 (trazabilidad y diferencias
+                  estructurales de la edición Dos Caras 25 dic.).
                 </p>
               </div>
               <span className="font-mono text-xs text-[#E5D7B8] tabular-nums">
-                {PDF_TABLE_EDITION_ERRATA_E1_TO_E10.length} erratas · E-1 a E-17
+                {PDF_TABLE_EDITION_ERRATA_E1_TO_E10.length} erratas · E-1 a E-18
               </span>
             </div>
 
@@ -627,15 +628,96 @@ export function ResearchAndStrataSection() {
             </div>
           </div>
 
-          {/* Suite de Validación Corregida IOM/TCD v1.1.0 — Centro «inexistencia» (18 dic. 2026 · 145 lín.) */}
+          {/* Suite de Validación Determinista — Edición Dos Caras Lado A / Lado B (25 dic. 2026 · 345 lín.) */}
           <div
-            id="suite-v1-1-0-18dic"
+            id="suite-dos-caras-25dic"
             className="bg-white border-2 border-[#163832]/40 rounded-md overflow-hidden"
           >
             <div className="bg-[#163832] text-[#FBF9F5] px-6 py-4 flex flex-wrap items-center justify-between gap-4">
               <div className="space-y-1 max-w-3xl">
                 <p className="font-mono text-[11px] text-[#E5D7B8] tabular-nums">
-                  Suite vigente · {PYTHON_AUDIT_SUITE_DEC18_V1_1_0.version} ·{' '}
+                  Suite vigente (derivada) · {PYTHON_AUDIT_SUITE_DEC25_DUAL.version} ·{' '}
+                  {PYTHON_AUDIT_SUITE_DEC25_DUAL.lines} lín. ·{' '}
+                  {PYTHON_AUDIT_SUITE_DEC25_DUAL.sizeBytes} · SHA-256{' '}
+                  {PYTHON_AUDIT_SUITE_DEC25_DUAL.scriptShaPrefix} · exit code 0
+                </p>
+                <h3 className="font-serif text-lg font-medium">
+                  {PYTHON_AUDIT_SUITE_DEC25_DUAL.title}
+                </h3>
+                <p className="text-xs text-stone-300 leading-relaxed">
+                  Derivada directamente de las láminas del 25 de diciembre de 2026 (Lado A y Lado
+                  B, 32 configuraciones, sin rótulo central): verifica los 8 transversales 4×4, la
+                  restauración <span className="font-mono">16/16 (término, dominio) × 2</span>, la
+                  acción regular <span className="font-mono">V₄ = {'{e, d₁, d₂, d₁∘d₂}'}</span>, la
+                  inversión exacta de núcleos <span className="font-mono">A ↔ B</span> y el control
+                  negativo exhaustivo (416 mutaciones + 496 intercambios).
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                <a
+                  href={PYTHON_AUDIT_SUITE_DEC25_DUAL.url}
+                  download={PYTHON_AUDIT_SUITE_DEC25_DUAL.downloadName}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-[#163832] bg-[#FBF9F5] rounded-md hover:bg-stone-100 transition-colors whitespace-nowrap"
+                >
+                  <Download className="w-3.5 h-3.5 shrink-0" />
+                  Descargar .py ({PYTHON_AUDIT_SUITE_DEC25_DUAL.sizeLabel})
+                </a>
+                <a
+                  href={DOCUMENT_META.dualFaceLadoAUrl}
+                  download={DOCUMENT_META.dualFaceLadoADownloadName}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#FBF9F5] border border-[#FBF9F5]/40 rounded-md hover:bg-white/10 transition-colors whitespace-nowrap"
+                >
+                  <Download className="w-3.5 h-3.5 shrink-0" />
+                  Lado A
+                </a>
+                <a
+                  href={DOCUMENT_META.dualFaceLadoBUrl}
+                  download={DOCUMENT_META.dualFaceLadoBDownloadName}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#FBF9F5] border border-[#FBF9F5]/40 rounded-md hover:bg-white/10 transition-colors whitespace-nowrap"
+                >
+                  <Download className="w-3.5 h-3.5 shrink-0" />
+                  Lado B
+                </a>
+              </div>
+            </div>
+
+            <div className="p-6 space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+                {PYTHON_AUDIT_SUITE_DEC25_DUAL.phases.map((phase) => (
+                  <div
+                    key={phase.code}
+                    className="bg-[#FBF9F5] border border-stone-200 rounded p-3.5 space-y-1"
+                  >
+                    <p className="font-semibold text-[#163832]">
+                      <span className="font-mono text-[#8C6A1C] mr-1.5">{phase.code}</span>
+                      {phase.label}
+                    </p>
+                    <p className="font-mono text-[11px] text-stone-700 leading-relaxed tabular-nums">
+                      {phase.result}
+                    </p>
+                  </div>
+                ))}
+              </div>
+              <p className="text-[11px] font-mono leading-relaxed text-stone-700 bg-[#F3EFE6] border border-stone-200 rounded p-3.5">
+                Trazabilidad SHA-256 · script {PYTHON_AUDIT_SUITE_DEC25_DUAL.scriptShaPrefix} (MD5{' '}
+                {PYTHON_AUDIT_SUITE_DEC25_DUAL.scriptMd5Prefix}) · Lado A{' '}
+                {PYTHON_AUDIT_SUITE_DEC25_DUAL.ladoAShaPrefix} (MD5{' '}
+                {PYTHON_AUDIT_SUITE_DEC25_DUAL.ladoAMd5Prefix}) · Lado B{' '}
+                {PYTHON_AUDIT_SUITE_DEC25_DUAL.ladoBShaPrefix} (MD5{' '}
+                {PYTHON_AUDIT_SUITE_DEC25_DUAL.ladoBMd5Prefix}) · Exit Code 0.
+              </p>
+            </div>
+          </div>
+
+          {/* Suite de Validación Corregida IOM/TCD v1.1.0 — Centro «inexistencia» (previa · 18 dic. 2026 · 145 lín.) */}
+          <div
+            id="suite-v1-1-0-18dic"
+            className="bg-white border border-stone-200 rounded-md overflow-hidden"
+          >
+            <div className="bg-[#163832] text-[#FBF9F5] px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+              <div className="space-y-1 max-w-3xl">
+                <p className="font-mono text-[11px] text-[#E5D7B8] tabular-nums">
+                  Suite previa · {PYTHON_AUDIT_SUITE_DEC18_V1_1_0.version} ·{' '}
                   {PYTHON_AUDIT_SUITE_DEC18_V1_1_0.lines} lín. ·{' '}
                   {PYTHON_AUDIT_SUITE_DEC18_V1_1_0.sizeBytes} · SHA-256 monografía{' '}
                   {PYTHON_AUDIT_SUITE_DEC18_V1_1_0.monographShaPrefix} · exit code 0

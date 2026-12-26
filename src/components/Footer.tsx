@@ -37,7 +37,7 @@ export function Footer() {
             </li>
             <li>
               <a href="#teseracto" className="hover:underline inline-flex items-center gap-1 flex-wrap">
-                Composición en cruz (18 dic.), dos líneas (<StyleGlyph estilo="continuo" />/
+                Dos caras (25 dic. · 32), dos líneas (<StyleGlyph estilo="continuo" />/
                 <StyleGlyph estilo="superpuesto" />) y G
               </a>
             </li>
@@ -64,11 +64,11 @@ export function Footer() {
             Especificación, PDFs y fuente
           </h3>
           <p className="text-xs text-stone-300 leading-relaxed">
-            {DOCUMENT_META.specVersion}. Artefactos integrados: Composición Principal 18 dic.
-            (Fig. 2 · centro «inexistencia», adelante arriba y derecha), suite Python corregida de
-            145 lín. (T4-a..T4-f, 208+120), versión previa 16 dic., Análisis Ontológico (6 pp.),
-            Nota de errata (15 dic. 2026), Fig. 3 arch. (14 dic.), grupo de Klein V₄ ={' '}
-            {'{e, O, V, C}'}, núcleo FormalRules, catálogo T01–T13 y C-1.
+            {DOCUMENT_META.specVersion}. Artefactos integrados: Edición Dos Caras 25 dic. (Lado A
+            + Lado B, 32 conf., 16/16 × 2, sin rótulo central), suite Python derivada de 345 lín.
+            (T4-a..T4-f, 416+496), edición previa 18 dic. (Fig. 2 «inexistencia», 41 pp.), versión
+            previa 16 dic., Análisis Ontológico (6 pp.), Nota de errata (15 dic. 2026), Fig. 3
+            arch. (14 dic.), núcleo FormalRules, catálogo T01–T13 y C-1.
           </p>
           <ul className="space-y-1.5 pt-1">
             {COMPANION_DOCUMENTS.slice(0, 6).map((doc) => (
