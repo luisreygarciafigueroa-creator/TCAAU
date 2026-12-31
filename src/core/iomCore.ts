@@ -7299,3 +7299,574 @@ export function runCanonicalDualFacesDec25NegativeControl(
       detectedSwaps === 496,
   };
 }
+
+// =============================================================================
+// EDICIÓN TETRÁDICA MATRICIAL (30 dic. 2026 · 4 diagramas × 16 = 64 tarjetas)
+// =============================================================================
+
+export type TetradicDiagramIdDec30 = 'D1' | 'D2' | 'D3' | 'D4';
+export type TetradicAxisDec30 = 'H' | 'V';
+export type TetradicChiralityDec30 = 'directa' | 'especular';
+export type TetradicTesseractOuter = 'outer-solid' | 'outer-dotted';
+
+export interface TetradicDiagramSpecDec30 {
+  diagramId: TetradicDiagramIdDec30;
+  title: string;
+  filename: string;
+  imageUrl: string;
+  downloadName: string;
+  dimensions: string;
+  sizeBytes: string;
+  sizeLabel: string;
+  sha256Prefix: string;
+  md5Prefix: string;
+  horizontalTerm: MediatorTerm;
+  horizontalDomain: DomainLabel;
+  verticalTerm: MediatorTerm;
+  verticalDomain: DomainLabel;
+  directHorizontalBranch: 'izquierda' | 'derecha';
+  directVerticalBranch: 'arriba' | 'abajo';
+  centerVerticalOuter: TetradicTesseractOuter;
+  centerHorizontalOuter: TetradicTesseractOuter;
+  centerLabel: null;
+  pairGroup: 'cosmos-sintetico' | 'organico-reticular';
+}
+
+export interface TetradicCardDec30 {
+  cardId: number; // 1..64
+  diagramId: TetradicDiagramIdDec30;
+  axis: TetradicAxisDec30;
+  branch: CanonicalCrossBranchDec13;
+  copyIndex: 1 | 2 | 3 | 4;
+  chirality: TetradicChiralityDec30;
+  leftRole: CardRoleCode;
+  rightRole: CardRoleCode;
+  term: MediatorTerm;
+  leftSide: MediatorTerm;
+  rightSide: MediatorTerm;
+  domain: DomainLabel;
+  phase: Phase;
+  cubeStyle: CardCubeStyleCode;
+  lineType: CardLineTypeCode;
+  polarity: CanonicalCrossPolarityDec13;
+}
+
+export const TETRADIC_DIAGRAMS_DEC30: readonly TetradicDiagramSpecDec30[] = [
+  {
+    diagramId: 'D1',
+    title: 'universo–materia (H) / IA–virtual (V)',
+    filename: 'IMG_20261230_152559_3c5a82ab.jpg',
+    imageUrl: '/assets/aistudio/IMG_20261230_152559_3c5a82ab.jpg',
+    downloadName: 'Diagrama_Tetradico_D1_UniversoMateria_IAVirtual_30dic2026.jpg',
+    dimensions: '2048×1889 px',
+    sizeBytes: '563.075 bytes',
+    sizeLabel: '550 KB',
+    sha256Prefix: '3c5a82ab7f1e2589…387fbc4',
+    md5Prefix: '788b3578…05135c',
+    horizontalTerm: 'universo',
+    horizontalDomain: 'materia',
+    verticalTerm: 'IA',
+    verticalDomain: 'virtual',
+    directHorizontalBranch: 'izquierda',
+    directVerticalBranch: 'abajo',
+    centerVerticalOuter: 'outer-solid',
+    centerHorizontalOuter: 'outer-dotted',
+    centerLabel: null,
+    pairGroup: 'cosmos-sintetico',
+  },
+  {
+    diagramId: 'D2',
+    title: 'cuerpo–vacío (H) / internet–real (V)',
+    filename: 'IMG_20261230_170456_9442a57e.jpg',
+    imageUrl: '/assets/aistudio/IMG_20261230_170456_9442a57e.jpg',
+    downloadName: 'Diagrama_Tetradico_D2_CuerpoVacio_InternetReal_30dic2026.jpg',
+    dimensions: '2048×2220 px',
+    sizeBytes: '591.366 bytes',
+    sizeLabel: '578 KB',
+    sha256Prefix: '9442a57e07d96e52…f8874f9',
+    md5Prefix: 'df49dc95…e7fe13f',
+    horizontalTerm: 'cuerpo',
+    horizontalDomain: 'vacío',
+    verticalTerm: 'internet',
+    verticalDomain: 'real',
+    directHorizontalBranch: 'derecha',
+    directVerticalBranch: 'arriba',
+    centerVerticalOuter: 'outer-dotted',
+    centerHorizontalOuter: 'outer-solid',
+    centerLabel: null,
+    pairGroup: 'organico-reticular',
+  },
+  {
+    diagramId: 'D3',
+    title: 'IA–materia (H) / universo–virtual (V)',
+    filename: 'IMG_20261230_173930_8b144e3a.jpg',
+    imageUrl: '/assets/aistudio/IMG_20261230_173930_8b144e3a.jpg',
+    downloadName: 'Diagrama_Tetradico_D3_IAMateria_UniversoVirtual_30dic2026.jpg',
+    dimensions: '2048×2220 px',
+    sizeBytes: '674.849 bytes',
+    sizeLabel: '659 KB',
+    sha256Prefix: '8b144e3aa179f2bf…199fb4a',
+    md5Prefix: '748c12b4…9bfea5',
+    horizontalTerm: 'IA',
+    horizontalDomain: 'materia',
+    verticalTerm: 'universo',
+    verticalDomain: 'virtual',
+    directHorizontalBranch: 'derecha',
+    directVerticalBranch: 'arriba',
+    centerVerticalOuter: 'outer-solid',
+    centerHorizontalOuter: 'outer-dotted',
+    centerLabel: null,
+    pairGroup: 'cosmos-sintetico',
+  },
+  {
+    diagramId: 'D4',
+    title: 'internet–vacío (H) / cuerpo–real (V)',
+    filename: 'IMG_20261230_151615_b95a0e76.jpg',
+    imageUrl: '/assets/aistudio/IMG_20261230_151615_b95a0e76.jpg',
+    downloadName: 'Diagrama_Tetradico_D4_InternetVacio_CuerpoReal_30dic2026.jpg',
+    dimensions: '2048×1889 px',
+    sizeBytes: '583.391 bytes',
+    sizeLabel: '570 KB',
+    sha256Prefix: 'b95a0e76c95e0dd7…54ffcd4',
+    md5Prefix: '04e07467…78aef9',
+    horizontalTerm: 'internet',
+    horizontalDomain: 'vacío',
+    verticalTerm: 'cuerpo',
+    verticalDomain: 'real',
+    directHorizontalBranch: 'izquierda',
+    directVerticalBranch: 'abajo',
+    centerVerticalOuter: 'outer-dotted',
+    centerHorizontalOuter: 'outer-solid',
+    centerLabel: null,
+    pairGroup: 'organico-reticular',
+  },
+];
+
+export const TETRADIC_TERM_ORDER_DEC30: readonly MediatorTerm[] = [
+  'universo',
+  'internet',
+  'cuerpo',
+  'IA',
+];
+export const TETRADIC_DOMAIN_ORDER_DEC30: readonly DomainLabel[] = [
+  'vacío',
+  'real',
+  'materia',
+  'virtual',
+];
+
+export function expectedLineTypeDec30(term: MediatorTerm): CardLineTypeCode {
+  return term === 'universo' || term === 'internet' ? 'straight' : 'loop';
+}
+
+export function expectedCubeStyleDec30(domain: DomainLabel): CardCubeStyleCode {
+  return domain === 'vacío' || domain === 'virtual' ? 'dotted' : 'solid';
+}
+
+export function expectedPhaseDec30(domain: DomainLabel): Phase {
+  return domain === 'vacío' || domain === 'materia' ? 'evolución' : 'involución';
+}
+
+export function expectedPolarityDec30(
+  spec: TetradicDiagramSpecDec30,
+  axis: TetradicAxisDec30,
+  branch: CanonicalCrossBranchDec13,
+  lineType: CardLineTypeCode
+): CanonicalCrossPolarityDec13 {
+  const isDirect =
+    axis === 'H' ? branch === spec.directHorizontalBranch : branch === spec.directVerticalBranch;
+  if (lineType === 'straight') {
+    if (axis === 'H') return isDirect ? '->' : '<-';
+    return isDirect ? '<-' : '->';
+  }
+  if (axis === 'H') return isDirect ? 'cw' : 'ccw';
+  return isDirect ? 'ccw' : 'cw';
+}
+
+export function buildTetradicCardsDec30(): TetradicCardDec30[] {
+  const cards: TetradicCardDec30[] = [];
+  const branches: CanonicalCrossBranchDec13[] = ['arriba', 'abajo', 'izquierda', 'derecha'];
+  let cardId = 1;
+  for (const spec of TETRADIC_DIAGRAMS_DEC30) {
+    for (const branch of branches) {
+      const axis: TetradicAxisDec30 =
+        branch === 'izquierda' || branch === 'derecha' ? 'H' : 'V';
+      const term = axis === 'H' ? spec.horizontalTerm : spec.verticalTerm;
+      const domain = axis === 'H' ? spec.horizontalDomain : spec.verticalDomain;
+      const isDirect =
+        axis === 'H'
+          ? branch === spec.directHorizontalBranch
+          : branch === spec.directVerticalBranch;
+      const chirality: TetradicChiralityDec30 = isDirect ? 'directa' : 'especular';
+      const leftRole: CardRoleCode = isDirect ? 'ind' : 'tot';
+      const rightRole: CardRoleCode = isDirect ? 'tot' : 'ind';
+      const lineType = expectedLineTypeDec30(term);
+      const cubeStyle = expectedCubeStyleDec30(domain);
+      const phase = expectedPhaseDec30(domain);
+      const polarity = expectedPolarityDec30(spec, axis, branch, lineType);
+      for (const copyIndex of [1, 2, 3, 4] as const) {
+        cards.push({
+          cardId,
+          diagramId: spec.diagramId,
+          axis,
+          branch,
+          copyIndex,
+          chirality,
+          leftRole,
+          rightRole,
+          term,
+          leftSide: term,
+          rightSide: term,
+          domain,
+          phase,
+          cubeStyle,
+          lineType,
+          polarity,
+        });
+        cardId++;
+      }
+    }
+  }
+  return cards;
+}
+
+export const CANONICAL_TETRADIC_DEC30: readonly TetradicCardDec30[] = buildTetradicCardsDec30();
+
+export const EXPECTED_PRESENT_PAIRS_DEC30: ReadonlySet<string> = new Set([
+  'universo|materia',
+  'IA|virtual',
+  'cuerpo|vacío',
+  'internet|real',
+  'IA|materia',
+  'universo|virtual',
+  'internet|vacío',
+  'cuerpo|real',
+]);
+
+export function verifyCanonicalTetradicDec30Invariants(
+  cards: readonly TetradicCardDec30[] = CANONICAL_TETRADIC_DEC30
+) {
+  const specById = new Map<TetradicDiagramIdDec30, TetradicDiagramSpecDec30>(
+    TETRADIC_DIAGRAMS_DEC30.map((s) => [s.diagramId, s])
+  );
+  const branches: CanonicalCrossBranchDec13[] = ['arriba', 'abajo', 'izquierda', 'derecha'];
+
+  // T5-a: 64 tarjetas ordenadas 1..64, 4 diagramas × 4 brazos × 4 copias
+  const orderedIdsOk = cards.length === 64 && cards.every((c, idx) => c.cardId === idx + 1);
+  const armsCountOk = TETRADIC_DIAGRAMS_DEC30.every((spec) =>
+    branches.every(
+      (b) => cards.filter((c) => c.diagramId === spec.diagramId && c.branch === b).length === 4
+    )
+  );
+  const t5aTranscriptionOk = orderedIdsOk && armsCountOk;
+
+  // T5-b: leyes locales (x|x, eje, glifo por término, cubo/fase por dominio, polaridad)
+  const selfPairedOk = cards.every((c) => c.leftSide === c.term && c.rightSide === c.term);
+  const lineByTermClassOk = cards.every((c) => c.lineType === expectedLineTypeDec30(c.term));
+  const cubeByDomainOk = cards.every((c) => c.cubeStyle === expectedCubeStyleDec30(c.domain));
+  const phaseBySubstrateOk = cards.every((c) => c.phase === expectedPhaseDec30(c.domain));
+  const phaseAxisCouplingOk = cards.every((c) =>
+    c.phase === 'evolución' ? c.axis === 'H' : c.axis === 'V'
+  );
+  const polarityMatchesSpecOk = cards.every((c) => {
+    const spec = specById.get(c.diagramId);
+    if (!spec) return false;
+    const expectedAxis: TetradicAxisDec30 =
+      c.branch === 'izquierda' || c.branch === 'derecha' ? 'H' : 'V';
+    return (
+      c.axis === expectedAxis &&
+      c.polarity === expectedPolarityDec30(spec, c.axis, c.branch, c.lineType)
+    );
+  });
+  const t5bLocalLawsOk =
+    selfPairedOk &&
+    lineByTermClassOk &&
+    cubeByDomainOk &&
+    phaseBySubstrateOk &&
+    phaseAxisCouplingOk &&
+    polarityMatchesSpecOk;
+
+  // T5-c: 4 copias idénticas por brazo, oposición quiral/polar en cada eje, sin rótulo central
+  const noCenterLabelOk = TETRADIC_DIAGRAMS_DEC30.every((s) => s.centerLabel === null);
+  let quadrupleCopyIdentityOk = true;
+  let chiralMirrorPairsOk = true;
+  for (const spec of TETRADIC_DIAGRAMS_DEC30) {
+    for (const b of branches) {
+      const arm = cards.filter((c) => c.diagramId === spec.diagramId && c.branch === b);
+      if (arm.length !== 4) {
+        quadrupleCopyIdentityOk = false;
+        continue;
+      }
+      const sigs = new Set(
+        arm.map(
+          (c) =>
+            `${c.term}|${c.domain}|${c.phase}|${c.cubeStyle}|${c.lineType}|${c.chirality}|${c.leftRole}|${c.rightRole}|${c.polarity}`
+        )
+      );
+      if (sigs.size !== 1) quadrupleCopyIdentityOk = false;
+    }
+    for (const [b1, b2] of [
+      ['izquierda', 'derecha'],
+      ['arriba', 'abajo'],
+    ] as const) {
+      const a = cards.find((c) => c.diagramId === spec.diagramId && c.branch === b1);
+      const b = cards.find((c) => c.diagramId === spec.diagramId && c.branch === b2);
+      if (
+        !a ||
+        !b ||
+        a.term !== b.term ||
+        a.domain !== b.domain ||
+        a.chirality === b.chirality ||
+        a.leftRole === b.leftRole ||
+        a.rightRole === b.rightRole ||
+        a.polarity !== flipPolarityDec13(b.polarity)
+      ) {
+        chiralMirrorPairsOk = false;
+      }
+    }
+  }
+  const t5cMirrorRedundancyOk =
+    noCenterLabelOk && quadrupleCopyIdentityOk && chiralMirrorPairsOk;
+
+  // T5-d: sección diagonal y paridad (8/16 presentes × 8 = 64, 8/16 ausentes)
+  const pairCounts = new Map<string, number>();
+  for (const c of cards) {
+    const key = `${c.term}|${c.domain}`;
+    pairCounts.set(key, (pairCounts.get(key) ?? 0) + 1);
+  }
+  const presentPairs = Array.from(pairCounts.keys()).sort();
+  const absentPairs: string[] = [];
+  for (const t of TETRADIC_TERM_ORDER_DEC30) {
+    for (const d of TETRADIC_DOMAIN_ORDER_DEC30) {
+      const key = `${t}|${d}`;
+      if (!pairCounts.has(key)) absentPairs.push(key);
+    }
+  }
+  absentPairs.sort();
+  const exactParityClassOk =
+    pairCounts.size === EXPECTED_PRESENT_PAIRS_DEC30.size &&
+    presentPairs.every((k) => EXPECTED_PRESENT_PAIRS_DEC30.has(k)) &&
+    absentPairs.length === 8 &&
+    Array.from(pairCounts.values()).every((n) => n === 8);
+  const disjointPairsPerDiagramOk = TETRADIC_DIAGRAMS_DEC30.every((spec) => {
+    const dc = cards.filter((c) => c.diagramId === spec.diagramId);
+    return (
+      new Set(dc.map((c) => c.term)).size === 2 &&
+      new Set(dc.map((c) => c.domain)).size === 2
+    );
+  });
+  const t5dParitySectionOk = exactParityClassOk && disjointPairsPerDiagramOk;
+
+  // T5-e: equilibrio global e inversión central {D1, D3} ↔ {D2, D4}
+  const polarityCounts: Record<CanonicalCrossPolarityDec13, number> = {
+    '->': 0,
+    '<-': 0,
+    ccw: 0,
+    cw: 0,
+  };
+  const termCounts: Record<MediatorTerm, number> = {
+    universo: 0,
+    internet: 0,
+    cuerpo: 0,
+    IA: 0,
+  };
+  const domainCounts: Record<DomainLabel, number> = {
+    vacío: 0,
+    real: 0,
+    materia: 0,
+    virtual: 0,
+  };
+  let evolCards = 0;
+  let involCards = 0;
+  let solidCards = 0;
+  let dottedCards = 0;
+  let directCards = 0;
+  let mirrorCards = 0;
+  for (const c of cards) {
+    polarityCounts[c.polarity]++;
+    termCounts[c.term]++;
+    domainCounts[c.domain]++;
+    if (c.phase === 'evolución') evolCards++;
+    else involCards++;
+    if (c.cubeStyle === 'solid') solidCards++;
+    else dottedCards++;
+    if (c.chirality === 'directa') directCards++;
+    else mirrorCards++;
+  }
+  const [d1, d2, d3, d4] = TETRADIC_DIAGRAMS_DEC30;
+  const centerInversionOk =
+    d1.centerVerticalOuter === 'outer-solid' &&
+    d3.centerVerticalOuter === 'outer-solid' &&
+    d1.centerHorizontalOuter === 'outer-dotted' &&
+    d3.centerHorizontalOuter === 'outer-dotted' &&
+    d2.centerVerticalOuter === 'outer-dotted' &&
+    d4.centerVerticalOuter === 'outer-dotted' &&
+    d2.centerHorizontalOuter === 'outer-solid' &&
+    d4.centerHorizontalOuter === 'outer-solid';
+  const balancedCountsOk =
+    Object.values(polarityCounts).every((n) => n === 16) &&
+    Object.values(termCounts).every((n) => n === 16) &&
+    Object.values(domainCounts).every((n) => n === 16) &&
+    evolCards === 32 &&
+    involCards === 32 &&
+    solidCards === 32 &&
+    dottedCards === 32 &&
+    directCards === 32 &&
+    mirrorCards === 32;
+  const t5eBalanceGeometryOk = balancedCountsOk && centerInversionOk;
+
+  return {
+    totalCards: cards.length,
+    diagramsCount: TETRADIC_DIAGRAMS_DEC30.length,
+    distinctStates: pairCounts.size,
+    directedEnunciations: 16,
+    totalInscriptions: cards.length,
+    presentPairs,
+    absentPairs,
+    evolCards,
+    involCards,
+    solidCards,
+    dottedCards,
+    directCards,
+    mirrorCards,
+    polarityCounts,
+    termCounts,
+    domainCounts,
+    centerLabel: null,
+    selfPairedOk,
+    lineByTermClassOk,
+    cubeByDomainOk,
+    phaseBySubstrateOk,
+    phaseAxisCouplingOk,
+    polarityMatchesSpecOk,
+    quadrupleCopyIdentityOk,
+    chiralMirrorPairsOk,
+    noCenterLabelOk,
+    exactParityClassOk,
+    disjointPairsPerDiagramOk,
+    balancedCountsOk,
+    centerInversionOk,
+    t5aTranscriptionOk,
+    t5bLocalLawsOk,
+    t5cMirrorRedundancyOk,
+    t5dParitySectionOk,
+    t5eBalanceGeometryOk,
+    allChecksPass:
+      t5aTranscriptionOk &&
+      t5bLocalLawsOk &&
+      t5cMirrorRedundancyOk &&
+      t5dParitySectionOk &&
+      t5eBalanceGeometryOk,
+  };
+}
+
+/**
+ * T5-f (Control negativo exhaustivo · Tetrádica Matricial 30 dic. 2026):
+ * 768 mutaciones individuales de campo (12 × 64) + 1.920 intercambios entre pares con distinta firma.
+ */
+export function runCanonicalTetradicDec30NegativeControl(
+  cards: readonly TetradicCardDec30[] = CANONICAL_TETRADIC_DEC30
+) {
+  const terms: MediatorTerm[] = ['universo', 'internet', 'cuerpo', 'IA'];
+  const domains: DomainLabel[] = ['vacío', 'real', 'materia', 'virtual'];
+  const phases: Phase[] = ['evolución', 'involución'];
+  const cubes: CardCubeStyleCode[] = ['solid', 'dotted'];
+  const chiralities: TetradicChiralityDec30[] = ['directa', 'especular'];
+  const polarities: CanonicalCrossPolarityDec13[] = ['->', '<-', 'ccw', 'cw'];
+
+  let totalMutations = 0;
+  let detectedMutations = 0;
+  const trial = [...cards];
+
+  for (let i = 0; i < cards.length; i++) {
+    const base = cards[i];
+    const applyTest = (mutated: TetradicCardDec30) => {
+      totalMutations++;
+      trial[i] = mutated;
+      if (!verifyCanonicalTetradicDec30Invariants(trial).allChecksPass) {
+        detectedMutations++;
+      }
+      trial[i] = base;
+    };
+
+    for (const t of terms) {
+      if (t !== base.term) applyTest({ ...base, term: t, leftSide: t, rightSide: t });
+    }
+    for (const d of domains) {
+      if (d !== base.domain) applyTest({ ...base, domain: d });
+    }
+    for (const p of phases) {
+      if (p !== base.phase) applyTest({ ...base, phase: p });
+    }
+    for (const cs of cubes) {
+      if (cs !== base.cubeStyle) applyTest({ ...base, cubeStyle: cs });
+    }
+    for (const ch of chiralities) {
+      if (ch !== base.chirality) applyTest({ ...base, chirality: ch });
+    }
+    for (const pol of polarities) {
+      if (pol !== base.polarity) applyTest({ ...base, polarity: pol });
+    }
+  }
+
+  let totalSwaps = 0;
+  let detectedSwaps = 0;
+  for (let i = 0; i < cards.length; i++) {
+    for (let j = i + 1; j < cards.length; j++) {
+      const a = cards[i];
+      const b = cards[j];
+      const sigA = `${a.term}|${a.domain}|${a.phase}|${a.cubeStyle}|${a.lineType}|${a.chirality}|${a.polarity}`;
+      const sigB = `${b.term}|${b.domain}|${b.phase}|${b.cubeStyle}|${b.lineType}|${b.chirality}|${b.polarity}`;
+      if (sigA === sigB) continue;
+      totalSwaps++;
+      trial[i] = {
+        ...a,
+        term: b.term,
+        leftSide: b.leftSide,
+        rightSide: b.rightSide,
+        domain: b.domain,
+        phase: b.phase,
+        cubeStyle: b.cubeStyle,
+        lineType: b.lineType,
+        chirality: b.chirality,
+        leftRole: b.leftRole,
+        rightRole: b.rightRole,
+        polarity: b.polarity,
+      };
+      trial[j] = {
+        ...b,
+        term: a.term,
+        leftSide: a.leftSide,
+        rightSide: a.rightSide,
+        domain: a.domain,
+        phase: a.phase,
+        cubeStyle: a.cubeStyle,
+        lineType: a.lineType,
+        chirality: a.chirality,
+        leftRole: a.leftRole,
+        rightRole: a.rightRole,
+        polarity: a.polarity,
+      };
+      if (!verifyCanonicalTetradicDec30Invariants(trial).allChecksPass) {
+        detectedSwaps++;
+      }
+      trial[i] = a;
+      trial[j] = b;
+    }
+  }
+
+  return {
+    totalMutations,
+    detectedMutations,
+    allMutationsDetected: totalMutations === 768 && detectedMutations === 768,
+    totalSwaps,
+    detectedSwaps,
+    allSwapsDetected: totalSwaps === 1920 && detectedSwaps === 1920,
+    passed:
+      totalMutations === 768 &&
+      detectedMutations === 768 &&
+      totalSwaps === 1920 &&
+      detectedSwaps === 1920,
+  };
+}
+

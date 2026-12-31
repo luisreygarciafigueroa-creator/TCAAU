@@ -530,8 +530,8 @@ export function CanonicalDualFacesDec25View() {
       {/* Cabecera de edición vigente Dos Caras (25 dic. 2026) */}
       <div className="bg-white border-2 border-[#163832]/30 rounded-md px-5 py-4 flex flex-col xl:flex-row xl:items-start justify-between gap-4">
         <div className="space-y-1.5 max-w-3xl">
-          <p className="font-mono text-[11px] font-semibold text-[#163832]">
-            Edición Principal Vigente · Dos Caras Lado A / Lado B (25 dic. 2026 · 32 configuraciones) [V]
+          <p className="font-mono text-[11px] font-semibold text-[#8C6A1C]">
+            Edición previa · Dos Caras Lado A / Lado B (25 dic. 2026 · 32 configuraciones) [V]
           </p>
           <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
             Las dos láminas aportadas el <strong>25 de diciembre de 2026</strong> forman una sola

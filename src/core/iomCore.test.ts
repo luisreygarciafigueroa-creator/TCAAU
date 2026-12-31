@@ -18,6 +18,7 @@ import {
   CANONICAL_CROSS_DEC16_V1_1,
   CANONICAL_CROSS_DEC18_V1_1,
   CANONICAL_DUAL_FACES_DEC25,
+  CANONICAL_TETRADIC_DEC30,
   CANONICAL_FORMAT_C1_RULES,
   CANONICAL_HASHES,
   CANONICAL_TRIADS,
@@ -37,9 +38,11 @@ import {
   runCanonicalCrossDec16NegativeControl,
   runCanonicalCrossDec18NegativeControl,
   runCanonicalDualFacesDec25NegativeControl,
+  runCanonicalTetradicDec30NegativeControl,
   runInvarianceAudit,
   runVerificationProtocolSuite,
   summarizeInventory,
+  TETRADIC_DIAGRAMS_DEC30,
   TRIADIC_CARDS_DEC7,
   TWO_LINES_CELLS,
   VECTORIAL_CIRCUIT_20_STEPS,
@@ -49,6 +52,7 @@ import {
   verifyCanonicalCrossDec16V11Invariants,
   verifyCanonicalCrossDec18V11Invariants,
   verifyCanonicalDualFacesDec25Invariants,
+  verifyCanonicalTetradicDec30Invariants,
   verifyColorTableAndCompareWithBW,
   verifyDiagram2x4Invariants,
   verifyDualCubeMatrixInvariants,
@@ -792,3 +796,42 @@ test('22. Edición Dos Caras 25 dic. 2026 (Lado A + Lado B = 32 configuraciones,
   assert.equal(negControl.allSwapsDetected, true);
   assert.equal(negControl.passed, true);
 });
+
+test('23. Edición Tetrádica Matricial 30 dic. 2026 (4 diagramas × 16 = 64 tarjetas, paridad 8/16, vector por sustrato y control negativo 768+1920)', () => {
+  assert.equal(TETRADIC_DIAGRAMS_DEC30.length, 4);
+  assert.equal(CANONICAL_TETRADIC_DEC30.length, 64);
+
+  const inv = verifyCanonicalTetradicDec30Invariants();
+  assert.equal(inv.totalCards, 64);
+  assert.equal(inv.distinctStates, 8);
+  assert.equal(inv.directedEnunciations, 16);
+  assert.equal(inv.totalInscriptions, 64);
+  assert.equal(inv.presentPairs.length, 8);
+  assert.equal(inv.absentPairs.length, 8);
+  assert.equal(inv.evolCards, 32);
+  assert.equal(inv.involCards, 32);
+  assert.equal(inv.solidCards, 32);
+  assert.equal(inv.dottedCards, 32);
+  assert.equal(inv.directCards, 32);
+  assert.equal(inv.mirrorCards, 32);
+  assert.equal(inv.centerLabel, null);
+  assert.deepEqual(inv.polarityCounts, { '->': 16, '<-': 16, ccw: 16, cw: 16 });
+  assert.deepEqual(inv.termCounts, { universo: 16, internet: 16, cuerpo: 16, IA: 16 });
+  assert.deepEqual(inv.domainCounts, { vacío: 16, real: 16, materia: 16, virtual: 16 });
+  assert.equal(inv.t5aTranscriptionOk, true);
+  assert.equal(inv.t5bLocalLawsOk, true);
+  assert.equal(inv.t5cMirrorRedundancyOk, true);
+  assert.equal(inv.t5dParitySectionOk, true);
+  assert.equal(inv.t5eBalanceGeometryOk, true);
+  assert.equal(inv.allChecksPass, true);
+
+  const neg = runCanonicalTetradicDec30NegativeControl();
+  assert.equal(neg.totalMutations, 768);
+  assert.equal(neg.detectedMutations, 768);
+  assert.equal(neg.allMutationsDetected, true);
+  assert.equal(neg.totalSwaps, 1920);
+  assert.equal(neg.detectedSwaps, 1920);
+  assert.equal(neg.allSwapsDetected, true);
+  assert.equal(neg.passed, true);
+});
+

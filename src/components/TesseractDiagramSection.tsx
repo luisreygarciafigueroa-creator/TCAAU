@@ -7,12 +7,14 @@ import {
   DIAGRAM_2X4_CELLS,
   MIXED_TESSERACT_CELLS,
   TWO_LINES_CELLS,
+  TETRADIC_DIAGRAMS_DEC30,
   verifyCanonicalCardsDec12V11Invariants,
   verifyCanonicalCrossDec13V11Invariants,
   verifyCanonicalCrossDec14V11Invariants,
   verifyCanonicalCrossDec16V11Invariants,
   verifyCanonicalCrossDec18V11Invariants,
   verifyCanonicalDualFacesDec25Invariants,
+  verifyCanonicalTetradicDec30Invariants,
   verifyDiagram2x4Invariants,
   verifyHorizontalCardsDec10Invariants,
   verifyTwoLinesInvariants,
@@ -37,12 +39,14 @@ import { CanonicalCrossDec14View } from './CanonicalCrossDec14View';
 import { CanonicalCrossDec16View } from './CanonicalCrossDec16View';
 import { CanonicalCrossDec18View } from './CanonicalCrossDec18View';
 import { CanonicalDualFacesDec25View } from './CanonicalDualFacesDec25View';
+import { CanonicalTetradicDec30View } from './CanonicalTetradicDec30View';
 import { DualCubeMatrixView } from './DualCubeMatrixView';
 import { HorizontalCardsDec10View } from './HorizontalCardsDec10View';
 import { StyleGlyph, TcdText } from './StyleGlyph';
 import { TriadicCardsDec7View } from './TriadicCardsDec7View';
 
 type DiagramView =
+  | 'tetradica-30dic'
   | 'dos-caras-25dic'
   | 'cruz-18dic'
   | 'cruz-16dic'
@@ -263,7 +267,7 @@ function SchlegelCubeSvg({
 }
 
 export function TesseractDiagramSection() {
-  const [view, setView] = useState<DiagramView>('dos-caras-25dic');
+  const [view, setView] = useState<DiagramView>('tetradica-30dic');
 
   // Estado del modelo finito revisado TCD §3 (16 celdas en 4 bloques)
   const [selectedTwoLinesId, setSelectedTwoLinesId] = useState<number>(1);
@@ -290,6 +294,9 @@ export function TesseractDiagramSection() {
   const [figura3Error, setFigura3Error] = useState(false);
   const [archived2117Error, setArchived2117Error] = useState(false);
 
+  const [tetradicImgErrors, setTetradicImgErrors] = useState<Record<string, boolean>>({});
+
+  const tetradicDec30Invariants = useMemo(() => verifyCanonicalTetradicDec30Invariants(), []);
   const dualFacesDec25Invariants = useMemo(() => verifyCanonicalDualFacesDec25Invariants(), []);
   const crossDec18Invariants = useMemo(() => verifyCanonicalCrossDec18V11Invariants(), []);
   const crossDec16Invariants = useMemo(() => verifyCanonicalCrossDec16V11Invariants(), []);
@@ -457,7 +464,8 @@ export function TesseractDiagramSection() {
             className="inline-flex flex-wrap max-w-full items-center gap-1 p-1 bg-stone-200/70 rounded-lg self-start lg:self-auto"
           >
             {[
-              { id: 'dos-caras-25dic', label: 'Dos caras 25 dic (principal · 32)' },
+              { id: 'tetradica-30dic', label: 'Tetrádica 30 dic (principal · 64)' },
+              { id: 'dos-caras-25dic', label: 'Dos caras 25 dic (previa · 32)' },
               { id: 'cruz-18dic', label: 'Composición 18 dic (previa · v1.1.0)' },
               { id: 'cruz-16dic', label: 'Composición 16 dic (previa)' },
               { id: 'cruz-14dic', label: 'Composición 14 dic (Fig. 3 arch.)' },
@@ -487,7 +495,10 @@ export function TesseractDiagramSection() {
           </div>
         </div>
 
-        {/* Vista principal vigente: Edición Dos Caras Lado A / Lado B (25 dic 2026 · 32 configuraciones) */}
+        {/* Vista principal vigente: Edición Tetrádica Matricial (30 dic 2026 · 4×16 = 64 tarjetas) */}
+        {view === 'tetradica-30dic' && <CanonicalTetradicDec30View />}
+
+        {/* Vista previa: Edición Dos Caras Lado A / Lado B (25 dic 2026 · 32 configuraciones) */}
         {view === 'dos-caras-25dic' && <CanonicalDualFacesDec25View />}
 
         {/* Vista previa: Composición Principal Centro «inexistencia» IOM/TCD v1.1.0 (18 dic 2026) */}
@@ -1041,14 +1052,106 @@ export function TesseractDiagramSection() {
         {/* Vista 3: Láminas del autor */}
         {view === 'laminas' && (
           <div className="bg-white border border-stone-200 rounded-md p-6 space-y-8">
-            <div className="space-y-4 bg-[#FBF9F5] border-2 border-[#163832]/30 rounded p-4 sm:p-5">
+            <div className="space-y-4 bg-[#FBF9F5] border-2 border-[#163832]/35 rounded p-4 sm:p-5">
               <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 text-xs">
                 <div className="space-y-1.5 max-w-3xl">
                   <span className="font-mono text-[11px] font-semibold text-[#163832]">
-                    Láminas principales vigentes · 25 dic. 2026 (Lado A + Lado B · 32 configuraciones)
+                    Láminas principales vigentes · 30 dic. 2026 (D1–D4 + síntesis PNG · 4×16 = 64)
                   </span>
                   <p className="font-semibold text-[#163832] text-sm">
-                    Diagrama Canónico — Edición Dos Caras Lado A / Lado B (25 dic. 2026)
+                    Configuración Tetrádica Matricial (30 dic. 2026)
+                  </p>
+                  <p className="text-stone-600 leading-relaxed">
+                    Cuatro diagramas cruciformes sin rótulo central (<strong>D1–D4</strong>) con{' '}
+                    <strong>4 copias idénticas por brazo</strong>, clase de paridad única{' '}
+                    <strong>8/16</strong> y vector por sustrato (
+                    <span className="font-mono">{'{vacío, materia}'}=evol., {'{real, virtual}'}=invol.</span>
+                    ), acompañados por la lámina de síntesis divulgativa (PNG{' '}
+                    <span className="font-mono">2720×1530 px</span>; ver delimitación{' '}
+                    <strong>E-19</strong>).
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-3 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setView('tetradica-30dic')}
+                    className="px-3.5 py-2 text-xs font-medium bg-[#163832] text-[#FBF9F5] rounded hover:bg-[#1E4A42] cursor-pointer"
+                  >
+                    Abrir vista Tetrádica (64)
+                  </button>
+                  <a
+                    href={DOCUMENT_META.tetradicSynthesisPngUrl}
+                    download={DOCUMENT_META.tetradicSynthesisPngDownloadName}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#163832] underline underline-offset-4 hover:text-[#1E4A42]"
+                  >
+                    <Download className="w-3.5 h-3.5 shrink-0" />
+                    Síntesis PNG
+                  </a>
+                </div>
+              </div>
+              <figure className="space-y-2">
+                <div className="bg-[#161918] border border-stone-200 rounded p-2 flex justify-center">
+                  {!tetradicImgErrors.synthesis ? (
+                    <img
+                      src={DOCUMENT_META.tetradicSynthesisPngUrl}
+                      alt="Epistemología del Diagrama Tetrádico — lámina de síntesis (30 dic. 2026)"
+                      onError={() =>
+                        setTetradicImgErrors((p) => ({ ...p, synthesis: true }))
+                      }
+                      className="max-h-[420px] w-auto object-contain rounded"
+                    />
+                  ) : (
+                    <p className="text-xs text-stone-300 py-8">
+                      No se pudo cargar la lámina de síntesis.
+                    </p>
+                  )}
+                </div>
+                <figcaption className="font-mono text-[10.5px] text-stone-500">
+                  Lámina de síntesis · 2720×1530 px · 4.772.389 bytes · glosa visual (ver E-19)
+                </figcaption>
+              </figure>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+                {TETRADIC_DIAGRAMS_DEC30.map((spec) => (
+                  <figure key={spec.diagramId} className="space-y-1.5">
+                    <div className="bg-[#161918] border border-stone-200 rounded p-1.5 flex justify-center">
+                      {!tetradicImgErrors[spec.diagramId] ? (
+                        <img
+                          src={spec.imageUrl}
+                          alt={`Diagrama Tetrádico ${spec.diagramId}: ${spec.title}`}
+                          onError={() =>
+                            setTetradicImgErrors((p) => ({ ...p, [spec.diagramId]: true }))
+                          }
+                          className="h-56 w-auto object-contain rounded"
+                        />
+                      ) : (
+                        <p className="text-[11px] text-stone-300 py-6">Error {spec.diagramId}</p>
+                      )}
+                    </div>
+                    <figcaption className="flex items-center justify-between gap-2 text-[10.5px] font-mono text-stone-600">
+                      <span>
+                        {spec.diagramId} · {spec.dimensions}
+                      </span>
+                      <a
+                        href={spec.imageUrl}
+                        download={spec.downloadName}
+                        className="text-[#163832] underline underline-offset-2"
+                      >
+                        {spec.sizeLabel}
+                      </a>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-4 bg-[#FBF9F5] border border-stone-200 rounded p-4 sm:p-5">
+              <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 text-xs">
+                <div className="space-y-1.5 max-w-3xl">
+                  <span className="font-mono text-[11px] font-semibold text-[#8C6A1C]">
+                    Edición previa · 25 dic. 2026 (Lado A + Lado B · 32 configuraciones)
+                  </span>
+                  <p className="font-semibold text-[#163832] text-sm">
+                    Diagrama Canónico — Edición Dos Caras Lado A / Lado B (previa · 25 dic. 2026)
                   </p>
                   <p className="text-stone-600 leading-relaxed">
                     Dos láminas complementarias sin rótulo central con inversión exacta del núcleo de
@@ -2102,11 +2205,42 @@ export function TesseractDiagramSection() {
               </p>
             </div>
           </div>
-        ) : view === 'dos-caras-25dic' ? (
+        ) : view === 'tetradica-30dic' ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="bg-white border border-stone-200 rounded-md p-4">
               <p className="font-mono text-xs text-[#163832] tabular-nums">
-                {dualFacesDec25Invariants.totalCards} tarjetas · Dos Caras (25 dic)
+                {tetradicDec30Invariants.totalCards} tarjetas · Tetrádica (30 dic)
+              </p>
+              <p className="text-sm font-semibold text-stone-900 mt-1 tabular-nums">
+                {tetradicDec30Invariants.distinctStates} estados →{' '}
+                {tetradicDec30Invariants.directedEnunciations} enunc. →{' '}
+                {tetradicDec30Invariants.totalInscriptions} inscr.
+              </p>
+            </div>
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C]">Paridad T5-d [V]</p>
+              <p className="text-sm font-semibold text-stone-900 mt-1 tabular-nums">
+                8/16 presentes (×8) · 8 ausentes
+              </p>
+            </div>
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C]">Vector por sustrato</p>
+              <p className="text-sm font-semibold text-stone-900 mt-1">
+                vacío/mat. evol. · real/virt. invol.
+              </p>
+            </div>
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C]">Equilibrio · T5-f</p>
+              <p className="text-sm font-semibold text-stone-900 mt-1 tabular-nums">
+                16×4 · 768 mut. + 1.920 swaps [V]
+              </p>
+            </div>
+          </div>
+        ) : view === 'dos-caras-25dic' ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C] tabular-nums">
+                {dualFacesDec25Invariants.totalCards} tarjetas · Previa (25 dic)
               </p>
               <p className="text-sm font-semibold text-stone-900 mt-1 inline-flex items-center gap-1 flex-wrap">
                 {dualFacesDec25Invariants.solidCards} <StyleGlyph estilo="continuo" /> +{' '}

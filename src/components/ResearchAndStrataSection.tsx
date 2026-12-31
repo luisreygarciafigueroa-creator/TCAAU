@@ -29,9 +29,11 @@ import {
   PYTHON_AUDIT_SUITE_DEC16_V1_1_0,
   PYTHON_AUDIT_SUITE_DEC18_V1_1_0,
   PYTHON_AUDIT_SUITE_DEC25_DUAL,
+  PYTHON_AUDIT_SUITE_DEC30_TETRADIC,
   PYTHON_AUDIT_SUITE_V1_10_1,
   PYTHON_AUDIT_SUITE_V1_10_4,
   RESEARCH_PROBLEMS,
+  TETRADIC_ANALYSIS_DEC30_META,
   SEPARATE_STRATUM_CATEGORIES,
   SPENCER_BROWN_FRONTIERS,
   THEORETICAL_RESONANCE_MATRIX,
@@ -527,18 +529,18 @@ export function ResearchAndStrataSection() {
             <div className="bg-[#163832] text-[#FBF9F5] px-6 py-4 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className="font-serif text-lg font-medium">
-                  Auditoría y fe de erratas de las ediciones PDF (E-1 a E-18 · 25 dic. 2026)
+                  Auditoría y fe de erratas de las ediciones PDF (E-1 a E-19 · 30 dic. 2026)
                 </h3>
                 <p className="text-xs text-stone-300 mt-0.5">
                   Diez hallazgos de la edición de la tabla (5–6 dic.), E-11 (8 dic.), E-12 (eje 10
                   dic.), E-13 (borrador 11 dic.), E-14 (reemisión mañana 13 dic.), E-15 (prosa de
                   brazos opuestos I en p. 14 de la tarde 13 dic.), E-16 (análisis ontológico 16
-                  dic. · pp. 2 y 6), E-17 (trazabilidad 18 dic.) y E-18 (trazabilidad y diferencias
-                  estructurales de la edición Dos Caras 25 dic.).
+                  dic. · pp. 2 y 6), E-17 (trazabilidad 18 dic.), E-18 (edición Dos Caras 25 dic.)
+                  y E-19 (delimitación crítica de la edición Tetrádica Matricial 30 dic.).
                 </p>
               </div>
               <span className="font-mono text-xs text-[#E5D7B8] tabular-nums">
-                {PDF_TABLE_EDITION_ERRATA_E1_TO_E10.length} erratas · E-1 a E-18
+                {PDF_TABLE_EDITION_ERRATA_E1_TO_E10.length} erratas · E-1 a E-19
               </span>
             </div>
 
@@ -628,15 +630,112 @@ export function ResearchAndStrataSection() {
             </div>
           </div>
 
-          {/* Suite de Validación Determinista — Edición Dos Caras Lado A / Lado B (25 dic. 2026 · 345 lín.) */}
+          {/* Suite de Validación Determinista — Edición Tetrádica Matricial (30 dic. 2026 · 480 lín.) */}
           <div
-            id="suite-dos-caras-25dic"
-            className="bg-white border-2 border-[#163832]/40 rounded-md overflow-hidden"
+            id="suite-tetradica-30dic"
+            className="bg-white border-2 border-[#163832]/45 rounded-md overflow-hidden"
           >
             <div className="bg-[#163832] text-[#FBF9F5] px-6 py-4 flex flex-wrap items-center justify-between gap-4">
               <div className="space-y-1 max-w-3xl">
                 <p className="font-mono text-[11px] text-[#E5D7B8] tabular-nums">
-                  Suite vigente (derivada) · {PYTHON_AUDIT_SUITE_DEC25_DUAL.version} ·{' '}
+                  Suite vigente (derivada) · {PYTHON_AUDIT_SUITE_DEC30_TETRADIC.version} ·{' '}
+                  {PYTHON_AUDIT_SUITE_DEC30_TETRADIC.lines} lín. ·{' '}
+                  {PYTHON_AUDIT_SUITE_DEC30_TETRADIC.sizeBytes} · SHA-256{' '}
+                  {PYTHON_AUDIT_SUITE_DEC30_TETRADIC.scriptShaPrefix} · exit code 0
+                </p>
+                <h3 className="font-serif text-lg font-medium">
+                  {PYTHON_AUDIT_SUITE_DEC30_TETRADIC.title}
+                </h3>
+                <p className="text-xs text-stone-300 leading-relaxed">
+                  Derivada directamente de las cuatro láminas cruciformes del 30 de diciembre de
+                  2026 (D1–D4, 64 inscripciones sin rótulo central): verifica glifo por clase, cubo
+                  por dominio, vector por sustrato, paridad exacta{' '}
+                  <span className="font-mono">8/16</span>, redundancia{' '}
+                  <span className="font-mono">8 → 16 → 64</span>, inversión de núcleos centrales y
+                  control negativo exhaustivo (768 mutaciones + 1.920 intercambios).
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <a
+                  href={PYTHON_AUDIT_SUITE_DEC30_TETRADIC.url}
+                  download={PYTHON_AUDIT_SUITE_DEC30_TETRADIC.downloadName}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-[#163832] bg-[#FBF9F5] rounded-md hover:bg-stone-100 transition-colors whitespace-nowrap"
+                >
+                  <Download className="w-3.5 h-3.5 shrink-0" />
+                  Descargar .py ({PYTHON_AUDIT_SUITE_DEC30_TETRADIC.sizeLabel})
+                </a>
+                <a
+                  href={TETRADIC_ANALYSIS_DEC30_META.synthesisUrl}
+                  download={TETRADIC_ANALYSIS_DEC30_META.synthesisDownloadName}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#FBF9F5] border border-[#FBF9F5]/40 rounded-md hover:bg-white/10 transition-colors whitespace-nowrap"
+                >
+                  <Download className="w-3.5 h-3.5 shrink-0" />
+                  Síntesis PNG
+                </a>
+                <a
+                  href={TETRADIC_ANALYSIS_DEC30_META.pdfUrl}
+                  download={TETRADIC_ANALYSIS_DEC30_META.pdfDownloadName}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#FBF9F5] border border-[#FBF9F5]/40 rounded-md hover:bg-white/10 transition-colors whitespace-nowrap"
+                >
+                  <Download className="w-3.5 h-3.5 shrink-0" />
+                  PDF ({TETRADIC_ANALYSIS_DEC30_META.pdfPages} pp.)
+                </a>
+                <a
+                  href={TETRADIC_ANALYSIS_DEC30_META.mdUrl}
+                  download={TETRADIC_ANALYSIS_DEC30_META.mdDownloadName}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#FBF9F5] border border-[#FBF9F5]/40 rounded-md hover:bg-white/10 transition-colors whitespace-nowrap"
+                >
+                  <Download className="w-3.5 h-3.5 shrink-0" />
+                  MD ({TETRADIC_ANALYSIS_DEC30_META.mdLines} lín.)
+                </a>
+                <a
+                  href={TETRADIC_ANALYSIS_DEC30_META.githubBlockUrl}
+                  download={TETRADIC_ANALYSIS_DEC30_META.githubBlockDownloadName}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#E5D7B8] border border-[#E5D7B8]/40 rounded-md hover:bg-white/10 transition-colors whitespace-nowrap"
+                >
+                  <Download className="w-3.5 h-3.5 shrink-0" />
+                  Bloque GitHub
+                </a>
+              </div>
+            </div>
+
+            <div className="p-6 space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+                {PYTHON_AUDIT_SUITE_DEC30_TETRADIC.phases.map((phase) => (
+                  <div
+                    key={phase.code}
+                    className="bg-[#FBF9F5] border border-stone-200 rounded p-3.5 space-y-1"
+                  >
+                    <p className="font-semibold text-[#163832]">
+                      <span className="font-mono text-[#8C6A1C] mr-1.5">{phase.code}</span>
+                      {phase.label}
+                    </p>
+                    <p className="font-mono text-[11px] text-stone-700 leading-relaxed tabular-nums">
+                      {phase.result}
+                    </p>
+                  </div>
+                ))}
+              </div>
+              <p className="text-[11px] font-mono leading-relaxed text-stone-700 bg-[#F3EFE6] border border-stone-200 rounded p-3.5">
+                Trazabilidad SHA-256 · script {PYTHON_AUDIT_SUITE_DEC30_TETRADIC.scriptShaPrefix}{' '}
+                (MD5 {PYTHON_AUDIT_SUITE_DEC30_TETRADIC.scriptMd5Prefix}) · D1{' '}
+                {PYTHON_AUDIT_SUITE_DEC30_TETRADIC.d1ShaPrefix} · D2{' '}
+                {PYTHON_AUDIT_SUITE_DEC30_TETRADIC.d2ShaPrefix} · D3{' '}
+                {PYTHON_AUDIT_SUITE_DEC30_TETRADIC.d3ShaPrefix} · D4{' '}
+                {PYTHON_AUDIT_SUITE_DEC30_TETRADIC.d4ShaPrefix} · Exit Code 0.
+              </p>
+            </div>
+          </div>
+
+          {/* Suite previa de Validación Determinista — Edición Dos Caras Lado A / Lado B (25 dic. 2026 · 345 lín.) */}
+          <div
+            id="suite-dos-caras-25dic"
+            className="bg-white border border-stone-200 rounded-md overflow-hidden"
+          >
+            <div className="bg-[#163832] text-[#FBF9F5] px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+              <div className="space-y-1 max-w-3xl">
+                <p className="font-mono text-[11px] text-[#E5D7B8] tabular-nums">
+                  Suite previa · {PYTHON_AUDIT_SUITE_DEC25_DUAL.version} ·{' '}
                   {PYTHON_AUDIT_SUITE_DEC25_DUAL.lines} lín. ·{' '}
                   {PYTHON_AUDIT_SUITE_DEC25_DUAL.sizeBytes} · SHA-256{' '}
                   {PYTHON_AUDIT_SUITE_DEC25_DUAL.scriptShaPrefix} · exit code 0

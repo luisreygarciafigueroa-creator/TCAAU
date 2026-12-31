@@ -37,7 +37,7 @@ export function Footer() {
             </li>
             <li>
               <a href="#teseracto" className="hover:underline inline-flex items-center gap-1 flex-wrap">
-                Dos caras (25 dic. · 32), dos líneas (<StyleGlyph estilo="continuo" />/
+                Tetrádica (30 dic. · 64), dos líneas (<StyleGlyph estilo="continuo" />/
                 <StyleGlyph estilo="superpuesto" />) y G
               </a>
             </li>
@@ -64,11 +64,11 @@ export function Footer() {
             Especificación, PDFs y fuente
           </h3>
           <p className="text-xs text-stone-300 leading-relaxed">
-            {DOCUMENT_META.specVersion}. Artefactos integrados: Edición Dos Caras 25 dic. (Lado A
-            + Lado B, 32 conf., 16/16 × 2, sin rótulo central), suite Python derivada de 345 lín.
-            (T4-a..T4-f, 416+496), edición previa 18 dic. (Fig. 2 «inexistencia», 41 pp.), versión
-            previa 16 dic., Análisis Ontológico (6 pp.), Nota de errata (15 dic. 2026), Fig. 3
-            arch. (14 dic.), núcleo FormalRules, catálogo T01–T13 y C-1.
+            {DOCUMENT_META.specVersion}. Artefactos integrados: Edición Tetrádica Matricial 30 dic.
+            (D1–D4, 64 tarjetas, paridad 8/16, vector por sustrato, lámina de síntesis PNG, análisis
+            epistemológico PDF/MD y suite Python de 480 lín. T5-a..T5-f), edición previa Dos Caras
+            25 dic. (32 conf.), edición previa 18 dic. (41 pp.), Nota de errata (15 dic. 2026),
+            núcleo FormalRules, catálogo T01–T13 y C-1.
           </p>
           <ul className="space-y-1.5 pt-1">
             {COMPANION_DOCUMENTS.slice(0, 6).map((doc) => (
