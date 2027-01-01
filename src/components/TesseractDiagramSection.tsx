@@ -14,6 +14,7 @@ import {
   verifyCanonicalCrossDec16V11Invariants,
   verifyCanonicalCrossDec18V11Invariants,
   verifyCanonicalDualFacesDec25Invariants,
+  verifyCanonicalHomogeneousJan01Invariants,
   verifyCanonicalTetradicDec30Invariants,
   verifyDiagram2x4Invariants,
   verifyHorizontalCardsDec10Invariants,
@@ -39,6 +40,7 @@ import { CanonicalCrossDec14View } from './CanonicalCrossDec14View';
 import { CanonicalCrossDec16View } from './CanonicalCrossDec16View';
 import { CanonicalCrossDec18View } from './CanonicalCrossDec18View';
 import { CanonicalDualFacesDec25View } from './CanonicalDualFacesDec25View';
+import { CanonicalHomogeneousJan01View } from './CanonicalHomogeneousJan01View';
 import { CanonicalTetradicDec30View } from './CanonicalTetradicDec30View';
 import { DualCubeMatrixView } from './DualCubeMatrixView';
 import { HorizontalCardsDec10View } from './HorizontalCardsDec10View';
@@ -46,6 +48,7 @@ import { StyleGlyph, TcdText } from './StyleGlyph';
 import { TriadicCardsDec7View } from './TriadicCardsDec7View';
 
 type DiagramView =
+  | 'homogenea-01ene'
   | 'tetradica-30dic'
   | 'dos-caras-25dic'
   | 'cruz-18dic'
@@ -267,7 +270,7 @@ function SchlegelCubeSvg({
 }
 
 export function TesseractDiagramSection() {
-  const [view, setView] = useState<DiagramView>('tetradica-30dic');
+  const [view, setView] = useState<DiagramView>('homogenea-01ene');
 
   // Estado del modelo finito revisado TCD §3 (16 celdas en 4 bloques)
   const [selectedTwoLinesId, setSelectedTwoLinesId] = useState<number>(1);
@@ -279,6 +282,7 @@ export function TesseractDiagramSection() {
   const [verSide, setVerSide] = useState<'polo-actual' | 'polo-opuesto'>('polo-actual');
 
   // Errores de carga de láminas
+  const [homogeneousJan01ImgError, setHomogeneousJan01ImgError] = useState(false);
   const [ladoAError, setLadoAError] = useState(false);
   const [ladoBError, setLadoBError] = useState(false);
   const [mainCrossDec18Error, setMainCrossDec18Error] = useState(false);
@@ -296,6 +300,7 @@ export function TesseractDiagramSection() {
 
   const [tetradicImgErrors, setTetradicImgErrors] = useState<Record<string, boolean>>({});
 
+  const homogeneousJan01Invariants = useMemo(() => verifyCanonicalHomogeneousJan01Invariants(), []);
   const tetradicDec30Invariants = useMemo(() => verifyCanonicalTetradicDec30Invariants(), []);
   const dualFacesDec25Invariants = useMemo(() => verifyCanonicalDualFacesDec25Invariants(), []);
   const crossDec18Invariants = useMemo(() => verifyCanonicalCrossDec18V11Invariants(), []);
@@ -464,7 +469,8 @@ export function TesseractDiagramSection() {
             className="inline-flex flex-wrap max-w-full items-center gap-1 p-1 bg-stone-200/70 rounded-lg self-start lg:self-auto"
           >
             {[
-              { id: 'tetradica-30dic', label: 'Tetrádica 30 dic (principal · 64)' },
+              { id: 'homogenea-01ene', label: '2×2 Homogénea 1 ene (principal · 64)' },
+              { id: 'tetradica-30dic', label: 'Tetrádica 30 dic (previa · 64)' },
               { id: 'dos-caras-25dic', label: 'Dos caras 25 dic (previa · 32)' },
               { id: 'cruz-18dic', label: 'Composición 18 dic (previa · v1.1.0)' },
               { id: 'cruz-16dic', label: 'Composición 16 dic (previa)' },
@@ -495,7 +501,10 @@ export function TesseractDiagramSection() {
           </div>
         </div>
 
-        {/* Vista principal vigente: Edición Tetrádica Matricial (30 dic 2026 · 4×16 = 64 tarjetas) */}
+        {/* Vista principal vigente: Edición Cuádruple Homogénea 2×2 (1 ene 2027 · 4×16 = 64 tarjetas) */}
+        {view === 'homogenea-01ene' && <CanonicalHomogeneousJan01View />}
+
+        {/* Vista previa: Edición Tetrádica Matricial (30 dic 2026 · 4×16 = 64 tarjetas) */}
         {view === 'tetradica-30dic' && <CanonicalTetradicDec30View />}
 
         {/* Vista previa: Edición Dos Caras Lado A / Lado B (25 dic 2026 · 32 configuraciones) */}
@@ -1056,10 +1065,71 @@ export function TesseractDiagramSection() {
               <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 text-xs">
                 <div className="space-y-1.5 max-w-3xl">
                   <span className="font-mono text-[11px] font-semibold text-[#163832]">
-                    Láminas principales vigentes · 30 dic. 2026 (D1–D4 + síntesis PNG · 4×16 = 64)
+                    Lámina principal vigente · 1 ene. 2027 (2×2 Homogénea · 4×16 = 64)
                   </span>
                   <p className="font-semibold text-[#163832] text-sm">
-                    Configuración Tetrádica Matricial (30 dic. 2026)
+                    Edición Cuádruple Homogénea 2×2 (1 ene. 2027 · IMG_20270101_073638)
+                  </p>
+                  <p className="text-stone-600 leading-relaxed">
+                    Lámina única compuesta (<span className="font-mono">{DOCUMENT_META.homogeneousJan01Dims}</span>,{' '}
+                    <span className="font-mono">{DOCUMENT_META.homogeneousJan01SizeBytes}</span>, SHA-256{' '}
+                    <span className="font-mono">56f09451…19b3dbf</span>) con cuatro cruces homogéneas sin
+                    rótulo central (<strong>Q1 universo–materia</strong>, <strong>Q2 internet–vacío</strong>,{' '}
+                    <strong>Q3 cuerpo–real</strong>, <strong>Q4 IA–virtual</strong>). Migración vectorial al{' '}
+                    <strong>eje H/V</strong>, biyección diagonal <strong>4/16</strong> (×16 cada par) y nota{' '}
+                    <strong>E-20</strong> (reflejo especular visual de <span className="font-mono">IA</span>{' '}
+                    como <span className="font-mono">AI</span> en el brazo derecho de Q4).
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-3 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setView('homogenea-01ene')}
+                    className="px-3.5 py-2 text-xs font-medium bg-[#163832] text-[#FBF9F5] rounded hover:bg-[#1E4A42] cursor-pointer"
+                  >
+                    Abrir vista 2×2 Homogénea (64)
+                  </button>
+                  <a
+                    href={DOCUMENT_META.homogeneousJan01Url}
+                    download={DOCUMENT_META.homogeneousJan01DownloadName}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#163832] underline underline-offset-4 hover:text-[#1E4A42]"
+                  >
+                    <Download className="w-3.5 h-3.5 shrink-0" />
+                    Descargar JPG ({DOCUMENT_META.homogeneousJan01SizeLabel})
+                  </a>
+                </div>
+              </div>
+              <figure className="space-y-2">
+                <div className="bg-[#161918] border border-stone-200 rounded p-2 flex justify-center">
+                  {!homogeneousJan01ImgError ? (
+                    <img
+                      src={DOCUMENT_META.homogeneousJan01Url}
+                      alt="Edición Cuádruple Homogénea 2×2 (1 ene. 2027 · Q1 universo-materia, Q2 internet-vacío, Q3 cuerpo-real, Q4 IA-virtual)"
+                      onError={() => setHomogeneousJan01ImgError(true)}
+                      className="max-h-[480px] w-auto object-contain rounded"
+                    />
+                  ) : (
+                    <p className="text-xs text-stone-300 py-8">
+                      No se pudo cargar la lámina del 1 de enero de 2027.
+                    </p>
+                  )}
+                </div>
+                <figcaption className="font-mono text-[10.5px] text-stone-500">
+                  Lámina principal · {DOCUMENT_META.homogeneousJan01Dims} ·{' '}
+                  {DOCUMENT_META.homogeneousJan01SizeBytes} · SHA-256 56f09451…19b3dbf · MD5
+                  58b0f92b…a968 · 64 tarjetas sin rótulo central (ver E-20)
+                </figcaption>
+              </figure>
+            </div>
+
+            <div className="space-y-4 bg-[#FBF9F5] border border-stone-200 rounded p-4 sm:p-5">
+              <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 text-xs">
+                <div className="space-y-1.5 max-w-3xl">
+                  <span className="font-mono text-[11px] font-semibold text-[#8C6A1C]">
+                    Láminas previas · 30 dic. 2026 (D1–D4 + síntesis PNG · 4×16 = 64)
+                  </span>
+                  <p className="font-semibold text-[#163832] text-sm">
+                    Configuración Tetrádica Matricial (previa · 30 dic. 2026)
                   </p>
                   <p className="text-stone-600 leading-relaxed">
                     Cuatro diagramas cruciformes sin rótulo central (<strong>D1–D4</strong>) con{' '}
@@ -2205,10 +2275,42 @@ export function TesseractDiagramSection() {
               </p>
             </div>
           </div>
-        ) : view === 'tetradica-30dic' ? (
+        ) : view === 'homogenea-01ene' ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="bg-white border border-stone-200 rounded-md p-4">
               <p className="font-mono text-xs text-[#163832] tabular-nums">
+                {homogeneousJan01Invariants.totalCards} tarjetas · 2×2 Homogénea (1 ene)
+              </p>
+              <p className="text-sm font-semibold text-stone-900 mt-1 tabular-nums">
+                {homogeneousJan01Invariants.distinctStates} estados →{' '}
+                {homogeneousJan01Invariants.stateAxisEnunciations} eje →{' '}
+                {homogeneousJan01Invariants.directedEnunciations} dir. →{' '}
+                {homogeneousJan01Invariants.totalInscriptions} inscr.
+              </p>
+            </div>
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C]">Biyección diagonal T6-d [V]</p>
+              <p className="text-sm font-semibold text-stone-900 mt-1 tabular-nums">
+                {homogeneousJan01Invariants.presentPairs.length}/16 presentes (×16) · 12 ausentes
+              </p>
+            </div>
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C]">Eje H/V · T6-b [V]</p>
+              <p className="text-sm font-semibold text-stone-900 mt-1">
+                H evol./recta · V invol./bucle
+              </p>
+            </div>
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C]">Equilibrio · T6-f</p>
+              <p className="text-sm font-semibold text-stone-900 mt-1 tabular-nums">
+                16×4 · 832 mut. + 1.920 swaps [V]
+              </p>
+            </div>
+          </div>
+        ) : view === 'tetradica-30dic' ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C] tabular-nums">
                 {tetradicDec30Invariants.totalCards} tarjetas · Tetrádica (30 dic)
               </p>
               <p className="text-sm font-semibold text-stone-900 mt-1 tabular-nums">

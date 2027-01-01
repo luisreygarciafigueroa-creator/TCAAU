@@ -18,6 +18,7 @@ import {
   CANONICAL_CROSS_DEC16_V1_1,
   CANONICAL_CROSS_DEC18_V1_1,
   CANONICAL_DUAL_FACES_DEC25,
+  CANONICAL_HOMOGENEOUS_JAN01,
   CANONICAL_TETRADIC_DEC30,
   CANONICAL_FORMAT_C1_RULES,
   CANONICAL_HASHES,
@@ -33,11 +34,13 @@ import {
   evaluateFormalRulePredicates,
   findConnectingElement,
   HORIZONTAL_CARDS_DEC10,
+  HOMOGENEOUS_QUADS_JAN01,
   MIXED_TESSERACT_CELLS,
   runCanonicalCrossDec14NegativeControl,
   runCanonicalCrossDec16NegativeControl,
   runCanonicalCrossDec18NegativeControl,
   runCanonicalDualFacesDec25NegativeControl,
+  runCanonicalHomogeneousJan01NegativeControl,
   runCanonicalTetradicDec30NegativeControl,
   runInvarianceAudit,
   runVerificationProtocolSuite,
@@ -52,6 +55,7 @@ import {
   verifyCanonicalCrossDec16V11Invariants,
   verifyCanonicalCrossDec18V11Invariants,
   verifyCanonicalDualFacesDec25Invariants,
+  verifyCanonicalHomogeneousJan01Invariants,
   verifyCanonicalTetradicDec30Invariants,
   verifyColorTableAndCompareWithBW,
   verifyDiagram2x4Invariants,
@@ -828,6 +832,48 @@ test('23. Edición Tetrádica Matricial 30 dic. 2026 (4 diagramas × 16 = 64 tar
   const neg = runCanonicalTetradicDec30NegativeControl();
   assert.equal(neg.totalMutations, 768);
   assert.equal(neg.detectedMutations, 768);
+  assert.equal(neg.allMutationsDetected, true);
+  assert.equal(neg.totalSwaps, 1920);
+  assert.equal(neg.detectedSwaps, 1920);
+  assert.equal(neg.allSwapsDetected, true);
+  assert.equal(neg.passed, true);
+});
+
+test('24. Edición Cuádruple Homogénea 2×2 — 1 ene. 2027 (4 cuadrantes × 16 = 64 tarjetas, diagonal 4/16, eje→vector/glifo, cubo=interior teseracto y control negativo 832+1920)', () => {
+  assert.equal(HOMOGENEOUS_QUADS_JAN01.length, 4);
+  assert.equal(CANONICAL_HOMOGENEOUS_JAN01.length, 64);
+
+  const inv = verifyCanonicalHomogeneousJan01Invariants();
+  assert.equal(inv.totalCards, 64);
+  assert.equal(inv.distinctStates, 4);
+  assert.equal(inv.stateAxisEnunciations, 8);
+  assert.equal(inv.directedEnunciations, 16);
+  assert.equal(inv.totalInscriptions, 64);
+  assert.equal(inv.presentPairs.length, 4);
+  assert.equal(inv.dec30OnlyPairs.length, 4);
+  assert.equal(inv.absentPairs.length, 12);
+  assert.equal(inv.evolCards, 32);
+  assert.equal(inv.involCards, 32);
+  assert.equal(inv.rectaCards, 32);
+  assert.equal(inv.bucleCards, 32);
+  assert.equal(inv.solidCards, 32);
+  assert.equal(inv.dottedCards, 32);
+  assert.equal(inv.directCards, 32);
+  assert.equal(inv.mirrorCards, 32);
+  assert.equal(inv.centerLabel, null);
+  assert.deepEqual(inv.polarityCounts, { '->': 16, '<-': 16, cw: 16, ccw: 16 });
+  assert.deepEqual(inv.termCounts, { universo: 16, internet: 16, cuerpo: 16, IA: 16 });
+  assert.deepEqual(inv.domainCounts, { materia: 16, vacío: 16, real: 16, virtual: 16 });
+  assert.equal(inv.t6aTranscriptionOk, true);
+  assert.equal(inv.t6bLocalLawsOk, true);
+  assert.equal(inv.t6cMirrorRedundancyOk, true);
+  assert.equal(inv.t6dDiagonalSectionOk, true);
+  assert.equal(inv.t6eBalanceGeometryOk, true);
+  assert.equal(inv.allChecksPass, true);
+
+  const neg = runCanonicalHomogeneousJan01NegativeControl();
+  assert.equal(neg.totalMutations, 832);
+  assert.equal(neg.detectedMutations, 832);
   assert.equal(neg.allMutationsDetected, true);
   assert.equal(neg.totalSwaps, 1920);
   assert.equal(neg.detectedSwaps, 1920);

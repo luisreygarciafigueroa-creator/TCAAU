@@ -469,11 +469,11 @@ export function CanonicalTetradicDec30View() {
 
   return (
     <div className="space-y-6">
-      {/* Cabecera de edición principal vigente */}
-      <div className="bg-white border-2 border-[#163832]/35 rounded-md px-5 py-4 flex flex-col xl:flex-row xl:items-start justify-between gap-4">
+      {/* Cabecera de edición previa preservada */}
+      <div className="bg-white border border-stone-200 rounded-md px-5 py-4 flex flex-col xl:flex-row xl:items-start justify-between gap-4">
         <div className="space-y-1.5 max-w-3xl">
-          <p className="font-mono text-[11px] font-semibold text-[#163832]">
-            Edición Principal Vigente · Configuración Tetrádica Matricial (30 dic. 2026 · 4×16 = 64 tarjetas) [V]
+          <p className="font-mono text-[11px] font-semibold text-stone-600">
+            Edición previa · Configuración Tetrádica Matricial (30 dic. 2026 · 4×16 = 64 tarjetas · paridad 8/16) [V]
           </p>
           <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
             Cuatro diagramas cruciformes sin rótulo central (<strong>D1–D4</strong>) con{' '}

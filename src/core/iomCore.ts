@@ -7870,3 +7870,614 @@ export function runCanonicalTetradicDec30NegativeControl(
   };
 }
 
+/* ============================================================================
+ * EDICIÓN CUÁDRUPLE HOMOGÉNEA 2×2 (1 ene. 2027 · IMG_20270101_073638_56f09451.jpg)
+ * ============================================================================
+ * Lámina compuesta 3323×3323 px (2.449.521 bytes, SHA-256 56f09451...19b3dbf)
+ * con 4 diagramas cruciformes homogéneos (Q1–Q4 × 16 = 64 tarjetas), sin rótulo
+ * central en ninguno de los cuatro cuadrantes:
+ *   - Q1 (TL): universo–materia  (V: ext. sól. / H: ext. punt.; H=sól., V=punt.)
+ *   - Q2 (TR): internet–vacío    (V: ext. punt. / H: ext. sól.; H=punt., V=sól.)
+ *   - Q3 (BL): cuerpo–real       (V: ext. punt. / H: ext. sól.; H=punt., V=sól.)
+ *   - Q4 (BR): IA–virtual        (V: ext. sól. / H: ext. punt.; H=sól., V=punt.)
+ *
+ * Cuarta asignación del ciclo de migración vectorial:
+ *   Relación (25/27 dic.) → Término (30 dic. mañana) → Sustrato (30 dic. tarde)
+ *   → Eje espacial H/V (1 ene. 2027):
+ *     - Eje H (izq. directa → / der. especular ←): evolución + recta
+ *     - Eje V (abajo directa ↻ / arriba especular ↺): involución + bucle
+ *   - Cubo de tarjeta = cubo interior del teseracto del eje (inversión H↔V).
+ *   - Sección diagonal (biyección 4/16): 4 pares × 16 = 64, 12 ausentes (×0),
+ *     subconjunto estricto de la paridad 8/16 del 30 dic. 2026.
+ *   - Redundancia: 4 estados → 8 (eje) → 16 dirigidas → 64 copias (4× idénticas/brazo).
+ */
+
+export type HomogeneousQuadIdJan01 = 'Q1' | 'Q2' | 'Q3' | 'Q4';
+export type HomogeneousAxisJan01 = 'H' | 'V';
+export type HomogeneousChiralityJan01 = 'directa' | 'especular';
+export type HomogeneousBranchJan01 = 'left' | 'right' | 'bottom' | 'top';
+export type HomogeneousTesseractOuterJan01 = 'solid' | 'dotted';
+
+export interface HomogeneousQuadSpecJan01 {
+  quadId: HomogeneousQuadIdJan01;
+  position: 'TL' | 'TR' | 'BL' | 'BR';
+  shortLabel: string;
+  label: string;
+  term: MediatorTerm;
+  domain: DomainLabel;
+  vOuter: HomogeneousTesseractOuterJan01;
+  hOuter: HomogeneousTesseractOuterJan01;
+  hCube: CardCubeStyleCode;
+  vCube: CardCubeStyleCode;
+  pairFamily: 'cosmos-sintetico' | 'organico-reticular';
+  note: string;
+}
+
+export interface HomogeneousCardJan01 {
+  cardId: number;
+  quadId: HomogeneousQuadIdJan01;
+  branch: HomogeneousBranchJan01;
+  axis: HomogeneousAxisJan01;
+  copyIndex: 1 | 2 | 3 | 4;
+  term: MediatorTerm;
+  leftSide: MediatorTerm;
+  rightSide: MediatorTerm;
+  domain: DomainLabel;
+  phase: Phase;
+  lineType: 'recta' | 'bucle';
+  cubeStyle: CardCubeStyleCode;
+  chirality: HomogeneousChiralityJan01;
+  leftRole: 'ind' | 'tot';
+  rightRole: 'tot' | 'ind';
+  polarity: CanonicalCrossPolarityDec13;
+  centerLabel: null;
+}
+
+export const HOMOGENEOUS_TERM_ORDER_JAN01: readonly MediatorTerm[] = [
+  'universo',
+  'internet',
+  'cuerpo',
+  'IA',
+];
+
+export const HOMOGENEOUS_DOMAIN_ORDER_JAN01: readonly DomainLabel[] = [
+  'materia',
+  'vacío',
+  'real',
+  'virtual',
+];
+
+export const EXPECTED_DIAGONAL_PAIRS_JAN01: readonly string[] = [
+  'universo|materia',
+  'internet|vacío',
+  'cuerpo|real',
+  'IA|virtual',
+];
+
+export const HOMOGENEOUS_QUADS_JAN01: readonly HomogeneousQuadSpecJan01[] = [
+  {
+    quadId: 'Q1',
+    position: 'TL',
+    shortLabel: 'Q1 (uni–mat)',
+    label: 'universo–materia (cruz homogénea)',
+    term: 'universo',
+    domain: 'materia',
+    vOuter: 'solid',
+    hOuter: 'dotted',
+    hCube: 'solid',
+    vCube: 'dotted',
+    pairFamily: 'cosmos-sintetico',
+    note: 'H: evolución · recta · cubo sólido (interior H). V: involución · bucle · cubo punteado (interior V).',
+  },
+  {
+    quadId: 'Q2',
+    position: 'TR',
+    shortLabel: 'Q2 (int–vac)',
+    label: 'internet–vacío (cruz homogénea)',
+    term: 'internet',
+    domain: 'vacío',
+    vOuter: 'dotted',
+    hOuter: 'solid',
+    hCube: 'dotted',
+    vCube: 'solid',
+    pairFamily: 'organico-reticular',
+    note: 'H: evolución · recta · cubo punteado (interior H). V: involución · bucle · cubo sólido (interior V).',
+  },
+  {
+    quadId: 'Q3',
+    position: 'BL',
+    shortLabel: 'Q3 (cue–rea)',
+    label: 'cuerpo–real (cruz homogénea)',
+    term: 'cuerpo',
+    domain: 'real',
+    vOuter: 'dotted',
+    hOuter: 'solid',
+    hCube: 'dotted',
+    vCube: 'solid',
+    pairFamily: 'organico-reticular',
+    note: 'H: evolución · recta · cubo punteado (interior H). V: involución · bucle · cubo sólido (interior V).',
+  },
+  {
+    quadId: 'Q4',
+    position: 'BR',
+    shortLabel: 'Q4 (IA–vir)',
+    label: 'IA–virtual (cruz homogénea)',
+    term: 'IA',
+    domain: 'virtual',
+    vOuter: 'solid',
+    hOuter: 'dotted',
+    hCube: 'solid',
+    vCube: 'dotted',
+    pairFamily: 'cosmos-sintetico',
+    note: 'H: evolución · recta · cubo sólido (interior H). V: involución · bucle · cubo punteado (interior V). En el brazo derecho especular, «IA» se refleja visualmente como «AI».',
+  },
+];
+
+const HOMOGENEOUS_QUAD_BY_ID: Record<HomogeneousQuadIdJan01, HomogeneousQuadSpecJan01> = {
+  Q1: HOMOGENEOUS_QUADS_JAN01[0],
+  Q2: HOMOGENEOUS_QUADS_JAN01[1],
+  Q3: HOMOGENEOUS_QUADS_JAN01[2],
+  Q4: HOMOGENEOUS_QUADS_JAN01[3],
+};
+
+export function expectedPhaseByAxisJan01(axis: HomogeneousAxisJan01): Phase {
+  return axis === 'H' ? 'evolución' : 'involución';
+}
+
+export function expectedLineByAxisJan01(axis: HomogeneousAxisJan01): 'recta' | 'bucle' {
+  return axis === 'H' ? 'recta' : 'bucle';
+}
+
+export function expectedCubeByQuadAxisJan01(
+  quadId: HomogeneousQuadIdJan01,
+  axis: HomogeneousAxisJan01
+): CardCubeStyleCode {
+  const spec = HOMOGENEOUS_QUAD_BY_ID[quadId];
+  return axis === 'H' ? spec.hCube : spec.vCube;
+}
+
+export function expectedBranchMetaJan01(branch: HomogeneousBranchJan01): {
+  axis: HomogeneousAxisJan01;
+  chirality: HomogeneousChiralityJan01;
+  leftRole: 'ind' | 'tot';
+  rightRole: 'tot' | 'ind';
+  polarity: CanonicalCrossPolarityDec13;
+} {
+  if (branch === 'left') {
+    return { axis: 'H', chirality: 'directa', leftRole: 'ind', rightRole: 'tot', polarity: '->' };
+  }
+  if (branch === 'right') {
+    return { axis: 'H', chirality: 'especular', leftRole: 'tot', rightRole: 'ind', polarity: '<-' };
+  }
+  if (branch === 'bottom') {
+    return { axis: 'V', chirality: 'directa', leftRole: 'ind', rightRole: 'tot', polarity: 'cw' };
+  }
+  return { axis: 'V', chirality: 'especular', leftRole: 'tot', rightRole: 'ind', polarity: 'ccw' };
+}
+
+function buildCanonicalHomogeneousJan01Cards(): HomogeneousCardJan01[] {
+  const branchOrder: HomogeneousBranchJan01[] = ['left', 'right', 'bottom', 'top'];
+  const cards: HomogeneousCardJan01[] = [];
+  let cardId = 1;
+
+  for (const spec of HOMOGENEOUS_QUADS_JAN01) {
+    for (const branch of branchOrder) {
+      const meta = expectedBranchMetaJan01(branch);
+      const phase = expectedPhaseByAxisJan01(meta.axis);
+      const lineType = expectedLineByAxisJan01(meta.axis);
+      const cubeStyle = expectedCubeByQuadAxisJan01(spec.quadId, meta.axis);
+      for (const copyIndex of [1, 2, 3, 4] as const) {
+        cards.push({
+          cardId: cardId++,
+          quadId: spec.quadId,
+          branch,
+          axis: meta.axis,
+          copyIndex,
+          term: spec.term,
+          leftSide: spec.term,
+          rightSide: spec.term,
+          domain: spec.domain,
+          phase,
+          lineType,
+          cubeStyle,
+          chirality: meta.chirality,
+          leftRole: meta.leftRole,
+          rightRole: meta.rightRole,
+          polarity: meta.polarity,
+          centerLabel: null,
+        });
+      }
+    }
+  }
+  return cards;
+}
+
+export const CANONICAL_HOMOGENEOUS_JAN01: readonly HomogeneousCardJan01[] =
+  buildCanonicalHomogeneousJan01Cards();
+
+export function verifyCanonicalHomogeneousJan01Invariants(
+  cards: readonly HomogeneousCardJan01[] = CANONICAL_HOMOGENEOUS_JAN01
+) {
+  const branchOrder: HomogeneousBranchJan01[] = ['left', 'right', 'bottom', 'top'];
+  const expectedSet = new Set(EXPECTED_DIAGONAL_PAIRS_JAN01);
+  const dec30Set = new Set(EXPECTED_PRESENT_PAIRS_DEC30);
+
+  const quadCounts: Record<string, number> = {};
+  const branchCounts: Record<string, number> = {};
+  const pairCounts = new Map<string, number>();
+  const stateAxisSet = new Set<string>();
+  const directedSet = new Set<string>();
+  const byQuadBranch = new Map<string, HomogeneousCardJan01[]>();
+
+  const polarityCounts: Record<CanonicalCrossPolarityDec13, number> = {
+    '->': 0,
+    '<-': 0,
+    ccw: 0,
+    cw: 0,
+  };
+  const termCounts: Record<MediatorTerm, number> = {
+    universo: 0,
+    internet: 0,
+    cuerpo: 0,
+    IA: 0,
+  };
+  const domainCounts: Record<DomainLabel, number> = {
+    vacío: 0,
+    real: 0,
+    materia: 0,
+    virtual: 0,
+  };
+
+  let evolCards = 0;
+  let involCards = 0;
+  let rectaCards = 0;
+  let bucleCards = 0;
+  let solidCards = 0;
+  let dottedCards = 0;
+  let directCards = 0;
+  let mirrorCards = 0;
+
+  let selfPairedOk = true;
+  let homogeneousPerQuadOk = true;
+  let noCenterLabelOk = true;
+  let localAxisLawOk = true;
+  let cubeMatchesInnerTesseractOk = true;
+  let branchMetaOk = true;
+
+  for (const c of cards) {
+    const spec = HOMOGENEOUS_QUAD_BY_ID[c.quadId];
+    quadCounts[c.quadId] = (quadCounts[c.quadId] ?? 0) + 1;
+    const qbKey = `${c.quadId}|${c.branch}`;
+    branchCounts[qbKey] = (branchCounts[qbKey] ?? 0) + 1;
+    const arr = byQuadBranch.get(qbKey);
+    if (arr) arr.push(c);
+    else byQuadBranch.set(qbKey, [c]);
+
+    const pairKey = `${c.term}|${c.domain}`;
+    pairCounts.set(pairKey, (pairCounts.get(pairKey) ?? 0) + 1);
+    stateAxisSet.add(`${c.term}|${c.domain}|${c.phase}|${c.lineType}`);
+    directedSet.add(
+      `${c.term}|${c.domain}|${c.phase}|${c.lineType}|${c.chirality}|${c.polarity}`
+    );
+
+    if (c.leftSide !== c.term || c.rightSide !== c.term) selfPairedOk = false;
+    if (c.term !== spec.term || c.domain !== spec.domain) homogeneousPerQuadOk = false;
+    if (c.centerLabel !== null) noCenterLabelOk = false;
+
+    const meta = expectedBranchMetaJan01(c.branch);
+    if (
+      c.axis !== meta.axis ||
+      c.chirality !== meta.chirality ||
+      c.leftRole !== meta.leftRole ||
+      c.rightRole !== meta.rightRole ||
+      c.polarity !== meta.polarity
+    ) {
+      branchMetaOk = false;
+    }
+
+    if (
+      c.phase !== expectedPhaseByAxisJan01(c.axis) ||
+      c.lineType !== expectedLineByAxisJan01(c.axis)
+    ) {
+      localAxisLawOk = false;
+    }
+
+    const outer = c.axis === 'H' ? spec.hOuter : spec.vOuter;
+    if (
+      c.cubeStyle !== expectedCubeByQuadAxisJan01(c.quadId, c.axis) ||
+      c.cubeStyle === outer
+    ) {
+      cubeMatchesInnerTesseractOk = false;
+    }
+
+    polarityCounts[c.polarity]++;
+    termCounts[c.term]++;
+    domainCounts[c.domain]++;
+    if (c.phase === 'evolución') evolCards++;
+    else involCards++;
+    if (c.lineType === 'recta') rectaCards++;
+    else bucleCards++;
+    if (c.cubeStyle === 'solid') solidCards++;
+    else dottedCards++;
+    if (c.chirality === 'directa') directCards++;
+    else mirrorCards++;
+  }
+
+  let quadrupleCopyIdentityOk = true;
+  for (const spec of HOMOGENEOUS_QUADS_JAN01) {
+    for (const branch of branchOrder) {
+      const grp = byQuadBranch.get(`${spec.quadId}|${branch}`) ?? [];
+      if (grp.length !== 4) {
+        quadrupleCopyIdentityOk = false;
+        continue;
+      }
+      const sigs = new Set(
+        grp.map(
+          (c) =>
+            `${c.term}|${c.domain}|${c.phase}|${c.lineType}|${c.cubeStyle}|${c.chirality}|${c.leftRole}|${c.rightRole}|${c.polarity}`
+        )
+      );
+      if (sigs.size !== 1) quadrupleCopyIdentityOk = false;
+    }
+  }
+
+  let chiralMirrorPairsOk = true;
+  for (const spec of HOMOGENEOUS_QUADS_JAN01) {
+    const l = byQuadBranch.get(`${spec.quadId}|left`)?.[0];
+    const r = byQuadBranch.get(`${spec.quadId}|right`)?.[0];
+    const b = byQuadBranch.get(`${spec.quadId}|bottom`)?.[0];
+    const t = byQuadBranch.get(`${spec.quadId}|top`)?.[0];
+    if (!l || !r || !b || !t) {
+      chiralMirrorPairsOk = false;
+      break;
+    }
+    if (
+      !(
+        l.polarity === '->' &&
+        r.polarity === '<-' &&
+        l.leftRole === r.rightRole &&
+        l.rightRole === r.leftRole &&
+        b.polarity === 'cw' &&
+        t.polarity === 'ccw' &&
+        b.leftRole === t.rightRole &&
+        b.rightRole === t.leftRole
+      )
+    ) {
+      chiralMirrorPairsOk = false;
+      break;
+    }
+  }
+
+  const presentPairs: string[] = [];
+  const dec30OnlyPairs: string[] = [];
+  const absentPairs: string[] = [];
+  for (const term of HOMOGENEOUS_TERM_ORDER_JAN01) {
+    for (const domain of HOMOGENEOUS_DOMAIN_ORDER_JAN01) {
+      const key = `${term}|${domain}`;
+      if ((pairCounts.get(key) ?? 0) > 0) {
+        presentPairs.push(key);
+      } else {
+        absentPairs.push(key);
+        if (dec30Set.has(key)) dec30OnlyPairs.push(key);
+      }
+    }
+  }
+
+  const exactDiagonal4Ok =
+    presentPairs.length === 4 &&
+    absentPairs.length === 12 &&
+    dec30OnlyPairs.length === 4 &&
+    presentPairs.every((p) => expectedSet.has(p) && pairCounts.get(p) === 16) &&
+    presentPairs.every((p) => dec30Set.has(p));
+
+  const [q1, q2, q3, q4] = HOMOGENEOUS_QUADS_JAN01;
+  const centerInversionOk =
+    q1.vOuter === 'solid' &&
+    q1.hOuter === 'dotted' &&
+    q4.vOuter === 'solid' &&
+    q4.hOuter === 'dotted' &&
+    q2.vOuter === 'dotted' &&
+    q2.hOuter === 'solid' &&
+    q3.vOuter === 'dotted' &&
+    q3.hOuter === 'solid';
+
+  const balancedCountsOk =
+    polarityCounts['->'] === 16 &&
+    polarityCounts['<-'] === 16 &&
+    polarityCounts.cw === 16 &&
+    polarityCounts.ccw === 16 &&
+    evolCards === 32 &&
+    involCards === 32 &&
+    rectaCards === 32 &&
+    bucleCards === 32 &&
+    solidCards === 32 &&
+    dottedCards === 32 &&
+    directCards === 32 &&
+    mirrorCards === 32 &&
+    HOMOGENEOUS_TERM_ORDER_JAN01.every((t) => termCounts[t] === 16) &&
+    HOMOGENEOUS_DOMAIN_ORDER_JAN01.every((d) => domainCounts[d] === 16);
+
+  const t6aTranscriptionOk =
+    cards.length === 64 &&
+    HOMOGENEOUS_QUADS_JAN01.every((q) => quadCounts[q.quadId] === 16) &&
+    HOMOGENEOUS_QUADS_JAN01.every((q) =>
+      branchOrder.every((b) => branchCounts[`${q.quadId}|${b}`] === 4)
+    ) &&
+    selfPairedOk &&
+    homogeneousPerQuadOk &&
+    noCenterLabelOk;
+
+  const t6bLocalLawsOk = localAxisLawOk && cubeMatchesInnerTesseractOk && branchMetaOk;
+
+  const t6cMirrorRedundancyOk =
+    quadrupleCopyIdentityOk &&
+    chiralMirrorPairsOk &&
+    pairCounts.size === 4 &&
+    stateAxisSet.size === 8 &&
+    directedSet.size === 16;
+
+  const t6dDiagonalSectionOk = exactDiagonal4Ok;
+  const t6eBalanceGeometryOk = balancedCountsOk && centerInversionOk;
+
+  return {
+    totalCards: cards.length,
+    quadsCount: HOMOGENEOUS_QUADS_JAN01.length,
+    distinctStates: pairCounts.size,
+    stateAxisEnunciations: stateAxisSet.size,
+    directedEnunciations: directedSet.size,
+    totalInscriptions: cards.length,
+    presentPairs,
+    dec30OnlyPairs,
+    absentPairs,
+    evolCards,
+    involCards,
+    rectaCards,
+    bucleCards,
+    solidCards,
+    dottedCards,
+    directCards,
+    mirrorCards,
+    polarityCounts,
+    termCounts,
+    domainCounts,
+    centerLabel: null,
+    selfPairedOk,
+    homogeneousPerQuadOk,
+    localAxisLawOk,
+    cubeMatchesInnerTesseractOk,
+    branchMetaOk,
+    quadrupleCopyIdentityOk,
+    chiralMirrorPairsOk,
+    noCenterLabelOk,
+    exactDiagonal4Ok,
+    centerInversionOk,
+    balancedCountsOk,
+    t6aTranscriptionOk,
+    t6bLocalLawsOk,
+    t6cMirrorRedundancyOk,
+    t6dDiagonalSectionOk,
+    t6eBalanceGeometryOk,
+    allChecksPass:
+      t6aTranscriptionOk &&
+      t6bLocalLawsOk &&
+      t6cMirrorRedundancyOk &&
+      t6dDiagonalSectionOk &&
+      t6eBalanceGeometryOk,
+  };
+}
+
+/**
+ * T6-f (Control negativo exhaustivo · Cuádruple Homogénea 2×2 · 1 ene. 2027):
+ * 832 mutaciones individuales de campo (13 × 64) + 1.920 intercambios entre firmas distintas.
+ */
+export function runCanonicalHomogeneousJan01NegativeControl(
+  cards: readonly HomogeneousCardJan01[] = CANONICAL_HOMOGENEOUS_JAN01
+) {
+  const terms: MediatorTerm[] = ['universo', 'internet', 'cuerpo', 'IA'];
+  const domains: DomainLabel[] = ['vacío', 'real', 'materia', 'virtual'];
+  const phases: Phase[] = ['evolución', 'involución'];
+  const lines: Array<'recta' | 'bucle'> = ['recta', 'bucle'];
+  const cubes: CardCubeStyleCode[] = ['solid', 'dotted'];
+  const chiralities: HomogeneousChiralityJan01[] = ['directa', 'especular'];
+  const polarities: CanonicalCrossPolarityDec13[] = ['->', '<-', 'cw', 'ccw'];
+
+  let totalMutations = 0;
+  let detectedMutations = 0;
+  const trial = [...cards];
+
+  for (let i = 0; i < cards.length; i++) {
+    const base = cards[i];
+    const applyTest = (mutated: HomogeneousCardJan01) => {
+      totalMutations++;
+      trial[i] = mutated;
+      if (!verifyCanonicalHomogeneousJan01Invariants(trial).allChecksPass) {
+        detectedMutations++;
+      }
+      trial[i] = base;
+    };
+
+    for (const t of terms) {
+      if (t !== base.term) applyTest({ ...base, term: t, leftSide: t, rightSide: t });
+    }
+    for (const d of domains) {
+      if (d !== base.domain) applyTest({ ...base, domain: d });
+    }
+    for (const p of phases) {
+      if (p !== base.phase) applyTest({ ...base, phase: p });
+    }
+    for (const lt of lines) {
+      if (lt !== base.lineType) applyTest({ ...base, lineType: lt });
+    }
+    for (const cs of cubes) {
+      if (cs !== base.cubeStyle) applyTest({ ...base, cubeStyle: cs });
+    }
+    for (const ch of chiralities) {
+      if (ch !== base.chirality) applyTest({ ...base, chirality: ch });
+    }
+    for (const pol of polarities) {
+      if (pol !== base.polarity) applyTest({ ...base, polarity: pol });
+    }
+  }
+
+  let totalSwaps = 0;
+  let detectedSwaps = 0;
+  for (let i = 0; i < cards.length; i++) {
+    for (let j = i + 1; j < cards.length; j++) {
+      const a = cards[i];
+      const b = cards[j];
+      const sigA = `${a.term}|${a.domain}|${a.phase}|${a.lineType}|${a.cubeStyle}|${a.chirality}|${a.leftRole}|${a.rightRole}|${a.polarity}`;
+      const sigB = `${b.term}|${b.domain}|${b.phase}|${b.lineType}|${b.cubeStyle}|${b.chirality}|${b.leftRole}|${b.rightRole}|${b.polarity}`;
+      if (sigA === sigB) continue;
+      totalSwaps++;
+      trial[i] = {
+        ...a,
+        term: b.term,
+        leftSide: b.leftSide,
+        rightSide: b.rightSide,
+        domain: b.domain,
+        phase: b.phase,
+        lineType: b.lineType,
+        cubeStyle: b.cubeStyle,
+        chirality: b.chirality,
+        leftRole: b.leftRole,
+        rightRole: b.rightRole,
+        polarity: b.polarity,
+      };
+      trial[j] = {
+        ...b,
+        term: a.term,
+        leftSide: a.leftSide,
+        rightSide: a.rightSide,
+        domain: a.domain,
+        phase: a.phase,
+        lineType: a.lineType,
+        cubeStyle: a.cubeStyle,
+        chirality: a.chirality,
+        leftRole: a.leftRole,
+        rightRole: a.rightRole,
+        polarity: a.polarity,
+      };
+      if (!verifyCanonicalHomogeneousJan01Invariants(trial).allChecksPass) {
+        detectedSwaps++;
+      }
+      trial[i] = a;
+      trial[j] = b;
+    }
+  }
+
+  return {
+    totalMutations,
+    detectedMutations,
+    allMutationsDetected: totalMutations === 832 && detectedMutations === 832,
+    totalSwaps,
+    detectedSwaps,
+    allSwapsDetected: totalSwaps === 1920 && detectedSwaps === 1920,
+    passed:
+      totalMutations === 832 &&
+      detectedMutations === 832 &&
+      totalSwaps === 1920 &&
+      detectedSwaps === 1920,
+  };
+}
+
+

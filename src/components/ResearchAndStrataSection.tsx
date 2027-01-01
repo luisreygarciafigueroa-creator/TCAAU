@@ -30,6 +30,7 @@ import {
   PYTHON_AUDIT_SUITE_DEC18_V1_1_0,
   PYTHON_AUDIT_SUITE_DEC25_DUAL,
   PYTHON_AUDIT_SUITE_DEC30_TETRADIC,
+  PYTHON_AUDIT_SUITE_JAN01_HOMOGENEOUS,
   PYTHON_AUDIT_SUITE_V1_10_1,
   PYTHON_AUDIT_SUITE_V1_10_4,
   RESEARCH_PROBLEMS,
@@ -529,18 +530,19 @@ export function ResearchAndStrataSection() {
             <div className="bg-[#163832] text-[#FBF9F5] px-6 py-4 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className="font-serif text-lg font-medium">
-                  Auditoría y fe de erratas de las ediciones PDF (E-1 a E-19 · 30 dic. 2026)
+                  Auditoría y fe de erratas de las ediciones PDF (E-1 a E-20 · 1 ene. 2027)
                 </h3>
                 <p className="text-xs text-stone-300 mt-0.5">
                   Diez hallazgos de la edición de la tabla (5–6 dic.), E-11 (8 dic.), E-12 (eje 10
                   dic.), E-13 (borrador 11 dic.), E-14 (reemisión mañana 13 dic.), E-15 (prosa de
                   brazos opuestos I en p. 14 de la tarde 13 dic.), E-16 (análisis ontológico 16
-                  dic. · pp. 2 y 6), E-17 (trazabilidad 18 dic.), E-18 (edición Dos Caras 25 dic.)
-                  y E-19 (delimitación crítica de la edición Tetrádica Matricial 30 dic.).
+                  dic. · pp. 2 y 6), E-17 (trazabilidad 18 dic.), E-18 (edición Dos Caras 25 dic.),
+                  E-19 (delimitación crítica Tetrádica Matricial 30 dic.) y E-20 (nota de reflejo
+                  especular IA→AI y alcance 4/16 en la Edición Cuádruple Homogénea 1 ene. 2027).
                 </p>
               </div>
               <span className="font-mono text-xs text-[#E5D7B8] tabular-nums">
-                {PDF_TABLE_EDITION_ERRATA_E1_TO_E10.length} erratas · E-1 a E-19
+                {PDF_TABLE_EDITION_ERRATA_E1_TO_E10.length} erratas · E-1 a E-20
               </span>
             </div>
 
@@ -550,10 +552,10 @@ export function ResearchAndStrataSection() {
                   key={err.code}
                   className="px-6 py-3.5 grid grid-cols-1 lg:grid-cols-12 gap-2 lg:gap-5 items-start text-xs"
                 >
-                  <div className="lg:col-span-2 flex lg:flex-col items-baseline lg:items-start gap-2">
+                  <div className="lg:col-span-2 min-w-0 flex lg:flex-col items-baseline lg:items-start gap-2">
                     <span className="font-mono font-semibold text-[#163832]">{err.code}</span>
                     <span
-                      className={`font-mono text-[10.5px] font-semibold ${
+                      className={`font-mono text-[10.5px] font-semibold [overflow-wrap:anywhere] ${
                         err.severity === 'Crítica'
                           ? 'text-[#B91C1C]'
                           : err.severity === 'Alta'
@@ -630,15 +632,89 @@ export function ResearchAndStrataSection() {
             </div>
           </div>
 
-          {/* Suite de Validación Determinista — Edición Tetrádica Matricial (30 dic. 2026 · 480 lín.) */}
+          {/* Suite de Validación Determinista — Edición Cuádruple Homogénea 2×2 (1 ene. 2027 · 370 lín.) */}
           <div
-            id="suite-tetradica-30dic"
+            id="suite-homogenea-01ene"
             className="bg-white border-2 border-[#163832]/45 rounded-md overflow-hidden"
           >
             <div className="bg-[#163832] text-[#FBF9F5] px-6 py-4 flex flex-wrap items-center justify-between gap-4">
               <div className="space-y-1 max-w-3xl">
                 <p className="font-mono text-[11px] text-[#E5D7B8] tabular-nums">
-                  Suite vigente (derivada) · {PYTHON_AUDIT_SUITE_DEC30_TETRADIC.version} ·{' '}
+                  Suite vigente (derivada) · {PYTHON_AUDIT_SUITE_JAN01_HOMOGENEOUS.version} ·{' '}
+                  {PYTHON_AUDIT_SUITE_JAN01_HOMOGENEOUS.lines} lín. ·{' '}
+                  {PYTHON_AUDIT_SUITE_JAN01_HOMOGENEOUS.sizeBytes} · SHA-256{' '}
+                  {PYTHON_AUDIT_SUITE_JAN01_HOMOGENEOUS.scriptShaPrefix} · exit code 0
+                </p>
+                <h3 className="font-serif text-lg font-medium">
+                  {PYTHON_AUDIT_SUITE_JAN01_HOMOGENEOUS.title}
+                </h3>
+                <p className="text-xs text-stone-300 leading-relaxed">
+                  Derivada directamente de la lámina 2×2 del 1 de enero de 2027 (Q1–Q4, 64
+                  inscripciones sin rótulo central): verifica la migración al eje{' '}
+                  <span className="font-mono">H/V</span>, minicubo igual al cubo interior del
+                  teseracto correspondiente, biyección diagonal{' '}
+                  <span className="font-mono">4/16</span> (subconjunto estricto de{' '}
+                  <span className="font-mono">8/16</span>), redundancia{' '}
+                  <span className="font-mono">4 → 8 → 16 → 64</span>, inversión de núcleos{' '}
+                  <span className="font-mono">{'{Q1,Q4}'} vs {'{Q2,Q3}'}</span> y control negativo
+                  exhaustivo (832 mutaciones + 1.920 intercambios).
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <a
+                  href={PYTHON_AUDIT_SUITE_JAN01_HOMOGENEOUS.url}
+                  download={PYTHON_AUDIT_SUITE_JAN01_HOMOGENEOUS.downloadName}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-[#163832] bg-[#FBF9F5] rounded-md hover:bg-stone-100 transition-colors whitespace-nowrap"
+                >
+                  <Download className="w-3.5 h-3.5 shrink-0" />
+                  Descargar .py ({PYTHON_AUDIT_SUITE_JAN01_HOMOGENEOUS.sizeLabel})
+                </a>
+                <a
+                  href={DOCUMENT_META.homogeneousJan01Url}
+                  download={DOCUMENT_META.homogeneousJan01DownloadName}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#FBF9F5] border border-[#FBF9F5]/40 rounded-md hover:bg-white/10 transition-colors whitespace-nowrap"
+                >
+                  <Download className="w-3.5 h-3.5 shrink-0" />
+                  JPG 2×2 ({DOCUMENT_META.homogeneousJan01SizeLabel})
+                </a>
+              </div>
+            </div>
+
+            <div className="p-6 space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+                {PYTHON_AUDIT_SUITE_JAN01_HOMOGENEOUS.phases.map((phase) => (
+                  <div
+                    key={phase.code}
+                    className="bg-[#FBF9F5] border border-stone-200 rounded p-3.5 space-y-1"
+                  >
+                    <p className="font-semibold text-[#163832]">
+                      <span className="font-mono text-[#8C6A1C] mr-1.5">{phase.code}</span>
+                      {phase.label}
+                    </p>
+                    <p className="font-mono text-[11px] text-stone-700 leading-relaxed tabular-nums">
+                      {phase.result}
+                    </p>
+                  </div>
+                ))}
+              </div>
+              <p className="text-[11px] font-mono leading-relaxed text-stone-700 bg-[#F3EFE6] border border-stone-200 rounded p-3.5">
+                Trazabilidad SHA-256 · script {PYTHON_AUDIT_SUITE_JAN01_HOMOGENEOUS.scriptShaPrefix}{' '}
+                (MD5 {PYTHON_AUDIT_SUITE_JAN01_HOMOGENEOUS.scriptMd5Prefix}) · lámina 2×2{' '}
+                {PYTHON_AUDIT_SUITE_JAN01_HOMOGENEOUS.sourceShaPrefix} (MD5{' '}
+                {PYTHON_AUDIT_SUITE_JAN01_HOMOGENEOUS.sourceMd5Prefix}) · Exit Code 0.
+              </p>
+            </div>
+          </div>
+
+          {/* Suite previa de Validación Determinista — Edición Tetrádica Matricial (30 dic. 2026 · 480 lín.) */}
+          <div
+            id="suite-tetradica-30dic"
+            className="bg-white border border-stone-200 rounded-md overflow-hidden"
+          >
+            <div className="bg-[#163832] text-[#FBF9F5] px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+              <div className="space-y-1 max-w-3xl">
+                <p className="font-mono text-[11px] text-[#E5D7B8] tabular-nums">
+                  Suite previa (derivada) · {PYTHON_AUDIT_SUITE_DEC30_TETRADIC.version} ·{' '}
                   {PYTHON_AUDIT_SUITE_DEC30_TETRADIC.lines} lín. ·{' '}
                   {PYTHON_AUDIT_SUITE_DEC30_TETRADIC.sizeBytes} · SHA-256{' '}
                   {PYTHON_AUDIT_SUITE_DEC30_TETRADIC.scriptShaPrefix} · exit code 0

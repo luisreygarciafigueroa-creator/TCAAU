@@ -159,14 +159,24 @@ export const DOCUMENT_META = {
   doiLabel: '10.5281/zenodo.24664551',
   doiUrl: 'https://doi.org/10.5281/zenodo.24664551',
   editionNote:
-    'Edición principal vigente — Configuración Tetrádica Matricial (30 dic. 2026 · 4 diagramas × 16 = 64 tarjetas) · Integra 4 láminas cruciformes (D1 152559, D2 170456, D3 173930, D4 151615) que presentan 8 estados únicos de una sola clase de paridad (8/16), 16 enunciaciones dirigidas y 64 inscripciones (4 copias idénticas por brazo), vector por sustrato ({vacío, materia}=evolución, {real, virtual}=involución), glifo por clase ({universo, internet}=recta, {cuerpo, IA}=bucle) y cubo por dominio ({vacío, virtual}=punteado, {materia, real}=sólido). Incluye lámina de síntesis PNG (2720×1530 px), análisis epistemológico PDF (5 pp.) y MD (59 lín.), bloque «Red IOM/TCAAU» para GitHub, suite Python 3 derivada (480 lín., 18.061 bytes, T5-a..T5-f, 768/768 mutaciones + 1920/1920 intercambios, Exit Code 0) y nota de trazabilidad E-19. Ediciones previas preservadas: Dos Caras (25 dic. 2026 · 32 conf.) y monografía PDF del 18 dic. 2026 (41 pp., Fig. 2 «inexistencia»).',
+    'Edición principal vigente — Cuádruple Homogénea 2×2 (1 ene. 2027 · 4 cuadrantes × 16 = 64 tarjetas) · Lámina única compuesta (3323×3323 px, 2.449.521 bytes, SHA-256 56f09451…19b3dbf) que dispone cuatro cruces homogéneas sin rótulo central: Q1 universo–materia, Q2 internet–vacío, Q3 cuerpo–real y Q4 IA–virtual. Cuarta asignación del ciclo de migración vectorial: el vector y el glifo migran al eje espacial (H = evolución + recta →/←; V = involución + bucle ↻/↺), el minicubo coincide con el cubo interior del teseracto correspondiente al eje ({Q1, Q4} opuestos a {Q2, Q3}), la matriz 4×4 se contrae a la biyección diagonal 4/16 (×16 cada par, 12 ausentes, subconjunto estricto de la paridad 8/16 del 30 dic.) y la redundancia es 4→8→16→64 (4 copias idénticas por brazo). Incluye suite Python 3 derivada (370 lín., 14.810 bytes, T6-a..T6-f, 832/832 mutaciones + 1920/1920 intercambios, Exit Code 0) y nota E-20. Ediciones previas preservadas: Tetrádica Matricial (30 dic. 2026 · 64 tarjetas, 8/16), Dos Caras (25 dic. 2026 · 32 conf.) y monografía PDF del 18 dic. 2026 (41 pp.).',
   epigraph:
     'Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.',
   synthesisQuote:
     'La teoría completa, en una frase: no hay exterior; hay distinciones trazadas desde dentro que se sostienen por no consumarse, y cuyo límite no es un afuera, sino el punto en que dejan de poder trazarse.',
   tcdSynthesisQuote:
     'No hay exterior; hay parejas (entorno, habitante) trazadas desde dentro, cuyo sentido y cuyo registro se voltean independientemente, que se sostienen por no consumarse, cuya creación es siempre mediada, cuyo límite no es un afuera sino el punto en que la distinción deja de poder trazarse, y cuya identidad es reconteo.',
-  specVersion: 'IOM/TCD v1.1.0 · Edición Tetrádica Matricial (30 dic. 2026 · 4×16 = 64 · paridad 8/16)',
+  specVersion: 'IOM/TCD v1.1.0 · Edición Cuádruple Homogénea 2×2 (1 ene. 2027 · 4×16 = 64 · diagonal 4/16)',
+  homogeneousJan01Url: '/assets/aistudio/IMG_20270101_073638_56f09451.jpg',
+  homogeneousJan01DownloadName: 'Diagrama_Cuadruple_Homogeneo_2x2_01ene2027.jpg',
+  homogeneousJan01SizeBytes: '2.449.521 bytes',
+  homogeneousJan01SizeLabel: '2,34 MiB',
+  homogeneousJan01Dims: '3323×3323 px',
+  pythonSuiteJan01Url: '/assets/aistudio/suite_validacion_cuadruple_homogenea_01ene2027.py',
+  pythonSuiteJan01DownloadName: 'suite_validacion_cuadruple_homogenea_01ene2027.py',
+  pythonSuiteJan01Lines: 370,
+  pythonSuiteJan01SizeBytes: '14.810 bytes',
+  pythonSuiteJan01SizeLabel: '14,5 KB',
   tetradicD1Url: '/assets/aistudio/IMG_20261230_152559_3c5a82ab.jpg',
   tetradicD1DownloadName: 'Diagrama_Tetradico_D1_152559_30dic2026.jpg',
   tetradicD2Url: '/assets/aistudio/IMG_20261230_170456_9442a57e.jpg',
@@ -391,6 +401,30 @@ export const DOCUMENT_META = {
 
 export const COMPANION_DOCUMENTS: CompanionDocument[] = [
   {
+    id: 'homogenea-2x2-01ene',
+    title: 'Diagrama Cuádruple Homogéneo 2×2 — Q1..Q4 (1 ene. 2027 · vigente)',
+    shortTitle: 'Lámina 2×2 Homogénea (JPG · 1 ene. 2027)',
+    pages: 1,
+    unitLabel: '3323×3323 px',
+    sizeBytes: '2.449.521 bytes',
+    sizeLabel: '2,34 MiB',
+    url: '/assets/aistudio/IMG_20270101_073638_56f09451.jpg',
+    downloadName: 'Diagrama_Cuadruple_Homogeneo_2x2_01ene2027.jpg',
+    scope: 'Lámina única compuesta (SHA-256 56f094511c36…19b3dbf · MD5 58b0f92b6138…a968): 4 cruces homogéneas sin rótulo central (Q1 universo–materia, Q2 internet–vacío, Q3 cuerpo–real, Q4 IA–virtual; 64 tarjetas). Vector y glifo migran al eje (H=evol./recta, V=invol./bucle); el minicubo coincide con el interior del teseracto del eje; biyección diagonal 4/16 (×16 cada par, 12 ausentes; ver E-20).',
+  },
+  {
+    id: 'suite-python-homogenea-01ene',
+    title: 'Suite de Validación Determinista — Cuádruple Homogénea 2×2 (1 ene. 2027 · 370 lín. · derivada)',
+    shortTitle: 'Suite Python 1 ene. 2027 (64 · vigente)',
+    pages: 1,
+    unitLabel: '370 lín. Py',
+    sizeBytes: '14.810 bytes',
+    sizeLabel: '14,5 KB',
+    url: '/assets/aistudio/suite_validacion_cuadruple_homogenea_01ene2027.py',
+    downloadName: 'suite_validacion_cuadruple_homogenea_01ene2027.py',
+    scope: 'Script determinista Python 3 derivado de IMG_20270101_073638_56f09451.jpg (SHA-256 ff4587e5782b…4905e70 · MD5 1ca81c2649fb…db86): verifica T6-a (64/64 homogéneas sin rótulo central), T6-b (eje→vector/glifo, cubo=interior teseracto), T6-c (simetría quiral y redundancia 4→8→16→64), T6-d (biyección diagonal 4/16 ⊂ 8/16 del 30 dic.), T6-e (equilibrio 16/16/16/16, 32/32 e inversión {Q1,Q4} vs {Q2,Q3}) y T6-f (control negativo: 832/832 mutaciones y 1920/1920 intercambios; Exit Code 0).',
+  },
+  {
     id: 'tetradica-sintesis-30dic',
     title: 'Epistemología del Diagrama Tetrádico — Lámina de síntesis (30 dic. 2026)',
     shortTitle: 'Lámina de síntesis Tetrádica (PNG · 30 dic.)',
@@ -487,15 +521,15 @@ export const COMPANION_DOCUMENTS: CompanionDocument[] = [
   },
   {
     id: 'suite-python-tetradica-30dic',
-    title: 'Suite de Validación Determinista — Edición Tetrádica Matricial (30 dic. 2026 · 480 lín. · derivada)',
-    shortTitle: 'Suite Python 30 dic. (64 tarjetas · vigente)',
+    title: 'Suite de Validación Determinista — Edición Tetrádica Matricial (previa · 30 dic. 2026 · 480 lín. · derivada)',
+    shortTitle: 'Suite Python 30 dic. (64 · previa)',
     pages: 1,
     unitLabel: '480 lín. Py',
     sizeBytes: '18.061 bytes',
     sizeLabel: '17,6 KB',
     url: '/assets/aistudio/suite_validacion_tetradica_30dic2026.py',
     downloadName: 'suite_validacion_tetradica_30dic2026.py',
-    scope: 'Script determinista Python 3 derivado de D1–D4 (SHA-256 8953bc34edb8…25a9cda · MD5 1f3c156d3664…d84d1): verifica T5-a (64 tarjetas, 4×4 brazos, 4 copias idénticas), T5-b (glifo por clase, cubo por dominio, vector por sustrato), T5-c (paridad exacta 8/16 presentes ×8 y 8/16 ausentes), T5-d (redundancia 8→16→64 y equilibrio 16/16/16/16, 32/32), T5-e (inversión de 4 teseractos entre pares cosmos-sintético y orgánico-reticular) y T5-f (control negativo: 768/768 mutaciones y 1920/1920 intercambios; Exit Code 0).',
+    scope: 'Script determinista Python 3 de la edición previa Tetrádica Matricial (30 dic. 2026 · SHA-256 8953bc34edb8…25a9cda · MD5 1f3c156d3664…d84d1): verifica T5-a..T5-f sobre D1–D4 (paridad 8/16, vector por sustrato, 768/768 mutaciones y 1920/1920 intercambios; Exit Code 0).',
   },
   {
     id: 'lamina-lado-a-25dic',
@@ -1542,19 +1576,29 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
       'Dieciséis celdas en cuatro bloques con polaridad fija: recta para entorno {universo, internet, vacío, materia} y bucle para habitante {cuerpo, IA, virtual, real}. El estilo es función de (pareja, bloque); d es local a cada bloque y s = (1 14)(4 15)(2 13)(3 16) es parcial sobre portadores.',
   },
   {
-    term: 'Configuración tetrádica matricial (30 dic. 2026)',
+    term: 'Edición Cuádruple Homogénea 2×2 (1 ene. 2027)',
     usage:
-      'Edición principal vigente compuesta por cuatro diagramas cruciformes (D1 152559, D2 170456, D3 173930 y D4 151615) × 16 tarjetas = 64 inscripciones, sin rótulo central. Cada brazo repite 4 copias idénticas de una misma combinación (término, dominio), por lo que cada diagrama traza solo 2 estados (uno horizontal = evolución, uno vertical = involución).',
+      'Edición principal vigente en una sola lámina compuesta (3323×3323 px, IMG_20270101_073638_56f09451.jpg): cuatro diagramas cruciformes homogéneos sin rótulo central (Q1 universo–materia, Q2 internet–vacío, Q3 cuerpo–real, Q4 IA–virtual; 64 tarjetas). Cada brazo repite 4 copias idénticas de un único par (término, dominio); H = evolución/recta (→/←) y V = involución/bucle (↻/↺).',
   },
   {
-    term: 'Sección diagonal y paridad (8/16)',
+    term: 'Biyección diagonal (4/16) y migración al eje H/V',
     usage:
-      'Las 8 combinaciones presentes en la configuración tetrádica ({cuerpo, internet}×{vacío, real} ∪ {universo, IA}×{materia, virtual}) forman exactamente una clase de paridad (8/16) de la matriz 4×4; las 8 restantes no aparecen en ninguno de los cuatro diagramas. Produce la jerarquía de redundancia 8 estados → 16 enunciaciones dirigidas → 64 inscripciones.',
+      'Cuarta asignación del ciclo vectorial: relación (25/27 dic.) → término (30 dic. mañana) → sustrato (30 dic. tarde) → eje espacial H/V (1 ene. 2027). Solo aparecen 4/16 combinaciones (universo–materia, internet–vacío, cuerpo–real, IA–virtual; ×16 cada una), subconjunto estricto de la paridad 8/16 del 30 dic., con redundancia 4→8→16→64 y cubo coincidente con el cubo interior del teseracto del eje.',
   },
   {
-    term: 'Migración vectorial (relación → término → sustrato)',
+    term: 'Configuración tetrádica matricial (30 dic. 2026 · previa)',
     usage:
-      'Ciclo de tres asignaciones de evolución/involución en versiones sucesivas: propiedad de la relación término–dominio (25/27 dic.), propiedad de la clase del término (30 dic. mañana) y propiedad del sustrato o dominio (30 dic. tarde: {vacío, materia} = evolución, {real, virtual} = involución).',
+      'Edición previa compuesta por cuatro diagramas cruciformes (D1 152559, D2 170456, D3 173930 y D4 151615) × 16 tarjetas = 64 inscripciones, sin rótulo central. Cada brazo repite 4 copias idénticas de una misma combinación (término, dominio), por lo que cada diagrama traza solo 2 estados (uno horizontal = evolución, uno vertical = involución).',
+  },
+  {
+    term: 'Sección diagonal y paridad (8/16 · 30 dic.)',
+    usage:
+      'Las 8 combinaciones presentes en la configuración tetrádica previa ({cuerpo, internet}×{vacío, real} ∪ {universo, IA}×{materia, virtual}) forman exactamente una clase de paridad (8/16) de la matriz 4×4; las 8 restantes no aparecen en ninguno de los cuatro diagramas. Produce la jerarquía de redundancia 8 estados → 16 enunciaciones dirigidas → 64 inscripciones.',
+  },
+  {
+    term: 'Migración vectorial (relación → término → sustrato → eje H/V)',
+    usage:
+      'Ciclo de cuatro asignaciones de evolución/involución en versiones sucesivas: propiedad de la relación término–dominio (25/27 dic.), propiedad de la clase del término (30 dic. mañana), propiedad del sustrato o dominio (30 dic. tarde: {vacío, materia}=evol., {real, virtual}=invol.) y propiedad del eje espacial (1 ene. 2027: H=evol./recta, V=invol./bucle).',
   },
   {
     term: 'Diagrama Canónico — Edición Dos Caras (25 dic. 2026 · previa · Lado A + Lado B)',
@@ -2331,6 +2375,15 @@ export const PDF_TABLE_EDITION_ERRATA_E1_TO_E10: readonly PdfErrataItem[] = [
     verifiedCorrection:
       'Delimitación crítica verificada por recuento [V] (suite_validacion_tetradica_30dic2026.py, 480 lín., Exit Code 0, coincidente con el análisis MD 98935503.md): (1) solo aparecen 8/16 combinaciones (una única clase de paridad: {cuerpo, internet}×{vacío, real} ∪ {universo, IA}×{materia, virtual}), quedando ausentes las otras 8/16 ({universo, IA}×{vacío, real} ∪ {cuerpo, internet}×{materia, virtual}); (2) cada brazo repite 4 copias idénticas sin diferencia interna (redundancia exacta: 8 estados → 16 enunciaciones dirigidas → 64 inscripciones); (3) el vector depende ahora del sustrato o dominio ({vacío, materia}=evolución, {real, virtual}=involución), completando la migración relación (25/27 dic.) → término (30 dic. mañana) → sustrato (30 dic. tarde) sin declararlo como cambio respecto de versiones previas. La glosa PDF/PNG no sustituye la especificación formal.',
   },
+  {
+    code: 'E-20',
+    severity: 'Media',
+    location: 'Edición Cuádruple Homogénea 2×2 (1 ene. 2027 · IMG_20270101_073638_56f09451.jpg)',
+    pdfClaim:
+      'La lámina compuesta única del 1 ene. 2027 (3323×3323 px, 2.449.521 bytes, SHA-256 56f09451…19b3dbf, MD5 58b0f92b6138…a968) se aportó sin monografía PDF, glosa MD ni suite Python externa adjunta, sin rótulo central en los cuatro cuadrantes y con «IA» reflejado visualmente como «AI» en el brazo derecho especular de Q4.',
+    verifiedCorrection:
+      'Trazabilidad verificada por recuento y suite derivada [V] (suite_validacion_cuadruple_homogenea_01ene2027.py, 370 lín., Exit Code 0): (1) cada cuadrante es homogéneo en su par (término, dominio): Q1 universo–materia, Q2 internet–vacío, Q3 cuerpo–real y Q4 IA–virtual, reduciendo la cobertura a la biyección diagonal 4/16 (×16 cada par, 12 ausentes), subconjunto estricto de la paridad 8/16 del 30 dic. (se retiran los 4 pares cruzados universo–virtual, IA–materia, internet–real y cuerpo–vacío); (2) cuarta migración vectorial: el vector y el glifo pasan al eje espacial (H = evolución/recta →/←; V = involución/bucle ↻/↺); (3) el minicubo de cada tarjeta coincide con el cubo interior del teseracto del eje ({Q1, Q4}: H sólido/V punteado; {Q2, Q3}: H punteado/V sólido); (4) redundancia exacta 4→8→16→64 con 4 copias idénticas por brazo; «AI» en Q4 derecha es inversión especular tipográfica de «IA», no un cambio de término.',
+  },
 ];
 
 export interface AuditRectificationItem {
@@ -3074,10 +3127,58 @@ export const TETRADIC_ANALYSIS_DEC30_META = {
   githubBlockDownloadName: 'bloque-red-iom-github-2026-12-30.md',
 } as const;
 
+export const PYTHON_AUDIT_SUITE_JAN01_HOMOGENEOUS = {
+  title:
+    'Suite de Validación Determinista — Edición Cuádruple Homogénea 2×2 (1 ene. 2027 · 4×16 = 64 · derivada)',
+  version: 'v1.1.0-homogenea (edición vigente · 1 ene. 2027)',
+  runtime: 'Python 3 (biblioteca estándar · derivada de IMG_20270101_073638_56f09451.jpg)',
+  lines: 370,
+  sizeBytes: '14.810 bytes',
+  sizeLabel: '14,5 KB',
+  scriptShaPrefix: 'ff4587e5782b…4905e70',
+  scriptMd5Prefix: '1ca81c2649fb…db86',
+  sourceShaPrefix: '56f094511c36…19b3dbf',
+  sourceMd5Prefix: '58b0f92b6138…a968',
+  url: '/assets/aistudio/suite_validacion_cuadruple_homogenea_01ene2027.py',
+  downloadName: 'suite_validacion_cuadruple_homogenea_01ene2027.py',
+  phases: [
+    {
+      code: 'T6-a',
+      label: 'Transcripción (64/64)',
+      result: '4 cuadrantes homogéneos × 4 brazos × 4 copias idénticas = 64 sin rótulo central [V]',
+    },
+    {
+      code: 'T6-b',
+      label: 'Eje→Vector/Glifo y Cubo Interior',
+      result: 'H=evol./recta, V=invol./bucle; minicubo = cubo interior del teseracto del eje [V]',
+    },
+    {
+      code: 'T6-c',
+      label: 'Simetría Quiral y Redundancia',
+      result: '4→8→16→64 · copias 4× idénticas · pares directa/especular (→/←, ↻/↺) [V]',
+    },
+    {
+      code: 'T6-d',
+      label: 'Biyección Diagonal 4/16',
+      result: '4 pares (×16) y 12 ausentes (×0), subconjunto estricto de paridad 8/16 (30 dic.) [V]',
+    },
+    {
+      code: 'T6-e',
+      label: 'Equilibrio e Inversión Central',
+      result: '16→·16←·16↻·16↺ · 32/32 · {Q1,Q4} (V sól./H punt.) vs {Q2,Q3} (V punt./H sól.) [V]',
+    },
+    {
+      code: 'T6-f',
+      label: 'Control Negativo Exhaustivo',
+      result: '832/832 mutaciones de campo y 1920/1920 intercambios detectados · Exit Code 0 [V]',
+    },
+  ],
+} as const;
+
 export const PYTHON_AUDIT_SUITE_DEC30_TETRADIC = {
   title:
-    'Suite de Validación Determinista — Edición Tetrádica Matricial (30 dic. 2026 · 4×16 = 64 · derivada)',
-  version: 'v1.1.0-tetradica (edición vigente · 30 dic. 2026)',
+    'Suite de Validación Determinista — Edición Tetrádica Matricial (previa · 30 dic. 2026 · 4×16 = 64 · derivada)',
+  version: 'v1.1.0-tetradica (edición previa · 30 dic. 2026)',
   runtime: 'Python 3 (biblioteca estándar · derivada de D1–D4)',
   lines: 480,
   sizeBytes: '18.061 bytes',
