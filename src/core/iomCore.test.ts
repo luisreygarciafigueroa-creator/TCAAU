@@ -12,6 +12,8 @@ import {
   buildNodes,
   buildReproducibleInventoryPayload,
   BW_TABLE_DIAGONAL_CELLS,
+  BLOCK_QUADS_JAN01_NIGHT,
+  CANONICAL_BLOCKS_JAN01_NIGHT,
   CANONICAL_CARDS_DEC12_V1_1,
   CANONICAL_CROSS_DEC13_V1_1,
   CANONICAL_CROSS_DEC14_V1_1,
@@ -36,6 +38,7 @@ import {
   HORIZONTAL_CARDS_DEC10,
   HOMOGENEOUS_QUADS_JAN01,
   MIXED_TESSERACT_CELLS,
+  runCanonicalBlocksJan01NightNegativeControl,
   runCanonicalCrossDec14NegativeControl,
   runCanonicalCrossDec16NegativeControl,
   runCanonicalCrossDec18NegativeControl,
@@ -49,6 +52,7 @@ import {
   TRIADIC_CARDS_DEC7,
   TWO_LINES_CELLS,
   VECTORIAL_CIRCUIT_20_STEPS,
+  verifyCanonicalBlocksJan01NightInvariants,
   verifyCanonicalCardsDec12V11Invariants,
   verifyCanonicalCrossDec13V11Invariants,
   verifyCanonicalCrossDec14V11Invariants,
@@ -880,4 +884,49 @@ test('24. Edición Cuádruple Homogénea 2×2 — 1 ene. 2027 (4 cuadrantes × 1
   assert.equal(neg.allSwapsDetected, true);
   assert.equal(neg.passed, true);
 });
+
+test('25. Edición en Bloques (Bloque-Diagonal) 2×2 — 1 ene. 2027, noche (2 bloques 2×2 saturados = 8/16 × 8 = 64, Diagonal ⊂ Bloques, Bloques∩Tetrádica=Diagonal y control negativo 1472+1920)', () => {
+  assert.equal(BLOCK_QUADS_JAN01_NIGHT.length, 4);
+  assert.equal(CANONICAL_BLOCKS_JAN01_NIGHT.length, 64);
+
+  const inv = verifyCanonicalBlocksJan01NightInvariants();
+  assert.equal(inv.totalCards, 64);
+  assert.equal(inv.distinctPairs, 8);
+  assert.equal(inv.directedEnunciations, 16);
+  assert.equal(inv.totalInscriptions, 64);
+  assert.equal(inv.presentPairs.length, 8);
+  assert.equal(inv.absentPairs.length, 8);
+  assert.equal(inv.overlapWithDec30.length, 4);
+  assert.equal(inv.blocksOnlyVsDec30.length, 4);
+  assert.equal(inv.dec30OnlyVsBlocks.length, 4);
+  assert.equal(inv.absentInAllThree.length, 4);
+  assert.equal(inv.evolCards, 32);
+  assert.equal(inv.involCards, 32);
+  assert.equal(inv.rectaCards, 32);
+  assert.equal(inv.bucleCards, 32);
+  assert.equal(inv.solidCards, 32);
+  assert.equal(inv.dottedCards, 32);
+  assert.equal(inv.directCards, 32);
+  assert.equal(inv.mirrorCards, 32);
+  assert.equal(inv.centerLabel, null);
+  assert.deepEqual(inv.polarityCounts, { '->': 16, '<-': 16, cw: 16, ccw: 16 });
+  assert.deepEqual(inv.termCounts, { universo: 16, internet: 16, cuerpo: 16, IA: 16 });
+  assert.deepEqual(inv.domainCounts, { materia: 16, vacío: 16, real: 16, virtual: 16 });
+  assert.equal(inv.t7aTranscriptionOk, true);
+  assert.equal(inv.t7bLocalLawsOk, true);
+  assert.equal(inv.t7cMirrorRedundancyOk, true);
+  assert.equal(inv.t7dBlockStructureOk, true);
+  assert.equal(inv.t7eBalanceGeometryOk, true);
+  assert.equal(inv.allChecksPass, true);
+
+  const neg = runCanonicalBlocksJan01NightNegativeControl();
+  assert.equal(neg.totalMutations, 1472);
+  assert.equal(neg.detectedMutations, 1472);
+  assert.equal(neg.allMutationsDetected, true);
+  assert.equal(neg.totalSwaps, 1920);
+  assert.equal(neg.detectedSwaps, 1920);
+  assert.equal(neg.allSwapsDetected, true);
+  assert.equal(neg.passed, true);
+});
+
 

@@ -37,7 +37,7 @@ export function Footer() {
             </li>
             <li>
               <a href="#teseracto" className="hover:underline inline-flex items-center gap-1 flex-wrap">
-                2×2 Homogénea (1 ene. · 64), dos líneas (<StyleGlyph estilo="continuo" />/
+                Bloques 2×2 (1 ene. noche · 64), dos líneas (<StyleGlyph estilo="continuo" />/
                 <StyleGlyph estilo="superpuesto" />) y G
               </a>
             </li>
@@ -64,11 +64,11 @@ export function Footer() {
             Especificación, PDFs y fuente
           </h3>
           <p className="text-xs text-stone-300 leading-relaxed">
-            {DOCUMENT_META.specVersion}. Artefactos integrados: Edición Cuádruple Homogénea 2×2
-            1 ene. 2027 (Q1–Q4, 64 tarjetas, diagonal 4/16, eje H/V y suite Python de 370 lín.
-            T6-a..T6-f), edición previa Tetrádica Matricial 30 dic. (D1–D4, 64 tarjetas, paridad
-            8/16, síntesis PNG, PDF/MD y suite 480 lín.), edición previa Dos Caras 25 dic. (32
-            conf.), edición previa 18 dic. (41 pp.), Nota de errata (15 dic. 2026), núcleo
+            {DOCUMENT_META.specVersion}. Artefactos integrados: Edición en Bloques 2×2
+            1 ene. 2027 noche (2×(2×2) = 8/16, 64 tarjetas, análisis MD §§1–6 y suite Python
+            437 lín. T7-a..T7-f), edición previa Cuádruple Homogénea 2×2 (1 ene. AM · 4/16),
+            edición previa Tetrádica Matricial 30 dic. (8/16), edición previa Dos Caras 25 dic.
+            (32 conf.), edición previa 18 dic. (41 pp.), Nota de errata (15 dic. 2026), núcleo
             FormalRules, catálogo T01–T13 y C-1.
           </p>
           <ul className="space-y-1.5 pt-1">

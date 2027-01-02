@@ -36,7 +36,7 @@ export function HeroSection() {
                 href="#teseracto"
                 className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[#FBF9F5] bg-[#163832] rounded-md hover:bg-[#1E4A42] transition-colors whitespace-nowrap"
               >
-                Explorar 2×2 (1 ene. · 64)
+                Explorar bloques (1 ene. noche · 64)
                 <ArrowRight className="w-4 h-4" />
               </a>
               <a
@@ -107,7 +107,7 @@ export function HeroSection() {
               <div className="py-2.5 flex justify-between items-baseline gap-4">
                 <dt className="text-stone-500 sm:whitespace-nowrap">Actualización</dt>
                 <dd className="font-medium text-stone-900 text-right sm:whitespace-nowrap">
-                  1 ene. 2027 (2×2 Homog. 4×16 · Suite 370 lín.)
+                  1 ene. 2027 noche (Bloques 8/16 · 64 · 437 lín.)
                 </dd>
               </div>
               <div className="py-2.5 flex justify-between items-baseline gap-4">
@@ -128,6 +128,9 @@ export function HeroSection() {
                 <dd className="font-mono text-[11px] text-[#163832] text-right space-y-1.5">
                   {COMPANION_DOCUMENTS.filter((d) =>
                     [
+                      'bloques-2x2-01ene-noche',
+                      'analisis-bloques-01ene-noche',
+                      'suite-python-bloques-01ene-noche',
                       'homogenea-2x2-01ene',
                       'suite-python-homogenea-01ene',
                       'tetradica-sintesis-30dic',

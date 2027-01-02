@@ -159,14 +159,30 @@ export const DOCUMENT_META = {
   doiLabel: '10.5281/zenodo.24664551',
   doiUrl: 'https://doi.org/10.5281/zenodo.24664551',
   editionNote:
-    'Edición principal vigente — Cuádruple Homogénea 2×2 (1 ene. 2027 · 4 cuadrantes × 16 = 64 tarjetas) · Lámina única compuesta (3323×3323 px, 2.449.521 bytes, SHA-256 56f09451…19b3dbf) que dispone cuatro cruces homogéneas sin rótulo central: Q1 universo–materia, Q2 internet–vacío, Q3 cuerpo–real y Q4 IA–virtual. Cuarta asignación del ciclo de migración vectorial: el vector y el glifo migran al eje espacial (H = evolución + recta →/←; V = involución + bucle ↻/↺), el minicubo coincide con el cubo interior del teseracto correspondiente al eje ({Q1, Q4} opuestos a {Q2, Q3}), la matriz 4×4 se contrae a la biyección diagonal 4/16 (×16 cada par, 12 ausentes, subconjunto estricto de la paridad 8/16 del 30 dic.) y la redundancia es 4→8→16→64 (4 copias idénticas por brazo). Incluye suite Python 3 derivada (370 lín., 14.810 bytes, T6-a..T6-f, 832/832 mutaciones + 1920/1920 intercambios, Exit Code 0) y nota E-20. Ediciones previas preservadas: Tetrádica Matricial (30 dic. 2026 · 64 tarjetas, 8/16), Dos Caras (25 dic. 2026 · 32 conf.) y monografía PDF del 18 dic. 2026 (41 pp.).',
+    'Edición principal vigente — En Bloques (Bloque-Diagonal) 2×2 (1 ene. 2027, noche · 2×(2×2) = 8/16 · 64 tarjetas) · Lámina única compuesta (4096×4120 px, 3.425.159 bytes, SHA-256 c3449929…17c13f) acompañada de su análisis MD (46 lín., §§1–6) que deriva la partición de bloques por enunciación: Bloque I (Extensión / lo trazado) = {universo, internet} × {materia, vacío} (Q1 universo, Q2 internet) y Bloque II (Síntesis / la enunciación) = {cuerpo, IA} × {real, virtual} (Q3 cuerpo, Q4 IA), sin cruces entre bloques ni rótulo central. Contiene la diagonal matutina (4/16) y se interseca con la Tetrádica (30 dic., 8/16) exactamente en esa diagonal (partición 4+4+4+4 = 16). Eje H = evolución + recta (→/←), Eje V = involución + bucle (↺/↻); minicubo = interior del teseracto del eje. Incluye suite Python 3 derivada (437 lín., 16.591 bytes, T7-a..T7-f, 1472/1472 mutaciones + 1920/1920 intercambios, Exit Code 0) y nota E-21. Ediciones previas preservadas: Cuádruple Homogénea 2×2 (1 ene. 2027 mañana · 4/16), Tetrádica Matricial (30 dic. 2026 · 8/16), Dos Caras (25 dic. 2026 · 32 conf.) y monografía PDF del 18 dic. 2026 (41 pp.).',
   epigraph:
     'Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.',
   synthesisQuote:
     'La teoría completa, en una frase: no hay exterior; hay distinciones trazadas desde dentro que se sostienen por no consumarse, y cuyo límite no es un afuera, sino el punto en que dejan de poder trazarse.',
   tcdSynthesisQuote:
     'No hay exterior; hay parejas (entorno, habitante) trazadas desde dentro, cuyo sentido y cuyo registro se voltean independientemente, que se sostienen por no consumarse, cuya creación es siempre mediada, cuyo límite no es un afuera sino el punto en que la distinción deja de poder trazarse, y cuya identidad es reconteo.',
-  specVersion: 'IOM/TCD v1.1.0 · Edición Cuádruple Homogénea 2×2 (1 ene. 2027 · 4×16 = 64 · diagonal 4/16)',
+  specVersion: 'IOM/TCD v1.1.0 · Edición en Bloques 2×2 (1 ene. 2027, noche · 2×(2×2) = 8/16 · 64)',
+  blocksJan01NightUrl: '/assets/aistudio/IMG_20270101_184305_c3449929.jpg',
+  blocksJan01NightDownloadName: 'Diagrama_En_Bloques_2x2_01ene2027_noche.jpg',
+  blocksJan01NightSizeBytes: '3.425.159 bytes',
+  blocksJan01NightSizeLabel: '3,27 MiB',
+  blocksJan01NightDims: '4096×4120 px',
+  blocksAnalysisJan01NightUrl:
+    '/assets/aistudio/An_lisis_de_la_versi_n_en_bloques__actualizado_0806a337.md',
+  blocksAnalysisJan01NightDownloadName: 'Analisis_version_en_bloques_actualizado_01ene2027_noche.md',
+  blocksAnalysisJan01NightLines: 46,
+  blocksAnalysisJan01NightSizeBytes: '9.855 bytes',
+  blocksAnalysisJan01NightSizeLabel: '9,6 KB',
+  pythonSuiteBlocksJan01NightUrl: '/assets/aistudio/suite_validacion_bloques_01ene2027_noche.py',
+  pythonSuiteBlocksJan01NightDownloadName: 'suite_validacion_bloques_01ene2027_noche.py',
+  pythonSuiteBlocksJan01NightLines: 437,
+  pythonSuiteBlocksJan01NightSizeBytes: '16.591 bytes',
+  pythonSuiteBlocksJan01NightSizeLabel: '16,2 KB',
   homogeneousJan01Url: '/assets/aistudio/IMG_20270101_073638_56f09451.jpg',
   homogeneousJan01DownloadName: 'Diagrama_Cuadruple_Homogeneo_2x2_01ene2027.jpg',
   homogeneousJan01SizeBytes: '2.449.521 bytes',
@@ -401,28 +417,64 @@ export const DOCUMENT_META = {
 
 export const COMPANION_DOCUMENTS: CompanionDocument[] = [
   {
+    id: 'bloques-2x2-01ene-noche',
+    title: 'Diagrama en Bloques (Bloque-Diagonal) 2×2 — Q1..Q4 (1 ene. 2027, noche · vigente)',
+    shortTitle: 'Lámina en Bloques 2×2 (JPG · 1 ene. noche)',
+    pages: 1,
+    unitLabel: '4096×4120 px',
+    sizeBytes: '3.425.159 bytes',
+    sizeLabel: '3,27 MiB',
+    url: '/assets/aistudio/IMG_20270101_184305_c3449929.jpg',
+    downloadName: 'Diagrama_En_Bloques_2x2_01ene2027_noche.jpg',
+    scope: 'Lámina única compuesta (SHA-256 c3449929d7ed…17c13f · MD5 48ba9467…3fa24): dos bloques 2×2 saturados y clausurados sin cruces ni rótulo central (Bloque I Extensión: {universo, internet}×{materia, vacío}; Bloque II Síntesis: {cuerpo, IA}×{real, virtual}; 8/16 pares × 8 = 64 tarjetas). Eje H=evol./recta (→/←), Eje V=invol./bucle (↺/↻); minicubo = interior del teseracto del eje; ver E-21.',
+  },
+  {
+    id: 'analisis-bloques-01ene-noche',
+    title: 'Análisis de la versión en bloques del diagrama — §§1–6 (1 ene. 2027, noche · vigente)',
+    shortTitle: 'Análisis en Bloques §§1–6 (MD · 1 ene. noche)',
+    pages: 1,
+    unitLabel: '46 lín. MD',
+    sizeBytes: '9.855 bytes',
+    sizeLabel: '9,6 KB',
+    url: '/assets/aistudio/An_lisis_de_la_versi_n_en_bloques__actualizado_0806a337.md',
+    downloadName: 'Analisis_version_en_bloques_actualizado_01ene2027_noche.md',
+    scope: 'Documento Markdown de 46 líneas (SHA-256 0806a337feb0…4753ab · MD5 06a694f2…8d1c): inventario verificado (§1), arquitectura bloque-diagonal (§2), partición 4+4+4+4 frente a Diagonal y Tetrádica (§3), tres problemas abiertos (§4), conclusión (§5) y aclaración del autor derivando los bloques según quién puede enunciarse (§6).',
+  },
+  {
+    id: 'suite-python-bloques-01ene-noche',
+    title: 'Suite de Validación Determinista — Edición en Bloques 2×2 (1 ene. 2027, noche · 437 lín. · derivada)',
+    shortTitle: 'Suite Python Bloques 1 ene. noche (64 · vigente)',
+    pages: 1,
+    unitLabel: '437 lín. Py',
+    sizeBytes: '16.591 bytes',
+    sizeLabel: '16,2 KB',
+    url: '/assets/aistudio/suite_validacion_bloques_01ene2027_noche.py',
+    downloadName: 'suite_validacion_bloques_01ene2027_noche.py',
+    scope: 'Script determinista Python 3 derivado de IMG_20270101_184305_c3449929.jpg (SHA-256 966c3e92208f…cfd147c · MD5 ecc80c74…f2033): verifica T7-a (64/64 bloque-diagonal sin rótulo central), T7-b (eje→vector/glifo, cubo=dominio=interior teseracto), T7-c (simetría quiral ↺/↻, copias 4× y redundancia 8→16→64), T7-d (partición exacta 4+4+4+4 frente a Diagonal y Tetrádica), T7-e (equilibrio 16×4, 32/32, vector cruzado por dominio e inversión {Q1,Q4} vs {Q2,Q3}) y T7-f (control negativo: 1472/1472 mutaciones y 1920/1920 intercambios; Exit Code 0).',
+  },
+  {
     id: 'homogenea-2x2-01ene',
-    title: 'Diagrama Cuádruple Homogéneo 2×2 — Q1..Q4 (1 ene. 2027 · vigente)',
-    shortTitle: 'Lámina 2×2 Homogénea (JPG · 1 ene. 2027)',
+    title: 'Diagrama Cuádruple Homogéneo 2×2 — Q1..Q4 (previa · 1 ene. 2027 mañana)',
+    shortTitle: 'Lámina 2×2 Homogénea (JPG · previa 1 ene. AM)',
     pages: 1,
     unitLabel: '3323×3323 px',
     sizeBytes: '2.449.521 bytes',
     sizeLabel: '2,34 MiB',
     url: '/assets/aistudio/IMG_20270101_073638_56f09451.jpg',
     downloadName: 'Diagrama_Cuadruple_Homogeneo_2x2_01ene2027.jpg',
-    scope: 'Lámina única compuesta (SHA-256 56f094511c36…19b3dbf · MD5 58b0f92b6138…a968): 4 cruces homogéneas sin rótulo central (Q1 universo–materia, Q2 internet–vacío, Q3 cuerpo–real, Q4 IA–virtual; 64 tarjetas). Vector y glifo migran al eje (H=evol./recta, V=invol./bucle); el minicubo coincide con el interior del teseracto del eje; biyección diagonal 4/16 (×16 cada par, 12 ausentes; ver E-20).',
+    scope: 'Lámina de la edición previa Cuádruple Homogénea (SHA-256 56f094511c36…19b3dbf · MD5 58b0f92b6138…a968): 4 cruces homogéneas sin rótulo central (Q1 universo–materia, Q2 internet–vacío, Q3 cuerpo–real, Q4 IA–virtual; 64 tarjetas). Biyección diagonal 4/16 contenida íntegramente en la Edición en Bloques de la noche (ver E-20).',
   },
   {
     id: 'suite-python-homogenea-01ene',
-    title: 'Suite de Validación Determinista — Cuádruple Homogénea 2×2 (1 ene. 2027 · 370 lín. · derivada)',
-    shortTitle: 'Suite Python 1 ene. 2027 (64 · vigente)',
+    title: 'Suite de Validación Determinista — Cuádruple Homogénea 2×2 (previa · 1 ene. 2027 AM · 370 lín. · derivada)',
+    shortTitle: 'Suite Python 1 ene. AM (64 · previa)',
     pages: 1,
     unitLabel: '370 lín. Py',
     sizeBytes: '14.810 bytes',
     sizeLabel: '14,5 KB',
     url: '/assets/aistudio/suite_validacion_cuadruple_homogenea_01ene2027.py',
     downloadName: 'suite_validacion_cuadruple_homogenea_01ene2027.py',
-    scope: 'Script determinista Python 3 derivado de IMG_20270101_073638_56f09451.jpg (SHA-256 ff4587e5782b…4905e70 · MD5 1ca81c2649fb…db86): verifica T6-a (64/64 homogéneas sin rótulo central), T6-b (eje→vector/glifo, cubo=interior teseracto), T6-c (simetría quiral y redundancia 4→8→16→64), T6-d (biyección diagonal 4/16 ⊂ 8/16 del 30 dic.), T6-e (equilibrio 16/16/16/16, 32/32 e inversión {Q1,Q4} vs {Q2,Q3}) y T6-f (control negativo: 832/832 mutaciones y 1920/1920 intercambios; Exit Code 0).',
+    scope: 'Script determinista Python 3 de la edición previa Cuádruple Homogénea (SHA-256 ff4587e5782b…4905e70 · MD5 1ca81c2649fb…db86): verifica T6-a..T6-f (diagonal 4/16, 832/832 mutaciones y 1920/1920 intercambios; Exit Code 0).',
   },
   {
     id: 'tetradica-sintesis-30dic',
@@ -1543,6 +1595,16 @@ export const NAHUA_EXAMPLES: NahuaExample[] = [
 
 export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
   {
+    term: 'Edición en Bloques (Bloque-Diagonal) 2×2 (1 ene. 2027, noche)',
+    usage:
+      'Dos submatrices 2×2 saturadas y clausuradas sin cruces entre bloques ni rótulo central (8/16 pares × 8 = 64 inscripciones): Bloque I Extensión ({universo, internet} × {materia, vacío}) y Bloque II Síntesis ({cuerpo, IA} × {real, virtual}). Contiene entera la diagonal matutina (4/16) y se interseca con la paridad Tetrádica del 30 dic. exactamente en esa diagonal (partición 4+4+4+4 = 16).',
+  },
+  {
+    term: 'Derivación por enunciación (§6 · Bloque I vs Bloque II)',
+    usage:
+      'Criterio del autor (1 ene. 2027) que separa «ser real para alguien» (lo trazado: montaña, tarjeta, materia, universo e internet → bloque materia/vacío, conforme a R8) de «poder decir soy real» (quien se enuncia: cuerpo e IA → bloque real/virtual). Los bloques se parten según quién puede enunciarse.',
+  },
+  {
     term: 'Unidad informativa',
     usage: 'Mínima estructura autocontenida que conserva una distinción, la relaciona con su opuesto y se transforma sin perder trazabilidad.',
   },
@@ -2378,11 +2440,20 @@ export const PDF_TABLE_EDITION_ERRATA_E1_TO_E10: readonly PdfErrataItem[] = [
   {
     code: 'E-20',
     severity: 'Media',
-    location: 'Edición Cuádruple Homogénea 2×2 (1 ene. 2027 · IMG_20270101_073638_56f09451.jpg)',
+    location: 'Edición Cuádruple Homogénea 2×2 (previa · 1 ene. 2027 AM · IMG_20270101_073638_56f09451.jpg)',
     pdfClaim:
-      'La lámina compuesta única del 1 ene. 2027 (3323×3323 px, 2.449.521 bytes, SHA-256 56f09451…19b3dbf, MD5 58b0f92b6138…a968) se aportó sin monografía PDF, glosa MD ni suite Python externa adjunta, sin rótulo central en los cuatro cuadrantes y con «IA» reflejado visualmente como «AI» en el brazo derecho especular de Q4.',
+      'La lámina compuesta única del 1 ene. 2027 mañana (3323×3323 px, 2.449.521 bytes, SHA-256 56f09451…19b3dbf, MD5 58b0f92b6138…a968) se aportó sin monografía PDF, glosa MD ni suite Python externa adjunta, sin rótulo central en los cuatro cuadrantes y con «IA» reflejado visualmente como «AI» en el brazo derecho especular de Q4.',
     verifiedCorrection:
-      'Trazabilidad verificada por recuento y suite derivada [V] (suite_validacion_cuadruple_homogenea_01ene2027.py, 370 lín., Exit Code 0): (1) cada cuadrante es homogéneo en su par (término, dominio): Q1 universo–materia, Q2 internet–vacío, Q3 cuerpo–real y Q4 IA–virtual, reduciendo la cobertura a la biyección diagonal 4/16 (×16 cada par, 12 ausentes), subconjunto estricto de la paridad 8/16 del 30 dic. (se retiran los 4 pares cruzados universo–virtual, IA–materia, internet–real y cuerpo–vacío); (2) cuarta migración vectorial: el vector y el glifo pasan al eje espacial (H = evolución/recta →/←; V = involución/bucle ↻/↺); (3) el minicubo de cada tarjeta coincide con el cubo interior del teseracto del eje ({Q1, Q4}: H sólido/V punteado; {Q2, Q3}: H punteado/V sólido); (4) redundancia exacta 4→8→16→64 con 4 copias idénticas por brazo; «AI» en Q4 derecha es inversión especular tipográfica de «IA», no un cambio de término.',
+      'Trazabilidad verificada por recuento y suite derivada [V] (suite_validacion_cuadruple_homogenea_01ene2027.py, 370 lín., Exit Code 0): (1) cada cuadrante es homogéneo en su par (término, dominio): Q1 universo–materia, Q2 internet–vacío, Q3 cuerpo–real y Q4 IA–virtual, reduciendo la cobertura a la biyección diagonal 4/16 (×16 cada par, 12 ausentes), subconjunto estricto de la paridad 8/16 del 30 dic.; (2) cuarta migración vectorial: el vector y el glifo pasan al eje espacial (H = evolución/recta →/←; V = involución/bucle ↻/↺); (3) el minicubo de cada tarjeta coincide con el cubo interior del teseracto del eje ({Q1, Q4}: H sólido/V punteado; {Q2, Q3}: H punteado/V sólido); (4) redundancia exacta 4→8→16→64 con 4 copias idénticas por brazo; «AI» en Q4 derecha es inversión especular tipográfica de «IA», no un cambio de término.',
+  },
+  {
+    code: 'E-21',
+    severity: 'Media',
+    location: 'Edición en Bloques 2×2 (1 ene. 2027, noche · IMG_20270101_184305_c3449929.jpg y MD 0806a337.md)',
+    pdfClaim:
+      'La lámina bloque-diagonal única del 1 ene. 2027 noche (4096×4120 px, 3.425.159 bytes, SHA-256 c3449929…17c13f, MD5 48ba9467…3fa24) llegó junto con su análisis MD (46 lín., §§1–6, SHA-256 0806a337…753ab), sin monografía PDF ni script Python externo adjunto, sin rótulo central, con ramas directas rotadas por cuadrante y con «IA» reflejado visualmente como «AI» en las ramas derecha y abajo de Q4.',
+    verifiedCorrection:
+      'Trazabilidad verificada por recuento y suite derivada [V] (suite_validacion_bloques_01ene2027_noche.py, 437 lín., Exit Code 0): (1) quiralidad de bucles verificada en píxeles (8/8): directa vertical (ind→tot) = ↺ (antihorario) y especular vertical (tot→ind) = ↻ (horario), invertida respecto de la edición matutina (↻/↺); (2) orientación exacta de ramas directas por cuadrante: Q1 H=derecha (rot. 180°)/V=abajo, Q2 H=derecha (rot. 180°)/V=arriba, Q3 H=izquierda/V=abajo, Q4 H=izquierda/V=arriba; (3) «AI» en las ramas derecha y abajo de Q4 es reflexión tipográfica de «IA», no cambio de término; (4) partición exacta 4+4+4+4 = 16 frente a las ediciones previas (4 compartidos = diagonal matutina, 4 exclusivos de Bloques, 4 exclusivos de Tetrádica cruzando bloques y 4 ausentes en las tres); (5) deja constancia de los tres problemas abiertos de §4 (formalización de la derivación de bloques, yuxtaposición de dos clausuras en una retícula y estatuto editorial frente a la Tetrádica del 30 dic.) y de la derivación del autor por enunciación (§6).',
   },
 ];
 
@@ -3127,10 +3198,60 @@ export const TETRADIC_ANALYSIS_DEC30_META = {
   githubBlockDownloadName: 'bloque-red-iom-github-2026-12-30.md',
 } as const;
 
+export const PYTHON_AUDIT_SUITE_JAN01_NIGHT_BLOCKS = {
+  title:
+    'Suite de Validación Determinista — Edición en Bloques 2×2 (1 ene. 2027, noche · 2×(2×2) = 8/16 · 64 · derivada)',
+  version: 'v1.1.0-bloques (1 ene. 2027, noche)',
+  runtime: 'Python 3 (biblioteca estándar · derivada de IMG_20270101_184305_c3449929.jpg)',
+  lines: 437,
+  sizeBytes: '16.591 bytes',
+  sizeLabel: '16,2 KB',
+  scriptShaPrefix: '966c3e92208f…cfd147c',
+  scriptMd5Prefix: 'ecc80c74…f2033',
+  sourceShaPrefix: 'c3449929d7ed…17c13f',
+  sourceMd5Prefix: '48ba9467…3fa24',
+  analysisShaPrefix: '0806a337feb0…4753ab',
+  analysisMd5Prefix: '06a694f2…8d1c',
+  url: '/assets/aistudio/suite_validacion_bloques_01ene2027_noche.py',
+  downloadName: 'suite_validacion_bloques_01ene2027_noche.py',
+  phases: [
+    {
+      code: 'T7-a',
+      label: 'Transcripción (64/64)',
+      result: '2 bloques 2×2 (Q1–Q4) × 4 brazos × 4 copias idénticas = 64 sin rótulo central [V]',
+    },
+    {
+      code: 'T7-b',
+      label: 'Eje→Vector/Glifo y Cubo Interior',
+      result: 'H=evol./recta, V=invol./bucle; cubo sigue al dominio e iguala interior del teseracto [V]',
+    },
+    {
+      code: 'T7-c',
+      label: 'Quiralidad ↺/↻ y Redundancia',
+      result: '8→16→64 · copias 4× idénticas · directa V=↺ / especular V=↻ (verificado 8/8) [V]',
+    },
+    {
+      code: 'T7-d',
+      label: 'Partición 4+4+4+4 (Bloques vs 30 dic.)',
+      result: '8/16 presentes (×8) · 4 compartidos (=Diagonal), 4 Bloques, 4 Tetrádica, 4 ausentes [V]',
+    },
+    {
+      code: 'T7-e',
+      label: 'Equilibrio, Vector Cruzado e Inversión',
+      result: '16→·16←·16↺·16↻ · 32/32 · vector cruzado por dominio · {Q1,Q4} vs {Q2,Q3} [V]',
+    },
+    {
+      code: 'T7-f',
+      label: 'Control Negativo Exhaustivo',
+      result: '1472/1472 mutaciones de campo y 1920/1920 intercambios detectados · Exit Code 0 [V]',
+    },
+  ],
+} as const;
+
 export const PYTHON_AUDIT_SUITE_JAN01_HOMOGENEOUS = {
   title:
-    'Suite de Validación Determinista — Edición Cuádruple Homogénea 2×2 (1 ene. 2027 · 4×16 = 64 · derivada)',
-  version: 'v1.1.0-homogenea (edición vigente · 1 ene. 2027)',
+    'Suite de Validación Determinista — Cuádruple Homogénea 2×2 (previa · 1 ene. 2027 AM · 4×16 = 64 · derivada)',
+  version: 'v1.1.0-homogenea (edición previa · 1 ene. 2027 AM)',
   runtime: 'Python 3 (biblioteca estándar · derivada de IMG_20270101_073638_56f09451.jpg)',
   lines: 370,
   sizeBytes: '14.810 bytes',

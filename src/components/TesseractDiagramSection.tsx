@@ -8,6 +8,7 @@ import {
   MIXED_TESSERACT_CELLS,
   TWO_LINES_CELLS,
   TETRADIC_DIAGRAMS_DEC30,
+  verifyCanonicalBlocksJan01NightInvariants,
   verifyCanonicalCardsDec12V11Invariants,
   verifyCanonicalCrossDec13V11Invariants,
   verifyCanonicalCrossDec14V11Invariants,
@@ -35,6 +36,7 @@ import {
   TWO_LINES_VERSION_NOTE,
 } from '../data/tcaauContent';
 import { Canonical16CardsDec12View } from './Canonical16CardsDec12View';
+import { CanonicalBlocksJan01NightView } from './CanonicalBlocksJan01NightView';
 import { CanonicalCrossDec13View } from './CanonicalCrossDec13View';
 import { CanonicalCrossDec14View } from './CanonicalCrossDec14View';
 import { CanonicalCrossDec16View } from './CanonicalCrossDec16View';
@@ -48,6 +50,7 @@ import { StyleGlyph, TcdText } from './StyleGlyph';
 import { TriadicCardsDec7View } from './TriadicCardsDec7View';
 
 type DiagramView =
+  | 'bloques-01ene-noche'
   | 'homogenea-01ene'
   | 'tetradica-30dic'
   | 'dos-caras-25dic'
@@ -270,7 +273,7 @@ function SchlegelCubeSvg({
 }
 
 export function TesseractDiagramSection() {
-  const [view, setView] = useState<DiagramView>('homogenea-01ene');
+  const [view, setView] = useState<DiagramView>('bloques-01ene-noche');
 
   // Estado del modelo finito revisado TCD §3 (16 celdas en 4 bloques)
   const [selectedTwoLinesId, setSelectedTwoLinesId] = useState<number>(1);
@@ -282,6 +285,7 @@ export function TesseractDiagramSection() {
   const [verSide, setVerSide] = useState<'polo-actual' | 'polo-opuesto'>('polo-actual');
 
   // Errores de carga de láminas
+  const [blocksJan01NightImgError, setBlocksJan01NightImgError] = useState(false);
   const [homogeneousJan01ImgError, setHomogeneousJan01ImgError] = useState(false);
   const [ladoAError, setLadoAError] = useState(false);
   const [ladoBError, setLadoBError] = useState(false);
@@ -300,6 +304,7 @@ export function TesseractDiagramSection() {
 
   const [tetradicImgErrors, setTetradicImgErrors] = useState<Record<string, boolean>>({});
 
+  const blocksJan01NightInvariants = useMemo(() => verifyCanonicalBlocksJan01NightInvariants(), []);
   const homogeneousJan01Invariants = useMemo(() => verifyCanonicalHomogeneousJan01Invariants(), []);
   const tetradicDec30Invariants = useMemo(() => verifyCanonicalTetradicDec30Invariants(), []);
   const dualFacesDec25Invariants = useMemo(() => verifyCanonicalDualFacesDec25Invariants(), []);
@@ -469,7 +474,8 @@ export function TesseractDiagramSection() {
             className="inline-flex flex-wrap max-w-full items-center gap-1 p-1 bg-stone-200/70 rounded-lg self-start lg:self-auto"
           >
             {[
-              { id: 'homogenea-01ene', label: '2×2 Homogénea 1 ene (principal · 64)' },
+              { id: 'bloques-01ene-noche', label: 'Bloques 2×2 · 1 ene noche (principal · 64)' },
+              { id: 'homogenea-01ene', label: '2×2 Homogénea 1 ene (previa · 64)' },
               { id: 'tetradica-30dic', label: 'Tetrádica 30 dic (previa · 64)' },
               { id: 'dos-caras-25dic', label: 'Dos caras 25 dic (previa · 32)' },
               { id: 'cruz-18dic', label: 'Composición 18 dic (previa · v1.1.0)' },
@@ -501,7 +507,10 @@ export function TesseractDiagramSection() {
           </div>
         </div>
 
-        {/* Vista principal vigente: Edición Cuádruple Homogénea 2×2 (1 ene 2027 · 4×16 = 64 tarjetas) */}
+        {/* Vista principal vigente: Edición en Bloques (Bloque-Diagonal) 2×2 (1 ene 2027, noche · 8/16 · 64 tarjetas) */}
+        {view === 'bloques-01ene-noche' && <CanonicalBlocksJan01NightView />}
+
+        {/* Vista previa: Edición Cuádruple Homogénea 2×2 (1 ene 2027 AM · 4×16 = 64 tarjetas) */}
         {view === 'homogenea-01ene' && <CanonicalHomogeneousJan01View />}
 
         {/* Vista previa: Edición Tetrádica Matricial (30 dic 2026 · 4×16 = 64 tarjetas) */}
@@ -1065,29 +1074,89 @@ export function TesseractDiagramSection() {
               <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 text-xs">
                 <div className="space-y-1.5 max-w-3xl">
                   <span className="font-mono text-[11px] font-semibold text-[#163832]">
-                    Lámina principal vigente · 1 ene. 2027 (2×2 Homogénea · 4×16 = 64)
+                    Lámina principal vigente · 1 ene. 2027, noche (En Bloques 2×2 · 2×(2×2) = 8/16 · 64)
                   </span>
                   <p className="font-semibold text-[#163832] text-sm">
-                    Edición Cuádruple Homogénea 2×2 (1 ene. 2027 · IMG_20270101_073638)
+                    Edición en Bloques (Bloque-Diagonal) 2×2 (1 ene. 2027, noche · IMG_20270101_184305)
+                  </p>
+                  <p className="text-stone-600 leading-relaxed">
+                    Lámina única compuesta (<span className="font-mono">{DOCUMENT_META.blocksJan01NightDims}</span>,{' '}
+                    <span className="font-mono">{DOCUMENT_META.blocksJan01NightSizeBytes}</span>, SHA-256{' '}
+                    <span className="font-mono">c3449929…17c13f</span>) con dos bloques 2×2 saturados sin cruces ni
+                    rótulo central: <strong>Bloque I</strong>{' '}
+                    <span className="font-mono">{'{universo, internet}×{materia, vacío}'}</span> y{' '}
+                    <strong>Bloque II</strong>{' '}
+                    <span className="font-mono">{'{cuerpo, IA}×{real, virtual}'}</span>. Quiralidad V{' '}
+                    <span className="font-mono">↺/↻</span> verificada en píxeles, partición{' '}
+                    <strong>4+4+4+4 = 16</strong> frente a Diagonal y Tetrádica, y nota <strong>E-21</strong>.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-3 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setView('bloques-01ene-noche')}
+                    className="px-3.5 py-2 text-xs font-medium bg-[#163832] text-[#FBF9F5] rounded hover:bg-[#1E4A42] cursor-pointer"
+                  >
+                    Abrir vista Bloques 2×2 (64)
+                  </button>
+                  <a
+                    href={DOCUMENT_META.blocksJan01NightUrl}
+                    download={DOCUMENT_META.blocksJan01NightDownloadName}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#163832] underline underline-offset-4 hover:text-[#1E4A42]"
+                  >
+                    <Download className="w-3.5 h-3.5 shrink-0" />
+                    Descargar JPG ({DOCUMENT_META.blocksJan01NightSizeLabel})
+                  </a>
+                </div>
+              </div>
+              <figure className="space-y-2">
+                <div className="bg-[#161918] border border-stone-200 rounded p-2 flex justify-center">
+                  {!blocksJan01NightImgError ? (
+                    <img
+                      src={DOCUMENT_META.blocksJan01NightUrl}
+                      alt="Edición en Bloques 2×2 (1 ene. 2027, noche · Bloque I universo/internet × materia/vacío, Bloque II cuerpo/IA × real/virtual)"
+                      onError={() => setBlocksJan01NightImgError(true)}
+                      className="max-h-[480px] w-auto object-contain rounded"
+                    />
+                  ) : (
+                    <p className="text-xs text-stone-300 py-8">
+                      No se pudo cargar la lámina en bloques del 1 de enero de 2027 (noche).
+                    </p>
+                  )}
+                </div>
+                <figcaption className="font-mono text-[10.5px] text-stone-500">
+                  Lámina principal · {DOCUMENT_META.blocksJan01NightDims} ·{' '}
+                  {DOCUMENT_META.blocksJan01NightSizeBytes} · SHA-256 c3449929…17c13f · MD5
+                  48ba9467…3fa24 · 64 tarjetas sin rótulo central (ver E-21)
+                </figcaption>
+              </figure>
+            </div>
+
+            <div className="space-y-4 bg-[#FBF9F5] border border-stone-200 rounded p-4 sm:p-5">
+              <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 text-xs">
+                <div className="space-y-1.5 max-w-3xl">
+                  <span className="font-mono text-[11px] font-semibold text-[#8C6A1C]">
+                    Lámina previa · 1 ene. 2027 AM (2×2 Homogénea · 4×16 = 64)
+                  </span>
+                  <p className="font-semibold text-[#163832] text-sm">
+                    Edición Cuádruple Homogénea 2×2 (previa · 1 ene. 2027 AM · IMG_20270101_073638)
                   </p>
                   <p className="text-stone-600 leading-relaxed">
                     Lámina única compuesta (<span className="font-mono">{DOCUMENT_META.homogeneousJan01Dims}</span>,{' '}
                     <span className="font-mono">{DOCUMENT_META.homogeneousJan01SizeBytes}</span>, SHA-256{' '}
                     <span className="font-mono">56f09451…19b3dbf</span>) con cuatro cruces homogéneas sin
                     rótulo central (<strong>Q1 universo–materia</strong>, <strong>Q2 internet–vacío</strong>,{' '}
-                    <strong>Q3 cuerpo–real</strong>, <strong>Q4 IA–virtual</strong>). Migración vectorial al{' '}
-                    <strong>eje H/V</strong>, biyección diagonal <strong>4/16</strong> (×16 cada par) y nota{' '}
-                    <strong>E-20</strong> (reflejo especular visual de <span className="font-mono">IA</span>{' '}
-                    como <span className="font-mono">AI</span> en el brazo derecho de Q4).
+                    <strong>Q3 cuerpo–real</strong>, <strong>Q4 IA–virtual</strong>). Biyección diagonal{' '}
+                    <strong>4/16</strong> contenida en la Edición en Bloques de la noche (ver <strong>E-20</strong>).
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-3 shrink-0">
                   <button
                     type="button"
                     onClick={() => setView('homogenea-01ene')}
-                    className="px-3.5 py-2 text-xs font-medium bg-[#163832] text-[#FBF9F5] rounded hover:bg-[#1E4A42] cursor-pointer"
+                    className="px-3.5 py-2 text-xs font-medium bg-white text-[#163832] border border-stone-300 rounded hover:border-[#163832] cursor-pointer"
                   >
-                    Abrir vista 2×2 Homogénea (64)
+                    Abrir vista 2×2 Homogénea (previa)
                   </button>
                   <a
                     href={DOCUMENT_META.homogeneousJan01Url}
@@ -1104,18 +1173,18 @@ export function TesseractDiagramSection() {
                   {!homogeneousJan01ImgError ? (
                     <img
                       src={DOCUMENT_META.homogeneousJan01Url}
-                      alt="Edición Cuádruple Homogénea 2×2 (1 ene. 2027 · Q1 universo-materia, Q2 internet-vacío, Q3 cuerpo-real, Q4 IA-virtual)"
+                      alt="Edición Cuádruple Homogénea 2×2 (previa · 1 ene. 2027 AM · Q1 universo-materia, Q2 internet-vacío, Q3 cuerpo-real, Q4 IA-virtual)"
                       onError={() => setHomogeneousJan01ImgError(true)}
                       className="max-h-[480px] w-auto object-contain rounded"
                     />
                   ) : (
                     <p className="text-xs text-stone-300 py-8">
-                      No se pudo cargar la lámina del 1 de enero de 2027.
+                      No se pudo cargar la lámina matutina del 1 de enero de 2027.
                     </p>
                   )}
                 </div>
                 <figcaption className="font-mono text-[10.5px] text-stone-500">
-                  Lámina principal · {DOCUMENT_META.homogeneousJan01Dims} ·{' '}
+                  Lámina previa · {DOCUMENT_META.homogeneousJan01Dims} ·{' '}
                   {DOCUMENT_META.homogeneousJan01SizeBytes} · SHA-256 56f09451…19b3dbf · MD5
                   58b0f92b…a968 · 64 tarjetas sin rótulo central (ver E-20)
                 </figcaption>
@@ -2275,11 +2344,42 @@ export function TesseractDiagramSection() {
               </p>
             </div>
           </div>
-        ) : view === 'homogenea-01ene' ? (
+        ) : view === 'bloques-01ene-noche' ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="bg-white border border-stone-200 rounded-md p-4">
               <p className="font-mono text-xs text-[#163832] tabular-nums">
-                {homogeneousJan01Invariants.totalCards} tarjetas · 2×2 Homogénea (1 ene)
+                {blocksJan01NightInvariants.totalCards} tarjetas · Bloques 2×2 (1 ene noche)
+              </p>
+              <p className="text-sm font-semibold text-stone-900 mt-1 tabular-nums">
+                {blocksJan01NightInvariants.distinctPairs} comb. →{' '}
+                {blocksJan01NightInvariants.directedEnunciations} dir. →{' '}
+                {blocksJan01NightInvariants.totalInscriptions} inscr.
+              </p>
+            </div>
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C]">Partición 4+4+4+4 · T7-d [V]</p>
+              <p className="text-sm font-semibold text-stone-900 mt-1 tabular-nums">
+                {blocksJan01NightInvariants.presentPairs.length}/16 (×8) · 4 comunes (=Diag.)
+              </p>
+            </div>
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C]">Quiralidad V · T7-c [V]</p>
+              <p className="text-sm font-semibold text-stone-900 mt-1">
+                H →/← · V ↺ directa / ↻ espec.
+              </p>
+            </div>
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C]">Equilibrio · T7-f</p>
+              <p className="text-sm font-semibold text-stone-900 mt-1 tabular-nums">
+                16×4 · 1.472 mut. + 1.920 swaps [V]
+              </p>
+            </div>
+          </div>
+        ) : view === 'homogenea-01ene' ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="bg-white border border-stone-200 rounded-md p-4">
+              <p className="font-mono text-xs text-[#8C6A1C] tabular-nums">
+                {homogeneousJan01Invariants.totalCards} tarjetas · 2×2 Homogénea (previa)
               </p>
               <p className="text-sm font-semibold text-stone-900 mt-1 tabular-nums">
                 {homogeneousJan01Invariants.distinctStates} estados →{' '}

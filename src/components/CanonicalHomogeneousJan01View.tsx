@@ -425,11 +425,11 @@ export function CanonicalHomogeneousJan01View() {
 
   return (
     <div className="space-y-6">
-      {/* Cabecera de edición principal vigente */}
-      <div className="bg-white border-2 border-[#163832]/35 rounded-md px-5 py-4 space-y-3">
+      {/* Cabecera de edición previa */}
+      <div className="bg-white border border-stone-200 rounded-md px-5 py-4 space-y-3">
         <div className="space-y-1.5">
-          <p className="font-mono text-[11px] font-semibold text-[#163832]">
-            Edición Principal Vigente · Cuádruple Homogénea 2×2 (1 ene. 2027 · 4×16 = 64 tarjetas · diagonal 4/16) [V]
+          <p className="font-mono text-[11px] font-semibold text-[#8C6A1C]">
+            Edición previa · Cuádruple Homogénea 2×2 (1 ene. 2027 AM · 4×16 = 64 tarjetas · diagonal 4/16) [V]
           </p>
           <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
             Lámina compuesta única (<strong>3323×3323 px</strong>) con cuatro diagramas cruciformes{' '}

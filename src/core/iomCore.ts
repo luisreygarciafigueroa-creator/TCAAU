@@ -8480,4 +8480,646 @@ export function runCanonicalHomogeneousJan01NegativeControl(
   };
 }
 
+/* ============================================================================
+ * EDICIÓN EN BLOQUES / BLOQUE-DIAGONAL 2×2 (1 ene. 2027, noche)
+ * IMG_20270101_184305_c3449929.jpg (4096×4120 px · 3.425.159 bytes)
+ * SHA-256 c3449929d7ed4572bdbb4373a9f63a6f07f72f0f6437c554274577558b17c13f
+ * ============================================================================
+ * Dos bloques 2×2 saturados y clausurados (sin cruces entre bloques):
+ *   - Bloque I (Extensión / lo trazado): {universo, internet} × {materia, vacío}
+ *     · Q1 (TL · universo): H universo–materia (sól.), V universo–vacío (punt.)
+ *     · Q2 (TR · internet): H internet–vacío (punt.),  V internet–materia (sól.)
+ *   - Bloque II (Síntesis / la enunciación): {cuerpo, IA} × {real, virtual}
+ *     · Q3 (BL · cuerpo):   H cuerpo–virtual (punt.),  V cuerpo–real (sól.)
+ *     · Q4 (BR · IA):       H IA–real (sól.),          V IA–virtual (punt.)
+ *
+ * - Eje H = evolución + recta (directa → / especular ←)
+ * - Eje V = involución + bucle (directa ↺ / especular ↻ — verificado en píxeles)
+ * - Cubo sigue al dominio ({materia, real} sólido, {vacío, virtual} punteado)
+ *   y coincide con el cubo interior del teseracto correspondiente al eje.
+ * - Orientación de ramas directas verificada en la lámina:
+ *     Q1: H=right, V=bottom · Q2: H=right, V=top · Q3: H=left, V=bottom · Q4: H=left, V=top
+ * - Relaciones: Diagonal (1 ene. mañana, 4/16) ⊂ Bloques (8/16);
+ *   Bloques ∩ Tetrádica (30 dic., 8/16 paridad) = Diagonal (4/16).
+ */
+
+export type BlockQuadIdJan01Night = 'Q1' | 'Q2' | 'Q3' | 'Q4';
+export type BlockGroupIdJan01Night = 'B1' | 'B2';
+export type BlockAxisJan01Night = 'H' | 'V';
+export type BlockBranchJan01Night = 'left' | 'right' | 'bottom' | 'top';
+export type BlockChiralityJan01Night = 'directa' | 'especular';
+export type BlockTesseractOuterJan01Night = 'solid' | 'dotted';
+
+export interface BlockQuadSpecJan01Night {
+  quadId: BlockQuadIdJan01Night;
+  position: 'TL' | 'TR' | 'BL' | 'BR';
+  blockId: BlockGroupIdJan01Night;
+  blockLabel: string;
+  shortLabel: string;
+  label: string;
+  term: MediatorTerm;
+  hDomain: DomainLabel;
+  vDomain: DomainLabel;
+  vOuter: BlockTesseractOuterJan01Night;
+  hOuter: BlockTesseractOuterJan01Night;
+  hCube: CardCubeStyleCode;
+  vCube: CardCubeStyleCode;
+  hDirectBranch: 'left' | 'right';
+  vDirectBranch: 'top' | 'bottom';
+  note: string;
+}
+
+export interface BlockCardJan01Night {
+  cardId: number;
+  quadId: BlockQuadIdJan01Night;
+  blockId: BlockGroupIdJan01Night;
+  branch: BlockBranchJan01Night;
+  axis: BlockAxisJan01Night;
+  copyIndex: 1 | 2 | 3 | 4;
+  term: MediatorTerm;
+  leftSide: MediatorTerm;
+  rightSide: MediatorTerm;
+  domain: DomainLabel;
+  phase: Phase;
+  lineType: 'recta' | 'bucle';
+  cubeStyle: CardCubeStyleCode;
+  chirality: BlockChiralityJan01Night;
+  leftRole: 'ind' | 'tot';
+  rightRole: 'tot' | 'ind';
+  polarity: CanonicalCrossPolarityDec13;
+  centerLabel: null;
+}
+
+export const BLOCK_TERM_ORDER_JAN01_NIGHT: readonly MediatorTerm[] = [
+  'universo',
+  'internet',
+  'cuerpo',
+  'IA',
+];
+
+export const BLOCK_DOMAIN_ORDER_JAN01_NIGHT: readonly DomainLabel[] = [
+  'materia',
+  'vacío',
+  'real',
+  'virtual',
+];
+
+export const EXPECTED_BLOCK_PAIRS_JAN01_NIGHT: readonly string[] = [
+  'universo|materia',
+  'universo|vacío',
+  'internet|materia',
+  'internet|vacío',
+  'cuerpo|real',
+  'cuerpo|virtual',
+  'IA|real',
+  'IA|virtual',
+];
+
+export const BLOCK_ONLY_VS_DEC30_JAN01_NIGHT: readonly string[] = [
+  'universo|vacío',
+  'internet|materia',
+  'cuerpo|virtual',
+  'IA|real',
+];
+
+export const ABSENT_IN_ALL_THREE_JAN01_NIGHT: readonly string[] = [
+  'universo|real',
+  'internet|virtual',
+  'cuerpo|materia',
+  'IA|vacío',
+];
+
+export const BLOCK_QUADS_JAN01_NIGHT: readonly BlockQuadSpecJan01Night[] = [
+  {
+    quadId: 'Q1',
+    position: 'TL',
+    blockId: 'B1',
+    blockLabel: 'Bloque I · Extensión (lo trazado)',
+    shortLabel: 'Q1 (universo)',
+    label: 'universo · Bloque I (materia / vacío)',
+    term: 'universo',
+    hDomain: 'materia',
+    vDomain: 'vacío',
+    vOuter: 'solid',
+    hOuter: 'dotted',
+    hCube: 'solid',
+    vCube: 'dotted',
+    hDirectBranch: 'right',
+    vDirectBranch: 'bottom',
+    note: 'H: universo–materia (evol. · recta · sól.) · V: universo–vacío (invol. · bucle · punt.).',
+  },
+  {
+    quadId: 'Q2',
+    position: 'TR',
+    blockId: 'B1',
+    blockLabel: 'Bloque I · Extensión (lo trazado)',
+    shortLabel: 'Q2 (internet)',
+    label: 'internet · Bloque I (vacío / materia)',
+    term: 'internet',
+    hDomain: 'vacío',
+    vDomain: 'materia',
+    vOuter: 'dotted',
+    hOuter: 'solid',
+    hCube: 'dotted',
+    vCube: 'solid',
+    hDirectBranch: 'right',
+    vDirectBranch: 'top',
+    note: 'H: internet–vacío (evol. · recta · punt.) · V: internet–materia (invol. · bucle · sól.).',
+  },
+  {
+    quadId: 'Q3',
+    position: 'BL',
+    blockId: 'B2',
+    blockLabel: 'Bloque II · Síntesis (la enunciación)',
+    shortLabel: 'Q3 (cuerpo)',
+    label: 'cuerpo · Bloque II (virtual / real)',
+    term: 'cuerpo',
+    hDomain: 'virtual',
+    vDomain: 'real',
+    vOuter: 'dotted',
+    hOuter: 'solid',
+    hCube: 'dotted',
+    vCube: 'solid',
+    hDirectBranch: 'left',
+    vDirectBranch: 'bottom',
+    note: 'H: cuerpo–virtual (evol. · recta · punt.) · V: cuerpo–real (invol. · bucle · sól.).',
+  },
+  {
+    quadId: 'Q4',
+    position: 'BR',
+    blockId: 'B2',
+    blockLabel: 'Bloque II · Síntesis (la enunciación)',
+    shortLabel: 'Q4 (IA)',
+    label: 'IA · Bloque II (real / virtual)',
+    term: 'IA',
+    hDomain: 'real',
+    vDomain: 'virtual',
+    vOuter: 'solid',
+    hOuter: 'dotted',
+    hCube: 'solid',
+    vCube: 'dotted',
+    hDirectBranch: 'left',
+    vDirectBranch: 'top',
+    note: 'H: IA–real (evol. · recta · sól.) · V: IA–virtual (invol. · bucle · punt.).',
+  },
+];
+
+const BLOCK_QUAD_BY_ID: Record<BlockQuadIdJan01Night, BlockQuadSpecJan01Night> = {
+  Q1: BLOCK_QUADS_JAN01_NIGHT[0],
+  Q2: BLOCK_QUADS_JAN01_NIGHT[1],
+  Q3: BLOCK_QUADS_JAN01_NIGHT[2],
+  Q4: BLOCK_QUADS_JAN01_NIGHT[3],
+};
+
+export function expectedCubeByDomainJan01Night(domain: DomainLabel): CardCubeStyleCode {
+  return domain === 'materia' || domain === 'real' ? 'solid' : 'dotted';
+}
+
+export function expectedPhaseByAxisJan01Night(axis: BlockAxisJan01Night): Phase {
+  return axis === 'H' ? 'evolución' : 'involución';
+}
+
+export function expectedLineByAxisJan01Night(axis: BlockAxisJan01Night): 'recta' | 'bucle' {
+  return axis === 'H' ? 'recta' : 'bucle';
+}
+
+export function expectedPolarityJan01Night(
+  axis: BlockAxisJan01Night,
+  chirality: BlockChiralityJan01Night
+): CanonicalCrossPolarityDec13 {
+  if (axis === 'H') return chirality === 'directa' ? '->' : '<-';
+  return chirality === 'directa' ? 'ccw' : 'cw';
+}
+
+export function expectedBranchMetaJan01Night(
+  quadId: BlockQuadIdJan01Night,
+  branch: BlockBranchJan01Night
+): {
+  axis: BlockAxisJan01Night;
+  domain: DomainLabel;
+  chirality: BlockChiralityJan01Night;
+  leftRole: 'ind' | 'tot';
+  rightRole: 'tot' | 'ind';
+  polarity: CanonicalCrossPolarityDec13;
+} {
+  const spec = BLOCK_QUAD_BY_ID[quadId];
+  const axis: BlockAxisJan01Night = branch === 'left' || branch === 'right' ? 'H' : 'V';
+  const isDirect =
+    axis === 'H' ? branch === spec.hDirectBranch : branch === spec.vDirectBranch;
+  const chirality: BlockChiralityJan01Night = isDirect ? 'directa' : 'especular';
+  const domain = axis === 'H' ? spec.hDomain : spec.vDomain;
+  return {
+    axis,
+    domain,
+    chirality,
+    leftRole: isDirect ? 'ind' : 'tot',
+    rightRole: isDirect ? 'tot' : 'ind',
+    polarity: expectedPolarityJan01Night(axis, chirality),
+  };
+}
+
+function buildCanonicalBlocksJan01NightCards(): BlockCardJan01Night[] {
+  const branchOrder: BlockBranchJan01Night[] = ['left', 'right', 'bottom', 'top'];
+  const cards: BlockCardJan01Night[] = [];
+  let cardId = 1;
+
+  for (const spec of BLOCK_QUADS_JAN01_NIGHT) {
+    for (const branch of branchOrder) {
+      const meta = expectedBranchMetaJan01Night(spec.quadId, branch);
+      const phase = expectedPhaseByAxisJan01Night(meta.axis);
+      const lineType = expectedLineByAxisJan01Night(meta.axis);
+      const cubeStyle = expectedCubeByDomainJan01Night(meta.domain);
+      for (const copyIndex of [1, 2, 3, 4] as const) {
+        cards.push({
+          cardId: cardId++,
+          quadId: spec.quadId,
+          blockId: spec.blockId,
+          branch,
+          axis: meta.axis,
+          copyIndex,
+          term: spec.term,
+          leftSide: spec.term,
+          rightSide: spec.term,
+          domain: meta.domain,
+          phase,
+          lineType,
+          cubeStyle,
+          chirality: meta.chirality,
+          leftRole: meta.leftRole,
+          rightRole: meta.rightRole,
+          polarity: meta.polarity,
+          centerLabel: null,
+        });
+      }
+    }
+  }
+  return cards;
+}
+
+export const CANONICAL_BLOCKS_JAN01_NIGHT: readonly BlockCardJan01Night[] =
+  buildCanonicalBlocksJan01NightCards();
+
+export function verifyCanonicalBlocksJan01NightInvariants(
+  cards: readonly BlockCardJan01Night[] = CANONICAL_BLOCKS_JAN01_NIGHT
+) {
+  const branchOrder: BlockBranchJan01Night[] = ['left', 'right', 'bottom', 'top'];
+  const expectedBlocksSet = new Set(EXPECTED_BLOCK_PAIRS_JAN01_NIGHT);
+  const diagSet = new Set(EXPECTED_DIAGONAL_PAIRS_JAN01);
+  const dec30Set = new Set(EXPECTED_PRESENT_PAIRS_DEC30);
+
+  const quadCounts: Record<string, number> = {};
+  const branchCounts: Record<string, number> = {};
+  const pairCounts = new Map<string, number>();
+  const directedSet = new Set<string>();
+  const byQuadBranch = new Map<string, BlockCardJan01Night[]>();
+  const domainPhases: Record<DomainLabel, Set<Phase>> = {
+    materia: new Set(),
+    vacío: new Set(),
+    real: new Set(),
+    virtual: new Set(),
+  };
+
+  const polarityCounts: Record<CanonicalCrossPolarityDec13, number> = {
+    '->': 0,
+    '<-': 0,
+    ccw: 0,
+    cw: 0,
+  };
+  const termCounts: Record<MediatorTerm, number> = {
+    universo: 0,
+    internet: 0,
+    cuerpo: 0,
+    IA: 0,
+  };
+  const domainCounts: Record<DomainLabel, number> = {
+    materia: 0,
+    vacío: 0,
+    real: 0,
+    virtual: 0,
+  };
+
+  let evolCards = 0;
+  let involCards = 0;
+  let rectaCards = 0;
+  let bucleCards = 0;
+  let solidCards = 0;
+  let dottedCards = 0;
+  let directCards = 0;
+  let mirrorCards = 0;
+
+  let selfPairedOk = true;
+  let termBlockMatchOk = true;
+  let noCenterLabelOk = true;
+  let localAxisLawOk = true;
+  let cubeMatchesDomainAndInnerOk = true;
+  let branchMetaOk = true;
+
+  for (const c of cards) {
+    const spec = BLOCK_QUAD_BY_ID[c.quadId];
+    quadCounts[c.quadId] = (quadCounts[c.quadId] ?? 0) + 1;
+    const qbKey = `${c.quadId}|${c.branch}`;
+    branchCounts[qbKey] = (branchCounts[qbKey] ?? 0) + 1;
+    const arr = byQuadBranch.get(qbKey);
+    if (arr) arr.push(c);
+    else byQuadBranch.set(qbKey, [c]);
+
+    const pairKey = `${c.term}|${c.domain}`;
+    pairCounts.set(pairKey, (pairCounts.get(pairKey) ?? 0) + 1);
+    directedSet.add(
+      `${c.term}|${c.domain}|${c.phase}|${c.lineType}|${c.chirality}|${c.polarity}`
+    );
+    domainPhases[c.domain].add(c.phase);
+
+    if (c.leftSide !== c.term || c.rightSide !== c.term) selfPairedOk = false;
+    if (c.term !== spec.term || c.blockId !== spec.blockId) termBlockMatchOk = false;
+    if (c.centerLabel !== null) noCenterLabelOk = false;
+
+    const meta = expectedBranchMetaJan01Night(c.quadId, c.branch);
+    if (
+      c.axis !== meta.axis ||
+      c.domain !== meta.domain ||
+      c.chirality !== meta.chirality ||
+      c.leftRole !== meta.leftRole ||
+      c.rightRole !== meta.rightRole ||
+      c.polarity !== meta.polarity
+    ) {
+      branchMetaOk = false;
+    }
+
+    if (
+      c.phase !== expectedPhaseByAxisJan01Night(c.axis) ||
+      c.lineType !== expectedLineByAxisJan01Night(c.axis)
+    ) {
+      localAxisLawOk = false;
+    }
+
+    const outer = c.axis === 'H' ? spec.hOuter : spec.vOuter;
+    if (c.cubeStyle !== expectedCubeByDomainJan01Night(c.domain) || c.cubeStyle === outer) {
+      cubeMatchesDomainAndInnerOk = false;
+    }
+
+    polarityCounts[c.polarity]++;
+    termCounts[c.term]++;
+    domainCounts[c.domain]++;
+    if (c.phase === 'evolución') evolCards++;
+    else involCards++;
+    if (c.lineType === 'recta') rectaCards++;
+    else bucleCards++;
+    if (c.cubeStyle === 'solid') solidCards++;
+    else dottedCards++;
+    if (c.chirality === 'directa') directCards++;
+    else mirrorCards++;
+  }
+
+  let quadrupleCopyIdentityOk = true;
+  for (const spec of BLOCK_QUADS_JAN01_NIGHT) {
+    for (const branch of branchOrder) {
+      const grp = byQuadBranch.get(`${spec.quadId}|${branch}`) ?? [];
+      if (grp.length !== 4) {
+        quadrupleCopyIdentityOk = false;
+        continue;
+      }
+      const sigs = new Set(
+        grp.map(
+          (c) =>
+            `${c.blockId}|${c.term}|${c.domain}|${c.phase}|${c.lineType}|${c.cubeStyle}|${c.chirality}|${c.leftRole}|${c.rightRole}|${c.polarity}`
+        )
+      );
+      if (sigs.size !== 1) quadrupleCopyIdentityOk = false;
+    }
+  }
+
+  const presentPairs: string[] = [];
+  const absentPairs: string[] = [];
+  const overlapWithDec30: string[] = [];
+  const blocksOnlyVsDec30: string[] = [];
+  const dec30OnlyVsBlocks: string[] = [];
+  const absentInAllThree: string[] = [];
+
+  for (const term of BLOCK_TERM_ORDER_JAN01_NIGHT) {
+    for (const domain of BLOCK_DOMAIN_ORDER_JAN01_NIGHT) {
+      const key = `${term}|${domain}`;
+      const inBlocks = (pairCounts.get(key) ?? 0) > 0;
+      const inDec30 = dec30Set.has(key);
+      if (inBlocks) {
+        presentPairs.push(key);
+        if (inDec30) overlapWithDec30.push(key);
+        else blocksOnlyVsDec30.push(key);
+      } else {
+        absentPairs.push(key);
+        if (inDec30) dec30OnlyVsBlocks.push(key);
+        else absentInAllThree.push(key);
+      }
+    }
+  }
+
+  const exactBlockDiagonalOk =
+    presentPairs.length === 8 &&
+    absentPairs.length === 8 &&
+    presentPairs.every((p) => expectedBlocksSet.has(p) && pairCounts.get(p) === 8) &&
+    overlapWithDec30.length === 4 &&
+    overlapWithDec30.every((p) => diagSet.has(p)) &&
+    blocksOnlyVsDec30.length === 4 &&
+    dec30OnlyVsBlocks.length === 4 &&
+    absentInAllThree.length === 4;
+
+  const domainCrossedVectorOk = BLOCK_DOMAIN_ORDER_JAN01_NIGHT.every(
+    (d) => domainPhases[d].has('evolución') && domainPhases[d].has('involución')
+  );
+
+  const [q1, q2, q3, q4] = BLOCK_QUADS_JAN01_NIGHT;
+  const centerInversionOk =
+    q1.vOuter === 'solid' &&
+    q1.hOuter === 'dotted' &&
+    q4.vOuter === 'solid' &&
+    q4.hOuter === 'dotted' &&
+    q2.vOuter === 'dotted' &&
+    q2.hOuter === 'solid' &&
+    q3.vOuter === 'dotted' &&
+    q3.hOuter === 'solid';
+
+  const balancedCountsOk =
+    polarityCounts['->'] === 16 &&
+    polarityCounts['<-'] === 16 &&
+    polarityCounts.cw === 16 &&
+    polarityCounts.ccw === 16 &&
+    evolCards === 32 &&
+    involCards === 32 &&
+    rectaCards === 32 &&
+    bucleCards === 32 &&
+    solidCards === 32 &&
+    dottedCards === 32 &&
+    directCards === 32 &&
+    mirrorCards === 32 &&
+    BLOCK_TERM_ORDER_JAN01_NIGHT.every((t) => termCounts[t] === 16) &&
+    BLOCK_DOMAIN_ORDER_JAN01_NIGHT.every((d) => domainCounts[d] === 16);
+
+  const t7aTranscriptionOk =
+    cards.length === 64 &&
+    BLOCK_QUADS_JAN01_NIGHT.every((q) => quadCounts[q.quadId] === 16) &&
+    selfPairedOk &&
+    termBlockMatchOk &&
+    noCenterLabelOk;
+  const t7bLocalLawsOk = localAxisLawOk && cubeMatchesDomainAndInnerOk;
+  const t7cMirrorRedundancyOk =
+    branchMetaOk && quadrupleCopyIdentityOk && directedSet.size === 16;
+  const t7dBlockStructureOk = exactBlockDiagonalOk;
+  const t7eBalanceGeometryOk = balancedCountsOk && domainCrossedVectorOk && centerInversionOk;
+
+  return {
+    totalCards: cards.length,
+    quadsCount: BLOCK_QUADS_JAN01_NIGHT.length,
+    distinctPairs: presentPairs.length,
+    directedEnunciations: directedSet.size,
+    totalInscriptions: cards.length,
+    presentPairs,
+    absentPairs,
+    overlapWithDec30,
+    blocksOnlyVsDec30,
+    dec30OnlyVsBlocks,
+    absentInAllThree,
+    quadCounts,
+    branchCounts,
+    polarityCounts,
+    termCounts,
+    domainCounts,
+    evolCards,
+    involCards,
+    rectaCards,
+    bucleCards,
+    solidCards,
+    dottedCards,
+    directCards,
+    mirrorCards,
+    centerLabel: null as null,
+    selfPairedOk,
+    termBlockMatchOk,
+    noCenterLabelOk,
+    localAxisLawOk,
+    cubeMatchesDomainAndInnerOk,
+    branchMetaOk,
+    quadrupleCopyIdentityOk,
+    exactBlockDiagonalOk,
+    domainCrossedVectorOk,
+    centerInversionOk,
+    balancedCountsOk,
+    t7aTranscriptionOk,
+    t7bLocalLawsOk,
+    t7cMirrorRedundancyOk,
+    t7dBlockStructureOk,
+    t7eBalanceGeometryOk,
+    allChecksPass:
+      t7aTranscriptionOk &&
+      t7bLocalLawsOk &&
+      t7cMirrorRedundancyOk &&
+      t7dBlockStructureOk &&
+      t7eBalanceGeometryOk,
+  };
+}
+
+export function runCanonicalBlocksJan01NightNegativeControl() {
+  const base = CANONICAL_BLOCKS_JAN01_NIGHT;
+  const trial = base.map((c) => ({ ...c }));
+
+  let totalMutations = 0;
+  let detectedMutations = 0;
+
+  for (let i = 0; i < base.length; i++) {
+    const orig = base[i];
+    const mutations: Array<Partial<BlockCardJan01Night>> = [
+      ...BLOCK_TERM_ORDER_JAN01_NIGHT.filter((v) => v !== orig.term).map((term) => ({ term })),
+      ...BLOCK_TERM_ORDER_JAN01_NIGHT.filter((v) => v !== orig.leftSide).map((leftSide) => ({
+        leftSide,
+      })),
+      ...BLOCK_TERM_ORDER_JAN01_NIGHT.filter((v) => v !== orig.rightSide).map((rightSide) => ({
+        rightSide,
+      })),
+      ...BLOCK_DOMAIN_ORDER_JAN01_NIGHT.filter((v) => v !== orig.domain).map((domain) => ({
+        domain,
+      })),
+      { phase: orig.phase === 'evolución' ? 'involución' : 'evolución' },
+      { lineType: orig.lineType === 'recta' ? 'bucle' : 'recta' },
+      { cubeStyle: orig.cubeStyle === 'solid' ? 'dotted' : 'solid' },
+      { chirality: orig.chirality === 'directa' ? 'especular' : 'directa' },
+      { leftRole: orig.leftRole === 'ind' ? 'tot' : 'ind' },
+      { rightRole: orig.rightRole === 'tot' ? 'ind' : 'tot' },
+      ...(['->', '<-', 'cw', 'ccw'] as CanonicalCrossPolarityDec13[])
+        .filter((v) => v !== orig.polarity)
+        .map((polarity) => ({ polarity })),
+      { blockId: orig.blockId === 'B1' ? 'B2' : 'B1' },
+      { centerLabel: 'inexistencia' as unknown as null },
+    ];
+
+    for (const patch of mutations) {
+      totalMutations++;
+      trial[i] = { ...orig, ...patch };
+      if (!verifyCanonicalBlocksJan01NightInvariants(trial).allChecksPass) {
+        detectedMutations++;
+      }
+      trial[i] = orig;
+    }
+  }
+
+  let totalSwaps = 0;
+  let detectedSwaps = 0;
+  for (let i = 0; i < base.length; i++) {
+    for (let j = i + 1; j < base.length; j++) {
+      const a = base[i];
+      const b = base[j];
+      if (a.quadId === b.quadId && a.branch === b.branch) continue;
+      totalSwaps++;
+      trial[i] = {
+        ...a,
+        blockId: b.blockId,
+        term: b.term,
+        leftSide: b.leftSide,
+        rightSide: b.rightSide,
+        domain: b.domain,
+        phase: b.phase,
+        lineType: b.lineType,
+        cubeStyle: b.cubeStyle,
+        chirality: b.chirality,
+        leftRole: b.leftRole,
+        rightRole: b.rightRole,
+        polarity: b.polarity,
+      };
+      trial[j] = {
+        ...b,
+        blockId: a.blockId,
+        term: a.term,
+        leftSide: a.leftSide,
+        rightSide: a.rightSide,
+        domain: a.domain,
+        phase: a.phase,
+        lineType: a.lineType,
+        cubeStyle: a.cubeStyle,
+        chirality: a.chirality,
+        leftRole: a.leftRole,
+        rightRole: a.rightRole,
+        polarity: a.polarity,
+      };
+      if (!verifyCanonicalBlocksJan01NightInvariants(trial).allChecksPass) {
+        detectedSwaps++;
+      }
+      trial[i] = a;
+      trial[j] = b;
+    }
+  }
+
+  return {
+    totalMutations,
+    detectedMutations,
+    allMutationsDetected: totalMutations === 1472 && detectedMutations === 1472,
+    totalSwaps,
+    detectedSwaps,
+    allSwapsDetected: totalSwaps === 1920 && detectedSwaps === 1920,
+    passed:
+      totalMutations === 1472 &&
+      detectedMutations === 1472 &&
+      totalSwaps === 1920 &&
+      detectedSwaps === 1920,
+  };
+}
+
+
 
